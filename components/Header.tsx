@@ -18,6 +18,8 @@ export async function Header({ locale }: { locale: Locale }) {
     { href: "/abu-rannat", label: t(locale, "navAdvisor"), highlight: true },
     // Experimental, visible with a «تجريبي» badge (Safi, 2026-11-30); not indexed while experimental.
     { href: "/mirath", label: t(locale, "navMirath"), badge: t(locale, "navMirathBadge") },
+    // مرجع المعادلة القانونية (امتحان تنظيم مهنة القانون) — 2026-11-23.
+    { href: "/equivalency", label: t(locale, "navEquivalency") },
     { href: "/laws", label: t(locale, "navLaws") },
     { href: "/cases", label: t(locale, "navCases") },
     { href: "/principles", label: t(locale, "navPrinciples") },
