@@ -73,6 +73,9 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     createAccount: "إنشاء حساب",
     signIn: "تسجيل الدخول",
     articlesCount: "مادة",
+    // Heading above a law's articles. «مادة (50)» read as the title of
+    // article 50 sitting above article 1; «عدد المواد: 50» reads as a count.
+    articlesCountHeading: "عدد المواد",
     lawNumber: "رقم القانون",
     yearIssued: "سنة الإصدار",
     court: "المحكمة",
@@ -291,6 +294,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     createAccount: "Create account",
     signIn: "Log in",
     articlesCount: "articles",
+    articlesCountHeading: "Number of articles",
     lawNumber: "Law No.",
     yearIssued: "Year issued",
     court: "Court",

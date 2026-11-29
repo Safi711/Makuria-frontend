@@ -306,7 +306,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
         ))}
 
       <h2 className="mb-4 text-lg font-semibold">
-        {t(locale, "articlesCount")} ({law.total_articles ?? count ?? 0})
+        {t(locale, "articlesCountHeading")}: {law.total_articles ?? count ?? 0}
       </h2>
 
       {articles && articles.length > 0 ? (
