@@ -47,6 +47,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // /practical-law and /quick-check are «قيد التطوير» placeholders and are
     // deliberately absent — see app/robots.ts.
     entry("/abu-rannat", null, "monthly", 0.8),
+    // Inheritance calculator — experimental, indexed by Safi's decision (2026-11-30); the page
+    // itself carries the «تجريبي — قيد المراجعة القانونية النهائية» badge.
+    entry("/mirath", null, "monthly", 0.6),
   ];
 
   const supabase = publicClient();
