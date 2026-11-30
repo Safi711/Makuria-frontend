@@ -3,18 +3,21 @@ import { createClient } from "@/lib/supabase/server";
 import { Locale, t } from "@/lib/i18n";
 import { LocaleToggle } from "@/components/LocaleToggle";
 import { LogoutButton } from "@/components/LogoutButton";
+import { MobileNav, type NavItem } from "@/components/MobileNav";
 
 export async function Header({ locale }: { locale: Locale }) {
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   const isAuthed = Boolean(data.user);
 
-  const navItems: { href: string; label: string; highlight?: boolean }[] = [
+  const navItems: NavItem[] = [
     { href: "/", label: t(locale, "navHome") },
     // ثانياً في الترتيب بطلب صافي: «هذا هو السبب، الموقع كله».
     // العنوان /abu-rannat منذ 12 أكتوبر 2026 بموافقة صافي (30 سبتمبر)، والعنوان القديم
     // /case-mapper يحوِّل إليه تحويلاً دائماً في next.config.ts، فلا ينكسر رابط سبق أن شاركه أحد.
     { href: "/abu-rannat", label: t(locale, "navAdvisor"), highlight: true },
+    // Experimental, visible with a «تجريبي» badge (Safi, 2026-11-30); not indexed while experimental.
+    { href: "/mirath", label: t(locale, "navMirath"), badge: t(locale, "navMirathBadge") },
     { href: "/laws", label: t(locale, "navLaws") },
     { href: "/cases", label: t(locale, "navCases") },
     { href: "/principles", label: t(locale, "navPrinciples") },
@@ -55,6 +58,14 @@ export async function Header({ locale }: { locale: Locale }) {
               style={item.highlight ? { color: "var(--mk-gold)" } : undefined}
             >
               {item.label}
+              {item.badge && (
+                <span
+                  className="ms-1.5 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold"
+                  style={{ borderColor: "rgba(228,193,67,0.5)", color: "var(--mk-gold-soft)" }}
+                >
+                  {item.badge}
+                </span>
+              )}
             </Link>
           ))}
         </nav>
@@ -63,9 +74,11 @@ export async function Header({ locale }: { locale: Locale }) {
           <LocaleToggle locale={locale} />
           {isAuthed ? (
             <>
+              {/* Below md the workspace and login links live in the menu panel instead: with ☰ added,
+                  the bar does not fit a 360px phone. md:block keeps desktop exactly as it was. */}
               <Link
                 href="/workspace"
-                className="rounded-md px-3 py-1.5 text-xs font-bold"
+                className="hidden rounded-md px-3 py-1.5 text-xs font-bold md:block"
                 style={{ background: "var(--mk-gold)", color: "#071226" }}
               >
                 {t(locale, "navWorkspace")}
@@ -75,12 +88,23 @@ export async function Header({ locale }: { locale: Locale }) {
           ) : (
             <Link
               href="/login"
-              className="rounded-md px-3 py-1.5 text-xs font-bold"
+              className="hidden rounded-md px-3 py-1.5 text-xs font-bold md:block"
               style={{ background: "var(--mk-gold)", color: "#071226" }}
             >
               {t(locale, "navLogin")}
             </Link>
           )}
+          {/* Below md only (display:none above it, so it takes no space in the desktop bar). */}
+          <MobileNav
+            items={navItems}
+            extra={
+              isAuthed
+                ? { href: "/workspace", label: t(locale, "navWorkspace") }
+                : { href: "/login", label: t(locale, "navLogin") }
+            }
+            menuLabel={t(locale, "navMenu")}
+            closeLabel={t(locale, "navMenuClose")}
+          />
         </div>
       </div>
     </header>
