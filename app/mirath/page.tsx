@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MirathCalculator } from "@/components/mirath/MirathCalculator";
+import { SITE_NAME_AR } from "@/lib/site";
 
 /**
  * «حاسبة المواريث» — experimental, visible in the nav with a «تجريبي» badge (Safi, 2026-11-30).
@@ -16,6 +17,23 @@ export const metadata: Metadata = {
   description:
     "حاسبة المواريث من مكوريا (تجريبية): تحسب أنصبة الورثة وفق قانون الأحوال الشخصية للمسلمين لسنة 1991 مع ذكر المواد. ليست استشارة قانونية.",
   alternates: { canonical: "/mirath" },
+  // Page-specific share card, so a shared link does not show the site-wide one from the layout.
+  // A page-level openGraph replaces the layout's whole object, so siteName is restated here.
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME_AR,
+    url: "/mirath",
+    locale: "ar_SD",
+    title: "حاسبة المواريث من مكوريا (تجريبية)",
+    description:
+      "تحسب أنصبة الورثة وفق قانون الأحوال الشخصية للمسلمين لسنة 1991 مع ذكر المواد. ليست استشارة قانونية.",
+  },
+  twitter: {
+    card: "summary",
+    title: "حاسبة المواريث من مكوريا (تجريبية)",
+    description:
+      "تحسب أنصبة الورثة وفق قانون الأحوال الشخصية للمسلمين لسنة 1991 مع ذكر المواد. ليست استشارة قانونية.",
+  },
 };
 
 export default function MirathPage() {
