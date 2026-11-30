@@ -8,15 +8,14 @@ import { MirathCalculator } from "@/components/mirath/MirathCalculator";
  * browser (components/mirath, lib/mirath): estate data never reaches the server, the database,
  * the URL, cookies, web storage, analytics or logs.
  *
- * Not indexed while experimental (UNAPPROVED default — Safi to confirm). The page-level `robots`
- * replaces the layout's whole robots object, so the layout's googleBot "index" does not leak in.
+ * Indexed and listed in the sitemap (Safi, 2026-11-30), inheriting the layout's robots settings.
+ * The description — what Google shows — says it is experimental and not legal advice.
  */
 export const metadata: Metadata = {
   title: { absolute: "حاسبة المواريث — تجريبي | مكوريا" },
   description:
-    "تحسب أنصبة الورثة وفق قانون الأحوال الشخصية للمسلمين لسنة 1991. أداة تجريبية، وليست استشارة قانونية.",
+    "حاسبة المواريث من مكوريا (تجريبية): تحسب أنصبة الورثة وفق قانون الأحوال الشخصية للمسلمين لسنة 1991 مع ذكر المواد. ليست استشارة قانونية.",
   alternates: { canonical: "/mirath" },
-  robots: { index: false },
 };
 
 export default function MirathPage() {
