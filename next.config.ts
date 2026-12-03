@@ -12,6 +12,17 @@ const nextConfig: NextConfig = {
         destination: "/abu-rannat",
         permanent: true,
       },
+      // The project's own Vercel address served the whole site with no
+      // redirect, so visitors (and the first confirmed signup, 2026-12-03)
+      // landed there instead of makuria.legal. Send that one host to the
+      // public domain, keeping the path and query. Only this exact host
+      // matches: preview and per-deployment *.vercel.app URLs are untouched.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "makuria-frontend\\.vercel\\.app" }],
+        destination: "https://makuria.legal/:path*",
+        permanent: true,
+      },
     ];
   },
 };
