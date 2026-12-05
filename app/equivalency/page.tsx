@@ -33,8 +33,8 @@ export default async function EquivalencyHome() {
       <h1 className="mt-1 text-2xl font-bold md:text-3xl">مرجع المعادلة القانونية</h1>
       <p className="mt-3 max-w-2xl text-sm leading-7" style={{ color: "var(--cm-text-2)" }}>
         اختر المادة، ثم اقرأ أوراق الدورات السابقة وحلولها. كل حل يبيّن نوعه: رسمي، أو استرشادي من
-        مكوريا راجعه محرر، أو منشور من مصدر خارجي بإذن صاحبه. والمواد المستشهد بها تفتح نصها في
-        مكتبة مكوريا.
+        مكوريا راجعه محرر، أو منشور من مصدر خارجي بإذن صاحبه. وبعض الحلول منشور بتحفظ علمي حتى تكتمل
+        مصادره، ويحمل تنبيهاً بذلك. والمواد المستشهد بها تفتح نصها في مكتبة مكوريا.
       </p>
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -49,7 +49,7 @@ export default async function EquivalencyHome() {
               >
                 <p className="text-lg font-bold">{s.name_ar}</p>
                 <p className="mt-2 text-xs" style={{ color: "var(--cm-muted)" }}>
-                  {n > 0 ? `${n} ${n === 1 ? "ورقة منشورة" : "أوراق منشورة"}` : "لم تُنشر أوراق بعد"}
+                  {n > 0 ? papersCount(n) : "لم تُنشر أوراق بعد"}
                 </p>
                 {s.description_ar && (
                   <p className="mt-2 text-sm" style={{ color: "var(--cm-text-2)" }}>
@@ -69,4 +69,13 @@ export default async function EquivalencyHome() {
       )}
     </div>
   );
+}
+
+// العدد والمعدود: 1 ورقة واحدة، 2 ورقتان، 3–10 أوراق، 11 فما فوق ورقة.
+function papersCount(n: number): string {
+  if (n === 1) return "ورقة واحدة منشورة";
+  if (n === 2) return "ورقتان منشورتان";
+  const r = n % 100;
+  if (r >= 3 && r <= 10) return `${n} أوراق منشورة`;
+  return `${n} ورقة منشورة`;
 }
