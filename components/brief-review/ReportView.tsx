@@ -101,7 +101,7 @@ function Diff({ c }: { c: CitationCheck }) {
   );
 }
 
-function CheckRow({ c }: { c: CitationCheck }) {
+function CheckRow({ c, seen }: { c: CitationCheck; seen: Set<string> }) {
   const ui = VERDICT_UI[c.verdict];
   return (
     <li className="border-t pt-4" style={{ borderColor: "var(--cm-line)" }}>
@@ -127,9 +127,20 @@ function CheckRow({ c }: { c: CitationCheck }) {
         </p>
       )}
       <Diff c={c} />
-      {c.sources.map((s) => (
-        <SourceBlock key={s.id} s={s} />
-      ))}
+      {c.sources.map((s) =>
+        seen.has(s.id) ? (
+          // The same article is often cited and then quoted: show its full text once,
+          // and keep it one tap away on later items.
+          <details key={s.id} className="mt-2 text-xs" style={{ color: "var(--cm-faint)" }}>
+            <summary className="cursor-pointer">
+              {s.label}: النص الكامل معروض في بند سابق · <span style={{ color: "var(--cm-gold)" }}>اعرضه هنا</span>
+            </summary>
+            <SourceBlock s={s} />
+          </details>
+        ) : (
+          <SourceBlock key={s.id} s={s} />
+        ),
+      )}
     </li>
   );
 }
@@ -140,6 +151,15 @@ export function ReportView({ report, onHafiza }: { report: BriefReport; onHafiza
     (a, b) => ORDER.indexOf(a.verdict) - ORDER.indexOf(b.verdict) || a.paragraph - b.paragraph,
   );
   const shown = filter ? checks.filter((c) => filter.includes(c.verdict)) : checks;
+  // For each shown item, the source ids already displayed in full by an earlier item.
+  const seenBefore: Set<string>[] = [];
+  {
+    const acc = new Set<string>();
+    for (const c of shown) {
+      seenBefore.push(new Set(acc));
+      c.sources.forEach((s) => acc.add(s.id));
+    }
+  }
   const hafizaCount = new Set(
     report.checks.filter((c) => c.verdict === "match" || c.verdict === "minor_diff").flatMap((c) => c.sources.map((s) => s.id)),
   ).size;
@@ -237,8 +257,8 @@ export function ReportView({ report, onHafiza }: { report: BriefReport; onHafiza
       {shown.length > 0 && (
         <Card>
           <ul className="space-y-4">
-            {shown.map((c) => (
-              <CheckRow key={c.id} c={c} />
+            {shown.map((c, i) => (
+              <CheckRow key={c.id} c={c} seen={seenBefore[i]} />
             ))}
           </ul>
         </Card>
