@@ -8,6 +8,7 @@ import {
   SOLUTION_KIND,
   SOLUTION_PARTS,
   paperTitle,
+  splitProvisional,
   type Completeness,
   type QType,
   type SolutionKind,
@@ -143,7 +144,15 @@ export default async function PaperPage(props: PageProps<"/equivalency/papers/[i
                   لم يُنشر حل هذا السؤال بعد.
                 </p>
               ) : (
-                sols.map((s) => (
+                sols.map((s) => {
+                  const { notice, issue } = splitProvisional(s.issue_ar);
+                  const parts: Record<string, string | null> = {
+                    issue_ar: issue,
+                    rules_ar: s.rules_ar,
+                    application_ar: s.application_ar,
+                    conclusion_ar: s.conclusion_ar,
+                  };
+                  return (
                   <details
                     key={s.id}
                     className="mt-4 rounded-xl border p-4"
@@ -152,21 +161,40 @@ export default async function PaperPage(props: PageProps<"/equivalency/papers/[i
                     <summary className="cursor-pointer font-bold">
                       {SOLUTION_KIND[s.kind as SolutionKind]}
                       {s.kind === "external" && s.external_source ? ` — ${s.external_source}` : ""}
+                      {notice && (
+                        <span
+                          className="ms-2 rounded px-2 py-0.5 text-xs font-normal"
+                          style={{ background: "var(--mk-unverified-bg)", color: "var(--mk-unverified-fg)" }}
+                        >
+                          منشورة بتحفظ علمي — غير معتمدة نهائياً
+                        </span>
+                      )}
                     </summary>
+                    {notice && (
+                      <p
+                        className="mt-3 whitespace-pre-wrap rounded-md p-3 text-sm leading-7"
+                        style={{ background: "var(--mk-unverified-bg)", color: "var(--mk-unverified-fg)" }}
+                      >
+                        {notice}
+                      </p>
+                    )}
                     {s.kind === "makuria" && (
                       <p className="mt-2 text-xs" style={{ color: "var(--cm-muted)" }}>
-                        حل استرشادي للتدريب، راجعه محرر مكوريا
-                        {s.reviewed_at ? ` في ${new Date(s.reviewed_at).toLocaleDateString("ar-SD")}` : ""}. ليس
-                        نموذج الإجابة الرسمي.
+                        {notice
+                          ? "حل استرشادي للتدريب، منشور بتحفظ علمي حتى تكتمل مصادره. ليس نموذج الإجابة الرسمي، ولا إجابة نموذجية معتمدة."
+                          : "حل استرشادي للتدريب، راجعه محرر مكوريا" +
+                            (s.reviewed_at ? ` في ${new Date(s.reviewed_at).toLocaleDateString("ar-SD")}` : "") +
+                            ". ليس نموذج الإجابة الرسمي."}{" "}
+                        ما بين معقوفين مثل «[استنتاج تحليلي]» اجتهاد يحتاج إلى تحقق، وليس نصاً قانونياً.
                       </p>
                     )}
                     {SOLUTION_PARTS.map(({ key, label }) =>
-                      s[key] ? (
+                      parts[key] ? (
                         <section key={key} className="mt-4">
                           <h3 className="text-sm font-bold" style={{ color: "var(--mk-gold-soft)" }}>
                             {label}
                           </h3>
-                          <div className="mt-1 whitespace-pre-wrap text-sm leading-7">{s[key]}</div>
+                          <div className="mt-1 whitespace-pre-wrap text-sm leading-7">{parts[key]}</div>
                         </section>
                       ) : null,
                     )}
@@ -210,12 +238,20 @@ export default async function PaperPage(props: PageProps<"/equivalency/papers/[i
                       </section>
                     )}
                   </details>
-                ))
+                  );
+                })
               )}
             </li>
           );
         })}
       </ol>
+
+      <p className="mt-10 border-t pt-4 text-xs" style={{ borderColor: "var(--mk-border)", color: "var(--cm-muted)" }}>
+        تخضع هذه الإجابات للمراجعة والتحديث المستمر، وتُصحَّح متى تبيّن خطأ أو توافر مصدر جديد.{" "}
+        <Link href="/methodology" className="underline hover:text-[var(--mk-gold)]">
+          منهجية التوثيق والشفافية العلمية
+        </Link>
+      </p>
 
       {paper.source_note && (
         <p className="mt-10 text-xs" style={{ color: "var(--cm-faint)" }}>

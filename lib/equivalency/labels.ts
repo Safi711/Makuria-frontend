@@ -51,6 +51,20 @@ export const SOLUTION_PARTS = [
   { key: "conclusion_ar", label: "النتيجة" },
 ] as const;
 
+// إجابة منشورة بتحفظ علمي: يبدأ نصها في issue_ar بهذا التنبيه، ثم سطر فارغ،
+// ثم «ماذا يطلب السؤال». السياسة في /methodology (قرار صافي، 4/12/2026).
+export const PROVISIONAL_PREFIX = "تنبيه علمي:";
+
+export function splitProvisional(issue: string | null | undefined): {
+  notice: string | null;
+  issue: string | null;
+} {
+  if (!issue || !issue.startsWith(PROVISIONAL_PREFIX)) return { notice: null, issue: issue ?? null };
+  const cut = issue.indexOf("\n\n");
+  if (cut === -1) return { notice: issue.trim(), issue: null };
+  return { notice: issue.slice(0, cut).trim(), issue: issue.slice(cut + 2).trim() || null };
+}
+
 export function paperTitle(p: {
   title_ar?: string | null;
   session_month?: string | null;
