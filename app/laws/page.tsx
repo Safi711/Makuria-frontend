@@ -65,6 +65,12 @@ export default async function LawsPage(props: PageProps<"/laws">) {
     // Operational record, not a law.
     .neq("slug", "site-migration-notice")
     .order("year_issued", { ascending: false, nullsFirst: false })
+    // Many laws share a year, and Postgres returns ties in no fixed order, so
+    // without a tie-breaker the same law could land on two pages and another
+    // on none (seen 2026-12-05: 112 rows across 6 pages for 95 laws). `id` is
+    // unique, which makes every page boundary stable.
+    .order("title_ar", { ascending: true })
+    .order("id", { ascending: true })
     .range(from, to);
 
   if (categoryId) query = query.eq("category_id", categoryId);
