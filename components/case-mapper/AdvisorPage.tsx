@@ -756,6 +756,16 @@ export async function AdvisorPage({
                 تستعد لامتحان المعادلة؟ الامتحانات السابقة وحلولها في مرجع المعادلة ←
               </Link>
             )}
+            {/* Entry point to «أبو رنات يراجع مذكرتك» (phase 1, 2026-12-05). */}
+            {locale === "ar" && (
+              <Link
+                href="/abu-rannat/brief"
+                className="mt-3 me-4 inline-block rounded-xl border px-4 py-2 text-sm font-bold"
+                style={{ borderColor: "var(--cm-gold)", color: "var(--cm-gold)" }}
+              >
+                راجع مذكرتي: تحقّق من موادها وسوابقها واقتباساتها ←
+              </Link>
+            )}
           </div>
 
           <AbuRannatSeal size={104} className="shrink-0" />
