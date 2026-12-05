@@ -39,6 +39,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/laws", null, "daily", 0.9),
     entry("/cases", null, "daily", 0.9),
     entry("/principles", null, "weekly", 0.7),
+    entry("/equivalency", null, "weekly", 0.7),
+    entry("/methodology", null, "monthly", 0.4),
     // /abu-rannat (formerly /case-mapper) is a real, distinct page again — the homepage leads to it
     // rather than being it — so it is advertised normally. (It was pulled from
     // this list for a few hours on 2026-09-29, while the advisor and the
