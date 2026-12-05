@@ -59,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // sitemap of the static routes rather than failing the build.
   if (!supabase) return staticRoutes;
 
-  const [laws, cases, principles] = await Promise.all([
+  const [laws, cases, principles, eqSubjects, eqPapers] = await Promise.all([
     supabase
       .from("laws")
       .select("slug, updated_at, status, total_articles")
@@ -83,6 +83,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .select("slug, updated_at")
       .not("slug", "is", null)
       .limit(1000),
+    // مرجع المعادلة subject pages (past bar-exam papers by subject). They were
+    // reachable only through /equivalency, so search engines rarely found them.
+    supabase.from("eq_subjects").select("id, slug").not("slug", "is", null).limit(100),
+    supabase.from("eq_papers").select("subject_id").eq("status", "published").limit(5000),
   ]);
 
   // Fail loudly rather than shipping a truncated sitemap: a silent fallback
@@ -123,5 +127,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry(`/principles/${p.slug}`, p.updated_at, "monthly", 0.6)
   );
 
-  return [...staticRoutes, ...lawEntries, ...caseEntries, ...principleEntries];
+  // A subject with no published paper yet is a «قريباً» page — kept out, for
+  // the same thin-content reason as the empty laws above.
+  const subjectsWithPapers = new Set((eqPapers.data ?? []).map((p) => p.subject_id));
+  const eqEntries = (eqSubjects.data ?? [])
+    .filter((s) => subjectsWithPapers.has(s.id))
+    .map((s) =>
+    entry(`/equivalency/${s.slug}`, null, "weekly", 0.6)
+  );
+
+  return [...staticRoutes, ...lawEntries, ...caseEntries, ...principleEntries, ...eqEntries];
 }

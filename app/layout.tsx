@@ -39,7 +39,8 @@ export const metadata: Metadata = {
       "نصوص القوانين السودانية كاملة بموادها، والسوابق القضائية، والمبادئ القانونية — مع بيان حالة نفاذ كل نص ومصدره.",
   },
   twitter: {
-    card: "summary",
+    // The shared-link card uses app/opengraph-image.png (1200×630).
+    card: "summary_large_image",
     title: "مكوريا — القوانين والسوابق القضائية السودانية",
     description:
       "نصوص القوانين السودانية كاملة بموادها، والسوابق القضائية، والمبادئ القانونية.",
