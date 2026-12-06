@@ -2,7 +2,30 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
-import { COMPLETENESS, paperTitle, type Completeness } from "@/lib/equivalency/labels";
+import {
+  COMPLETENESS,
+  PROVISIONAL_PREFIX,
+  SOLUTION_KIND,
+  paperTitle,
+  type Completeness,
+  type SolutionKind,
+} from "@/lib/equivalency/labels";
+
+type SolutionSummary = { questions: number; solved: number; kinds: Set<SolutionKind>; provisional: boolean };
+
+/**
+ * One line a student can read before opening a paper: is it solved, by whom,
+ * and is any answer published with a scholarly reservation («بتحفظ»).
+ */
+function solutionBadge(s: SolutionSummary | undefined): { text: string; muted: boolean } {
+  if (!s || s.questions === 0 || s.solved === 0) return { text: "بلا حلول بعد", muted: true };
+  const kinds = (["official", "makuria", "external"] as SolutionKind[])
+    .filter((k) => s.kinds.has(k))
+    .map((k) => SOLUTION_KIND[k]);
+  const head = s.solved < s.questions ? `محلولة جزئياً (${s.solved} من ${s.questions})` : "محلولة";
+  const tail = s.provisional ? " — بعض الإجابات بتحفظ" : "";
+  return { text: `${head}: ${kinds.join("، ")}${tail}`, muted: false };
+}
 
 export async function generateMetadata(props: PageProps<"/equivalency/[subject]">): Promise<Metadata> {
   const { subject } = await props.params;
@@ -33,6 +56,41 @@ export default async function SubjectPage(props: PageProps<"/equivalency/[subjec
     .eq("subject_id", subject.id)
     .eq("status", "published")
     .order("exam_year", { ascending: false, nullsFirst: false });
+
+  // Which questions of these papers have a published solution, and of what
+  // kind. RLS already limits both tables to published papers/solutions.
+  const paperIds = (papers ?? []).map((p) => p.id);
+  const { data: questions } = paperIds.length
+    ? await supabase.from("eq_questions").select("id, paper_id").in("paper_id", paperIds)
+    : { data: [] as { id: string; paper_id: string }[] };
+  const questionIds = (questions ?? []).map((q) => q.id);
+  const { data: solutions } = questionIds.length
+    ? await supabase
+        .from("eq_solutions")
+        .select("question_id, kind, issue_ar")
+        .in("question_id", questionIds)
+        .eq("review_status", "published")
+    : { data: [] as { question_id: string; kind: string; issue_ar: string | null }[] };
+
+  const paperOfQuestion = new Map((questions ?? []).map((q) => [q.id, q.paper_id]));
+  const summary = new Map<string, SolutionSummary>();
+  for (const q of questions ?? []) {
+    const s = summary.get(q.paper_id) ?? { questions: 0, solved: 0, kinds: new Set(), provisional: false };
+    s.questions += 1;
+    summary.set(q.paper_id, s);
+  }
+  const solvedQuestions = new Set<string>();
+  for (const sol of solutions ?? []) {
+    const pid = paperOfQuestion.get(sol.question_id);
+    const s = pid ? summary.get(pid) : undefined;
+    if (!s) continue;
+    if (!solvedQuestions.has(sol.question_id)) {
+      solvedQuestions.add(sol.question_id);
+      s.solved += 1;
+    }
+    if (sol.kind in SOLUTION_KIND) s.kinds.add(sol.kind as SolutionKind);
+    if (sol.issue_ar?.startsWith(PROVISIONAL_PREFIX)) s.provisional = true;
+  }
 
   const { data: laws } = subject.law_slugs?.length
     ? await supabase.from("laws").select("slug, title_ar").in("slug", subject.law_slugs)
@@ -109,14 +167,30 @@ export default async function SubjectPage(props: PageProps<"/equivalency/[subjec
                       className="flex items-center justify-between gap-3 hover:text-[var(--mk-gold)]"
                     >
                       <span>{paperTitle(p)}</span>
-                      {p.completeness !== "complete" && p.completeness !== "unknown" && (
-                        <span
-                          className="rounded px-2 py-0.5 text-xs"
-                          style={{ background: "var(--mk-unverified-bg)", color: "var(--mk-unverified-fg)" }}
-                        >
-                          {COMPLETENESS[p.completeness as Completeness]}
-                        </span>
-                      )}
+                      <span className="flex flex-wrap items-center justify-end gap-2">
+                        {(() => {
+                          const b = solutionBadge(summary.get(p.id));
+                          return (
+                            <span
+                              className="rounded border px-2 py-0.5 text-xs"
+                              style={{
+                                borderColor: b.muted ? "var(--mk-border)" : "rgba(228,193,67,0.5)",
+                                color: b.muted ? "var(--cm-muted)" : "var(--mk-gold-soft)",
+                              }}
+                            >
+                              {b.text}
+                            </span>
+                          );
+                        })()}
+                        {p.completeness !== "complete" && p.completeness !== "unknown" && (
+                          <span
+                            className="rounded px-2 py-0.5 text-xs"
+                            style={{ background: "var(--mk-unverified-bg)", color: "var(--mk-unverified-fg)" }}
+                          >
+                            {COMPLETENESS[p.completeness as Completeness]}
+                          </span>
+                        )}
+                      </span>
                     </Link>
                   </li>
                 ))}
