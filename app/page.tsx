@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t, type Locale } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
+import { SITE_NAME_AR, SITE_NAME_EN, SITE_URL } from "@/lib/site";
 
 /**
  * TWO DOORS — Safi, 2026-09-29: «ماذا إذا جعلنا هذه الصفحة الرئيسية والمستشار
@@ -160,6 +161,37 @@ export default async function HomePage() {
     (articleCount.count ?? 0) > 0 &&
     (caseCount.count ?? 0) > 0;
 
+  // WebSite + Organization markup: lets Google show the site name and a
+  // sitelinks search box that lands on /search, and ties the brand to its
+  // public contact address.
+  const siteJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#org`,
+        name: SITE_NAME_AR,
+        alternateName: SITE_NAME_EN,
+        url: SITE_URL,
+        logo: `${SITE_URL}/opengraph-image.png`,
+        email: "contact@makuria.legal",
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "مكوريا",
+        url: SITE_URL,
+        inLanguage: "ar",
+        publisher: { "@id": `${SITE_URL}/#org` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${SITE_URL}/search?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
+    ],
+  };
+
   return (
     <div
       className="min-h-full"
@@ -170,6 +202,10 @@ export default async function HomePage() {
         } as React.CSSProperties
       }
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+      />
       <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
         {/* ─────────────────────────────── the quick door: search */}
         <div className="text-center">
