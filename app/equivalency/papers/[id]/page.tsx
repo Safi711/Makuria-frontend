@@ -183,7 +183,7 @@ export default async function PaperPage(props: PageProps<"/equivalency/papers/[i
                         {notice
                           ? "حل استرشادي للتدريب، منشور بتحفظ علمي حتى تكتمل مصادره. ليس نموذج الإجابة الرسمي، ولا إجابة نموذجية معتمدة."
                           : "حل استرشادي للتدريب، راجعه محرر مكوريا" +
-                            (s.reviewed_at ? ` في ${new Date(s.reviewed_at).toLocaleDateString("ar-SD")}` : "") +
+                            (s.reviewed_at ? ` في ${new Date(s.reviewed_at).toLocaleDateString("ar-SD-u-nu-latn")}` : "") +
                             ". ليس نموذج الإجابة الرسمي."}{" "}
                         ما بين معقوفين مثل «[استنتاج تحليلي]» اجتهاد يحتاج إلى تحقق، وليس نصاً قانونياً.
                       </p>
