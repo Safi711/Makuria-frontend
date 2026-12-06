@@ -11,6 +11,15 @@ import { FontSizeControl } from "@/components/FontSizeControl";
 import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr } from "@/lib/site";
 import { ARTICLES_PAGE_SIZE } from "@/lib/laws";
 import { articleAnchor, articleName, articlePermalink } from "@/lib/share";
+import {
+  CASE_LINK_SELECT,
+  type CaseLink,
+  earlierLawLabel,
+  lawReferenceLabel,
+  predatesLaw,
+  referenceLabel,
+  sortByDateDesc,
+} from "@/lib/case-links";
 
 /**
  * Every slug in `laws` is `[a-z0-9-]+`. Links shared outside the site sometimes
@@ -198,6 +207,23 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
     .order("article_number", { ascending: true })
     .range(from, to);
 
+  // Rulings linked to this law. A law has at most a few dozen links, so one
+  // query takes them all and they are grouped here: per article on this page,
+  // and the law-level ones (no article named) once, under the article list.
+  const { data: linkRows } = await supabase
+    .from("case_law_references")
+    .select(CASE_LINK_SELECT)
+    .eq("law_id", law.id);
+  const caseLinks = sortByDateDesc((linkRows ?? []) as unknown as CaseLink[]);
+  const linksByArticle = new Map<string, CaseLink[]>();
+  for (const l of caseLinks) {
+    if (!l.article_id) continue;
+    const list = linksByArticle.get(l.article_id) ?? [];
+    list.push(l);
+    linksByArticle.set(l.article_id, list);
+  }
+  const lawLevelLinks = caseLinks.filter((l) => !l.article_id);
+
   // Citations are always in Arabic: they are pasted into Arabic memos and chats.
   const lawTitle = law.title_ar || law.title_en || slug;
   const shareLabels = {
@@ -367,6 +393,17 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
                   {a.status_note_ar}
                 </p>
               )}
+              {linksByArticle.has(a.id) && (
+                <CaseLinkList
+                  heading={t(locale, "caseLinksForArticle")}
+                  links={linksByArticle.get(a.id)!}
+                  label={(l) =>
+                    predatesLaw(l.case.judgment_date, law.year_issued)
+                      ? earlierLawLabel(locale)
+                      : referenceLabel(l.reference_type, locale)
+                  }
+                />
+              )}
               {a.article_number && (
                 <ShareActions
                   citation={`${articleName(a.article_number)} من ${lawTitle}`}
@@ -384,7 +421,69 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
         <p className="text-sm text-neutral-500">{t(locale, "noResults")}</p>
       )}
 
+      {lawLevelLinks.length > 0 && (
+        <section className="mt-8 rounded-lg border p-4" style={{ borderColor: "var(--mk-border)" }}>
+          <CaseLinkList
+            heading={t(locale, "caseLinksForLaw")}
+            links={lawLevelLinks}
+            label={(l) =>
+              predatesLaw(l.case.judgment_date, law.year_issued)
+                ? earlierLawLabel(locale)
+                : lawReferenceLabel(l.reference_type, locale)
+            }
+            open
+          />
+        </section>
+      )}
+      {caseLinks.length > 0 && (
+        <p className="mt-4 text-xs text-neutral-500">{t(locale, "caseLinksCaption")}</p>
+      )}
+
       <Pagination basePath={`/laws/${slug}`} page={page} pageSize={ARTICLES_PAGE_SIZE} totalCount={count ?? 0} locale={locale} />
     </div>
+  );
+}
+
+/**
+ * Rulings under an article: closed by default so a long law stays readable on
+ * a phone; the summary carries the count so a reader sees at a glance that
+ * the article has been before the courts.
+ */
+function CaseLinkList({
+  heading,
+  links,
+  label,
+  open = false,
+}: {
+  heading: string;
+  links: CaseLink[];
+  label: (link: CaseLink) => string | null;
+  open?: boolean;
+}) {
+  return (
+    <details className="mt-3 text-sm" open={open}>
+      <summary className="cursor-pointer font-semibold" style={{ color: "var(--mk-gold)" }}>
+        {heading} ({links.length})
+      </summary>
+      <ul className="mt-2 space-y-2">
+        {links.map((l) => {
+          const kind = label(l);
+          return (
+            <li key={`${l.case.slug}-${l.article_id ?? "law"}`} className="border-s-2 ps-3" style={{ borderColor: "var(--mk-border)" }}>
+              <a href={`/cases/${l.case.slug}`} className="underline underline-offset-2">
+                {l.case.case_title_ar}
+              </a>
+              {(l.case.judgment_date || kind) && (
+                <span className="text-xs text-neutral-500">
+                  {" "}
+                  — {[l.case.judgment_date, kind].filter(Boolean).join(" · ")}
+                </span>
+              )}
+              {l.note_ar && <p className="mt-0.5 text-xs leading-relaxed text-neutral-600">{l.note_ar}</p>}
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }

@@ -6,6 +6,8 @@ import { t } from "@/lib/i18n";
 import { SITE_URL, clampDescription, sourceNameAr } from "@/lib/site";
 import { ShareActions } from "@/components/ShareActions";
 import { FontSizeControl } from "@/components/FontSizeControl";
+import { articleName } from "@/lib/share";
+import { earlierLawLabel, lawReferenceLabel, predatesLaw, referenceLabel } from "@/lib/case-links";
 
 /**
  * A precedent is the kind of page people search for by its principle, not by
@@ -66,6 +68,28 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
   if (!caseRow) notFound();
 
   const caseSource = sourceNameAr(caseRow.source_url);
+
+  // The articles this ruling discusses, each linked to its permanent address
+  // (/laws/{slug}/m/{n}) so the reader lands on the article itself.
+  type ArticleRef = {
+    reference_type: string | null;
+    note_ar: string | null;
+    law: { slug: string; title_ar: string | null; year_issued: number | null } | null;
+    article: { article_number: string | null; article_number_int: number | null } | null;
+  };
+  const { data: refRows } = await supabase
+    .from("case_law_references")
+    .select(
+      "reference_type, note_ar, law:laws(slug, title_ar, year_issued), article:articles(article_number, article_number_int)"
+    )
+    .eq("case_id", caseRow.id);
+  const articleRefs = ((refRows ?? []) as unknown as ArticleRef[])
+    .filter((r) => r.law)
+    .sort(
+      (a, b) =>
+        (a.law!.title_ar ?? "").localeCompare(b.law!.title_ar ?? "", "ar") ||
+        (a.article?.article_number_int ?? Infinity) - (b.article?.article_number_int ?? Infinity)
+    );
 
   const sections: { label: string; value: string | null }[] = [
     { label: locale === "ar" ? "الوقائع" : "Facts", value: caseRow.facts_ar },
@@ -133,6 +157,39 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
             </section>
           ))}
       </div>
+
+      {articleRefs.length > 0 && (
+        <section className="mt-8 rounded-lg border p-4" style={{ borderColor: "var(--mk-border)" }}>
+          <h2 className="mb-3 text-sm font-semibold" style={{ color: "var(--mk-gold)" }}>
+            {t(locale, "articlesInCase")} ({articleRefs.length})
+          </h2>
+          <ul className="space-y-2 text-sm">
+            {articleRefs.map((r, i) => {
+              const n = r.article?.article_number;
+              const kind = predatesLaw(caseRow.judgment_date, r.law!.year_issued)
+                ? earlierLawLabel(locale)
+                : n
+                  ? referenceLabel(r.reference_type, locale)
+                  : lawReferenceLabel(r.reference_type, locale);
+              return (
+                <li key={i} className="border-s-2 ps-3" style={{ borderColor: "var(--mk-border)" }}>
+                  <a
+                    href={n ? `/laws/${r.law!.slug}/m/${encodeURIComponent(n)}` : `/laws/${r.law!.slug}`}
+                    className="underline underline-offset-2"
+                  >
+                    {n ? `${articleName(n, locale)} — ` : ""}
+                    {r.law!.title_ar}
+                    {n ? "" : ` (${t(locale, "wholeLaw")})`}
+                  </a>
+                  {kind && <span className="text-xs text-neutral-500"> — {kind}</span>}
+                  {r.note_ar && <p className="mt-0.5 text-xs leading-relaxed text-neutral-600">{r.note_ar}</p>}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 text-xs text-neutral-500">{t(locale, "caseLinksCaption")}</p>
+        </section>
+      )}
 
       <ShareActions
         citation={[

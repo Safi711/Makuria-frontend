@@ -37,6 +37,11 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     fontSizeGroup: "حجم الخط",
     fontSizeSmaller: "تصغير الخط",
     fontSizeLarger: "تكبير الخط",
+    caseLinksForArticle: "أحكام تناولت هذه المادة",
+    caseLinksForLaw: "أحكام تناولت هذا القانون دون تحديد مادة",
+    caseLinksCaption: "يربط معهد مكوريا القانوني الأحكام بالمواد التي تناولتها؛ القائمة غير حصرية.",
+    articlesInCase: "المواد التي تناولها الحكم",
+    wholeLaw: "القانون عموماً",
 
     // حالة السريان في نتائج البحث
     statusRepealed: "ملغاة",
@@ -283,6 +288,11 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     fontSizeGroup: "Text size",
     fontSizeSmaller: "Smaller text",
     fontSizeLarger: "Larger text",
+    caseLinksForArticle: "Rulings on this article",
+    caseLinksForLaw: "Rulings on this law (no specific article)",
+    caseLinksCaption: "Makuria links rulings to the articles they discuss; the list is not exhaustive.",
+    articlesInCase: "Articles discussed in this ruling",
+    wholeLaw: "The law generally",
 
     // Legal status on search results
     statusRepealed: "Repealed",
