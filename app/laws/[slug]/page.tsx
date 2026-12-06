@@ -6,7 +6,7 @@ import { t } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
 import { Pagination } from "@/components/Pagination";
 import { ArticleBody } from "@/components/ArticleBody";
-import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr } from "@/lib/site";
+import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr, westernDigits } from "@/lib/site";
 
 const ARTICLES_PAGE_SIZE = 30;
 
@@ -340,7 +340,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
                     color: "#2E4460",
                   }}
                 >
-                  {a.status_note_ar}
+                  {westernDigits(a.status_note_ar)}
                 </p>
               )}
             </li>

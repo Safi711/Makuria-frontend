@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { westernDigits } from "@/lib/site";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { createHash } from "node:crypto";
@@ -87,7 +88,7 @@ export default async function AbuRannatReport() {
       legalStatus: r.legal_status,
       // A card's "for research" override is a role, not a note; keep the
       // article's own note (e.g. «نسخة مرجعية غير رسمية…») when it has one.
-      statusNote: r.status_note_ar ?? a.statusNote,
+      statusNote: r.status_note_ar ? westernDigits(r.status_note_ar) : a.statusNote,
       sourceUrl: law?.source_url ?? a.sourceUrl,
       role,
     }];
