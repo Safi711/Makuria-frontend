@@ -29,6 +29,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     searchPlaceholder: "اكتب كلمة أو سؤالاً — مثل: عقوبة السرقة، أو المادة 96 من القانون الجنائي",
     searchButton: "بحث",
     noResults: "لا توجد نتائج مطابقة",
+    lawTextPending: "لم يُدخل نص هذا القانون في مكوريا بعد. نعمل على إدخاله من مصدر رسمي موثّق.",
 
     // حالة السريان في نتائج البحث
     statusRepealed: "ملغاة",
@@ -267,6 +268,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     searchPlaceholder: "Type a word or a question — e.g. theft penalty, or article 96 of the Criminal Act",
     searchButton: "Search",
     noResults: "No matching results",
+    lawTextPending: "The text of this law has not been added to Makuria yet. We are adding it from a documented official source.",
 
     // Legal status on search results
     statusRepealed: "Repealed",
