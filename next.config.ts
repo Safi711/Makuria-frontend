@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
         destination: "/abu-rannat",
         permanent: true,
       },
+      // An older consolidated copy of the Customs Act 1986 (slug
+      // customs-law-1986) duplicated the published text at /laws/customs-1986
+      // and carried a false «replaced by the Customs Act 2004» note on every
+      // article. Hidden on 2026-12-06 at safi's request; its links land on
+      // the published text.
+      {
+        source: "/laws/customs-law-1986",
+        destination: "/laws/customs-1986",
+        permanent: true,
+      },
       // The project's own Vercel address served the whole site with no
       // redirect, so visitors (and the first confirmed signup, 2026-12-03)
       // landed there instead of makuria.legal. Send that one host to the
