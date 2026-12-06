@@ -5,6 +5,7 @@ import { dirFor, t } from "@/lib/i18n";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GaScript } from "@/components/GaScript";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME_AR, SITE_URL } from "@/lib/site";
 
 // NOTE: this build intentionally does not pull typefaces from
@@ -39,7 +40,8 @@ export const metadata: Metadata = {
       "نصوص القوانين السودانية كاملة بموادها، والسوابق القضائية، والمبادئ القانونية — مع بيان حالة نفاذ كل نص ومصدره.",
   },
   twitter: {
-    card: "summary",
+    // The shared-link card uses app/opengraph-image.png (1200×630).
+    card: "summary_large_image",
     title: "مكوريا — القوانين والسوابق القضائية السودانية",
     description:
       "نصوص القوانين السودانية كاملة بموادها، والسوابق القضائية، والمبادئ القانونية.",
@@ -75,6 +77,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer locale={locale} />
         <GaScript />
+        {/* Vercel Web Analytics: page views by path, country, referrer and
+            device, read from the Vercel dashboard. Cookie-free. Counts only
+            once Web Analytics is enabled for the project in Vercel. */}
+        <Analytics />
       </body>
     </html>
   );

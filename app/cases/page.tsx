@@ -37,6 +37,8 @@ export default async function CasesPage(props: PageProps<"/cases">) {
       count: "exact",
     })
     .order("judgment_date", { ascending: false })
+    // Tie-breaker so cases sharing a date keep one place across pages.
+    .order("id", { ascending: true })
     .range(from, to);
 
   return (

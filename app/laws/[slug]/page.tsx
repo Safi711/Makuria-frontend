@@ -87,12 +87,12 @@ export async function generateMetadata(
   // 55 of the 108 laws carry the *same* summary text («نسخة مرجعية قيد
   // المراجعة…») and 30 carry none, so a summary-first description would
   // recreate the duplicate-description problem this whole change exists to fix.
-  // A title-only record must not promise «النص الكامل» in the search snippet
-  // or in a link shared on WhatsApp/X: say plainly that the text is not in yet.
+  // Only promise «النص الكامل» when the articles are actually there; a
+  // title-only record says what it is instead.
   const lead =
     articleCount > 0
       ? `${title} — النص الكامل بمواده. ${facts}`
-      : `${title} — لم يُدخل نصه في مكوريا بعد. ${facts}`;
+      : `${title} — بيانات القانون، والنص قيد الإدخال. ${facts}`;
   const description = clampDescription(
     law.summary_ar ? `${lead}. ${law.summary_ar}` : lead
   );
