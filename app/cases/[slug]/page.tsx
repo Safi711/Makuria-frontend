@@ -7,7 +7,7 @@ import { SITE_URL, clampDescription, sourceNameAr } from "@/lib/site";
 import { ShareActions } from "@/components/ShareActions";
 import { FontSizeControl } from "@/components/FontSizeControl";
 import { articleName } from "@/lib/share";
-import { lawReferenceLabel, referenceLabel } from "@/lib/case-links";
+import { earlierLawLabel, lawReferenceLabel, predatesLaw, referenceLabel } from "@/lib/case-links";
 
 /**
  * A precedent is the kind of page people search for by its principle, not by
@@ -74,13 +74,13 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
   type ArticleRef = {
     reference_type: string | null;
     note_ar: string | null;
-    law: { slug: string; title_ar: string | null } | null;
+    law: { slug: string; title_ar: string | null; year_issued: number | null } | null;
     article: { article_number: string | null; article_number_int: number | null } | null;
   };
   const { data: refRows } = await supabase
     .from("case_law_references")
     .select(
-      "reference_type, note_ar, law:laws(slug, title_ar), article:articles(article_number, article_number_int)"
+      "reference_type, note_ar, law:laws(slug, title_ar, year_issued), article:articles(article_number, article_number_int)"
     )
     .eq("case_id", caseRow.id);
   const articleRefs = ((refRows ?? []) as unknown as ArticleRef[])
@@ -166,7 +166,11 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
           <ul className="space-y-2 text-sm">
             {articleRefs.map((r, i) => {
               const n = r.article?.article_number;
-              const kind = n ? referenceLabel(r.reference_type, locale) : lawReferenceLabel(r.reference_type, locale);
+              const kind = predatesLaw(caseRow.judgment_date, r.law!.year_issued)
+                ? earlierLawLabel(locale)
+                : n
+                  ? referenceLabel(r.reference_type, locale)
+                  : lawReferenceLabel(r.reference_type, locale);
               return (
                 <li key={i} className="border-s-2 ps-3" style={{ borderColor: "var(--mk-border)" }}>
                   <a

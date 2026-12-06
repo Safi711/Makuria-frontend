@@ -11,7 +11,15 @@ import { FontSizeControl } from "@/components/FontSizeControl";
 import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr } from "@/lib/site";
 import { ARTICLES_PAGE_SIZE } from "@/lib/laws";
 import { articleAnchor, articleName, articlePermalink } from "@/lib/share";
-import { CASE_LINK_SELECT, type CaseLink, lawReferenceLabel, referenceLabel, sortByDateDesc } from "@/lib/case-links";
+import {
+  CASE_LINK_SELECT,
+  type CaseLink,
+  earlierLawLabel,
+  lawReferenceLabel,
+  predatesLaw,
+  referenceLabel,
+  sortByDateDesc,
+} from "@/lib/case-links";
 
 /**
  * Every slug in `laws` is `[a-z0-9-]+`. Links shared outside the site sometimes
@@ -389,7 +397,11 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
                 <CaseLinkList
                   heading={t(locale, "caseLinksForArticle")}
                   links={linksByArticle.get(a.id)!}
-                  label={(type) => referenceLabel(type, locale)}
+                  label={(l) =>
+                    predatesLaw(l.case.judgment_date, law.year_issued)
+                      ? earlierLawLabel(locale)
+                      : referenceLabel(l.reference_type, locale)
+                  }
                 />
               )}
               {a.article_number && (
@@ -414,7 +426,11 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
           <CaseLinkList
             heading={t(locale, "caseLinksForLaw")}
             links={lawLevelLinks}
-            label={(type) => lawReferenceLabel(type, locale)}
+            label={(l) =>
+              predatesLaw(l.case.judgment_date, law.year_issued)
+                ? earlierLawLabel(locale)
+                : lawReferenceLabel(l.reference_type, locale)
+            }
             open
           />
         </section>
@@ -441,7 +457,7 @@ function CaseLinkList({
 }: {
   heading: string;
   links: CaseLink[];
-  label: (type: string | null) => string | null;
+  label: (link: CaseLink) => string | null;
   open?: boolean;
 }) {
   return (
@@ -451,7 +467,7 @@ function CaseLinkList({
       </summary>
       <ul className="mt-2 space-y-2">
         {links.map((l) => {
-          const kind = label(l.reference_type);
+          const kind = label(l);
           return (
             <li key={`${l.case.slug}-${l.article_id ?? "law"}`} className="border-s-2 ps-3" style={{ borderColor: "var(--mk-border)" }}>
               <a href={`/cases/${l.case.slug}`} className="underline underline-offset-2">

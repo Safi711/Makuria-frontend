@@ -27,6 +27,24 @@ export function lawReferenceLabel(type: string | null, locale: string): string |
   return label && locale === "ar" ? label.replace("المادة", "القانون") : label;
 }
 
+/**
+ * A ruling older than the law it is linked to was decided under an earlier
+ * enactment (a 1958 ruling linked to the Criminal Act 1991 applied the Penal
+ * Code of its day). Saying it «طبّق المادة 10» of the 1991 Act would be false,
+ * so such a link is labelled as a precedent on the same principle instead.
+ * 19 of the 22 published criminal-law links are of this kind.
+ */
+export function predatesLaw(judgmentDate: string | null, lawYear: number | null): boolean {
+  const y = judgmentDate ? Number(judgmentDate.slice(0, 4)) : NaN;
+  return Number.isFinite(y) && lawYear != null && y < lawYear;
+}
+
+export function earlierLawLabel(locale: string): string {
+  return locale === "ar"
+    ? "صدر في ظل تشريع سابق على هذا القانون، ويُورد لاتحاد المبدأ"
+    : "Decided under an earlier enactment; cited for the same principle";
+}
+
 export type CaseLink = {
   article_id: string | null;
   reference_type: string | null;
