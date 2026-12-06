@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ReportCredits, ReportError } from "@/components/ReportError";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
@@ -64,6 +65,8 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
   if (!caseRow) notFound();
 
   const caseSource = sourceNameAr(caseRow.source_url);
+  const { data: credits } = await supabase.rpc("report_credits", { p_type: "case", p_refs: [caseRow.id] });
+  const creditNames = ((credits ?? []) as { reporter_name: string }[]).map((c) => c.reporter_name);
 
   const sections: { label: string; value: string | null }[] = [
     { label: locale === "ar" ? "الوقائع" : "Facts", value: caseRow.facts_ar },
@@ -122,6 +125,15 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
             </section>
           ))}
       </div>
+
+      <ReportCredits names={creditNames} />
+      <ReportError
+        targetType="case"
+        targetRef={caseRow.id}
+        targetLabel={caseRow.case_title_ar ?? undefined}
+        pagePath={`/cases/${slug}`}
+        className="mt-6"
+      />
     </div>
   );
 }
