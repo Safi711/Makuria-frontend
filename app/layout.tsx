@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { GaScript } from "@/components/GaScript";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME_AR, SITE_URL } from "@/lib/site";
+import { FONT_SCALE_SCRIPT } from "@/lib/font-scale";
 
 // NOTE: this build intentionally does not pull typefaces from
 // next/font/google. The sandboxed dev container this was authored in has
@@ -63,8 +64,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const dir = dirFor(locale);
 
   return (
-    <html lang={locale} dir={dir} className="h-full antialiased">
+    <html lang={locale} dir={dir} className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
+        {/* Saved text size (FontSizeControl), applied before the page paints. */}
+        <script dangerouslySetInnerHTML={{ __html: FONT_SCALE_SCRIPT }} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-2"

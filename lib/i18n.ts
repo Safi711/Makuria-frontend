@@ -30,6 +30,13 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     searchButton: "بحث",
     noResults: "لا توجد نتائج مطابقة",
     lawTextPending: "لم يُدخل نص هذا القانون في مكوريا بعد. نعمل على إدخاله من مصدر رسمي موثّق.",
+    shareCopyCitation: "نسخ الاستشهاد",
+    shareCopyLink: "نسخ الرابط",
+    shareWhatsapp: "مشاركة عبر واتساب",
+    shareCopied: "تم النسخ ✓",
+    fontSizeGroup: "حجم الخط",
+    fontSizeSmaller: "تصغير الخط",
+    fontSizeLarger: "تكبير الخط",
 
     // حالة السريان في نتائج البحث
     statusRepealed: "ملغاة",
@@ -269,6 +276,13 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     searchButton: "Search",
     noResults: "No matching results",
     lawTextPending: "The text of this law has not been added to Makuria yet. We are adding it from a documented official source.",
+    shareCopyCitation: "Copy citation",
+    shareCopyLink: "Copy link",
+    shareWhatsapp: "Share on WhatsApp",
+    shareCopied: "Copied ✓",
+    fontSizeGroup: "Text size",
+    fontSizeSmaller: "Smaller text",
+    fontSizeLarger: "Larger text",
 
     // Legal status on search results
     statusRepealed: "Repealed",

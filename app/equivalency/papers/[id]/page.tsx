@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
+import { FontSizeControl } from "@/components/FontSizeControl";
 import {
   COMPLETENESS,
   QTYPE,
@@ -98,9 +99,12 @@ export default async function PaperPage(props: PageProps<"/equivalency/papers/[i
           </>
         )}
       </nav>
-      <h1 className="mt-2 text-2xl font-bold">
-        {subject?.name_ar} — {paperTitle(paper)}
-      </h1>
+      <div className="mt-2 flex flex-wrap items-start justify-between gap-3">
+        <h1 className="text-2xl font-bold">
+          {subject?.name_ar} — {paperTitle(paper)}
+        </h1>
+        <FontSizeControl labels={{ group: "حجم الخط", smaller: "تصغير الخط", larger: "تكبير الخط" }} />
+      </div>
 
       {paper.completeness !== "complete" && paper.completeness !== "unknown" && (
         <p
