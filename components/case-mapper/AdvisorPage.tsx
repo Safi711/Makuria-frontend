@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReportError } from "@/components/ReportError";
 import { CRIMINAL_ACT_SLUG, precedentEraNotice } from "@/lib/case-mapper/precedent-era.mjs";
 import { t, type Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
@@ -1094,6 +1095,21 @@ export async function AdvisorPage({
 
         {/* Abu Rannat stamp: printed on the analysis card, before the clarification questions. */}
         {result && !errored && result.hasAnyResults && <AbuRannatStamp locale={locale} />}
+
+        {/* Fixed caution under every answer, worded by safi (2026-12-06), with
+            a way to report a wrong result to the editors. */}
+        {result && !errored && (
+          <div
+            className="mt-6 rounded-xl border px-4 py-3 text-sm leading-relaxed"
+            style={{ borderColor: "rgba(228,193,67,0.55)", background: "rgba(228,193,67,0.10)", color: "var(--cm-text)" }}
+          >
+            <p>
+              قد يخطئ أبو رنات. تحقّق من النصوص والمراجع القانونية قبل الاستناد إليها. المعلومات
+              المقدمة لا تغني عن الاستشارة القانونية المتخصصة.
+            </p>
+            <ReportError targetType="abu_rannat" pagePath="/abu-rannat" targetLabel="نتيجة من أبو رنات" />
+          </div>
+        )}
 
         {result?.clarification && !isNoMatchClarify && (
           <ClarificationPanel
