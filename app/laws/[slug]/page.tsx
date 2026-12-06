@@ -346,6 +346,9 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
             </li>
           ))}
         </ol>
+      ) : (count ?? 0) === 0 ? (
+        // No article at all: this is a title-only record, not an empty search.
+        <p className="text-sm text-neutral-500">{t(locale, "lawTextPending")}</p>
       ) : (
         <p className="text-sm text-neutral-500">{t(locale, "noResults")}</p>
       )}
