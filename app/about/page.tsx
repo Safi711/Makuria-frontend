@@ -7,7 +7,7 @@ import { getLocale } from "@/lib/i18n-server";
 // Bracketed placeholders from that draft are either filled from what the site
 // actually does (sources, Abu Rannat, reporting) or left out until safi
 // supplies them: platform status, bar registration, supervision scope,
-// response time, changelog, methodology page, licensing terms.
+// response time, changelog, licensing terms.
 export const metadata: Metadata = {
   title: "من نحن",
   description:
@@ -85,7 +85,8 @@ function AboutAr() {
         <p>
           نستمد نصوص التشريعات أساساً من الموقع الرسمي لوزارة العدل، وأحكام السوابق القضائية أساساً من
           موقع السلطة القضائية، إلى جانب مصادر أخرى، ونضع رابط المصدر في صفحة كل قانون وكل حكم. ونذكر
-          لكل تشريع تاريخ صدوره وحالة نفاذه.
+          لكل تشريع تاريخ صدوره وحالة نفاذه. لمعرفة خطوات الجمع والمراجعة والتصنيف اطّلع على{" "}
+          <Link href="/methodology">صفحة المنهجية</Link>.
         </p>
       </section>
 
@@ -192,7 +193,9 @@ function AboutEn() {
         <p>
           Legislation is drawn mainly from the official Ministry of Justice website and judicial
           precedents mainly from the Judiciary&apos;s website, alongside other sources; each law and
-          judgment page links to its source. For each law we show its issue date and its status.
+          judgment page links to its source. For each law we show its issue date and its status. See our{" "}
+          <Link href="/methodology">methodology page</Link> for how content is collected, reviewed,
+          and classified.
         </p>
       </section>
 
