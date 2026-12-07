@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Locale, t } from "@/lib/i18n";
@@ -37,17 +38,15 @@ export async function Header({ locale }: { locale: Locale }) {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-bold" style={{ color: "var(--cm-text)" }}>
-          <span
+          <Image
+            src="/brand/makuria-mark.png"
+            alt=""
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold"
-            style={{
-              background: "rgba(228,193,67,0.12)",
-              color: "var(--mk-gold-soft)",
-              border: "1px solid rgba(228,193,67,0.5)",
-            }}
-          >
-            م
-          </span>
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9"
+          />
           {t(locale, "siteName")}
         </Link>
 
