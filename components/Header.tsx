@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BRAND_MARK_DATA_URI } from "@/components/brandMark";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Locale, t } from "@/lib/i18n";
@@ -38,14 +38,13 @@ export async function Header({ locale }: { locale: Locale }) {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-bold" style={{ color: "var(--cm-text)" }}>
-          <Image
-            src="/brand/makuria-mark.png"
+          {/* eslint-disable-next-line @next/next/no-img-element -- inline data URI, nothing to optimise */}
+          <img
+            src={BRAND_MARK_DATA_URI}
             alt=""
             aria-hidden="true"
             width={36}
             height={36}
-            priority
-            unoptimized
             className="h-9 w-9 shrink-0"
           />
           {t(locale, "siteName")}
