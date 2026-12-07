@@ -56,8 +56,9 @@ const EXAMPLES = [
   "الحضانة",
 ];
 
+// Western digits, like every other number on the site (safi, 2026-12-06).
 function ar(n: number): string {
-  return n.toLocaleString("ar-EG");
+  return n.toLocaleString("en-US");
 }
 
 function Stat({ value, label }: { value: string; label: string }) {
