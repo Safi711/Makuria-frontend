@@ -6,10 +6,12 @@ import { t } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
 import { Pagination } from "@/components/Pagination";
 import { ArticleBody } from "@/components/ArticleBody";
+import { ShareActions } from "@/components/ShareActions";
+import { FontSizeControl } from "@/components/FontSizeControl";
+import { ARTICLES_PAGE_SIZE } from "@/lib/laws";
+import { articleAnchor, articleName, articlePermalink } from "@/lib/share";
 import { ReportCredits, ReportError } from "@/components/ReportError";
 import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr, westernDigits } from "@/lib/site";
-
-const ARTICLES_PAGE_SIZE = 30;
 
 /**
  * Every slug in `laws` is `[a-z0-9-]+`. Links shared outside the site sometimes
@@ -197,6 +199,19 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
     .order("article_number", { ascending: true })
     .range(from, to);
 
+  // Citations are always in Arabic: they are pasted into Arabic memos and chats.
+  const lawTitle = law.title_ar || law.title_en || slug;
+  const shareLabels = {
+    copyCitation: t(locale, "shareCopyCitation"),
+    copyLink: t(locale, "shareCopyLink"),
+    whatsapp: t(locale, "shareWhatsapp"),
+    copied: t(locale, "shareCopied"),
+  };
+  const fontLabels = {
+    group: t(locale, "fontSizeGroup"),
+    smaller: t(locale, "fontSizeSmaller"),
+    larger: t(locale, "fontSizeLarger"),
+  };
   // Names of visitors whose reports led to a fix on this page's articles, for
   // the «صُحّح بفضل ملاحظة» line. Only fixed reports whose author agreed.
   const creditsByArticle = new Map<string, string[]>();
@@ -209,7 +224,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
       creditsByArticle.set(c.target_ref, [...(creditsByArticle.get(c.target_ref) ?? []), c.reporter_name]);
     }
   }
-  const lawName = law.title_ar || law.title_en || slug;
+  const lawName = lawTitle;
 
   // Structured data: lets Google understand this page as a piece of
   // legislation (number, date, issuing authority) instead of generic text.
@@ -325,14 +340,22 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
           </p>
         ))}
 
-      <h2 className="mb-4 text-lg font-semibold">
-        {t(locale, "articlesCountHeading")}: {law.total_articles ?? count ?? 0}
-      </h2>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">
+          {t(locale, "articlesCountHeading")}: {law.total_articles ?? count ?? 0}
+        </h2>
+        <FontSizeControl labels={fontLabels} />
+      </div>
 
       {articles && articles.length > 0 ? (
         <ol className="space-y-4">
           {articles.map((a) => (
-            <li key={a.id} className="rounded-lg border p-4" style={{ borderColor: "var(--mk-border)" }}>
+            <li
+              key={a.id}
+              id={a.article_number ? articleAnchor(a.article_number) : undefined}
+              className="scroll-mt-24 rounded-lg border p-4 target:border-[var(--mk-gold)]"
+              style={{ borderColor: "var(--mk-border)" }}
+            >
               <div className="mb-2">
                 {/* A number reads «المادة 47»; a schedule's label is already a
                     name («الجدول الأول») and prints as it is. */}
@@ -357,6 +380,13 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
                 >
                   {westernDigits(a.status_note_ar)}
                 </p>
+              )}
+              {a.article_number && (
+                <ShareActions
+                  citation={`${articleName(a.article_number)} من ${lawTitle}`}
+                  url={articlePermalink(slug, a.article_number)}
+                  labels={shareLabels}
+                />
               )}
               <ReportCredits names={creditsByArticle.get(a.id) ?? []} />
               <ReportError
