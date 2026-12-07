@@ -73,7 +73,8 @@ export default async function AboutPage() {
       {/* Hero */}
       <section className="grid items-center gap-8 py-12 md:grid-cols-[1.5fr_1fr] md:py-16">
         <div>
-          <p className={EYEBROW}>
+          <p className="text-5xl font-bold leading-[1.3] text-[var(--mk-gold)] md:text-7xl">مكوريا</p>
+          <p className={`${EYEBROW} mt-2`}>
             <span dir="ltr">MAKURIA LEGAL INSTITUTE</span> · من نحن
           </p>
           <h1 className="mt-3 text-3xl font-bold leading-[1.45] md:text-5xl">
