@@ -80,8 +80,8 @@ export default function MethodologyPage() {
 
       <p className="mt-10 text-sm">
         للمساهمة بمصدر أو تصحيح:{" "}
-        <a href="mailto:contact@makuria.legal" className="underline hover:text-[var(--mk-gold)]">
-          contact@makuria.legal
+        <a href="mailto:mustafaelshiek@makuria.legal" className="underline hover:text-[var(--mk-gold)]">
+          mustafaelshiek@makuria.legal
         </a>
       </p>
 

@@ -175,7 +175,7 @@ export default async function HomePage() {
         alternateName: SITE_NAME_EN,
         url: SITE_URL,
         logo: `${SITE_URL}/opengraph-image.png`,
-        email: "contact@makuria.legal",
+        email: "mustafaelshiek@makuria.legal",
       },
       {
         "@type": "WebSite",
