@@ -1,241 +1,319 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { InfoPage } from "@/components/InfoPage";
-import { getLocale } from "@/lib/i18n-server";
+import { createClient } from "@/lib/supabase/server";
 
-// Text supplied by safi on 2026-12-06 («All the above», Arabic + English).
-// Bracketed placeholders from that draft are either filled from what the site
-// actually does (sources, Abu Rannat, reporting) or left out until safi
-// supplies them: platform status, bar registration, supervision scope,
-// response time, changelog, licensing terms.
+// Final «من نحن» approved by safi on 2026-12-07, printed as written, with
+// safi's own implementation notes applied:
+//  - the corpus numbers are read live from the database (same rules as the
+//    homepage), never typed in;
+//  - services that do not exist yet carry «قيد التطوير»;
+//  - the scholarly-commitment section links to the methodology page.
+
 export const metadata: Metadata = {
   title: "من نحن",
   description:
-    "معهد مكوريا القانوني: مبادرة معرفية قانونية سودانية تسعى إلى بناء مرجعية رقمية متكاملة للقانون السوداني، تجمع بين التشريعات والسوابق القضائية والبحث القانوني والتقنيات الحديثة.",
+    "معهد مكوريا القانوني مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى العدالة.",
   alternates: { canonical: "/about" },
 };
 
-const UPDATED_AR = "6 ديسمبر 2026";
-const UPDATED_EN = "6 December 2026";
+const num = (n: number) => n.toLocaleString("en-US");
 
-export default async function AboutPage() {
-  const locale = await getLocale();
-  return locale === "en" ? <AboutEn /> : <AboutAr />;
+async function corpusCounts() {
+  const supabase = await createClient();
+  const notice = await supabase
+    .from("laws")
+    .select("id")
+    .eq("slug", "site-migration-notice")
+    .maybeSingle();
+  const noticeId = notice.data?.id ?? null;
+  const articlesQuery = supabase.from("articles").select("id", { count: "exact", head: true });
+  const [laws, articles, cases] = await Promise.all([
+    supabase
+      .from("laws")
+      .select("id", { count: "exact", head: true })
+      .neq("slug", "site-migration-notice")
+      .gt("total_articles", 0),
+    noticeId ? articlesQuery.neq("law_id", noticeId) : articlesQuery,
+    supabase.from("cases").select("id", { count: "exact", head: true }).eq("status", "published"),
+  ]);
+  return { laws: laws.count ?? 0, articles: articles.count ?? 0, cases: cases.count ?? 0 };
 }
 
-function AboutAr() {
+function Badge({ children }: { children: ReactNode }) {
   return (
-    <InfoPage title="من نحن" updated={UPDATED_AR}>
-      <section>
-        <p className="text-lg font-semibold">
-          معهد مكوريا القانوني | <span dir="ltr">Makuria Legal Institute</span>
-        </p>
-        <p>
-          مبادرة معرفية قانونية سودانية تسعى إلى بناء مرجعية رقمية متكاملة للقانون السوداني، تجمع بين
-          التشريعات والسوابق القضائية والبحث القانوني والتقنيات الحديثة.
-        </p>
-      </section>
+    <span
+      className="ms-1.5 whitespace-nowrap rounded-full border px-1.5 py-0.5 text-[10px] font-semibold"
+      style={{ borderColor: "rgba(228,193,67,0.5)", color: "var(--mk-gold-soft)" }}
+    >
+      {children}
+    </span>
+  );
+}
+const InDev = () => <Badge>قيد التطوير</Badge>;
 
+export default async function AboutPage() {
+  const c = await corpusCounts();
+  const showNumbers = c.laws > 0 && c.articles > 0 && c.cases > 0;
+
+  return (
+    <InfoPage title="من نحن">
       <section>
-        <h2>رؤيتنا</h2>
+        <p className="text-lg font-semibold">مكوريا | المعرفة القانونية من أجل مجتمع أكثر عدلاً</p>
         <p>
-          أن تصبح مكوريا مرجعاً معرفياً موثوقاً للقانون السوداني، يسهم في تطوير الثقافة القانونية
-          وتيسير الوصول إلى العدالة.
+          معهد مكوريا القانوني مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية
+          والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى
+          العدالة.
+        </p>
+        <p>
+          نعمل على بناء منظومة رقمية متكاملة للمعرفة القانونية السودانية، تجمع التشريعات والسوابق
+          القضائية والمبادئ القانونية والدراسات المتخصصة، وتتيحها من خلال أدوات متقدمة للبحث والتحليل
+          والاستدلال القانوني والتعليم والتأهيل المهني.
         </p>
       </section>
 
       <section>
         <h2>رسالتنا</h2>
         <p>
-          إتاحة المعرفة القانونية، وتوثيق التشريعات والسوابق القضائية، وتمكين المحامين والقضاة
-          والباحثين والطلاب من الوصول إلى المعلومات القانونية بأدوات بحث حديثة وفعّالة.
+          إتاحة المعرفة القانونية السودانية بصورة موثوقة وميسّرة، وتمكين المحامين والقضاة والمستشارين
+          والباحثين وطلاب القانون والمواطنين من الوصول إلى القانون وفهمه والاستفادة منه.
+        </p>
+        <p>
+          نؤمن بأن الوصول إلى المعرفة القانونية ليس امتيازاً، وإنما ركيزة أساسية للعدالة وسيادة
+          القانون.
         </p>
       </section>
 
       <section>
-        <h2>الفريق</h2>
+        <h2>رؤيتنا</h2>
+        <p>
+          أن تصبح مكوريا مرجعية رقمية موثوقة للقانون السوداني، وجسراً يربط بين التراث القانوني
+          والقضائي السوداني ومستقبل التكنولوجيا القانونية، وبيئة معرفية تسهم في تطوير البحث والتعليم
+          والممارسة القانونية.
+        </p>
+      </section>
+
+      <section>
+        <h2>مكوريا بالأرقام</h2>
         <ul>
-          <li>المستشار مصطفى عبد الرحيم الشيخ العباس — المؤسس والمدير التنفيذي، وعضو فريق التحرير.</li>
-          <li>الأستاذة مي بادي — نائب المدير التنفيذي لشؤون التصميم.</li>
+          {showNumbers && (
+            <>
+              <li>
+                <Link href="/laws">{num(c.laws)} تشريعاً سودانياً</Link>.
+              </li>
+              <li>{num(c.articles)} مادة قانونية.</li>
+              <li>
+                <Link href="/cases">{num(c.cases)} حكماً وسابقة قضائية</Link>.
+              </li>
+            </>
+          )}
           <li>
-            الأستاذ الجيلي عثمان أرباب — مدير الشؤون القانونية، المحامي وموثّق العقود، وعضو فريق
-            التحرير.
+            <Link href="/equivalency">أرشيف لامتحانات المعادلة القانونية</Link> عبر عدة سنوات ودورات
+            امتحانية.
           </li>
-          <li>العميد حقوقي محمد خضر — المشرف القانوني.</li>
-          <li>
-            المراجعون والمستشارون الخارجيون: نرحب بانضمام مراجعين متخصصين، للتواصل:{" "}
-            <Link href="/contact">تواصل معنا</Link>.
-          </li>
+          <li>قاعدة معرفية متنامية من المبادئ القانونية والبحوث والتطبيقات العملية.</li>
         </ul>
       </section>
 
       <section>
-        <h2>مبادئنا والتزامنا العلمي</h2>
+        <h2>المعرفة والتكنولوجيا</h2>
+        <p>
+          نعمل على تطوير منظومة من الأدوات والخدمات الرقمية التي تساعد القانونيين والباحثين والدارسين
+          على أداء مهامهم بكفاءة أكبر، وتشمل:
+        </p>
         <ul>
-          <li>الدقة والأمانة العلمية، واستقلالية المحتوى القانوني.</li>
-          <li>الشفافية في التوثيق والمراجعة، واحترام حقوق الملكية الفكرية.</li>
-          <li>التمييز بين النص القانوني والاجتهاد والتحليل، وبين التشريعات السارية والملغاة والتاريخية.</li>
-          <li>توظيف الذكاء الاصطناعي لخدمة المعرفة القانونية دون أن يكون بديلاً عن الخبرة البشرية.</li>
-          <li>توثيق المصادر، ومراجعة المحتوى، وتصحيح الأخطاء، والإفصاح عن أوجه النقص وعدم اليقين.</li>
+          <li>
+            المكتبة القانونية الرقمية: التشريعات السودانية والسوابق القضائية والمبادئ القانونية.
+          </li>
+          <li>
+            خارطة القضايا القانونية (<span dir="ltr">Case Mapper</span>): تحليل الوقائع وربطها
+            بالمسائل والنصوص القانونية ذات الصلة.
+          </li>
+          <li>
+            خارطة الاستدلال القانوني: تنظيم العلاقة بين الوقائع والقواعد القانونية والاستنتاجات.
+            <InDev />
+          </li>
+          <li>
+            الخط الزمني للمبادئ القانونية: تتبع تطور المبادئ والاجتهادات القضائية.
+            <InDev />
+          </li>
+          <li>
+            بنك الأسئلة القانونية: دراسة المسائل القانونية من خلال الأسئلة والإجابات المشروحة.
+            <InDev />
+          </li>
+          <li>
+            القانون السوداني في التطبيق العملي: الربط بين النصوص القانونية والوقائع الحياتية.
+            <InDev />
+          </li>
+          <li>
+            حاسبة المواريث: حساب الأنصبة وفق أحكام قانون الأحوال الشخصية السوداني.
+            <Badge>تجريبي</Badge>
+          </li>
+          <li>
+            أبو رنات: المساعد القانوني الذكي، الذي يجري تطويره لدعم البحث والتحليل والاستدلال القانوني
+            استناداً إلى قاعدة مكوريا المعرفية.
+          </li>
         </ul>
-      </section>
-
-      <section>
-        <h2>مصادرنا ومنهجيتنا</h2>
         <p>
-          نستمد نصوص التشريعات أساساً من الموقع الرسمي لوزارة العدل، وأحكام السوابق القضائية أساساً من
-          موقع السلطة القضائية، إلى جانب مصادر أخرى، ونضع رابط المصدر في صفحة كل قانون وكل حكم. ونذكر
-          لكل تشريع تاريخ صدوره وحالة نفاذه. لمعرفة خطوات الجمع والمراجعة والتصنيف اطّلع على{" "}
-          <Link href="/methodology">صفحة المنهجية</Link>.
+          نوظف الذكاء الاصطناعي لخدمة المعرفة القانونية وتعزيز القدرات البشرية، لا لاستبدال الخبرة
+          القانونية أو استقلال التقدير المهني.
         </p>
       </section>
 
       <section>
-        <h2>الذكاء الاصطناعي في مكوريا</h2>
+        <h2>التعليم القانوني والتأهيل المهني</h2>
         <p>
-          المساعد القانوني «أبو رنات» وأدوات البحث الذكي أدوات مساندة للبحث والتحليل. يعتمد «أبو رنات»
-          على نصوص المنصة فقط، أي التشريعات والسوابق والمبادئ المنشورة في مكوريا، ويعرض المواد والأحكام
-          التي استند إليها مع روابطها. ولا تُحفظ الوقائع التي تكتبها إلا إذا اخترت مشاركة التحليل (انظر{" "}
-          <Link href="/privacy">سياسة الخصوصية</Link>). تبقى نتائجه خاضعة للتحقق والمراجعة البشرية، وقد
-          يخطئ.
+          يولي معهد مكوريا القانوني اهتماماً خاصاً بالتعليم القانوني والتأهيل المهني، من خلال تطوير
+          منظومة تعليمية متكاملة للاستعداد لامتحانات المعادلة القانونية السودانية، تجمع بين دراسة
+          الامتحانات السابقة والتدريب التفاعلي باستخدام الذكاء الاصطناعي.
+        </p>
+        <p>وتشمل هذه المنظومة:</p>
+        <ul>
+          <li>أرشفة وقراءة وتحليل امتحانات المعادلة القانونية لعدة سنوات ودورات امتحانية.</li>
+          <li>إعداد إجابات مقترحة ومشروحة تستند إلى التشريعات والسوابق القضائية.</li>
+          <li>
+            إتاحة أوراق الامتحانات الأصلية متى توافرت.
+            <InDev />
+          </li>
+          <li>تصنيف الأسئلة بحسب المواد الدراسية والموضوعات القانونية.</li>
+          <li>
+            تحليل الموضوعات المتكررة وأنماط الأسئلة عبر السنوات.
+            <InDev />
+          </li>
+          <li>المقارنة بين التشريعات السابقة والنافذة.</li>
+          <li>
+            إعداد امتحانات تجريبية بواسطة المساعد القانوني الذكي «أبو رنات».
+            <InDev />
+          </li>
+          <li>
+            تقييم أداء الدارسين وتحديد نقاط القوة والضعف لديهم.
+            <InDev />
+          </li>
+          <li>
+            تقديم توصيات دراسية تتناسب مع مستوى كل دارس.
+            <InDev />
+          </li>
+        </ul>
+        <p>
+          ولا يقتصر هدفنا على مساعدة الدارسين في اجتياز امتحانات المعادلة، بل يمتد إلى تنمية مهارات
+          التفكير القانوني والبحث وتحليل الوقائع وبناء الاستدلال القانوني والتطبيق العملي.
+        </p>
+        <p>نسعى إلى الانتقال بالتعليم القانوني من حفظ الإجابات إلى فهم القانون والقدرة على تطبيقه.</p>
+        <p>
+          وتخضع الحلول للمراجعة العلمية المستمرة، وهي إجابات من إعداد مكوريا وليست حلولاً رسمية صادرة
+          عن الجهة المنظمة للامتحانات.
         </p>
       </section>
 
       <section>
-        <h2>حدود الاستخدام</h2>
+        <h2>التزامنا العلمي</h2>
+        <p>تستند أعمال مكوريا إلى مجموعة من المبادئ الحاكمة:</p>
+        <ul>
+          <li>الدقة والأمانة العلمية.</li>
+          <li>توثيق المصادر القانونية وإتاحتها للتحقق.</li>
+          <li>التمييز بين النص القانوني والتفسير والاستنتاج التحليلي.</li>
+          <li>مراعاة التعديلات التشريعية والتطورات القضائية.</li>
+          <li>الشفافية بشأن حدود المعرفة ونقص المصادر.</li>
+          <li>الإفصاح عن المحتوى المنشور بتحفظ علمي.</li>
+          <li>المراجعة والتحديث والتصحيح المستمر.</li>
+          <li>الاستقلالية والموضوعية في تناول المسائل القانونية.</li>
+        </ul>
         <p>
-          محتوى مكوريا مقدَّم لأغراض المعرفة والبحث والتعليم القانوني. وهو ليس نسخة رسمية من التشريعات
-          أو الأحكام، وقد لا يشمل آخر التعديلات، ولا يُعدّ استشارة قانونية ولا رأياً ملزماً أو تفسيراً
-          رسمياً. تحقق من المصادر الرسمية قبل الاستناد إليه في أي إجراء قضائي أو قرار قانوني، ولحالتك
-          الخاصة راجع محامياً مختصاً.
+          ونعمل على أن تكون المراجع القانونية التي تقدمها أدوات الذكاء الاصطناعي قابلة للتتبع والتحقق
+          من مصادرها.
+        </p>
+        <p>
+          للتفاصيل: <Link href="/methodology">المنهجية ومصادر التوثيق</Link>.
         </p>
       </section>
 
       <section>
-        <h2>التصحيح والمشاركة</h2>
+        <h2>مسؤوليتنا تجاه المجتمع</h2>
         <p>
-          نرحب بملاحظات القانونيين والباحثين والأكاديميين. للإبلاغ عن خطأ أو نقص: استخدم زر «الإبلاغ عن
-          خطأ» في صفحة المادة أو الحكم أو تحليل «أبو رنات»، أو راسلنا عبر صفحة{" "}
-          <Link href="/contact">تواصل معنا</Link>. وللشكاوى وطلبات حذف المحتوى: صفحة{" "}
-          <Link href="/contact">تواصل معنا</Link>.
+          نسعى إلى حفظ الذاكرة القانونية والقضائية السودانية، والمساهمة في نشر الثقافة القانونية،
+          ودعم التعليم والبحث العلمي، وتعزيز الوعي بالحقوق والواجبات.
         </p>
+        <p>
+          وندرك أهمية المحافظة على التراث القانوني السوداني وإتاحته للأجيال القادمة، خصوصاً في ظل
+          التحديات التي تواجه المؤسسات والمكتبات والأرشيفات الوطنية.
+        </p>
+        <p>
+          ونؤمن بأن القانون لا ينبغي أن يبقى حبيس المكتبات وقاعات المحاكم، بل يجب أن يكون معرفة متاحة
+          لكل إنسان.
+        </p>
+      </section>
+
+      <section>
+        <h2>القيادة وفريق العمل</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Person name="مصطفى عبد الرحيم الشيخ العباس" ar="المؤسس والمدير التنفيذي" en="Founder & Executive Director" />
+          <Person
+            name="مي جعفر بادي"
+            ar="نائب المدير التنفيذي لشؤون التصميم والهوية البصرية — مصممة جرافيك"
+            en="Deputy Executive Director for Design & Visual Identity | Graphic Designer"
+          />
+          <Person name="العميد حقوقي محمد خضر أحمد" ar="المشرف" en="Supervisor" />
+          <Person name="الجيلي عثمان أرباب" ar="مدير الشؤون القانونية" en="Director of Legal Affairs" />
+        </div>
+        <h3 className="mt-6 font-semibold">فريق التحرير والبحث القانوني</h3>
+        <p>
+          يعمل فريق التحرير والبحث القانوني على جمع التشريعات والسوابق القضائية، وتوثيق المصادر
+          ومراجعتها، وإعداد المحتوى القانوني والتعليمي وتطويره وفق منهجية علمية، بما يعزز جودة المعرفة
+          القانونية التي تقدمها مكوريا.
+        </p>
+      </section>
+
+      <section>
+        <h2>الشفافية والمسؤولية</h2>
+        <p className="font-semibold">مكوريا قد تخطئ.</p>
+        <p>
+          لذلك نحرص على إتاحة المصادر الأصلية متى توافرت، ونرحب بالملاحظات والتصحيحات، ونلتزم
+          بالمراجعة المستمرة لمحتوانا وأدواتنا.
+        </p>
+        <p>
+          ولا تمثل النصوص المنشورة نسخاً رسمية معتمدة، وقد لا تتضمن أحدث التعديلات التشريعية، كما لا
+          تُعد مخرجات مكوريا بديلاً عن الاستشارة القانونية المتخصصة أو التقدير المهني المستقل.
+        </p>
+      </section>
+
+      <section>
+        <h2>ركائز مكوريا</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Pillar title="المعرفة القانونية" text="حفظ التشريعات والسوابق والتراث القضائي السوداني." />
+          <Pillar title="التعليم والتأهيل المهني" text="امتحانات المعادلة والحلول المشروحة والامتحانات التجريبية." />
+          <Pillar title="التكنولوجيا القانونية" text="أبو رنات والبحث والتحليل والاستدلال القانوني الذكي." />
+          <Pillar title="المسؤولية المجتمعية" text="نشر الثقافة القانونية وتعزيز سيادة القانون." />
+        </div>
       </section>
 
       <section className="border-t pt-6 text-center" style={{ borderColor: "var(--mk-border)" }}>
-        <p className="font-semibold">مكوريا — ذاكرة القانون السوداني وآفاقه الرقمية.</p>
-        <p dir="ltr">makuria.legal</p>
+        <p className="font-semibold">معهد مكوريا القانوني</p>
+        <p>المعرفة القانونية للجميع.</p>
+        <p dir="ltr">Makuria Legal Institute</p>
+        <p dir="ltr">www.makuria.legal</p>
       </section>
     </InfoPage>
   );
 }
 
-function AboutEn() {
+function Person({ name, ar, en }: { name: string; ar: string; en: string }) {
   return (
-    <InfoPage title="About Us" updated={UPDATED_EN} lang="en">
-      <section>
-        <p className="text-lg font-semibold">Makuria Legal Institute</p>
-        <p>
-          A Sudanese legal-knowledge initiative building an integrated digital reference for Sudanese
-          law, bringing together legislation, judicial precedents, legal research, and modern
-          technology.
-        </p>
-      </section>
+    <div className="rounded-lg border p-4" style={{ borderColor: "var(--mk-border)" }}>
+      <p className="font-semibold">{name}</p>
+      <p className="text-sm">{ar}</p>
+      <p className="text-xs text-neutral-500" dir="ltr" lang="en">
+        {en}
+      </p>
+    </div>
+  );
+}
 
-      <section>
-        <h2>Vision</h2>
-        <p>
-          For Makuria to become a trusted reference for Sudanese law, helping develop legal culture
-          and ease access to justice.
-        </p>
-      </section>
-
-      <section>
-        <h2>Mission</h2>
-        <p>
-          To make legal knowledge accessible, document legislation and judicial precedents, and equip
-          lawyers, judges, researchers, and students with modern, effective search tools.
-        </p>
-      </section>
-
-      <section>
-        <h2>Team</h2>
-        <ul>
-          <li>Counselor Mustafa Abdelrahim Al-Sheikh Al-Abbas — Founder and CEO; editorial team member.</li>
-          <li>Ms. Mai Badi — Deputy CEO for Design.</li>
-          <li>
-            Mr. Al-Jaili Osman Arbab — Director of Legal Affairs, advocate and contract notary;
-            editorial team member.
-          </li>
-          <li>Brigadier-General (Legal) Mohamed Khidir — Legal Supervisor.</li>
-          <li>
-            External reviewers and advisors: we welcome specialist reviewers; please{" "}
-            <Link href="/contact">contact us</Link>.
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Principles and Scholarly Commitment</h2>
-        <ul>
-          <li>Accuracy, scholarly integrity, and independence of legal content.</li>
-          <li>Transparency in documentation and review, and respect for intellectual property.</li>
-          <li>
-            Distinguishing legal text from case-law interpretation and analysis, and in-force
-            legislation from repealed or historical legislation.
-          </li>
-          <li>Using AI to serve legal knowledge, never to replace human expertise.</li>
-          <li>Documenting sources, reviewing content, correcting errors, and disclosing gaps and uncertainty.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Sources and Methodology</h2>
-        <p>
-          Legislation is drawn mainly from the official Ministry of Justice website and judicial
-          precedents mainly from the Judiciary&apos;s website, alongside other sources; each law and
-          judgment page links to its source. For each law we show its issue date and its status. See our{" "}
-          <Link href="/methodology">methodology page</Link> for how content is collected, reviewed,
-          and classified.
-        </p>
-      </section>
-
-      <section>
-        <h2>AI at Makuria</h2>
-        <p>
-          The legal assistant &quot;Abu Rannat&quot; and the AI search tools support research and
-          analysis. Abu Rannat relies on the platform&apos;s own texts only (the legislation,
-          precedents, and principles published on Makuria) and shows the articles and judgments it
-          relied on, with links. The facts you enter are not stored unless you choose to share the
-          analysis (see our <Link href="/privacy">privacy policy</Link>). Outputs remain subject to
-          human verification and may contain errors.
-        </p>
-      </section>
-
-      <section>
-        <h2>Limits of Use</h2>
-        <p>
-          Makuria&apos;s content is provided for legal knowledge, research, and education. It is not an
-          official copy of legislation or judgments, may not reflect the latest amendments, and is not
-          legal advice, a binding legal opinion, or an official interpretation. Verify against official
-          sources before relying on it in any judicial procedure or legal decision, and consult a
-          qualified lawyer for your own case.
-        </p>
-      </section>
-
-      <section>
-        <h2>Corrections and Contributions</h2>
-        <p>
-          We welcome input from lawyers, researchers, and academics. To report an error or gap, use the
-          «الإبلاغ عن خطأ» (Report an error) button on any article, judgment, or Abu Rannat analysis, or write
-          to us through our <Link href="/contact">contact page</Link>. For complaints or
-          content-removal requests, use the same <Link href="/contact">contact page</Link>.
-        </p>
-      </section>
-
-      <section className="border-t pt-6 text-center" style={{ borderColor: "var(--mk-border)" }}>
-        <p className="font-semibold">Makuria — the memory of Sudanese law and its digital horizons.</p>
-        <p>makuria.legal</p>
-      </section>
-    </InfoPage>
+function Pillar({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="rounded-lg border p-4" style={{ borderColor: "var(--mk-border)" }}>
+      <p className="font-semibold">{title}</p>
+      <p className="text-sm">{text}</p>
+    </div>
   );
 }
