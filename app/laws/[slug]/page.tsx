@@ -8,9 +8,10 @@ import { Pagination } from "@/components/Pagination";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ShareActions } from "@/components/ShareActions";
 import { FontSizeControl } from "@/components/FontSizeControl";
-import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr } from "@/lib/site";
 import { ARTICLES_PAGE_SIZE } from "@/lib/laws";
 import { articleAnchor, articleName, articlePermalink } from "@/lib/share";
+import { ReportCredits, ReportError } from "@/components/ReportError";
+import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr, westernDigits } from "@/lib/site";
 
 /**
  * Every slug in `laws` is `[a-z0-9-]+`. Links shared outside the site sometimes
@@ -211,6 +212,19 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
     smaller: t(locale, "fontSizeSmaller"),
     larger: t(locale, "fontSizeLarger"),
   };
+  // Names of visitors whose reports led to a fix on this page's articles, for
+  // the «صُحّح بفضل ملاحظة» line. Only fixed reports whose author agreed.
+  const creditsByArticle = new Map<string, string[]>();
+  if (articles && articles.length > 0) {
+    const { data: credits } = await supabase.rpc("report_credits", {
+      p_type: "article",
+      p_refs: articles.map((a) => a.id),
+    });
+    for (const c of (credits ?? []) as { target_ref: string; reporter_name: string }[]) {
+      creditsByArticle.set(c.target_ref, [...(creditsByArticle.get(c.target_ref) ?? []), c.reporter_name]);
+    }
+  }
+  const lawName = lawTitle;
 
   // Structured data: lets Google understand this page as a piece of
   // legislation (number, date, issuing authority) instead of generic text.
@@ -364,7 +378,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
                     color: "#2E4460",
                   }}
                 >
-                  {a.status_note_ar}
+                  {westernDigits(a.status_note_ar)}
                 </p>
               )}
               {a.article_number && (
@@ -374,6 +388,13 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
                   labels={shareLabels}
                 />
               )}
+              <ReportCredits names={creditsByArticle.get(a.id) ?? []} />
+              <ReportError
+                targetType="article"
+                targetRef={a.id}
+                targetLabel={`${/^\d/.test(a.article_number ?? "") ? `المادة ${a.article_number}` : (a.article_number ?? "")} من ${lawName}`}
+                pagePath={`/laws/${slug}${page > 1 ? `?page=${page}` : ""}`}
+              />
             </li>
           ))}
         </ol>

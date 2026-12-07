@@ -25,7 +25,7 @@ export function formatDateAr(iso: string | null | undefined): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString("ar", { year: "numeric", month: "long", day: "numeric" });
+  return d.toLocaleDateString("ar-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
 }
 
 function SourceBlock({ s }: { s: SourceText }) {

@@ -78,7 +78,7 @@ export function Hafiza({ report, onClose }: { report: BriefReport; onClose: () =
   const selected = order.filter((id) => chosen.has(id)).map((id) => byId.get(id)!);
   const laws = selected.filter((i) => i.src.kind === "article");
   const cases = selected.filter((i) => i.src.kind === "precedent");
-  const today = new Date().toLocaleDateString("ar", { year: "numeric", month: "long", day: "numeric" });
+  const today = new Date().toLocaleDateString("ar-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
 
   return (
     <div className="hafiza-overlay fixed inset-0 z-50 overflow-auto" style={{ background: "rgba(7,18,38,0.96)" }} role="dialog" aria-label="حافظة الأسانيد">

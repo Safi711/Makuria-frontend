@@ -71,3 +71,13 @@ export function clampDescription(text: string, max = 300): string {
   const lastSpace = cut.lastIndexOf(" ");
   return (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).trim() + "…";
 }
+
+/**
+ * The editorial notes on 1,302 articles (8 laws) were written with
+ * Arabic-Indic digits («لسنة ١٩٧٣») while every other number on the site —
+ * article numbers, years, titles — is in Western digits («1973»). Shown side
+ * by side the two read as two systems; the notes are printed in the site's.
+ */
+export function westernDigits(text: string): string {
+  return text.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+}

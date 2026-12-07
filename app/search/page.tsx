@@ -3,6 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import { synonymVariants, mergeVariantResults } from "@/lib/search-synonyms";
+import { preferCoreLaws } from "@/lib/search-priority";
+import { westernDigits } from "@/lib/site";
 import { sendSearchToAdvisor } from "@/app/abu-rannat/actions";
 
 const RESULT_LIMIT = 100;
@@ -112,9 +114,11 @@ export default async function SearchPage(props: PageProps<"/search">) {
   // 57014 = statement timeout: the question was too heavy, fewer words help.
   // Anything else (network, service down) is not the visitor's wording.
   const isTimeout = (error as { code?: string } | null)?.code === "57014";
-  const results: SearchRow[] = mergeVariantResults(
-    responses.map((r) => (r.error ? [] : ((r.data as SearchRow[] | null) ?? []))),
-    RESULT_LIMIT
+  const results: SearchRow[] = preferCoreLaws(
+    mergeVariantResults(
+      responses.map((r) => (r.error ? [] : ((r.data as SearchRow[] | null) ?? []))),
+      RESULT_LIMIT
+    )
   );
   const underReview = results.filter(isUnderReview);
   const inForce = results.filter(
@@ -207,7 +211,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
               color: accentText,
             }}
           >
-            {row.status_note_ar}
+            {westernDigits(row.status_note_ar)}
           </p>
         )}
       </li>
