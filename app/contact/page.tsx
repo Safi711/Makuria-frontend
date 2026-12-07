@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const EMAIL = "contact@makuria.legal";
+const EMAIL = "mustafaelshiek@makuria.legal";
 
 export default function ContactPage() {
   return (
