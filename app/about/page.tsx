@@ -76,11 +76,15 @@ export default async function AboutPage() {
           <p className={EYEBROW}>
             <span dir="ltr">MAKURIA LEGAL INSTITUTE</span> · من نحن
           </p>
-          <h1 className="mb-5 mt-3 text-3xl font-bold leading-[1.45] md:text-5xl">
-            المعرفة القانونية
+          <h1 className="mt-3 text-3xl font-bold leading-[1.45] md:text-5xl">
+            ذاكرة القانون السوداني
             <br />
-            من أجل مجتمع <span className="text-[var(--mk-gold)]">أكثر عدلاً</span>
+            <span className="text-[var(--mk-gold)]">ومستقبله</span>
           </h1>
+          <div className="my-4 h-0.5 w-16 bg-[var(--mk-gold)]" aria-hidden="true" />
+          <p className="mb-5 text-lg text-[var(--cm-text-2)]" dir="ltr" lang="en" style={{ textAlign: "right" }}>
+            Preserving Sudan&apos;s Legal Heritage. Shaping Its Future.
+          </p>
           <p className="mb-3 max-w-2xl text-lg text-[var(--cm-text-2)]">
             معهد مكوريا القانوني مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية
             والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى
