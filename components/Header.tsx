@@ -37,7 +37,7 @@ export async function Header({ locale }: { locale: Locale }) {
       style={{ borderColor: "var(--mk-border)", background: "rgba(9,20,43,0.92)" }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-bold" style={{ color: "var(--cm-text)" }}>
+        <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-bold" style={{ color: "var(--cm-text)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- inline data URI, nothing to optimise */}
           <img
             src={BRAND_MARK_DATA_URI}
@@ -50,7 +50,7 @@ export async function Header({ locale }: { locale: Locale }) {
           {t(locale, "siteName")}
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm font-medium md:flex">
+        <nav className="hidden items-center gap-5 text-sm font-medium lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -76,10 +76,10 @@ export async function Header({ locale }: { locale: Locale }) {
           {isAuthed ? (
             <>
               {/* Below md the workspace and login links live in the menu panel instead: with ☰ added,
-                  the bar does not fit a 360px phone. md:block keeps desktop exactly as it was. */}
+                  the bar does not fit a 360px phone. lg:block keeps desktop exactly as it was. */}
               <Link
                 href="/workspace"
-                className="hidden rounded-md px-3 py-1.5 text-xs font-bold md:block"
+                className="hidden rounded-md px-3 py-1.5 text-xs font-bold lg:block"
                 style={{ background: "var(--mk-gold)", color: "#071226" }}
               >
                 {t(locale, "navWorkspace")}
@@ -89,7 +89,7 @@ export async function Header({ locale }: { locale: Locale }) {
           ) : (
             <Link
               href="/login"
-              className="hidden rounded-md px-3 py-1.5 text-xs font-bold md:block"
+              className="hidden rounded-md px-3 py-1.5 text-xs font-bold lg:block"
               style={{ background: "var(--mk-gold)", color: "#071226" }}
             >
               {t(locale, "navLogin")}
