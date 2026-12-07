@@ -181,6 +181,9 @@ export default async function AboutPage() {
               ندعم البحث والتحليل والاستدلال القانوني استناداً إلى قاعدة مكوريا المعرفية، دون استبدال
               الخبرة البشرية أو التقدير المهني المستقل.
             </p>
+            <p className="text-sm text-[var(--cm-muted)]">
+              ومع كل تحليل: تقرير بحث قانوني بصيغة PDF، ورابط اختياري لمشاركة التحليل.
+            </p>
           </div>
           <div className="border-[#8c7446] md:border-r md:p-6">
             <p className={EYEBROW}>الذكاء الاصطناعي في خدمة القانون</p>
@@ -193,14 +196,26 @@ export default async function AboutPage() {
         </div>
 
         <h2 className={`${H2} mt-10`}>المعرفة والتكنولوجيا</h2>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <article className={CARD}>
             <h3 className="mb-1 text-lg font-semibold">
               <Link href="/laws" className="hover:text-[var(--mk-gold)]">
                 المكتبة القانونية الرقمية
               </Link>
             </h3>
-            <p className={P}>التشريعات والسوابق والمبادئ القانونية.</p>
+            <p className={P}>
+              <Link href="/laws" className="hover:text-[var(--mk-gold)]">التشريعات</Link>
+              {" "}و<Link href="/cases" className="hover:text-[var(--mk-gold)]">السوابق</Link>
+              {" "}و<Link href="/principles" className="hover:text-[var(--mk-gold)]">المبادئ القانونية</Link>.
+            </p>
+          </article>
+          <article className={CARD}>
+            <h3 className="mb-1 text-lg font-semibold">
+              <Link href="/search" className="hover:text-[var(--mk-gold)]">
+                البحث الذكي
+              </Link>
+            </h3>
+            <p className={P}>اكتب كلمة أو سؤالاً، مثل «عقوبة السرقة» أو «المادة 96 من القانون الجنائي».</p>
           </article>
           <article className={CARD}>
             <h3 className="mb-1 text-lg font-semibold">
