@@ -36,7 +36,7 @@ export async function Header({ locale }: { locale: Locale }) {
       style={{ borderColor: "var(--mk-border)", background: "rgba(9,20,43,0.92)" }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-bold" style={{ color: "var(--cm-text)" }}>
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
           {/* eslint-disable-next-line @next/next/no-img-element -- small static PNG, plain img renders everywhere */}
           <img
             src="/brand/makuria-emblem-128.png"
@@ -46,10 +46,12 @@ export async function Header({ locale }: { locale: Locale }) {
             height={52}
             className="h-[52px] w-[52px] shrink-0"
           />
-          {t(locale, "siteName")}
+          <span className="text-3xl font-extrabold leading-none" style={{ color: "var(--mk-gold)" }}>
+            {t(locale, "siteName")}
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm font-medium lg:flex">
+        <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-5">
           {navItems.map((item) => (
             <Link
               key={item.href}
