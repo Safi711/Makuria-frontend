@@ -35,23 +35,23 @@ export async function Header({ locale }: { locale: Locale }) {
       className="sticky top-0 z-40 border-b backdrop-blur"
       style={{ borderColor: "var(--mk-border)", background: "rgba(9,20,43,0.92)" }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-bold" style={{ color: "var(--cm-text)" }}>
-          <span
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
+          {/* eslint-disable-next-line @next/next/no-img-element -- small static PNG, plain img renders everywhere */}
+          <img
+            src="/brand/makuria-emblem-128.png"
+            alt=""
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold"
-            style={{
-              background: "rgba(228,193,67,0.12)",
-              color: "var(--mk-gold-soft)",
-              border: "1px solid rgba(228,193,67,0.5)",
-            }}
-          >
-            م
+            width={52}
+            height={52}
+            className="h-[52px] w-[52px] shrink-0"
+          />
+          <span className="text-3xl font-extrabold leading-none" style={{ color: "var(--mk-gold)" }}>
+            {t(locale, "siteName")}
           </span>
-          {t(locale, "siteName")}
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm font-medium md:flex">
+        <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-5">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -77,10 +77,10 @@ export async function Header({ locale }: { locale: Locale }) {
           {isAuthed ? (
             <>
               {/* Below md the workspace and login links live in the menu panel instead: with ☰ added,
-                  the bar does not fit a 360px phone. md:block keeps desktop exactly as it was. */}
+                  the bar does not fit a 360px phone. lg:block keeps desktop exactly as it was. */}
               <Link
                 href="/workspace"
-                className="hidden rounded-md px-3 py-1.5 text-xs font-bold md:block"
+                className="hidden rounded-md px-3 py-1.5 text-xs font-bold lg:block"
                 style={{ background: "var(--mk-gold)", color: "#071226" }}
               >
                 {t(locale, "navWorkspace")}
@@ -90,7 +90,7 @@ export async function Header({ locale }: { locale: Locale }) {
           ) : (
             <Link
               href="/login"
-              className="hidden rounded-md px-3 py-1.5 text-xs font-bold md:block"
+              className="hidden rounded-md px-3 py-1.5 text-xs font-bold lg:block"
               style={{ background: "var(--mk-gold)", color: "#071226" }}
             >
               {t(locale, "navLogin")}

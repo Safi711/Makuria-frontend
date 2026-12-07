@@ -48,7 +48,7 @@ export function MobileNav({
       <button
         ref={buttonRef}
         type="button"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border text-lg md:hidden focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--mk-gold)]"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border text-lg lg:hidden focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--mk-gold)]"
         style={{ borderColor: "var(--mk-border)", color: "var(--cm-text)" }}
         aria-label={open ? closeLabel : menuLabel}
         aria-expanded={open}
@@ -63,7 +63,7 @@ export function MobileNav({
         <div
           id="mobile-nav-panel"
           ref={panelRef}
-          className="absolute inset-x-0 top-full border-b md:hidden"
+          className="absolute inset-x-0 top-full border-b lg:hidden"
           style={{ borderColor: "var(--mk-border)", background: "rgb(9,20,43)" }}
         >
           <nav aria-label={menuLabel} className="mx-auto max-w-6xl px-4 py-3">
