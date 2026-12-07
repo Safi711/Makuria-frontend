@@ -1,4 +1,3 @@
-import { BRAND_MARK_DATA_URI } from "@/components/brandMark";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Locale, t } from "@/lib/i18n";
@@ -36,16 +35,16 @@ export async function Header({ locale }: { locale: Locale }) {
       className="sticky top-0 z-40 border-b backdrop-blur"
       style={{ borderColor: "var(--mk-border)", background: "rgba(9,20,43,0.92)" }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-bold" style={{ color: "var(--cm-text)" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- inline data URI, nothing to optimise */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-bold" style={{ color: "var(--cm-text)" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- small static PNG, plain img renders everywhere */}
           <img
-            src={BRAND_MARK_DATA_URI}
+            src="/brand/makuria-emblem-128.png"
             alt=""
             aria-hidden="true"
-            width={36}
-            height={36}
-            className="h-9 w-9 shrink-0"
+            width={52}
+            height={52}
+            className="h-[52px] w-[52px] shrink-0"
           />
           {t(locale, "siteName")}
         </Link>
