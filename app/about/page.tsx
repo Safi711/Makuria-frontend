@@ -57,6 +57,7 @@ const InDev = () => <Tag>قيد التطوير</Tag>;
 const SECTIONS = [
   ["mission", "هويتنا"],
   ["technology", "التكنولوجيا"],
+  ["brief", "مراجعة المذكرة"],
   ["mirath", "المواريث"],
   ["education", "المعادلة"],
   ["team", "القيادة"],
@@ -236,6 +237,25 @@ export default async function AboutPage() {
             className="justify-self-start rounded-md bg-[var(--mk-gold)] px-5 py-2 font-bold text-[#071226]"
           >
             احسب الأنصبة
+          </Link>
+        </div>
+
+        <div id="brief" className="mt-6 scroll-mt-24 grid items-center gap-6 rounded-2xl border border-[#8c7446] bg-[var(--cm-surface)] p-8 md:grid-cols-[1fr_auto]">
+          <div>
+            <p className={EYEBROW}>
+              <span dir="ltr">BRIEF REVIEW</span> · أبو رنات
+            </p>
+            <h2 className="mt-1 text-3xl font-bold text-[var(--mk-gold)]">أبو رنات يراجع مذكرتك</h2>
+            <p className={`${P} mt-2`}>
+              ارفع مذكرتك القانونية ليتحقق أبو رنات من موادها وسوابقها واقتباساتها مقابل النصوص
+              المحفوظة في مكوريا، ويُعدّ لك حافظة الأسانيد.
+            </p>
+          </div>
+          <Link
+            href="/abu-rannat/brief"
+            className="justify-self-start rounded-md bg-[var(--mk-gold)] px-5 py-2 font-bold text-[#071226]"
+          >
+            راجع مذكرتي
           </Link>
         </div>
       </section>
