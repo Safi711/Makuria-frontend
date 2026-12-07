@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -443,30 +444,17 @@ function Person({ name, ar, en }: { name: string; ar: string; en: string }) {
 function HeroArt() {
   return (
     <div
-      aria-hidden="true"
       className="hidden min-h-[270px] place-items-center md:grid"
       style={{ background: "radial-gradient(ellipse, #20324b 0%, transparent 70%)" }}
     >
-      <svg viewBox="0 0 320 320" fill="none" className="w-full max-w-[340px]">
-        <g stroke="#e0bb68">
-          <circle cx="160" cy="160" r="135" opacity=".22" />
-          <circle cx="160" cy="160" r="108" opacity=".45" strokeDasharray="3 8" />
-          <circle cx="160" cy="160" r="78" opacity=".8" />
-          <path
-            d="M160 25V82M160 238V295M25 160H82M238 160H295M65 65L105 105M215 215L255 255M255 65L215 105M105 215L65 255"
-            opacity=".5"
-          />
-          <g fill="#e0bb68">
-            <circle cx="160" cy="25" r="4" />
-            <circle cx="295" cy="160" r="4" />
-            <circle cx="65" cy="65" r="4" />
-            <circle cx="255" cy="255" r="4" />
-          </g>
-        </g>
-        <text x="160" y="192" textAnchor="middle" fontSize="100" fill="#e0bb68">
-          م
-        </text>
-      </svg>
+      <Image
+        src="/brand/makuria-emblem.png"
+        alt="شعار معهد مكوريا القانوني"
+        width={640}
+        height={640}
+        priority
+        className="h-auto w-full max-w-[340px] drop-shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+      />
     </div>
   );
 }
