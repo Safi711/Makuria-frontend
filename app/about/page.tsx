@@ -57,6 +57,7 @@ const InDev = () => <Tag>قيد التطوير</Tag>;
 const SECTIONS = [
   ["mission", "هويتنا"],
   ["technology", "التكنولوجيا"],
+  ["mirath", "المواريث"],
   ["education", "المعادلة"],
   ["team", "القيادة"],
   ["trust", "الشفافية"],
@@ -191,7 +192,7 @@ export default async function AboutPage() {
         </div>
 
         <h2 className={`${H2} mt-10`}>المعرفة والتكنولوجيا</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-3">
           <article className={CARD}>
             <h3 className="mb-1 text-lg font-semibold">
               <Link href="/laws" className="hover:text-[var(--mk-gold)]">
@@ -210,20 +211,32 @@ export default async function AboutPage() {
           </article>
           <article className={CARD}>
             <h3 className="mb-1 text-lg font-semibold">
-              <Link href="/mirath" className="hover:text-[var(--mk-gold)]">
-                حاسبة المواريث
-              </Link>
-              <Tag>تجريبي</Tag>
-            </h3>
-            <p className={P}>حساب الأنصبة وفق قانون الأحوال الشخصية السوداني.</p>
-          </article>
-          <article className={CARD}>
-            <h3 className="mb-1 text-lg font-semibold">
               أدوات المعرفة المتقدمة
               <InDev />
             </h3>
             <p className={P}>خارطة الاستدلال، الخط الزمني للمبادئ، بنك الأسئلة، والقانون في التطبيق العملي.</p>
           </article>
+        </div>
+
+        <div id="mirath" className="mt-6 scroll-mt-24 grid items-center gap-6 rounded-2xl border border-[#8c7446] bg-[var(--cm-surface)] p-8 md:grid-cols-[1fr_auto]">
+          <div>
+            <p className={EYEBROW}>
+              <span dir="ltr">INHERITANCE</span> · الأحوال الشخصية
+            </p>
+            <h2 className="mt-1 text-3xl font-bold text-[var(--mk-gold)]">
+              حاسبة المواريث
+              <Tag>تجريبي</Tag>
+            </h2>
+            <p className={`${P} mt-2`}>
+              حساب الأنصبة وفق أحكام قانون الأحوال الشخصية السوداني.
+            </p>
+          </div>
+          <Link
+            href="/mirath"
+            className="justify-self-start rounded-md bg-[var(--mk-gold)] px-5 py-2 font-bold text-[#071226]"
+          >
+            احسب الأنصبة
+          </Link>
         </div>
       </section>
 
