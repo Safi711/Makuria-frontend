@@ -45,7 +45,8 @@ export async function Header({ locale }: { locale: Locale }) {
             width={36}
             height={36}
             priority
-            className="h-9 w-9"
+            unoptimized
+            className="h-9 w-9 shrink-0"
           />
           {t(locale, "siteName")}
         </Link>
