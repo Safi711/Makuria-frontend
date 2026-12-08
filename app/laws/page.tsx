@@ -75,11 +75,29 @@ export default async function LawsPage(props: PageProps<"/laws">) {
 
   if (categoryId) query = query.eq("category_id", categoryId);
 
-  const { data: laws, count } = await query;
+  // Same filters, laws whose text is entered: the homepage and /about count
+  // only these, so the index says both numbers and the two never disagree.
+  let withTextQuery = supabase
+    .from("laws")
+    .select("id", { count: "exact", head: true })
+    .neq("status", "draft")
+    .not("slug", "is", null)
+    .neq("slug", "site-migration-notice")
+    .gt("total_articles", 0);
+  if (categoryId) withTextQuery = withTextQuery.eq("category_id", categoryId);
+
+  const [{ data: laws, count }, { count: withText }] = await Promise.all([query, withTextQuery]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="mb-6 text-2xl font-bold">{t(locale, "navLaws")}</h1>
+      <h1 className="mb-2 text-2xl font-bold">{t(locale, "navLaws")}</h1>
+      {count != null && (
+        <p className="mb-6 text-sm text-neutral-500">
+          {locale === "ar"
+            ? `عدد التشريعات: ${count}، منها ${withText ?? 0} بنصوصها الكاملة`
+            : `${count} laws, ${withText ?? 0} with full text`}
+        </p>
+      )}
 
       {categories && categories.length > 0 && (
         <div className="mb-6 flex flex-wrap gap-2">
