@@ -105,10 +105,11 @@ for (let i = 0; i < todo.length; ) {
   const { vecs, tokens: t } = res;
   tokens += t;
   const rows = batch.map((b, k) => ({ article_id: b.id, embedding: `[${vecs[k].join(",")}]`, model: MODEL, content_hash: b.hash }));
-  // Small write batches: each insert also updates the vector index, and the
-  // API role has a short statement timeout (error 57014 on large batches).
-  for (let w = 0; w < rows.length; w += 8) {
-    await sbRpc("article_embeddings_upsert", { p_rows: rows.slice(w, w + 8), p_secret: env.EMBED_WRITE_SECRET });
+  // One row per write: each insert also updates the vector index, and the
+  // API role has a short statement timeout (error 57014). 8 rows per call
+  // still timed out on 2026-12-08; 1 row per call ran 1,343 articles clean.
+  for (let w = 0; w < rows.length; w += 1) {
+    await sbRpc("article_embeddings_upsert", { p_rows: rows.slice(w, w + 1), p_secret: env.EMBED_WRITE_SECRET });
   }
   done += batch.length;
   console.log(`  ${done}/${todo.length} embedded (${tokens.toLocaleString()} tokens so far)`);
