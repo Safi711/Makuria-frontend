@@ -1,11 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { InfoPage } from "@/components/InfoPage";
+import { shareMeta } from "@/lib/site";
+
+const PAGE_TITLE = "تواصل معنا";
+const PAGE_DESCRIPTION =
+  "راسل معهد مكوريا القانوني لتصحيح نص، أو إرسال مصدر، أو أي استفسار عن المنصة.";
 
 export const metadata: Metadata = {
-  title: "تواصل معنا",
-  description: "راسل معهد مكوريا القانوني لتصحيح نص، أو إرسال مصدر، أو أي استفسار عن المنصة.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/contact" },
+  ...shareMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/contact" }),
 };
 
 const EMAIL = "mustafaelshiek@makuria.legal";

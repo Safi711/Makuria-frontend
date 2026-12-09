@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import { FontSizeControl } from "@/components/FontSizeControl";
 import {
@@ -37,9 +38,15 @@ export async function generateMetadata(props: PageProps<"/equivalency/papers/[id
   const res = await loadPaper(id);
   if (!res) return { title: "مرجع المعادلة" };
   const subj = res.paper.eq_subjects as unknown as { name_ar: string } | null;
+  const title = `${subj?.name_ar ?? ""} — ${paperTitle(res.paper)}`;
+  // Papers had no description, so search results and shared links fell back
+  // to the site-wide one.
+  const description = `ورقة امتحان تنظيم مهنة القانون: ${title}، بأسئلتها وحلولها الاسترشادية المرتبطة بنصوص القوانين في مكوريا.`;
   return {
-    title: `${subj?.name_ar ?? ""} — ${paperTitle(res.paper)}`,
+    title,
+    description,
     alternates: { canonical: `/equivalency/papers/${id}` },
+    ...shareMeta({ title, description, path: `/equivalency/papers/${id}`, type: "article" }),
   };
 }
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
-import { SITE_URL, clampDescription } from "@/lib/site";
+import { clampDescription, shareMeta } from "@/lib/site";
 
 export async function generateMetadata(
   props: PageProps<"/principles/[slug]">
@@ -29,7 +29,7 @@ export async function generateMetadata(
     title,
     description,
     alternates: { canonical: `/principles/${slug}` },
-    openGraph: { type: "article", url: `${SITE_URL}/principles/${slug}`, title, description },
+    ...shareMeta({ title, description, path: `/principles/${slug}`, type: "article" }),
   };
 }
 

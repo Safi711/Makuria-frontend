@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { createClient } from "@/lib/supabase/server";
+import { shareMeta } from "@/lib/site";
 
 // «من نحن» laid out after safi's HTML mockup (2026-12-07): hero, live corpus
 // numbers, four pillars, mission/vision, Abu Rannat, technology, the
@@ -10,11 +11,15 @@ import { createClient } from "@/lib/supabase/server";
 // the mockup's. The numbers are read live from the database (same rules as
 // the homepage); services not built yet carry «قيد التطوير».
 
+const PAGE_TITLE = "من نحن";
+const PAGE_DESCRIPTION =
+  "معهد مكوريا القانوني مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى العدالة.";
+
 export const metadata: Metadata = {
-  title: "من نحن",
-  description:
-    "معهد مكوريا القانوني مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى العدالة.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/about" },
+  ...shareMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/about" }),
 };
 
 const num = (n: number) => n.toLocaleString("en-US");
