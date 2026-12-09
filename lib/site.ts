@@ -101,6 +101,9 @@ export function shareMeta(o: {
   type?: "website" | "article";
 }): Pick<Metadata, "openGraph" | "twitter"> {
   const title = o.title.includes("مكوريا") ? o.title : `${o.title} — مكوريا`;
+  // A page-level openGraph/twitter object also drops the image that
+  // app/opengraph-image.png would otherwise attach, so it is restated here.
+  const image = { url: "/opengraph-image.png", width: 1200, height: 630, type: "image/png" };
   return {
     openGraph: {
       type: o.type ?? "website",
@@ -109,11 +112,13 @@ export function shareMeta(o: {
       url: `${SITE_URL}${o.path === "/" ? "" : o.path}`,
       title,
       description: o.description,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: o.description,
+      images: [image],
     },
   };
 }
