@@ -1,13 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/site";
 
 // سياسة النشر الدائمة لمنصة مكوريا، بنص صافي (4/12/2026).
 // يُربط إليها من أسفل كل ورقة في مرجع المعادلة، ولا تغني عن تنبيه كل إجابة غير مكتملة.
+const PAGE_TITLE = "منهجية التوثيق والشفافية العلمية";
+const PAGE_DESCRIPTION =
+  "كيف يميّز معهد مكوريا القانوني بين المعرفة القانونية الموثقة والاجتهاد التحليلي وما لا يزال قيد التحقق، وكيف يُصحَّح المحتوى ويُستكمل.";
+
 export const metadata: Metadata = {
-  title: "منهجية التوثيق والشفافية العلمية",
-  description:
-    "كيف يميّز معهد مكوريا القانوني بين المعرفة القانونية الموثقة والاجتهاد التحليلي وما لا يزال قيد التحقق، وكيف يُصحَّح المحتوى ويُستكمل.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/methodology" },
+  ...shareMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/methodology" }),
 };
 
 const MARKERS = [

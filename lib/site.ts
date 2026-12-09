@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 /**
  * Canonical site identity, in one place.
  *
@@ -80,4 +82,38 @@ export function clampDescription(text: string, max = 300): string {
  */
 export function westernDigits(text: string): string {
   return text.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+}
+
+/**
+ * Per-page share card (WhatsApp, Facebook, X, Telegram).
+ *
+ * Next.js replaces the layout's whole `openGraph` / `twitter` object when a
+ * page sets its own, and inherits it untouched when a page sets none. Before
+ * this, most index pages (/laws, /cases, /equivalency, /about…) set neither,
+ * so a shared link showed the homepage's title and an og:url pointing at the
+ * homepage, and the law/case pages lost siteName and locale. Every public
+ * page now builds both objects here, so nothing is half-inherited.
+ */
+export function shareMeta(o: {
+  title: string;
+  description?: string;
+  path: string;
+  type?: "website" | "article";
+}): Pick<Metadata, "openGraph" | "twitter"> {
+  const title = o.title.includes("مكوريا") ? o.title : `${o.title} — مكوريا`;
+  return {
+    openGraph: {
+      type: o.type ?? "website",
+      siteName: SITE_NAME_AR,
+      locale: "ar_SD",
+      url: `${SITE_URL}${o.path === "/" ? "" : o.path}`,
+      title,
+      description: o.description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: o.description,
+    },
+  };
 }

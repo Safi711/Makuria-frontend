@@ -1,12 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
+import { shareMeta } from "@/lib/site";
+
+const PAGE_TITLE = "مرجع المعادلة القانونية";
+const PAGE_DESCRIPTION =
+  "امتحانات تنظيم مهنة القانون السابقة في السودان مرتبة حسب المادة والدورة، مع حلول استرشادية مرتبطة بنصوص القوانين في مكوريا.";
 
 export const metadata: Metadata = {
-  title: "مرجع المعادلة القانونية",
-  description:
-    "امتحانات تنظيم مهنة القانون السابقة في السودان مرتبة حسب المادة والدورة، مع حلول استرشادية مرتبطة بنصوص القوانين في مكوريا.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/equivalency" },
+  ...shareMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/equivalency" }),
 };
 
 export default async function EquivalencyHome() {

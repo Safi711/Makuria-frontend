@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
-import { SITE_URL, clampDescription, sourceNameAr } from "@/lib/site";
+import { SITE_URL, clampDescription, sourceNameAr, shareMeta } from "@/lib/site";
 import { ShareActions } from "@/components/ShareActions";
 import { FontSizeControl } from "@/components/FontSizeControl";
 import { articleName } from "@/lib/share";
@@ -44,12 +44,7 @@ export async function generateMetadata(
     title,
     description,
     alternates: { canonical: `/cases/${slug}` },
-    openGraph: {
-      type: "article",
-      url: `${SITE_URL}/cases/${slug}`,
-      title,
-      description,
-    },
+    ...shareMeta({ title, description, path: `/cases/${slug}`, type: "article" }),
   };
 }
 

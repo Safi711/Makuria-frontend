@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t, type Locale } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
-import { SITE_NAME_AR, SITE_NAME_EN, SITE_URL } from "@/lib/site";
+import { SITE_NAME_AR, SITE_NAME_EN, SITE_URL, shareMeta } from "@/lib/site";
 
 /**
  * TWO DOORS — Safi, 2026-09-29: «ماذا إذا جعلنا هذه الصفحة الرئيسية والمستشار
@@ -41,11 +41,15 @@ import { SITE_NAME_AR, SITE_NAME_EN, SITE_URL } from "@/lib/site";
  */
 export const revalidate = 300;
 
+const PAGE_TITLE = "مكوريا — قوانين السودان وسوابقه القضائية";
+const PAGE_DESCRIPTION =
+  "نصوص القوانين السودانية كاملة بموادها، والسوابق القضائية، مع بيان حالة نفاذ كل نص ومصدره — واكتب وقائع دعواك ليقابلها المستشار القانوني الذكي بالمواد والسوابق المرتبطة بها.";
+
 export const metadata: Metadata = {
-  title: "مكوريا — قوانين السودان وسوابقه القضائية",
-  description:
-    "نصوص القوانين السودانية كاملة بموادها، والسوابق القضائية، مع بيان حالة نفاذ كل نص ومصدره — واكتب وقائع دعواك ليقابلها المستشار القانوني الذكي بالمواد والسوابق المرتبطة بها.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/" },
+  ...shareMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/" }),
 };
 
 const EXAMPLES = [

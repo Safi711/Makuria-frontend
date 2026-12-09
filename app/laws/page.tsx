@@ -5,19 +5,24 @@ import { t } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
 import { Pagination } from "@/components/Pagination";
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/site";
 
 const PAGE_SIZE = 20;
 
 // Pages 2+ and category filters are the same corpus in a different order, so
 // they carry the index of page 1 rather than competing with it.
+const LAWS_TITLE = "القوانين السودانية";
+const LAWS_DESCRIPTION =
+  "فهرس القوانين السودانية على منصة مكوريا — النص الكامل لكل قانون بمواده، مصنّفاً بحسب المجال، مع بيان حالة النفاذ: ساري، أو ملغى، أو تحت المراجعة.";
+
 export async function generateMetadata(props: PageProps<"/laws">): Promise<Metadata> {
   const searchParams = await props.searchParams;
   const page = Math.max(1, Number(searchParams.page ?? "1") || 1);
   const filtered = page > 1 || typeof searchParams.category === "string";
   return {
-    title: "القوانين السودانية",
-    description:
-      "فهرس القوانين السودانية على منصة مكوريا — النص الكامل لكل قانون بمواده، مصنّفاً بحسب المجال، مع بيان حالة النفاذ: ساري، أو ملغى، أو تحت المراجعة.",
+    title: LAWS_TITLE,
+    description: LAWS_DESCRIPTION,
+    ...shareMeta({ title: LAWS_TITLE, description: LAWS_DESCRIPTION, path: "/laws" }),
     alternates: { canonical: "/laws" },
     robots: filtered ? { index: false, follow: true } : undefined,
   };

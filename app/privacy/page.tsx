@@ -1,11 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { InfoPage } from "@/components/InfoPage";
+import { shareMeta } from "@/lib/site";
+
+const PAGE_TITLE = "سياسة الخصوصية";
+const PAGE_DESCRIPTION =
+  "ما البيانات التي تجمعها منصة مكوريا، ولماذا، ومع من تُشارَك، وكيف تطلب حذفها.";
 
 export const metadata: Metadata = {
-  title: "سياسة الخصوصية",
-  description: "ما البيانات التي تجمعها منصة مكوريا، ولماذا، ومع من تُشارَك، وكيف تطلب حذفها.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/privacy" },
+  ...shareMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/privacy" }),
 };
 
 export default function PrivacyPage() {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import {
   COMPLETENESS,
@@ -32,10 +33,13 @@ export async function generateMetadata(props: PageProps<"/equivalency/[subject]"
   const supabase = await createClient();
   const { data } = await supabase.from("eq_subjects").select("name_ar").eq("slug", subject).maybeSingle();
   if (!data) return { title: "مرجع المعادلة" };
+  const title = `${data.name_ar} — امتحانات المعادلة السابقة`;
+  const description = `أوراق امتحان تنظيم مهنة القانون في مادة ${data.name_ar} مرتبة حسب الدورة، مع الحلول.`;
   return {
-    title: `${data.name_ar} — امتحانات المعادلة السابقة`,
-    description: `أوراق امتحان تنظيم مهنة القانون في مادة ${data.name_ar} مرتبة حسب الدورة، مع الحلول.`,
+    title,
+    description,
     alternates: { canonical: `/equivalency/${subject}` },
+    ...shareMeta({ title, description, path: `/equivalency/${subject}` }),
   };
 }
 

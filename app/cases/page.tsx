@@ -4,6 +4,7 @@ import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import { Pagination } from "@/components/Pagination";
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/site";
 
 const PAGE_SIZE = 20;
 
@@ -24,15 +25,19 @@ function parseDecade(value: string | undefined): number | undefined {
 
 // Pages 2+ and filtered views are slices of the same list: they stay
 // reachable but carry the index of page 1 rather than competing with it.
+const CASES_TITLE = "السوابق القضائية السودانية";
+const CASES_DESCRIPTION =
+  "أحكام ومبادئ المحكمة العليا والمحاكم السودانية على منصة مكوريا — وقائع كل قضية، والمسألة القانونية، والحكم، والتسبيب، والمبدأ المستخلص منها.";
+
 export async function generateMetadata(props: PageProps<"/cases">): Promise<Metadata> {
   const searchParams = await props.searchParams;
   const page = Math.max(1, Number(searchParams.page ?? "1") || 1);
   const filtered =
     page > 1 || ["court", "topic", "decade"].some((k) => param(searchParams, k) !== undefined);
   return {
-    title: "السوابق القضائية السودانية",
-    description:
-      "أحكام ومبادئ المحكمة العليا والمحاكم السودانية على منصة مكوريا — وقائع كل قضية، والمسألة القانونية، والحكم، والتسبيب، والمبدأ المستخلص منها.",
+    title: CASES_TITLE,
+    description: CASES_DESCRIPTION,
+    ...shareMeta({ title: CASES_TITLE, description: CASES_DESCRIPTION, path: "/cases" }),
     alternates: { canonical: "/cases" },
     robots: filtered ? { index: false, follow: true } : undefined,
   };

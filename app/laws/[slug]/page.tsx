@@ -20,7 +20,7 @@ import {
 import { ARTICLES_PAGE_SIZE } from "@/lib/laws";
 import { articleAnchor, articleName, articlePermalink } from "@/lib/share";
 import { ReportCredits, ReportError } from "@/components/ReportError";
-import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr, westernDigits } from "@/lib/site";
+import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr, westernDigits, shareMeta } from "@/lib/site";
 
 /**
  * Every slug in `laws` is `[a-z0-9-]+`. Links shared outside the site sometimes
@@ -116,12 +116,7 @@ export async function generateMetadata(
     // A law whose text has not been extracted yet is an empty page: keep it
     // reachable, keep it out of the index until it has something to say.
     robots: page > 1 || articleCount === 0 ? { index: false, follow: true } : undefined,
-    openGraph: {
-      type: "article",
-      url: `${SITE_URL}/laws/${slug}`,
-      title,
-      description,
-    },
+    ...shareMeta({ title, description, path: `/laws/${slug}`, type: "article" }),
   };
 }
 

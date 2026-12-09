@@ -1,11 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { InfoPage } from "@/components/InfoPage";
+import { shareMeta } from "@/lib/site";
+
+const PAGE_TITLE = "شروط الاستخدام";
+const PAGE_DESCRIPTION =
+  "شروط استخدام منصة مكوريا: طبيعة المحتوى، وحدود المسؤولية، واستخدام أبو رنات ومرجع المعادلة.";
 
 export const metadata: Metadata = {
-  title: "شروط الاستخدام",
-  description: "شروط استخدام منصة مكوريا: طبيعة المحتوى، وحدود المسؤولية، واستخدام أبو رنات ومرجع المعادلة.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/terms" },
+  ...shareMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/terms" }),
 };
 
 export default function TermsPage() {
