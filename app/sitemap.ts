@@ -90,7 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // مرجع المعادلة subject pages (past bar-exam papers by subject). They were
     // reachable only through /equivalency, so search engines rarely found them.
     supabase.from("eq_subjects").select("id, slug").not("slug", "is", null).limit(100),
-    supabase.from("eq_papers").select("subject_id").eq("status", "published").limit(5000),
+    supabase.from("eq_papers").select("id, subject_id, updated_at").eq("status", "published").limit(5000),
   ]);
 
   // Fail loudly rather than shipping a truncated sitemap: a silent fallback
@@ -140,5 +140,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry(`/equivalency/${s.slug}`, null, "weekly", 0.6)
   );
 
-  return [...staticRoutes, ...lawEntries, ...caseEntries, ...principleEntries, ...eqEntries];
+  // The 64 published papers are where the solved questions actually live, but
+  // they were reachable only by clicking through a subject page.
+  const eqPaperEntries = (eqPapers.data ?? []).map((p) =>
+    entry(`/equivalency/papers/${p.id}`, p.updated_at, "monthly", 0.5)
+  );
+
+  return [
+    ...staticRoutes,
+    ...lawEntries,
+    ...caseEntries,
+    ...principleEntries,
+    ...eqEntries,
+    ...eqPaperEntries,
+  ];
 }
