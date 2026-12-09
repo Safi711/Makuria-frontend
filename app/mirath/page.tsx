@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MirathCalculator } from "@/components/mirath/MirathCalculator";
-import { SITE_NAME_AR, shareMeta } from "@/lib/site";
+import { shareMeta } from "@/lib/site";
 
 /**
  * «حاسبة المواريث» — experimental, visible in the nav with a «تجريبي» badge (Safi, 2026-11-30).
