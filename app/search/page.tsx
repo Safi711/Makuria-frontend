@@ -149,8 +149,11 @@ export default async function SearchPage(props: PageProps<"/search">) {
     const accentText = isRepealed ? "#5E2316" : reviewing ? "#2E4460" : "#5A4210";
 
     return (
+      // The whole card is the tap target: on a phone only the short title was
+      // a link (unstyled, no underline), so tapping the article text did
+      // nothing and readers took the result for a dead end.
       <li
-        className="rounded-lg border p-4"
+        className={`relative rounded-lg border p-4${href ? " transition-colors hover:bg-white/5" : ""}`}
         style={{
           borderColor: isRepealed
             ? "var(--mk-repealed-border, #E3CAC2)"
@@ -169,8 +172,8 @@ export default async function SearchPage(props: PageProps<"/search">) {
           {href ? (
             <Link
               href={href}
-              className="hover:underline"
-              style={isRepealed ? { color: "#4A5A75" } : undefined}
+              className="underline decoration-1 underline-offset-4 after:absolute after:inset-0 after:content-['']"
+              style={{ color: isRepealed ? "#4A5A75" : "var(--mk-gold)" }}
             >
               {row.title}
             </Link>
