@@ -6,6 +6,7 @@ import { synonymVariants, mergeVariantResults } from "@/lib/search-synonyms";
 import { preferCoreLaws } from "@/lib/search-priority";
 import { westernDigits } from "@/lib/site";
 import { sendSearchToAdvisor } from "@/app/abu-rannat/actions";
+import { articlePath } from "@/lib/share";
 
 const RESULT_LIMIT = 100;
 const SEARCH_MAX_WORDS = 12;
@@ -71,7 +72,7 @@ function showsIdentifier(row: SearchRow): boolean {
 function hrefFor(row: SearchRow): string | null {
   if (row.result_type === "case" && row.slug) return `/cases/${row.slug}`;
   if (row.result_type === "law" && row.slug) return `/laws/${row.slug}`;
-  if (row.result_type === "article" && row.law_slug) return `/laws/${row.law_slug}`;
+  if (row.result_type === "article" && row.law_slug) return articlePath(row.law_slug, row.identifier);
   return null;
 }
 
