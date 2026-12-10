@@ -181,3 +181,21 @@ a[href="#main-content"]:focus {
   border: 1px solid var(--mk-gold);
   border-radius: 8px;
 }
+
+/* Printing a principle (or saving it as PDF from the print dialog): ink on
+   white paper, without the site's header, footer and buttons. */
+@media print {
+  header,
+  footer,
+  .mk-no-print {
+    display: none !important;
+  }
+  body,
+  .mk-print-plain {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  a {
+    color: #000 !important;
+  }
+}
