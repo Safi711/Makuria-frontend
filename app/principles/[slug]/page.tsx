@@ -165,7 +165,7 @@ export default async function PrincipleDetailPage(props: PageProps<"/principles/
   const reviewed = principle.reviewed_at ?? null;
 
   return (
-    <div className="mk-print-plain mx-auto max-w-3xl px-4 py-8 text-[17px]">
+    <div className="mk-print-plain mx-auto max-w-3xl px-4 py-8 text-[19px]">
       <nav className="mk-no-print mb-5 text-xs text-neutral-500" aria-label="مسار التنقل">
         <Link href="/" className="hover:text-[var(--mk-gold)]">الرئيسية</Link>
         <span className="mx-1.5">›</span>
@@ -198,7 +198,7 @@ export default async function PrincipleDetailPage(props: PageProps<"/principles/
 
       <section className="mt-6 rounded-lg border border-s-4 p-5" style={{ ...box, borderInlineStartColor: "var(--mk-gold)" }}>
         <h2 className="mb-3 text-sm font-bold" style={{ color: "var(--mk-gold)" }}>خلاصة المبدأ القضائي</h2>
-        <div className="space-y-4 leading-loose">
+        <div className="space-y-6 leading-[2.15]">
           {core.map((b, i) =>
             b.kind === "heading" ? (
               <h3 key={i} className="pt-2 font-bold" style={{ color: "var(--mk-gold)" }}>{b.text}</h3>
@@ -210,7 +210,7 @@ export default async function PrincipleDetailPage(props: PageProps<"/principles/
       </section>
 
       {rest.length > 0 && (
-        <div className="mt-6 space-y-4 leading-loose">
+        <div className="mt-6 space-y-6 leading-[2.15]">
           {rest.map((b, i) => {
             if (b.kind === "list") {
               return (
@@ -328,7 +328,7 @@ function EventCard({ e }: { e: EventRow }) {
         )}
       </p>
       <p className="mt-1 text-xs" style={{ color: "var(--cm-muted)" }}>{meta}</p>
-      {e.holding_summary && <p className="mt-3 text-[15px] leading-loose">{e.holding_summary}</p>}
+      {e.holding_summary && <p className="mt-3 text-[17px] leading-[2.1]">{e.holding_summary}</p>}
       <div className="mk-no-print mt-3 flex flex-wrap gap-2">
         {slug ? (
           <Link href={`/cases/${slug}`} className="inline-flex min-h-9 items-center rounded-md px-3 py-1.5 text-xs font-bold" style={{ background: "var(--mk-gold)", color: "#071226" }}>
