@@ -27,6 +27,7 @@ import type {
   RetrievedCase,
   RetrievedPrinciple,
 } from "@/lib/case-mapper/analyze";
+import { articlePath } from "@/lib/share";
 
 /**
  * «المستشار القانوني الذكي» — /abu-rannat (was /case-mapper until 2026-10-12)
@@ -293,7 +294,7 @@ function LawRow({
   const href =
     law.type === "article"
       ? law.lawSlug
-        ? `/laws/${law.lawSlug}`
+        ? articlePath(law.lawSlug, law.articleNumber)
         : null
       : law.slug
         ? `/laws/${law.slug}`

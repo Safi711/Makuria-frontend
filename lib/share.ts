@@ -12,6 +12,17 @@ export function articleAnchor(articleNumber: string): string {
   return `m-${articleNumber.trim().replace(/\s+/g, "-")}`;
 }
 
+/**
+ * In-site link to one article (same route as the permalink, relative). Search
+ * results, Abu Rannat and exam citations used to link to /laws/{slug} — page 1
+ * of the law — so a reader who searched for article 130 landed on articles
+ * 1–30 and had to page through to find it.
+ */
+export function articlePath(lawSlug: string, articleNumber: string | null | undefined): string {
+  const n = articleNumber?.trim();
+  return n ? `/laws/${lawSlug}/m/${encodeURIComponent(n)}` : `/laws/${lawSlug}`;
+}
+
 export function articlePermalink(lawSlug: string, articleNumber: string): string {
   return `${SITE_URL}/laws/${lawSlug}/m/${encodeURIComponent(articleNumber.trim())}`;
 }

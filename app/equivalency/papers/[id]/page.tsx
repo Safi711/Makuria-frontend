@@ -15,6 +15,7 @@ import {
   type QType,
   type SolutionKind,
 } from "@/lib/equivalency/labels";
+import { articlePath } from "@/lib/share";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -225,7 +226,7 @@ export default async function PaperPage(props: PageProps<"/equivalency/papers/[i
                                     {c.law_slug && (
                                       <>
                                         {" — "}
-                                        <Link href={`/laws/${c.law_slug}`} className="underline">
+                                        <Link href={articlePath(c.law_slug, c.articles?.article_number)} className="underline">
                                           النص في المكتبة
                                         </Link>
                                       </>

@@ -4,6 +4,7 @@ import { LawStatusBadge } from "@/components/LawStatusBadge";
 import { sourceNameAr } from "@/lib/site";
 import { Highlight } from "@/components/case-mapper/Highlight";
 import type { RetrievedAuthority, ForceStatus } from "@/lib/case-mapper/analyze";
+import { articlePath } from "@/lib/share";
 
 /** The corpus status string that `LawStatusBadge` already knows how to label
  * in both locales. Reused rather than inventing a second vocabulary for the
@@ -36,7 +37,7 @@ export function RelatedLaws({ locale, laws }: { locale: Locale; laws: RetrievedA
             const href =
               law.type === "article"
                 ? law.lawSlug
-                  ? `/laws/${law.lawSlug}`
+                  ? articlePath(law.lawSlug, law.articleNumber)
                   : null
                 : law.slug
                   ? `/laws/${law.slug}`
