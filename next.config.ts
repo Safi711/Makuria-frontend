@@ -30,6 +30,22 @@ const nextConfig: NextConfig = {
         destination: "/cases/const-precedent-19-1987",
         permanent: true,
       },
+      // Two civil cases were imported twice (found in civil principles batch 2,
+      // 2026-12-11). The fuller record stays; the other is hidden (draft) and
+      // its links land on the kept one.
+      // م ع/ط م/15/2019م (عبد الغفار إبراهيم أحمد ضد صالح الأمين الفكي)
+      {
+        source: "/cases/abdelghafar-vs-saleh-alameen-15-2019",
+        destination: "/cases/abdulghaffar-v-saleh-alamin-2019",
+        permanent: true,
+      },
+      // شركة الرواد الهندسية: the copy filed under the appeal number
+      // أ س م/2495/2012م; the Supreme Court number is م ع/ط م/2884/2012م.
+      {
+        source: "/cases/alrawwad-vs-khartoum-state-2495-2012",
+        destination: "/cases/elrowad-engineering-v-khartoum-water-2012",
+        permanent: true,
+      },
       // The project's own Vercel address served the whole site with no
       // redirect, so visitors (and the first confirmed signup, 2026-12-03)
       // landed there instead of makuria.legal. Send that one host to the
