@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { METHOD_NOTE_AR, METHOD_NOTE_CLOSING_AR, METHOD_NOTE_TITLE_AR } from "@/lib/principle-text";
 import { ReportError } from "@/components/ReportError";
 import { CRIMINAL_ACT_SLUG, precedentEraNotice } from "@/lib/case-mapper/precedent-era.mjs";
 import { t, type Locale } from "@/lib/i18n";
@@ -414,6 +415,29 @@ function CaseRow({ locale, c, criminal }: { locale: Locale; c: RetrievedCase; cr
   );
 }
 
+/** Historical / status cautions a principle carries on its own page. */
+function PrincipleCautions({ cautions }: { cautions: string[] }) {
+  if (!cautions?.length) return null;
+  return (
+    <div className="mt-2 space-y-1 rounded-md border-s-4 px-3 py-2 text-xs leading-relaxed" style={{ borderInlineStartColor: "var(--mk-gold)", background: "var(--cm-surface-2, transparent)" }}>
+      {cautions.map((c, i) => (
+        <p key={i}>⚠ {c.length > 260 ? c.slice(0, c.lastIndexOf(" ", 260) > 0 ? c.lastIndexOf(" ", 260) : 260) + "…" : c}</p>
+      ))}
+    </div>
+  );
+}
+
+/** «تنبيه علمي ومنهجي» under the principles list (safi, 11 Dec 2026). */
+function MethodNote() {
+  return (
+    <aside className="mt-4 rounded-md border p-3 text-xs leading-relaxed" style={{ borderColor: "var(--cm-line)", color: "var(--cm-text-2)" }}>
+      <p className="mb-1 font-semibold" style={{ color: "var(--mk-gold)" }}>{METHOD_NOTE_TITLE_AR}</p>
+      {METHOD_NOTE_AR.map((t, i) => <p key={i} className="mb-1">{t}</p>)}
+      <p className="font-semibold">{METHOD_NOTE_CLOSING_AR}</p>
+    </aside>
+  );
+}
+
 function PrincipleRow({ locale, p }: { locale: Locale; p: RetrievedPrinciple }) {
   return (
     <Row>
@@ -424,6 +448,7 @@ function PrincipleRow({ locale, p }: { locale: Locale; p: RetrievedPrinciple }) 
           {(() => { const t = p.summary; if (t.length <= 220) return t; const cut = t.lastIndexOf(" ", 220); return (cut > 0 ? t.slice(0, cut) : t.slice(0, 220)) + "…"; })()}
         </p>
       )}
+      <PrincipleCautions cautions={p.cautions} />
       <MetaLine>
         {t(locale, "cmMatchedOn")}: {p.matchedTerms.map(termDisplayAr).join("، ")}
       </MetaLine>
@@ -1009,6 +1034,7 @@ export async function AdvisorPage({
                       <PrincipleRow key={p.id} locale={locale} p={p} />
                     ))}
                   </ul>
+                  <MethodNote />
                 </div>
               )}
             </Card>

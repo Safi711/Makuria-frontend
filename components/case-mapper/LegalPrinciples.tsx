@@ -15,6 +15,11 @@ export function LegalPrinciples({ locale, principles }: { locale: Locale; princi
               <p className="font-medium">{p.title}</p>
               {p.category && <p className="mt-0.5 text-xs text-neutral-500">{p.category}</p>}
               {p.summary && <p className="mt-2 text-sm leading-relaxed">{p.summary.slice(0, 220)}</p>}
+              {p.cautions?.length > 0 && (
+                <div className="mt-2 space-y-1 text-xs leading-relaxed">
+                  {p.cautions.map((c, i) => <p key={i}>⚠ {c}</p>)}
+                </div>
+              )}
               <p className="mt-2 text-xs text-neutral-400">
                 {t(locale, "cmMatchedOn")}: {p.matchedTerms.join("، ")}
               </p>

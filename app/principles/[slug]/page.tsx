@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GENERAL_NOTE_AR, parsePrincipleText } from "@/lib/principle-text";
+import { METHOD_NOTE_AR, METHOD_NOTE_CLOSING_AR, METHOD_NOTE_TITLE_AR, parsePrincipleText } from "@/lib/principle-text";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { SITE_URL, clampDescription, shareMeta } from "@/lib/site";
@@ -68,6 +68,8 @@ const CATEGORY_LABEL: Record<string, string> = {
   "عمل": "قانون العمل",
   "جنائي": "القانون الجنائي",
   "مدني": "القانون المدني",
+  "دستوري": "القانون الدستوري",
+  "إداري": "القانون الإداري",
   "تجاري": "القانون التجاري",
   "إجراءات": "الإجراءات المدنية",
   "أحوال شخصية": "الأحوال الشخصية",
@@ -190,10 +192,14 @@ export default async function PrincipleDetailPage(props: PageProps<"/principles/
 
       <PrincipleTools principleText={`${title}\n\n${coreText}`} url={url} />
 
-      {editorial && (
+      {/* «التنبيه العلمي الموحد» (safi, 11 Dec 2026) applies to every principle. */}
+      {isAr && (
         <aside className="mt-6 rounded-md border p-4 text-sm leading-relaxed" style={{ borderColor: "var(--mk-border)" }}>
-          <p className="mb-1 font-semibold" style={{ color: "var(--mk-gold)" }}>تنبيه علمي عام</p>
-          <p style={{ color: "var(--cm-muted)" }}>{GENERAL_NOTE_AR}</p>
+          <p className="mb-1 font-semibold" style={{ color: "var(--mk-gold)" }}>{METHOD_NOTE_TITLE_AR}</p>
+          <div className="space-y-1" style={{ color: "var(--cm-muted)" }}>
+            {METHOD_NOTE_AR.map((t, i) => <p key={i}>{t}</p>)}
+            <p className="font-semibold">{METHOD_NOTE_CLOSING_AR}</p>
+          </div>
         </aside>
       )}
 
@@ -305,7 +311,9 @@ export default async function PrincipleDetailPage(props: PageProps<"/principles/
       )}
 
       <footer className="mt-12 border-t pt-4 text-xs leading-relaxed" style={{ borderColor: "var(--mk-border)", color: "var(--cm-faint)" }}>
-        {principle.current_status && <p className="mb-2">الحالة: {principle.current_status}</p>}
+        {principle.current_status && !(principle.summary_ar ?? "").includes(principle.current_status) && (
+          <p className="mb-2">الحالة: {principle.current_status}</p>
+        )}
         <p className="mb-2">
           {reviewed ? `تاريخ آخر مراجعة علمية: ${String(reviewed).slice(0, 10)}` : `آخر تحديث: ${String(principle.updated_at).slice(0, 10)}`}
         </p>

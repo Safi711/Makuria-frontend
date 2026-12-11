@@ -13,11 +13,19 @@ export type PrincipleBlock =
 /** Makuria's editorial line under each principle written by the institute. */
 export const EDITORIAL_PREFIX = "صياغة تحريرية أعدها معهد مكوريا";
 
-/** Shown above principles that carry the editorial line (safi, 10 Dec 2026). */
-export const GENERAL_NOTE_AR =
-  "استُخلصت هذه المبادئ من السوابق القضائية السودانية الصادرة في فترات تشريعية مختلفة. والصياغات تحريرية من إعداد مكوريا، ولا تمثل نقلاً حرفياً لأحكام المحاكم. وتُراعى عند تطبيقها النصوص التشريعية السارية وقت الواقعة وما طرأ عليها من تعديلات.";
+/** «تنبيه علمي ومنهجي» (safi, 11 Dec 2026): shown on principle pages that carry
+ * the editorial line, and under the principles in Abu Rannat's results. */
+export const METHOD_NOTE_TITLE_AR = "تنبيه علمي ومنهجي";
+export const METHOD_NOTE_AR: string[] = [
+  "تستخلص مكوريا المبادئ القضائية من الأحكام المنشورة، مع مراعاة السياق التشريعي والدستوري الذي صدرت في ظله.",
+  "وقد تتغير قابلية المبدأ للتطبيق نتيجة تعديل التشريع أو إلغائه أو تغير النظام الدستوري أو تطور الاجتهاد القضائي.",
+  "والملخصات المعروضة صياغات تحريرية لأغراض البحث والمعرفة القانونية، وليست بالضرورة نقلاً حرفياً عن المحكمة. ويُرجع إلى نص الحكم والتشريع واجب التطبيق عند الاستناد إليها.",
+];
+export const METHOD_NOTE_CLOSING_AR = "مكوريا قد تخطئ.";
 
-const NOTE_LABELS = ["الحالة العلمية", "تنبيه تاريخي", "تنبيه علمي"];
+/** Labelled lines shown as caution boxes; also the cautions Abu Rannat shows.
+ * «تنبيه» covers «تنبيه تاريخي / علمي / إلزامي / توثيقي». */
+const NOTE_LABELS = ["الحالة العلمية", "تنبيه", "حالة التوثيق", "حالة المبدأ"];
 
 /** "السند التشريعي: المادة 12…" → label + rest. Labels are short (≤ 6 words). */
 function splitLabel(p: string): { label: string; rest: string } | null {
@@ -77,4 +85,31 @@ export function parsePrincipleText(raw: string | null | undefined): {
     blocks.push({ kind: "text", text: p });
   }
   return { blocks, editorial };
+}
+
+/** For short listings (Abu Rannat): the principle's opening paragraphs, and its
+ * historical / status cautions, so a principle is never shown without the
+ * warnings its page carries. */
+export function principleDigest(
+  raw: string | null | undefined,
+  currentStatus?: string | null,
+): { summary: string | null; cautions: string[] } {
+  const { blocks } = parsePrincipleText(raw);
+  // Opening paragraphs, up to the first heading / labelled line.
+  const lead: string[] = [];
+  for (const b of blocks) {
+    if (b.kind !== "text") { if (lead.length) break; continue; }
+    lead.push(b.text);
+    if (lead.join(" ").length >= 300) break;
+  }
+  const summary = lead.length ? lead.join(" ") : (raw ?? "").trim() || null;
+  const cautions: string[] = [];
+  for (const b of blocks) {
+    if (b.kind === "labelled" && b.note && b.text) cautions.push(`${b.label}: ${b.text}`);
+  }
+  const status = (currentStatus ?? "").trim();
+  if (status && !cautions.some((c) => c.includes(status) || status.includes(c.slice(c.indexOf(":") + 1).trim()))) {
+    cautions.push(status);
+  }
+  return { summary, cautions: cautions.slice(0, 3) };
 }

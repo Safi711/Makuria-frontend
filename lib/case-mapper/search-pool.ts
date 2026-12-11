@@ -75,6 +75,7 @@ export type PrincipleHit = {
   category: string | null;
   summary_ar: string | null;
   slug: string | null;
+  current_status: string | null;
 };
 
 /** Legal principles matching a term, read directly from their search column.
@@ -89,7 +90,7 @@ export async function searchPrinciples(
   const run = () =>
     supabase
       .from("legal_principles")
-      .select("id,title_ar,category,summary_ar,slug")
+      .select("id,title_ar,category,summary_ar,slug,current_status")
       .textSearch("search_vector", term.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي"), {
         type: "websearch",
         config: "simple",

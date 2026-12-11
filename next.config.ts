@@ -46,6 +46,19 @@ const nextConfig: NextConfig = {
         destination: "/cases/elrowad-engineering-v-khartoum-water-2012",
         permanent: true,
       },
+      // Asma Mahmoud Taha (م ع/ق د/2/1406هـ) was stored twice; the kept record
+      // is asma-mahmoud-taha-1986 (safi, 11 Dec 2026). The old slug has an
+      // Arabic letter, so match both its raw and percent-encoded forms.
+      {
+        source: "/cases/const-precedent-20أ-n",
+        destination: "/cases/asma-mahmoud-taha-1986",
+        permanent: true,
+      },
+      {
+        source: "/cases/const-precedent-20%D8%A3-n",
+        destination: "/cases/asma-mahmoud-taha-1986",
+        permanent: true,
+      },
       // The project's own Vercel address served the whole site with no
       // redirect, so visitors (and the first confirmed signup, 2026-12-03)
       // landed there instead of makuria.legal. Send that one host to the
