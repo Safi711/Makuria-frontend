@@ -23,8 +23,9 @@ export const METHOD_NOTE_AR: string[] = [
 ];
 export const METHOD_NOTE_CLOSING_AR = "مكوريا قد تخطئ.";
 
-/** Labelled lines shown as caution boxes; also the cautions Abu Rannat shows. */
-const NOTE_LABELS = ["الحالة العلمية", "تنبيه تاريخي", "تنبيه علمي", "حالة التوثيق"];
+/** Labelled lines shown as caution boxes; also the cautions Abu Rannat shows.
+ * «تنبيه» covers «تنبيه تاريخي / علمي / إلزامي / توثيقي». */
+const NOTE_LABELS = ["الحالة العلمية", "تنبيه", "حالة التوثيق", "حالة المبدأ"];
 
 /** "السند التشريعي: المادة 12…" → label + rest. Labels are short (≤ 6 words). */
 function splitLabel(p: string): { label: string; rest: string } | null {
