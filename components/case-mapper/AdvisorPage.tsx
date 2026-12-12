@@ -29,6 +29,8 @@ import type {
   RetrievedPrinciple,
 } from "@/lib/case-mapper/analyze";
 import { articlePath } from "@/lib/share";
+import { createHash } from "node:crypto";
+import { TrackOnMount } from "@/components/analytics/TrackOnMount";
 
 /**
  * «المستشار القانوني الذكي» — /abu-rannat (was /case-mapper until 2026-10-12)
@@ -725,6 +727,13 @@ export async function AdvisorPage({
   }
 
   const hasResult = Boolean(result);
+  // Analytics (safi, 12 Dec 2026): a fresh analysis counts as a conversion when
+  // it found something. Only the outcome is sent, never the facts; the hash
+  // below only stops a reload from counting twice and stays in the browser.
+  const trackKey =
+    !isShared && result && !errored
+      ? createHash("sha256").update(JSON.stringify(input ?? {})).digest("hex").slice(0, 16)
+      : null;
   // Vague or cut-off facts: the questions take the place of the
   // «no confident match» notice. Otherwise they sit under the results.
   const isNoMatchClarify =
@@ -989,6 +998,13 @@ export async function AdvisorPage({
           </p>
         )}
 
+        {trackKey && result && (
+          <TrackOnMount
+            name={result.hasAnyResults ? "abu_rannat_answer" : "abu_rannat_no_match"}
+            params={{ mode: "advisor" }}
+            onceKey={trackKey}
+          />
+        )}
         {/* --------------------------------------------------------- results */}
         <div className="mt-10 sm:mt-14">
           <h2 className="mb-1 text-xl font-bold sm:text-2xl">{t(locale, "cmResultsTitle")}</h2>

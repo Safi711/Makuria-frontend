@@ -204,6 +204,8 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
           whatsapp: t(locale, "shareWhatsapp"),
           copied: t(locale, "shareCopied"),
         }}
+        kind="case"
+        itemId={slug}
       />
       <ReportCredits names={creditNames} />
       <ReportError

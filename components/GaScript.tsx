@@ -6,6 +6,9 @@ import Script from "next/script";
  * with the old makuria.pplx.app site; reports separate the two by hostname).
  * The tag only runs on the production hostname, so Vercel preview and
  * staging traffic never reaches the property.
+ *
+ * Page views are sent by components/analytics/RouteTracker with a cleaned
+ * URL (no search text), so the automatic page view is off here.
  */
 const DEFAULT_ID = "G-E15JPE39KR";
 const PRODUCTION_HOSTS = ["makuria.legal", "www.makuria.legal"];
@@ -26,7 +29,7 @@ export function GaScript() {
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${id}');
+          gtag('config', '${id}', { send_page_view: false });
         })();
       `}
     </Script>

@@ -10,6 +10,7 @@ import { AbuRannatSeal } from "@/components/case-mapper/AbuRannatSeal";
 import { ReportView } from "./ReportView";
 import { Hafiza } from "./Hafiza";
 import { Card } from "./Card";
+import { track } from "@/lib/analytics";
 
 const PALETTE = {
   background: "var(--cm-bg)",
@@ -85,6 +86,7 @@ export function BriefReviewPage() {
       const r = await runBriefReview({ text, fromOcr, role: role || null });
       if (r.ok) {
         setReport(r.report);
+        track("abu_rannat_answer", { mode: "brief" });
         requestAnimationFrame(() => reportRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
       } else setError(r.error);
     });

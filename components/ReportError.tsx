@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 import { submitErrorReport, type ReportState } from "@/app/report-error/actions";
 
 /**
@@ -23,6 +24,9 @@ export function ReportError({
 }) {
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState<ReportState, FormData>(submitErrorReport, undefined);
+  useEffect(() => {
+    if (state?.ok) track("report_error", { content_type: targetType });
+  }, [state?.ok, targetType]);
 
   if (state?.ok) {
     return (
