@@ -235,7 +235,13 @@ export default async function ArticlePage(props: PageProps<"/laws/[slug]/m/[numb
             open
           />
         )}
-        <ShareActions citation={`${name} من ${lawTitle}`} url={url} labels={shareLabels} />
+        <ShareActions
+          citation={`${name} من ${lawTitle}`}
+          url={url}
+          labels={shareLabels}
+          kind="article"
+          itemId={`${slug}/${article.article_number}`}
+        />
         <ReportCredits names={creditNames} />
         <ReportError
           targetType="article"
