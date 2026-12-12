@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { calculate, type CalcInput, type CalcResult, type HeirType } from "@/lib/mirath/engine.mjs";
 import { parsePercent, parseSDG } from "@/lib/mirath/money.mjs";
 import { MirathResults } from "@/components/mirath/MirathResults";
+import { track } from "@/lib/analytics";
 
 type Side = "" | "maternal" | "paternal";
 type GiftMode = "none" | "disagreement" | "pre_division" | "post_division";
@@ -225,7 +226,10 @@ export function MirathCalculator() {
   }
 
   function onCalculate() {
-    setOutcome(buildAndCalculate());
+    const outcome = buildAndCalculate();
+    // Only the outcome kind is sent; no amounts or heirs.
+    track("mirath_calculate", { status: outcome.status === "ERROR" ? "error" : "ok" });
+    setOutcome(outcome);
     setCalcKey(formKey);
     setCalcCount((n) => n + 1);
   }

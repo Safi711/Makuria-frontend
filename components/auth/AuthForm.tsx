@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { t, type Locale } from "@/lib/i18n";
+import { track } from "@/lib/analytics";
 
 /**
  * Login and signup, one component — because two copies of the same form drift,
@@ -102,6 +103,9 @@ export function AuthForm({ locale, mode }: { locale: Locale; mode: "login" | "si
       );
       return;
     }
+
+    // Login and a new account are separate events (safi, 12 Dec 2026).
+    track(isLogin ? "login" : "sign_up", { method: "email" });
 
     if (isLogin) {
       const next = safeNext(searchParams.get("next"));

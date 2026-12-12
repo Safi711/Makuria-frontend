@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/analytics";
 
 /**
  * Three small actions under an article or a case: copy a ready-made citation,
@@ -11,9 +12,14 @@ export function ShareActions({
   citation,
   url,
   labels,
+  kind,
+  itemId,
 }: {
   citation: string;
   url: string;
+  /** For analytics only: what is being shared, and its public slug. */
+  kind?: "article" | "case";
+  itemId?: string;
   labels: { copyCitation: string; copyLink: string; whatsapp: string; copied: string };
 }) {
   const [copied, setCopied] = useState<"citation" | "link" | null>(null);
@@ -34,6 +40,7 @@ export function ShareActions({
       document.body.removeChild(ta);
     }
     setCopied(which);
+    track(which === "citation" ? "copy_citation" : "copy_link", { content_type: kind ?? "unknown", item_id: itemId ?? "" });
     window.setTimeout(() => setCopied(null), 2000);
   }
 
@@ -50,7 +57,14 @@ export function ShareActions({
       <button type="button" className={btn} style={style} onClick={() => copy(url, "link")}>
         {copied === "link" ? labels.copied : labels.copyLink}
       </button>
-      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={btn} style={style}>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={btn}
+        style={style}
+        onClick={() => track("share_whatsapp", { content_type: kind ?? "unknown", item_id: itemId ?? "" })}
+      >
         {labels.whatsapp}
       </a>
     </div>
