@@ -21,6 +21,10 @@ export function GaScript() {
       {`
         (function () {
           if (${JSON.stringify(PRODUCTION_HOSTS)}.indexOf(window.location.hostname) === -1) return;
+          // Automated browsers (headless crawlers from data centres) announce
+          // themselves with navigator.webdriver or a bot user agent; they
+          // inflated the US/China/Singapore numbers, so GA is not loaded for them.
+          if (navigator.webdriver || /bot|crawl|spider|headless|lighthouse|pingdom|uptime/i.test(navigator.userAgent)) return;
           var s = document.createElement('script');
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=${id}';

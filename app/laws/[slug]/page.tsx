@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { lawAka, lawSearchTitle } from "@/lib/law-seo";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
@@ -102,22 +103,27 @@ export async function generateMetadata(
   // recreate the duplicate-description problem this whole change exists to fix.
   // Only promise «النص الكامل» when the articles are actually there; a
   // title-only record says what it is instead.
+  // Search Console showed these pages seen but rarely clicked; the snippet
+  // now says plainly what the visitor gets (full text, a link per article,
+  // ready citations) before the facts.
+  const aka = lawAka(slug);
   const lead =
     articleCount > 0
-      ? `${title} — النص الكامل بمواده. ${facts}`
+      ? `اقرأ النص الكامل لـ${title}${aka ? ` (${aka})` : ""} مادةً مادة، مع رابط دائم لكل مادة ونسخ الاستشهاد بضغطة. ${facts}`
       : `${title} — بيانات القانون، والنص قيد الإدخال. ${facts}`;
   const description = clampDescription(
     law.summary_ar ? `${lead}. ${law.summary_ar}` : lead
   );
+  const searchTitle = lawSearchTitle(slug, title, articleCount);
 
   return {
-    title,
+    title: searchTitle,
     description,
     alternates: { canonical: `/laws/${slug}` },
     // A law whose text has not been extracted yet is an empty page: keep it
     // reachable, keep it out of the index until it has something to say.
     robots: page > 1 || articleCount === 0 ? { index: false, follow: true } : undefined,
-    ...shareMeta({ title, description, path: `/laws/${slug}`, type: "article" }),
+    ...shareMeta({ title: searchTitle, description, path: `/laws/${slug}`, type: "article" }),
   };
 }
 
