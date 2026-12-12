@@ -183,7 +183,11 @@ export async function reviewBrief(
   citations.forEach((c, i) => {
     if (c.kind !== "article") return;
     const plan: ArtPlan = { c, law: null, inferred: false, ambiguous: [], unknownLaw: null };
-    if (c.mention?.kind === "same") {
+    const before = c.lawBefore ? resolveLaw(c.lawBefore, laws) : null;
+    if (before?.status === "found" && (!c.mention || c.mention.kind === "same")) {
+      // «وفق قانون الوصايا لسنة 1928، وبالأخص المادة 4 منه»
+      plan.law = before.law;
+    } else if (c.mention?.kind === "same") {
       plan.law = lastLaw;
     } else if (c.mention) {
       const r = resolveLaw(c.mention, laws);
