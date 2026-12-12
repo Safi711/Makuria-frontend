@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/site";
+import { articlePath } from "@/lib/share";
 
 // Regenerated once a day. The corpus changes when laws are added or a status
 // is corrected, not per request, so a daily rebuild keeps the sitemap honest
@@ -66,7 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [laws, cases, principles, eqSubjects, eqPapers] = await Promise.all([
     supabase
       .from("laws")
-      .select("slug, updated_at, status, total_articles")
+      .select("id, slug, updated_at, status, total_articles")
       .neq("status", "draft")
       .not("slug", "is", null)
       // 28 of the 108 laws are title-only records whose text has not been
@@ -123,6 +124,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       )
     );
 
+  // Every article has its own page since 2026-12 (/laws/{slug}/m/{n}). Only
+  // articles of the laws listed above, and only ones with real text (the same
+  // 20-character floor the page uses for noindex). Read in pages of 1,000 —
+  // the API's row cap — so no law is cut off silently.
+  const listedLaws = new Map(
+    (laws.data ?? [])
+      .filter((l) => l.slug && l.slug !== "site-migration-notice")
+      .map((l) => [l.id as string, l])
+  );
+  const articleEntries: MetadataRoute.Sitemap = [];
+  for (let from = 0; listedLaws.size > 0 && from < 40000; from += 1000) {
+    const { data, error } = await supabase
+      .from("articles")
+      .select("law_id, article_number, updated_at, content_ar")
+      .in("law_id", [...listedLaws.keys()])
+      .order("id", { ascending: true })
+      .range(from, from + 999);
+    if (error) throw new Error(`sitemap: could not read articles — ${error.message}`);
+    for (const a of data ?? []) {
+      const law = listedLaws.get(a.law_id);
+      if (!law || !a.article_number || (a.content_ar ?? "").trim().length < 20) continue;
+      articleEntries.push(
+        entry(articlePath(law.slug, a.article_number), a.updated_at, "monthly", 0.5)
+      );
+    }
+    if (!data || data.length < 1000) break;
+  }
+
   const caseEntries = (cases.data ?? []).map((c) =>
     entry(`/cases/${c.slug}`, c.updated_at, "monthly", 0.7)
   );
@@ -149,6 +178,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes,
     ...lawEntries,
+    ...articleEntries,
     ...caseEntries,
     ...principleEntries,
     ...eqEntries,

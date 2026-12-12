@@ -8,6 +8,7 @@ import { Pagination } from "@/components/Pagination";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ShareActions } from "@/components/ShareActions";
 import { FontSizeControl } from "@/components/FontSizeControl";
+import { CaseLinkList } from "@/components/CaseLinkList";
 import {
   CASE_LINK_SELECT,
   type CaseLink,
@@ -18,7 +19,7 @@ import {
   sortByDateDesc,
 } from "@/lib/case-links";
 import { ARTICLES_PAGE_SIZE } from "@/lib/laws";
-import { articleAnchor, articleName, articlePermalink } from "@/lib/share";
+import { articleAnchor, articleName, articlePath, articlePermalink } from "@/lib/share";
 import { ReportCredits, ReportError } from "@/components/ReportError";
 import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr, westernDigits, shareMeta } from "@/lib/site";
 
@@ -380,11 +381,16 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
               <div className="mb-2">
                 {/* A number reads «المادة 47»; a schedule's label is already a
                     name («الجدول الأول») and prints as it is. */}
-                <span className="text-sm font-semibold">
+                {/* Each article has its own page (/laws/{slug}/m/{n}); the
+                    heading links to it so readers and crawlers both find it. */}
+                <a
+                  href={articlePath(slug, a.article_number)}
+                  className="text-sm font-semibold hover:underline underline-offset-2"
+                >
                   {/^\d/.test(a.article_number ?? "")
                     ? `${locale === "ar" ? "المادة" : "Article"} ${a.article_number}`
                     : a.article_number}
-                </span>
+                </a>
                 {a.title_ar && (
                   <span className="text-sm text-neutral-600"> — {a.title_ar}</span>
                 )}
@@ -459,49 +465,5 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
 
       <Pagination basePath={`/laws/${slug}`} page={page} pageSize={ARTICLES_PAGE_SIZE} totalCount={count ?? 0} locale={locale} />
     </div>
-  );
-}
-
-/**
- * Rulings under an article: closed by default so a long law stays readable on
- * a phone; the summary carries the count so a reader sees at a glance that
- * the article has been before the courts.
- */
-function CaseLinkList({
-  heading,
-  links,
-  label,
-  open = false,
-}: {
-  heading: string;
-  links: CaseLink[];
-  label: (link: CaseLink) => string | null;
-  open?: boolean;
-}) {
-  return (
-    <details className="mt-3 text-sm" open={open}>
-      <summary className="cursor-pointer font-semibold" style={{ color: "var(--mk-gold)" }}>
-        {heading} ({links.length})
-      </summary>
-      <ul className="mt-2 space-y-2">
-        {links.map((l) => {
-          const kind = label(l);
-          return (
-            <li key={`${l.case.slug}-${l.article_id ?? "law"}`} className="border-s-2 ps-3" style={{ borderColor: "var(--mk-border)" }}>
-              <a href={`/cases/${l.case.slug}`} className="underline underline-offset-2">
-                {l.case.case_title_ar}
-              </a>
-              {(l.case.judgment_date || kind) && (
-                <span className="text-xs text-neutral-500">
-                  {" "}
-                  — {[l.case.judgment_date, kind].filter(Boolean).join(" · ")}
-                </span>
-              )}
-              {l.note_ar && <p className="mt-0.5 text-xs leading-relaxed text-neutral-600">{l.note_ar}</p>}
-            </li>
-          );
-        })}
-      </ul>
-    </details>
   );
 }

@@ -5,8 +5,9 @@ import { SITE_URL } from "@/lib/site";
  *
  * Law pages are paginated (30 articles a page), so «?page=3#m-47» would break
  * the day an article is inserted earlier in the law. The permalink is
- * /laws/{slug}/m/{number} instead: a small route that works out the current
- * page and redirects to it, so a link shared on WhatsApp keeps working.
+ * /laws/{slug}/m/{number} instead: since 2026-12 a page of its own for the
+ * article (indexable, with a link back to its place in the law), so a link
+ * shared on WhatsApp keeps working.
  */
 export function articleAnchor(articleNumber: string): string {
   return `m-${articleNumber.trim().replace(/\s+/g, "-")}`;
