@@ -60,3 +60,16 @@ export function cleanUrl(href: string): string {
     return href.split("?")[0];
   }
 }
+
+/**
+ * Headless crawlers from data centres (the one-page visits from China,
+ * Singapore, Hong Kong and US cloud regions) announce themselves with
+ * `navigator.webdriver` or a bot user agent. Same test as in GaScript.
+ */
+export function isAutomatedBrowser(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return (
+    navigator.webdriver === true ||
+    /bot|crawl|spider|headless|lighthouse|pingdom|uptime/i.test(navigator.userAgent)
+  );
+}

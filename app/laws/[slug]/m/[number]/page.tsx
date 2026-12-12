@@ -8,6 +8,7 @@ import { t } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ShareActions } from "@/components/ShareActions";
+import { lawAka } from "@/lib/law-seo";
 import { FontSizeControl } from "@/components/FontSizeControl";
 import { CaseLinkList } from "@/components/CaseLinkList";
 import { ReportCredits, ReportError } from "@/components/ReportError";
@@ -75,7 +76,11 @@ export async function generateMetadata(props: PageProps<"/laws/[slug]/m/[number]
   const lawTitle = law.title_ar || law.title_en || slug;
   const name = articleName(article.article_number);
   const title = `${name} من ${lawTitle}${article.title_ar ? ` — ${article.title_ar}` : ""}`;
-  const description = clampDescription(`${name} من ${lawTitle}: ${article.content_ar ?? ""}`, 200);
+  const aka = lawAka(slug);
+  const description = clampDescription(
+    `${name} من ${lawTitle}${aka ? ` (${aka})` : ""}: ${article.content_ar ?? ""}`,
+    200
+  );
   const path = articlePath(slug, article.article_number);
   // A handful of rows are a bare «ملغاة» or a few words: nothing a searcher
   // could use, so they stay reachable but out of the index.
