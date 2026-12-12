@@ -20,6 +20,7 @@ export function LegalPrinciples({ locale, principles }: { locale: Locale; princi
                   {p.cautions.map((c, i) => <p key={i}>⚠ {c}</p>)}
                 </div>
               )}
+              {p.practiceLimit && <p className="mt-2 text-xs font-semibold leading-relaxed">⛔ {p.practiceLimit}</p>}
               <p className="mt-2 text-xs text-neutral-400">
                 {t(locale, "cmMatchedOn")}: {p.matchedTerms.join("، ")}
               </p>

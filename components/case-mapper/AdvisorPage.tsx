@@ -449,6 +449,11 @@ function PrincipleRow({ locale, p }: { locale: Locale; p: RetrievedPrinciple }) 
         </p>
       )}
       <PrincipleCautions cautions={p.cautions} />
+      {p.practiceLimit && (
+        <p className="mt-2 rounded-md border px-3 py-2 text-xs font-semibold leading-relaxed" style={{ borderColor: "var(--mk-gold)" }}>
+          ⛔ {p.practiceLimit}
+        </p>
+      )}
       <MetaLine>
         {t(locale, "cmMatchedOn")}: {p.matchedTerms.map(termDisplayAr).join("، ")}
       </MetaLine>
