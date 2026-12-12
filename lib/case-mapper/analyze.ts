@@ -3,12 +3,20 @@ import { mapLimited, rpcWithRetry, searchPrinciples, newSearchFailures, logSearc
 import { classifyWithLLM } from "./llm-classifier";
 import { semanticSearch } from "./semantic-search";
 import { matchPrinciples } from "./principle-match.mjs";
-import { principleDigest } from "@/lib/principle-text";
+import { principleDigest, practiceLimit } from "@/lib/principle-text";
 
-/** First paragraph (≤ 300 chars) and cautions of a principle text. */
-function digestOf(raw: string | null, status: string | null): { summary: string | null; cautions: string[] } {
+/** First paragraph (≤ 300 chars), cautions and practice warning of a principle. */
+function digestOf(
+  raw: string | null,
+  status: string | null,
+  title: string | null,
+): { summary: string | null; cautions: string[]; practiceLimit: string | null } {
   const d = principleDigest(raw, status);
-  return { summary: d.summary?.slice(0, 300) ?? null, cautions: d.cautions };
+  return {
+    summary: d.summary?.slice(0, 300) ?? null,
+    cautions: d.cautions,
+    practiceLimit: practiceLimit(title, d.summary, raw, status),
+  };
 }
 import { classifyPrecedent, type PrecedentRelevance } from "./precedent-relevance";
 import conceptMapJson from "./precedent-concept-map.json";
@@ -208,6 +216,9 @@ export type RetrievedPrinciple = {
   summary: string | null;
   /** Historical / status cautions from the principle text («تنبيه تاريخي»…). */
   cautions: string[];
+  /** Safi's rule for time limits / jurisdiction / forfeiture / entitlements
+   * (stronger wording when the principle is «قيد التحقق»), else null. */
+  practiceLimit: string | null;
   slug: string | null;
   matchedTerms: string[];
   rank: number;
@@ -2469,7 +2480,7 @@ async function analyzeCriminalConceptMap(
           id: row.id,
           title: row.title_ar ?? "",
           category: row.category,
-          ...digestOf(row.summary_ar, row.current_status),
+          ...digestOf(row.summary_ar, row.current_status, row.title_ar),
           slug: row.slug,
           matchedTerms: [term],
           rank: 0,
@@ -3430,7 +3441,7 @@ async function analyzeCaseCore(
         (principleRows ?? []) as { id: string; title_ar: string | null; summary_ar: string | null; category: string | null; slug: string | null; current_status: string | null }[],
       ).map((r, i) => ({
         id: r.id, title: r.title_ar ?? "", category: r.category,
-        ...digestOf(r.summary_ar, r.current_status), slug: r.slug,
+        ...digestOf(r.summary_ar, r.current_status, r.title_ar), slug: r.slug,
         matchedTerms: [SEM_TERM], rank: 3 - i,
       }));
       const laws: RetrievedAuthority[] = sem.hits.map((h, i) => {
@@ -3687,7 +3698,7 @@ async function analyzeCaseCore(
           id: row.id,
           title: row.title_ar ?? "",
           category: row.category,
-          ...digestOf(row.summary_ar, row.current_status),
+          ...digestOf(row.summary_ar, row.current_status, row.title_ar),
           slug: row.slug,
           matchedTerms: [term],
           rank: 0,

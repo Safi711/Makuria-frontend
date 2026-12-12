@@ -90,6 +90,32 @@ export function parsePrincipleText(raw: string | null | undefined): {
 /** For short listings (Abu Rannat): the principle's opening paragraphs, and its
  * historical / status cautions, so a principle is never shown without the
  * warnings its page carries. */
+/** Editorial rule (safi, 12 Dec 2026, batch 7): a principle on a time limit,
+ * jurisdiction, forfeiture of a right or an entitlement is not relied on for
+ * present-day use before its legislative basis in force is checked. */
+export const PRACTICE_RULE_AR =
+  "كل مبدأ قضائي يتعلق بميعاد أو اختصاص أو سقوط حق، لا يُعتمد للتطبيق المعاصر قبل التحقق من سنده التشريعي النافذ.";
+/** Added when the principle also carries an unverified («قيد التحقق») reservation. */
+export const PRACTICE_UNVERIFIED_AR =
+  "وعلى هذا المبدأ تحفظ «قيد التحقق»، فلا يعتمد عليه أبو رنات في حساب المواعيد أو تحديد الاختصاص أو سقوط الحقوق أو حساب الاستحقاقات.";
+
+const PRACTICE_TOPIC = /ميعاد|مواعيد|تقادم|سقوط (ال)?حق|سقوط الحضانة|اختصاص|استحقاق|مكافأة نهاية الخدمة|تعويض عن إصابات/;
+const UNVERIFIED = /قيد التحقق|قيد التوثيق|يحتاج استكمال التحقق/;
+
+/** The practice warning Abu Rannat shows for a principle, or null.
+ * Topic is read from the title and opening paragraphs only, so a passing
+ * mention deep in the text does not trigger it. */
+export function practiceLimit(
+  title: string | null | undefined,
+  lead: string | null | undefined,
+  raw: string | null | undefined,
+  currentStatus?: string | null,
+): string | null {
+  if (!PRACTICE_TOPIC.test(`${title ?? ""} ${lead ?? ""}`)) return null;
+  const unverified = UNVERIFIED.test(`${raw ?? ""} ${currentStatus ?? ""}`);
+  return unverified ? `${PRACTICE_RULE_AR} ${PRACTICE_UNVERIFIED_AR}` : PRACTICE_RULE_AR;
+}
+
 export function principleDigest(
   raw: string | null | undefined,
   currentStatus?: string | null,
@@ -111,5 +137,7 @@ export function principleDigest(
   if (status && !cautions.some((c) => c.includes(status) || status.includes(c.slice(c.indexOf(":") + 1).trim()))) {
     cautions.push(status);
   }
+  // «قيد التحقق» reservations first, so the 3-item cap never drops them.
+  cautions.sort((a, b) => Number(UNVERIFIED.test(b)) - Number(UNVERIFIED.test(a)));
   return { summary, cautions: cautions.slice(0, 3) };
 }
