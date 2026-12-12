@@ -16,6 +16,7 @@ import {
   type SolutionKind,
 } from "@/lib/equivalency/labels";
 import { articlePath } from "@/lib/share";
+import { TrackedDetails } from "@/components/analytics/TrackedDetails";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -165,8 +166,10 @@ export default async function PaperPage(props: PageProps<"/equivalency/papers/[i
                     conclusion_ar: s.conclusion_ar,
                   };
                   return (
-                  <details
+                  <TrackedDetails
                     key={s.id}
+                    event="open_solution"
+                    params={{ solution_kind: String(s.kind) }}
                     className="mt-4 rounded-xl border p-4"
                     style={{ borderColor: "var(--mk-border)", background: "var(--cm-surface)" }}
                   >
@@ -249,7 +252,7 @@ export default async function PaperPage(props: PageProps<"/equivalency/papers/[i
                         </ul>
                       </section>
                     )}
-                  </details>
+                  </TrackedDetails>
                   );
                 })
               )}

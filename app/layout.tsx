@@ -5,7 +5,9 @@ import { dirFor, t } from "@/lib/i18n";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GaScript } from "@/components/GaScript";
-import { Analytics } from "@vercel/analytics/next";
+import { Suspense } from "react";
+import { CleanVercelAnalytics } from "@/components/analytics/CleanVercelAnalytics";
+import { RouteTracker } from "@/components/analytics/RouteTracker";
 import { SITE_NAME_AR, SITE_URL } from "@/lib/site";
 import { FONT_SCALE_SCRIPT } from "@/lib/font-scale";
 
@@ -80,10 +82,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer locale={locale} />
         <GaScript />
+        <Suspense fallback={null}>
+          <RouteTracker />
+        </Suspense>
         {/* Vercel Web Analytics: page views by path, country, referrer and
             device, read from the Vercel dashboard. Cookie-free. Counts only
-            once Web Analytics is enabled for the project in Vercel. */}
-        <Analytics />
+            once Web Analytics is enabled for the project in Vercel. URLs are
+            cleaned of search text first (lib/analytics.ts). */}
+        <CleanVercelAnalytics />
       </body>
     </html>
   );

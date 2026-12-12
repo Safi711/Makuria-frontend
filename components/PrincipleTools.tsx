@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track, type TrackEvent } from "@/lib/analytics";
 
 async function copyText(text: string) {
   try {
@@ -23,7 +24,18 @@ const btn =
 const style = { borderColor: "var(--mk-border)" };
 
 /** One button that copies a text and says «تم النسخ» for two seconds. */
-export function CopyButton({ text, label, className }: { text: string; label: string; className?: string }) {
+export function CopyButton({
+  text,
+  label,
+  className,
+  event = "copy_citation",
+}: {
+  text: string;
+  label: string;
+  className?: string;
+  /** Analytics event for this copy (only the event name is sent). */
+  event?: TrackEvent;
+}) {
   const [done, setDone] = useState(false);
   return (
     <button
@@ -33,6 +45,7 @@ export function CopyButton({ text, label, className }: { text: string; label: st
       aria-live="polite"
       onClick={async () => {
         await copyText(text);
+        track(event, { content_type: "principle" });
         setDone(true);
         window.setTimeout(() => setDone(false), 2000);
       }}
@@ -51,13 +64,14 @@ export function PrincipleTools({ principleText, url }: { principleText: string; 
   return (
     <div className="mk-no-print flex flex-wrap items-center gap-2">
       <CopyButton text={`${principleText}\n\n${url}`} label="📋 نسخ المبدأ" />
-      <CopyButton text={url} label="🔗 نسخ الرابط" />
+      <CopyButton text={url} label="🔗 نسخ الرابط" event="copy_link" />
       <a
         href={`https://wa.me/?text=${encodeURIComponent(`${principleText.slice(0, 600)}\n${url}`)}`}
         target="_blank"
         rel="noopener noreferrer"
         className={btn}
         style={style}
+        onClick={() => track("share_whatsapp", { content_type: "principle" })}
       >
         واتساب
       </a>

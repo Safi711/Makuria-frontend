@@ -424,6 +424,8 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
                   citation={`${articleName(a.article_number)} من ${lawTitle}`}
                   url={articlePermalink(slug, a.article_number)}
                   labels={shareLabels}
+                  kind="article"
+                  itemId={`${slug}/${a.article_number}`}
                 />
               )}
               <ReportCredits names={creditsByArticle.get(a.id) ?? []} />
