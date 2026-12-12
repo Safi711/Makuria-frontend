@@ -4,7 +4,7 @@ export type LawMention =
   | { kind: "name"; text: string; year: number | null };
 
 export type ExtractedCitation =
-  | { paragraph: number; kind: "article"; asWritten: string; numbers: string[]; mention: LawMention | null; index: number }
+  | { paragraph: number; kind: "article"; asWritten: string; numbers: string[]; mention: LawMention | null; lawBefore: LawMention | null; index: number }
   | { paragraph: number; kind: "precedent"; asWritten: string; key: string; index: number }
   | { paragraph: number; kind: "quote"; asWritten: string; attachedTo: number | null; index: number };
 
@@ -36,11 +36,13 @@ export function normalizeArabic(s: string | null | undefined): string;
 export function tokens(s: string | null | undefined): string[];
 export function splitParagraphs(text: string): string[];
 export function readLawMention(after: string): LawMention | null;
+export function readLawBefore(before: string): LawMention | null;
+export function quoteTokens(s: string | null | undefined): string[];
 export function caseKey(s: string): string;
 export function findCaseNumbers(s: string | null | undefined): { text: string; index: number }[];
 export function extractCitations(text: string): { paragraphs: string[]; citations: ExtractedCitation[] };
 export function resolveLaw<T extends LawRow>(mention: LawMention | null, laws: T[]): LawResolution<T>;
 export function thresholdsFor(n: number): { high: number; low: number };
-export function alignQuote(quote: string, stored: string): { similarity: number; diff: DiffOp[]; start: number; end: number };
+export function alignQuote(quote: string, stored: string): { similarity: number; diff: DiffOp[]; start: number; end: number; before: string | null };
 export function judgeQuote(quote: string, stored: string, opts?: { fromOcr?: boolean }): QuoteJudgement;
 export function arabicCount(n: number, forms: [string, string, string], masculine?: boolean): string;
