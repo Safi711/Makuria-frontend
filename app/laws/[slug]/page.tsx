@@ -385,11 +385,16 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
                     heading links to it so readers and crawlers both find it. */}
                 <a
                   href={articlePath(slug, a.article_number)}
-                  className="text-sm font-semibold hover:underline underline-offset-2"
+                  // Phones have no hover: gold + a dotted underline + «‹» say
+                  // «this opens» without a tap to find out (safi, iPad 2026-12-12).
+                  className="text-sm font-semibold underline decoration-dotted underline-offset-4"
+                  style={{ color: "var(--mk-gold)" }}
+                  aria-label={`${locale === "ar" ? "صفحة" : "Page of"} ${articleName(a.article_number ?? "", locale === "ar" ? "ar" : "en")}`}
                 >
                   {/^\d/.test(a.article_number ?? "")
                     ? `${locale === "ar" ? "المادة" : "Article"} ${a.article_number}`
                     : a.article_number}
+                  <span aria-hidden="true" className="ms-1 no-underline">‹</span>
                 </a>
                 {a.title_ar && (
                   <span className="text-sm text-neutral-600"> — {a.title_ar}</span>
