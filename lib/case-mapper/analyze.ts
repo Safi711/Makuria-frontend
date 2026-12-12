@@ -3435,6 +3435,7 @@ async function analyzeCaseCore(
       const { data: principleRows } = await supabase
         .from("legal_principles")
         .select("id,title_ar,summary_ar,category,slug,current_status")
+        .neq("abu_rannat_reliance", "excluded") // published with reservation: not for Abu Rannat
         .limit(500);
       const semPrinciples: RetrievedPrinciple[] = matchPrinciples(
         sem.hits.slice(0, 3).map((h) => h.titleAr ?? ""),
