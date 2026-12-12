@@ -86,6 +86,8 @@ const CATEGORY_LABEL: Record<string, string> = {
   "جنائي وجمركي": "القانون الجنائي والجمركي",
   "مالي وجمركي": "القانون المالي والجمركي",
   "بحري": "القانون البحري",
+  // Batch 9 (safi, 12 Dec 2026).
+  "عسكري": "القانون العسكري",
 };
 
 /** First sentence of a holding, for the timeline line. */
@@ -174,7 +176,9 @@ export default async function PrincipleDetailPage(props: PageProps<"/principles/
   const title = locale === "ar" ? principle.title_ar : principle.title_en || principle.title_ar;
   const years = events.map((e) => e.event_year).filter((y): y is number => !!y);
   const span = years.length ? (Math.min(...years) === Math.max(...years) ? `${years[0]}` : `${Math.min(...years)}–${Math.max(...years)}`) : null;
-  const caseCount = events.length;
+  // safi, 12 Dec 2026: count distinct rulings, not events (a dissent or a
+  // second holding from the same ruling is not another precedent).
+  const caseCount = new Set(events.map((e) => e.case_id ?? e.citation ?? e.id)).size;
   const url = `${SITE_URL}/principles/${slug}`;
   const reviewed = principle.reviewed_at ?? null;
 
