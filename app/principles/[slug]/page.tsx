@@ -56,11 +56,13 @@ type RefRow = {
 };
 
 /** Rulings that narrowed or departed from the principle, shown on their own. */
-const CONTRARY = new Set(["limited", "distinguished", "overruled"]);
+const CONTRARY = new Set(["limited", "distinguished", "overruled", "dissent"]);
 const EVENT_LABEL: Record<string, string> = {
   limited: "قيّد المبدأ",
   distinguished: "ميّز الواقعة عن المبدأ",
   overruled: "اتجاه عُدل عنه",
+  // safi, 12 Dec 2026: the dissent is shown apart from the majority holding.
+  dissent: "رأي مخالف",
 };
 
 /** The stored category is one word («عمل»); the page names the field of law. */
@@ -77,6 +79,13 @@ const CATEGORY_LABEL: Record<string, string> = {
   "دولي خاص": "القانون الدولي الخاص",
   "أراضٍ وعقارات": "الأراضي والعقارات",
   "أراض وعقارات": "الأراضي والعقارات",
+  // Batch 8 (safi, 12 Dec 2026, section 5).
+  "تجاري وشركات": "القانون التجاري والشركات",
+  "مالي ومصرفي": "القانون المالي والمصرفي",
+  "ملكية فكرية": "الملكية الفكرية",
+  "جنائي وجمركي": "القانون الجنائي والجمركي",
+  "مالي وجمركي": "القانون المالي والجمركي",
+  "بحري": "القانون البحري",
 };
 
 /** First sentence of a holding, for the timeline line. */

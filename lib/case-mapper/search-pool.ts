@@ -91,6 +91,9 @@ export async function searchPrinciples(
     supabase
       .from("legal_principles")
       .select("id,title_ar,category,summary_ar,slug,current_status")
+      // safi, 12 Dec 2026 (batch 8, section 6): published-with-reservation
+      // principles stay public but Abu Rannat must not rely on them.
+      .neq("abu_rannat_reliance", "excluded")
       .textSearch("search_vector", term.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي"), {
         type: "websearch",
         config: "simple",
