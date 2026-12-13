@@ -200,7 +200,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
         {row.snippet && (
           <p
             className="mt-1 text-sm"
-            style={{ color: isRepealed ? "#7E8DA6" : "var(--mk-muted, #52525b)" }}
+            style={{ color: isRepealed ? "#7E8DA6" : "var(--cm-muted)" }}
           >
             {row.snippet}
           </p>

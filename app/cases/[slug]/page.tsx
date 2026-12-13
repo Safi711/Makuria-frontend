@@ -121,7 +121,7 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
       {/* Same rule as the law pages: name the source, or say there is none.
           42 of 224 published cases carry no source at all — that is a fact a
           reader needs, and a trust badge was hiding it. */}
-      <p className="mb-8 text-sm" style={{ color: caseSource ? "#52525b" : "#8A6414" }}>
+      <p className="mb-8 text-sm" style={{ color: caseSource ? "var(--cm-faint)" : "var(--mk-gold-soft)" }}>
         {caseSource ? (
           <>
             {t(locale, "sourceLabel")}:{" "}
