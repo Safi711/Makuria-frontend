@@ -108,7 +108,7 @@ function RefLine({ item, ar }: { item: PrincipleItem; ar: boolean }) {
       </p>
     );
   }
-  const parts = [r.court, r.citation, r.year ? num(r.year) : null].filter(Boolean) as string[];
+  const parts = [r.court, r.citation, r.year ? String(r.year) : null].filter(Boolean) as string[];
   const more = moreRulings(item.rulings - 1, ar);
   return (
     <p className="flex items-start gap-1.5 text-xs leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
@@ -118,7 +118,13 @@ function RefLine({ item, ar }: { item: PrincipleItem; ar: boolean }) {
       </svg>
       <span>
         <span className="sr-only">{ar ? "المرجع القضائي: " : "Judicial reference: "}</span>
-        <bdi>{parts.join(" · ")}</bdi>
+        {parts.map((t, i) => (
+          <span key={i}>
+            {i > 0 && " · "}
+            {/* Each part isolated, so «م ع/ط م/2609/2013م» keeps its own order. */}
+            <bdi dir="rtl">{t}</bdi>
+          </span>
+        ))}
         {!r.citation && (
           <span style={{ color: "var(--cm-faint)" }}>{ar ? " · رقم الحكم غير وارد في المصدر" : " · ruling number not given in the source"}</span>
         )}
@@ -186,10 +192,10 @@ function Row({ item, ar }: { item: PrincipleItem; ar: boolean }) {
 
 function StatTile({ value, label, note }: { value: string; label: string; note?: string }) {
   return (
-    <div className="rounded-card border px-4 py-3" style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}>
-      <p className="text-2xl font-bold" style={{ color: "var(--mk-gold)" }}>{value}</p>
-      <p className="text-sm font-bold" style={{ color: "var(--cm-text)" }}>{label}</p>
-      {note && <p className="mt-0.5 text-xs" style={{ color: "var(--cm-faint)" }}>{note}</p>}
+    <div className="rounded-card border px-3 py-3 sm:px-4" style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}>
+      <p className="text-xl font-bold sm:text-2xl" style={{ color: "var(--mk-gold)" }}>{value}</p>
+      <p className="text-xs font-bold sm:text-sm" style={{ color: "var(--cm-text)" }}>{label}</p>
+      {note && <p className="mt-0.5 hidden text-xs sm:block" style={{ color: "var(--cm-faint)" }}>{note}</p>}
     </div>
   );
 }
@@ -289,7 +295,7 @@ export function PrinciplesExplorer({
 
   return (
     <>
-      <section className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label={ar ? "أرقام المبادئ" : "Figures"}>
+      <section className="mb-6 grid grid-cols-3 gap-2 sm:gap-3" aria-label={ar ? "أرقام المبادئ" : "Figures"}>
         <StatTile
           value={num(stats.principles)}
           label={ar ? "المبادئ القانونية" : "Legal principles"}
