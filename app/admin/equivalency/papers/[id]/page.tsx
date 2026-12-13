@@ -69,7 +69,7 @@ export default async function EditPaper(props: PageProps<"/admin/equivalency/pap
   const [{ data: internal }, { data: subjects }, { data: topics }, { data: questions }] = await Promise.all([
     supabase.from("eq_paper_internal").select("ocr_text, review_note, original_paths").eq("paper_id", id).maybeSingle(),
     supabase.from("eq_subjects").select("id, name_ar").order("display_order"),
-    supabase.from("eq_topics").select("id, name_ar").eq("subject_id", paper.subject_id).order("display_order"),
+    supabase.from("eq_topics").select("id, name_ar").eq("subject_id", paper.subject_id).is("parent_id", null).order("display_order"),
     supabase
       .from("eq_questions")
       .select("id, position, label_ar, qtype, is_compulsory, marks, body_ar, topic_id, text_verified, eq_solutions(id, kind, review_status, issue_ar, rules_ar, application_ar, conclusion_ar, author_name, external_source, permission_note, eq_citations(id, article_label, law_slug, article_id, note_ar, position))")

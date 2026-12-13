@@ -102,6 +102,11 @@ export const PRACTICE_UNVERIFIED_AR =
 const PRACTICE_TOPIC = /ميعاد|مواعيد|تقادم|سقوط (ال)?حق|سقوط الحضانة|اختصاص|استحقاق|مكافأة نهاية الخدمة|تعويض عن إصابات/;
 const UNVERIFIED = /قيد التحقق|قيد التوثيق|يحتاج استكمال التحقق/;
 
+/** True when a principle carries a «قيد التحقق» reservation (listings show a badge). */
+export function hasUnverifiedReservation(raw: string | null | undefined, currentStatus?: string | null): boolean {
+  return UNVERIFIED.test(`${raw ?? ""} ${currentStatus ?? ""}`);
+}
+
 /** The practice warning Abu Rannat shows for a principle, or null.
  * Topic is read from the title and opening paragraphs only, so a passing
  * mention deep in the text does not trigger it. */
