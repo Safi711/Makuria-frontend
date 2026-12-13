@@ -13,6 +13,9 @@ import {
   type PaperStatus,
 } from "@/lib/equivalency/labels";
 import {
+  addTopicLink,
+  deleteTopicLink,
+  updateTopicLink,
   addCitation,
   addQuestion,
   deleteCitation,
@@ -51,10 +54,180 @@ type Sol = {
   eq_citations: { id: string; article_label: string | null; law_slug: string | null; article_id: string | null; note_ar: string | null; position: number }[];
 };
 
+type TopicOpt = { id: string; name_ar: string; parent_id: string | null; is_general: boolean };
+type LinkRow = { question_id: string; topic_id: string; link_kind: string; part_labels: string[] | null };
+type ChangeRow = {
+  id: number;
+  question_id: string;
+  action: string;
+  topic_id: string | null;
+  before: { topic_id?: string; link_kind?: string; part_labels?: string[] } | null;
+  after: { topic_id?: string; link_kind?: string; part_labels?: string[] } | null;
+  changed_by: string | null;
+  changed_by_email: string | null;
+  changed_at: string;
+};
+
+const LINK_KIND_LABEL: Record<string, string> = {
+  primary: "موضوع فرعي رئيسي",
+  extra: "موضوع إضافي يتناوله السؤال",
+  branch: "فرع من السؤال (أ، ب، 1…)",
+  term: "مصطلح فقط (يُعرض ولا يُحتسب)",
+};
+const ACTION_LABEL: Record<string, string> = {
+  set_main: "غيّر الموضوع الرئيسي",
+  add_link: "أضاف ارتباطاً",
+  update_link: "عدّل ارتباطاً",
+  remove_link: "حذف ارتباطاً",
+};
+
+/** Main topics as option groups, each followed by its subtopics. */
+function TopicOptions({ topics }: { topics: TopicOpt[] }) {
+  const mains = topics.filter((t) => !t.parent_id);
+  return (
+    <>
+      {mains.map((m) => (
+        <optgroup key={m.id} label={m.name_ar}>
+          <option value={m.id}>{m.name_ar}{m.is_general ? " (عام)" : ""}</option>
+          {topics
+            .filter((t) => t.parent_id === m.id)
+            .map((t) => (
+              <option key={t.id} value={t.id}>
+                {"\u00a0\u00a0— "}
+                {t.name_ar}
+              </option>
+            ))}
+        </optgroup>
+      ))}
+    </>
+  );
+}
+
+/**
+ * Classification of one question beyond its main topic: subtopic, extra
+ * topics, and each branch on its own. Rules are enforced in the database
+ * (same subject, no duplicate, not the main topic, one primary subtopic under
+ * the main topic), and every change lands in eq_topic_changes.
+ */
+function TopicLinksEditor({
+  paperId,
+  questionId,
+  mainTopicId,
+  topics,
+  links,
+  changes,
+}: {
+  paperId: string;
+  questionId: string;
+  mainTopicId: string | null;
+  topics: TopicOpt[];
+  links: LinkRow[];
+  changes: ChangeRow[];
+}) {
+  const name = (id: string | null | undefined) => (id ? topics.find((t) => t.id === id)?.name_ar ?? "موضوع محذوف" : "—");
+  const order: Record<string, number> = { primary: 0, extra: 1, branch: 2, term: 3 };
+  const sorted = [...links].sort((a, b) => (order[a.link_kind] ?? 9) - (order[b.link_kind] ?? 9));
+  const hidden = (
+    <>
+      <input type="hidden" name="paper_id" value={paperId} />
+      <input type="hidden" name="question_id" value={questionId} />
+      <input type="hidden" name="anchor" value={`q-${questionId}`} />
+    </>
+  );
+  return (
+    <details className="mt-4 rounded-lg border p-3" style={{ borderColor: "var(--mk-border)" }} open={links.length > 0 && links.length <= 3}>
+      <summary className="cursor-pointer text-sm font-bold">
+        التصنيف في خريطة الامتحانات ({links.length} ارتباط)
+      </summary>
+      <p className="mt-2 text-xs" style={{ color: "var(--cm-muted)" }}>
+        الموضوع الرئيسي يُعدَّل من خانة «الموضوع» أعلاه. هنا: الموضوع الفرعي الرئيسي، والموضوعات الإضافية، وتصنيف كل فرع
+        مستقلاً (اكتب أرقام الفروع مفصولة بفاصلة، مثل: أ، ب). لا يُقبل الربط بالموضوع نفسه مرتين، ولا بالموضوع الرئيسي، ولا
+        بموضوع من مادة أخرى. السؤال يُحتسب مرة واحدة في الموضوع، والخريطة تتحدث مباشرة بعد الحفظ.
+        {!mainTopicId && " حدّد الموضوع الرئيسي أولاً."}
+      </p>
+
+      {sorted.length > 0 && (
+        <ul className="mt-3 space-y-2">
+          {sorted.map((l) => (
+            <li key={l.topic_id} className="rounded-md border p-2" style={{ borderColor: "var(--mk-border)" }}>
+              <form action={updateTopicLink} className="grid items-end gap-2 sm:grid-cols-[2fr_1.3fr_1fr_auto]">
+                {hidden}
+                <input type="hidden" name="old_topic_id" value={l.topic_id} />
+                <label className="block text-xs">الموضوع
+                  <select name="topic_id" defaultValue={l.topic_id} className={field} style={fs}>
+                    <TopicOptions topics={topics} />
+                  </select>
+                </label>
+                <label className="block text-xs">نوع الارتباط
+                  <select name="link_kind" defaultValue={l.link_kind} className={field} style={fs}>
+                    {Object.entries(LINK_KIND_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                </label>
+                <label className="block text-xs">الفروع
+                  <input name="part_labels" defaultValue={(l.part_labels ?? []).join("، ")} className={field} style={fs} />
+                </label>
+                <button className={btn} style={{ borderColor: "var(--mk-gold)" }}>حفظ</button>
+              </form>
+              <form action={deleteTopicLink} className="mt-1">
+                {hidden}
+                <input type="hidden" name="topic_id" value={l.topic_id} />
+                <button className="text-xs text-red-400 underline">حذف هذا الارتباط</button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <form action={addTopicLink} className="mt-3 grid items-end gap-2 sm:grid-cols-[2fr_1.3fr_1fr_auto]">
+        {hidden}
+        <label className="block text-xs">إضافة موضوع
+          <select name="topic_id" required defaultValue="" className={field} style={fs}>
+            <option value="" disabled>— اختر —</option>
+            <TopicOptions topics={topics} />
+          </select>
+        </label>
+        <label className="block text-xs">نوع الارتباط
+          <select name="link_kind" defaultValue="extra" className={field} style={fs}>
+            {Object.entries(LINK_KIND_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </label>
+        <label className="block text-xs">الفروع (اختياري)
+          <input name="part_labels" placeholder="أ، ب" className={field} style={fs} />
+        </label>
+        <button className={btn} style={{ borderColor: "var(--mk-gold)" }}>إضافة</button>
+      </form>
+
+      {changes.length > 0 && (
+        <details className="mt-3">
+          <summary className="cursor-pointer text-xs" style={{ color: "var(--mk-gold)" }}>سجل تعديلات التصنيف ({changes.length})</summary>
+          <ul className="mt-2 space-y-1 text-xs" style={{ color: "var(--cm-muted)" }}>
+            {changes.slice(0, 20).map((c) => (
+              <li key={c.id}>
+                {new Date(c.changed_at).toLocaleString("ar-SD-u-nu-latn", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Khartoum" })}
+                {" · "}
+                {ACTION_LABEL[c.action] ?? c.action}
+                {": "}
+                {c.action === "set_main"
+                  ? `${name(c.before?.topic_id)} ← ${name(c.after?.topic_id)}`
+                  : c.action === "update_link"
+                    ? `${name(c.before?.topic_id)} (${LINK_KIND_LABEL[c.before?.link_kind ?? ""] ?? ""}) ← ${name(c.after?.topic_id)} (${LINK_KIND_LABEL[c.after?.link_kind ?? ""] ?? ""})`
+                    : `${name(c.topic_id)} (${LINK_KIND_LABEL[(c.after ?? c.before)?.link_kind ?? ""] ?? ""})`}
+                {(c.after ?? c.before)?.part_labels?.length ? ` — الفروع: ${(c.after ?? c.before)!.part_labels!.join("، ")}` : ""}
+                {c.changed_by ? ` · ${c.changed_by_email || "محرر"}` : " · مباشرة من قاعدة البيانات"}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </details>
+  );
+}
+
 export default async function EditPaper(props: PageProps<"/admin/equivalency/papers/[id]">) {
   const { id } = await props.params;
   const sp = await props.searchParams;
   const err = typeof sp.err === "string" ? sp.err : null;
+  const errQ = typeof sp.errq === "string" ? sp.errq : null;
   if (!UUID.test(id)) notFound();
   const { supabase } = await requireEditor();
 
@@ -69,13 +242,38 @@ export default async function EditPaper(props: PageProps<"/admin/equivalency/pap
   const [{ data: internal }, { data: subjects }, { data: topics }, { data: questions }] = await Promise.all([
     supabase.from("eq_paper_internal").select("ocr_text, review_note, original_paths").eq("paper_id", id).maybeSingle(),
     supabase.from("eq_subjects").select("id, name_ar").order("display_order"),
-    supabase.from("eq_topics").select("id, name_ar").eq("subject_id", paper.subject_id).is("parent_id", null).order("display_order"),
+    supabase.from("eq_topics").select("id, name_ar, parent_id, is_general").eq("subject_id", paper.subject_id).order("display_order"),
     supabase
       .from("eq_questions")
       .select("id, position, label_ar, qtype, is_compulsory, marks, body_ar, topic_id, text_verified, eq_solutions(id, kind, review_status, issue_ar, rules_ar, application_ar, conclusion_ar, author_name, external_source, permission_note, eq_citations(id, article_label, law_slug, article_id, note_ar, position))")
       .eq("paper_id", id)
       .order("position"),
   ]);
+
+  const allTopics = (topics ?? []) as TopicOpt[];
+  const mainTopics = allTopics.filter((t) => !t.parent_id);
+  const questionIds = (questions ?? []).map((q) => q.id);
+  const [{ data: linkRows }, { data: changeRows }] = questionIds.length
+    ? await Promise.all([
+        supabase.from("eq_question_topics").select("question_id, topic_id, link_kind, part_labels").in("question_id", questionIds),
+        supabase
+          .from("eq_topic_changes")
+          .select("id, question_id, action, topic_id, before, after, changed_by, changed_by_email, changed_at")
+          .in("question_id", questionIds)
+          .order("changed_at", { ascending: false })
+          .limit(300),
+      ])
+    : [{ data: [] }, { data: [] }];
+  const linksOf = new Map<string, LinkRow[]>();
+  for (const l of (linkRows ?? []) as LinkRow[]) {
+    if (!linksOf.has(l.question_id)) linksOf.set(l.question_id, []);
+    linksOf.get(l.question_id)!.push(l);
+  }
+  const changesOf = new Map<string, ChangeRow[]>();
+  for (const c of (changeRows ?? []) as ChangeRow[]) {
+    if (!changesOf.has(c.question_id)) changesOf.set(c.question_id, []);
+    changesOf.get(c.question_id)!.push(c);
+  }
 
   const originals = internal?.original_paths ?? [];
   const { data: signed } = originals.length
@@ -86,7 +284,7 @@ export default async function EditPaper(props: PageProps<"/admin/equivalency/pap
 
   return (
     <div className="space-y-8">
-      {err && (
+      {err && !errQ && (
         <p role="alert" className="rounded-md border border-red-400 p-3 text-sm text-red-300">{err}</p>
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -201,9 +399,13 @@ export default async function EditPaper(props: PageProps<"/admin/equivalency/pap
           {(questions ?? []).map((q) => {
             const sols = (q.eq_solutions ?? []) as unknown as Sol[];
             return (
-              <li key={q.id} className={card} style={cs}>
+              <li key={q.id} id={`q-${q.id}`} className={card + " scroll-mt-24"} style={cs}>
+                {err && errQ === q.id && (
+                  <p role="alert" className="mb-3 rounded-md border border-red-400 p-3 text-sm text-red-300">{err}</p>
+                )}
                 <form action={updateQuestion} className="space-y-3">
                   <input type="hidden" name="paper_id" value={paper.id} />
+                  <input type="hidden" name="anchor" value={`q-${q.id}`} />
                   <input type="hidden" name="question_id" value={q.id} />
                   <div className="grid gap-3 sm:grid-cols-4">
                     <label className="block text-sm sm:col-span-2">العنوان
@@ -221,7 +423,7 @@ export default async function EditPaper(props: PageProps<"/admin/equivalency/pap
                   <label className="block text-sm">الموضوع
                     <select name="topic_id" defaultValue={q.topic_id ?? ""} className={field} style={fs}>
                       <option value="">—</option>
-                      {(topics ?? []).map((t) => <option key={t.id} value={t.id}>{t.name_ar}</option>)}
+                      {mainTopics.map((t) => <option key={t.id} value={t.id}>{t.name_ar}</option>)}
                     </select>
                   </label>
                   <label className="block text-sm">نص السؤال
@@ -242,6 +444,15 @@ export default async function EditPaper(props: PageProps<"/admin/equivalency/pap
                   <input type="hidden" name="question_id" value={q.id} />
                   <button className="text-xs text-red-400 underline">حذف السؤال وحلوله</button>
                 </form>
+
+                <TopicLinksEditor
+                  paperId={paper.id}
+                  questionId={q.id}
+                  mainTopicId={q.topic_id}
+                  topics={allTopics}
+                  links={linksOf.get(q.id) ?? []}
+                  changes={changesOf.get(q.id) ?? []}
+                />
 
                 {/* solutions */}
                 <div className="mt-5 space-y-4">

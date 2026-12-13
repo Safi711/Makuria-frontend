@@ -51,16 +51,19 @@ const PAPER_PATHS = (paperId: string) => `/admin/equivalency/papers/${paperId}`;
  */
 async function run(fd: FormData, fn: (fd: FormData) => Promise<void>) {
   const pid = fd.get("paper_id");
+  // Optional «#q-…» so the editor lands back on the question they edited.
+  const a = fd.get("anchor");
+  const anchor = typeof a === "string" && /^q-[0-9a-f-]{36}$/i.test(a) ? `#${a}` : "";
   try {
     await fn(fd);
   } catch (e) {
     unstable_rethrow(e);
     const back = typeof pid === "string" && UUID.test(pid) ? PAPER_PATHS(pid) : "/admin/equivalency/new";
     const msg = e instanceof Error ? e.message : "تعذّر تنفيذ الطلب";
-    redirect(`${back}?err=${encodeURIComponent(msg.slice(0, 300))}`);
+    redirect(`${back}?err=${encodeURIComponent(msg.slice(0, 300))}${anchor ? `&errq=${anchor.slice(3)}` : ""}${anchor}`);
   }
   // Success: land on the clean URL so an earlier ?err= doesn't linger.
-  if (typeof pid === "string" && UUID.test(pid)) redirect(PAPER_PATHS(pid));
+  if (typeof pid === "string" && UUID.test(pid)) redirect(`${PAPER_PATHS(pid)}${anchor}`);
 }
 
 function revalidatePublic() {
@@ -374,7 +377,92 @@ async function _deleteCitation(fd: FormData) {
 }
 
 // ---------------------------------------------------------------------------
+// Topic links (eq_question_topics). The database enforces the rules for every
+// write path (trigger eq_question_topics_guard): same subject as the question,
+// never the question's own main topic, one primary subtopic under the main
+// topic, and the (question, topic) primary key forbids a duplicate link. Every
+// change is written to eq_topic_changes by trigger. The exam map is rendered
+// per request, so its statistics follow the next page load.
+
+const LINK_KINDS = ["primary", "extra", "branch", "term"] as const;
+
+function labels(fd: FormData): string[] {
+  const raw = str(fd, "part_labels", 200) ?? "";
+  return [...new Set(raw.split(/[،,]/).map((x) => x.trim()).filter(Boolean))].slice(0, 20);
+}
+
+/** Postgres errors → the editor's language. */
+function linkError(e: { code?: string; message: string }): Error {
+  if (e.code === "23505")
+    return new Error(
+      e.message.includes("one_primary")
+        ? "للسؤال موضوع فرعي رئيسي بالفعل؛ اجعل الحالي «إضافي» أو احذفه أولاً"
+        : "هذا الموضوع مربوط بالسؤال مسبقاً؛ عدّل الارتباط الموجود بدلاً من إضافة آخر",
+    );
+  return new Error(e.message);
+}
+
+async function _addTopicLink(fd: FormData) {
+  const { supabase } = await requireEditor();
+  const paperId = id(fd, "paper_id");
+  const kind = str(fd, "link_kind", 10);
+  const { error } = await supabase.from("eq_question_topics").insert({
+    question_id: id(fd, "question_id"),
+    topic_id: id(fd, "topic_id"),
+    link_kind: isOneOf(kind, LINK_KINDS) ? kind : "extra",
+    part_labels: labels(fd),
+  });
+  if (error) throw linkError(error);
+  revalidatePath(PAPER_PATHS(paperId));
+  revalidatePublic();
+}
+
+async function _updateTopicLink(fd: FormData) {
+  const { supabase } = await requireEditor();
+  const paperId = id(fd, "paper_id");
+  const kind = str(fd, "link_kind", 10);
+  const { error, count } = await supabase
+    .from("eq_question_topics")
+    .update(
+      {
+        topic_id: id(fd, "topic_id"),
+        link_kind: isOneOf(kind, LINK_KINDS) ? kind : "extra",
+        part_labels: labels(fd),
+      },
+      { count: "exact" },
+    )
+    .eq("question_id", id(fd, "question_id"))
+    .eq("topic_id", id(fd, "old_topic_id"));
+  if (error) throw linkError(error);
+  if (count === 0) throw new Error("لم يُعثر على الارتباط؛ ربما عدّله محرر آخر. حدّث الصفحة.");
+  revalidatePath(PAPER_PATHS(paperId));
+  revalidatePublic();
+}
+
+async function _deleteTopicLink(fd: FormData) {
+  const { supabase } = await requireEditor();
+  const paperId = id(fd, "paper_id");
+  const { error } = await supabase
+    .from("eq_question_topics")
+    .delete()
+    .eq("question_id", id(fd, "question_id"))
+    .eq("topic_id", id(fd, "topic_id"));
+  if (error) throw linkError(error);
+  revalidatePath(PAPER_PATHS(paperId));
+  revalidatePublic();
+}
+
+// ---------------------------------------------------------------------------
 // Exported actions (each runs through run() for readable errors)
+export async function addTopicLink(fd: FormData) {
+  await run(fd, _addTopicLink);
+}
+export async function updateTopicLink(fd: FormData) {
+  await run(fd, _updateTopicLink);
+}
+export async function deleteTopicLink(fd: FormData) {
+  await run(fd, _deleteTopicLink);
+}
 export async function createPaper(fd: FormData) {
   await run(fd, _createPaper);
 }
