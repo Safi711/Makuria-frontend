@@ -63,7 +63,7 @@ export async function Header({ locale }: { locale: Locale }) {
               {item.badge && (
                 <span
                   className="ms-1.5 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold"
-                  style={{ borderColor: "rgba(228,193,67,0.5)", color: "var(--mk-gold-soft)" }}
+                  style={{ borderColor: "rgba(217,184,92,0.5)", color: "var(--mk-gold-soft)" }}
                 >
                   {item.badge}
                 </span>
@@ -81,7 +81,7 @@ export async function Header({ locale }: { locale: Locale }) {
               <Link
                 href="/workspace"
                 className="hidden rounded-md px-3 py-1.5 text-xs font-bold lg:block"
-                style={{ background: "var(--mk-gold)", color: "#071226" }}
+                style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}
               >
                 {t(locale, "navWorkspace")}
               </Link>
@@ -91,7 +91,7 @@ export async function Header({ locale }: { locale: Locale }) {
             <Link
               href="/login"
               className="hidden rounded-md px-3 py-1.5 text-xs font-bold lg:block"
-              style={{ background: "var(--mk-gold)", color: "#071226" }}
+              style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}
             >
               {t(locale, "navLogin")}
             </Link>

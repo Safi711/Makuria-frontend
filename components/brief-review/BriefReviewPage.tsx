@@ -15,17 +15,6 @@ import { track } from "@/lib/analytics";
 const PALETTE = {
   background: "var(--cm-bg)",
   color: "var(--cm-text)",
-  "--cm-bg": "#071226",
-  "--cm-surface": "#0E203B",
-  "--cm-surface-2": "#0B1930",
-  "--cm-line": "#263752",
-  "--cm-line-2": "#344763",
-  "--cm-text": "#F4E9D5",
-  "--cm-text-2": "#C6D2E0",
-  "--cm-muted": "#AEB9C4",
-  "--cm-faint": "#8897AA",
-  "--cm-gold": "#E4C143",
-  "--cm-gold-bright": "#F0D65C",
 } as React.CSSProperties;
 
 export function BriefReviewPage() {
@@ -116,7 +105,7 @@ export function BriefReviewPage() {
 
           <p
             className="mb-4 rounded-xl border px-4 py-3 text-xs leading-relaxed"
-            style={{ borderColor: "rgba(228,193,67,0.40)", background: "rgba(228,193,67,0.08)", color: "var(--cm-text-2)" }}
+            style={{ borderColor: "rgba(217,184,92,0.40)", background: "rgba(217,184,92,0.08)", color: "var(--cm-text-2)" }}
           >
             <b>الخصوصية:</b> يُقرأ الملف داخل متصفحك. يُرسل النص إلى خادم مكوريا للمقارنة بالنصوص المحفوظة فقط، ولا
             يُحفظ ولا يُرسل إلى أي نموذج ذكاء اصطناعي خارجي، ولا يُنشأ له رابط مشاركة. الحد {MAX_BRIEF_PAGES} صفحة.
@@ -184,7 +173,7 @@ export function BriefReviewPage() {
               onClick={submit}
               disabled={pending || busyFile || text.trim().length < 40}
               className="rounded-xl px-6 py-2.5 text-sm font-bold disabled:opacity-50"
-              style={{ background: "var(--cm-gold)", color: "#0b1930" }}
+              style={{ background: "var(--cm-gold)", color: "var(--mk-ink)" }}
             >
               {pending ? "جارٍ المراجعة…" : "راجع مذكرتي"}
             </button>

@@ -26,7 +26,7 @@ export function AdvisorSubmitButton({
       className={`rounded-xl text-sm font-bold disabled:opacity-70 ${primary ? "px-7 py-3" : "border px-5 py-2.5"}`}
       style={
         primary
-          ? { background: "linear-gradient(180deg,#EACC82 0%,#DBB663 100%)", color: "#071226" }
+          ? { background: "var(--mk-gold-gradient)", color: "var(--mk-ink)" }
           : { borderColor: "var(--cm-gold)", color: "var(--cm-gold)", background: "transparent" }
       }
     >

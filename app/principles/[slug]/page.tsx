@@ -355,7 +355,7 @@ function EventCard({ e }: { e: EventRow }) {
       {e.holding_summary && <p className="mt-3 text-[17px] leading-[2.1]">{e.holding_summary}</p>}
       <div className="mk-no-print mt-3 flex flex-wrap gap-2">
         {slug ? (
-          <Link href={`/cases/${slug}`} className="inline-flex min-h-9 items-center rounded-md px-3 py-1.5 text-xs font-bold" style={{ background: "var(--mk-gold)", color: "#071226" }}>
+          <Link href={`/cases/${slug}`} className="inline-flex min-h-9 items-center rounded-md px-3 py-1.5 text-xs font-bold" style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}>
             عرض الحكم الكامل
           </Link>
         ) : (

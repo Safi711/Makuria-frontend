@@ -19,16 +19,31 @@
    eye. This block is now the single source: the advisor and auth pages used
    to declare the same variables locally, and they were lifted here exactly
    as the note in AdvisorPage.tsx said they should be.
+
+   2026-12-13 — DESIGN TOKENS, safi's decision in the PR 150 review:
+   «اعتماد متغيرات تصميم مركزية للألوان والخطوط والمسافات والحدود، بدلاً من
+   تكرارها في كل صفحة». Same navy and gold, a shade softer (his palette:
+   background #0B1528, cards #12223B, gold #D9B85C, headings #F3E9D4), one
+   self-hosted Arabic typeface, and the spacing and radii named here. The
+   advisor and brief-review pages used to redeclare the old palette locally;
+   those copies are gone, so this block really is the only one. Change a value
+   here and every page follows.
    ═══════════════════════════════════════════════════════════════════════ */
 :root {
-  --background: #071226;
+  --background: #0b1528;
   --foreground: #e6edf5;
 
   /* The Makuria palette */
-  --mk-black: #0b1930;
-  --mk-black-soft: #0e203b;
-  --mk-gold: #e4c143;
-  --mk-gold-soft: #f0d65c;
+  --mk-black: #0e1b31;
+  --mk-black-soft: #12223b;
+  --mk-gold: #d9b85c;
+  --mk-gold-soft: #e8cd7e;
+  /* Dark text that sits ON gold (buttons, chips). */
+  --mk-ink: #0b1528;
+  /* The raised gold of primary buttons. */
+  --mk-gold-gradient: linear-gradient(180deg, #eacc82 0%, #dbb663 100%);
+  /* The soft gold light on a hovered card. */
+  --mk-gold-glow: 0 0 0 1px rgba(217, 184, 92, 0.35), 0 8px 28px -6px rgba(217, 184, 92, 0.28);
   /* Every hairline on the site reads this one variable — 30 call sites —
      so the whole site's borders moved from parchment to navy in one edit. */
   --mk-border: #263752;
@@ -43,22 +58,46 @@
   --mk-unverified-fg: #92600b;
 
   /* Surfaces and type, sampled from the mockup */
-  --cm-bg: #071226;
-  --cm-surface: #0e203b;
-  --cm-surface-2: #0b1930;
+  --cm-bg: #0b1528;
+  --cm-surface: #12223b;
+  --cm-surface-2: #0e1b31;
   --cm-line: #263752;
   --cm-line-2: #344763;
-  --cm-text: #f4e9d5;
+  --cm-text: #f3e9d4;
   --cm-text-2: #c6d2e0;
   --cm-muted: #aeb9c4;
   --cm-faint: #8897aa;
-  --cm-gold: #e4c143;
-  --cm-gold-bright: #f0d65c;
+  --cm-gold: #d9b85c;
+  --cm-gold-bright: #e8cd7e;
+
+  /* Type. IBM Plex Sans Arabic, self-hosted, Arabic subset, 400 and 700 only
+     (~87 KB, font-display: swap — text shows at once in the system face on a
+     slow line, then swaps). No second display face: safi, 2026-12-13, chose
+     load speed in Sudan over Amiri for headings; hierarchy comes from weight
+     and size. Imported once in app/layout.tsx. */
+  --mk-font-sans: "IBM Plex Sans Arabic", Tahoma, "Segoe UI", "Geeza Pro", Arial, sans-serif;
+
+  /* Radii */
+  --mk-radius-control: 0.75rem; /* inputs, buttons, small cards */
+  --mk-radius-card: 1rem; /* section cards */
+
+  /* Vertical rhythm between homepage-style sections (30% tighter than the
+     old 3rem / 4rem, per the same review). */
+  --mk-space-section: 2rem;
+  --mk-space-section-lg: 2.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-gold: var(--mk-gold);
+  --color-ink: var(--mk-ink);
+  --color-surface: var(--cm-surface);
+  --font-sans: var(--mk-font-sans);
+  --radius-control: var(--mk-radius-control);
+  --radius-card: var(--mk-radius-card);
+  --spacing-section: var(--mk-space-section);
+  --spacing-section-lg: var(--mk-space-section-lg);
 }
 
 /* No light-mode branch any more. The site has one identity and it does not
@@ -69,14 +108,27 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Segoe UI", system-ui, Tahoma, Arial, Helvetica, sans-serif;
+  font-family: var(--mk-font-sans);
 }
 
-/* System Arabic-capable stack; swap in a self-hosted webfont
-   (e.g. Noto Kufi Arabic) once this is validated end-to-end and the
-   deployment target's network access to a font CDN is confirmed. */
-[dir="rtl"] body {
-  font-family: Tahoma, "Segoe UI", "Geeza Pro", Arial, sans-serif;
+/* Primary gold button and the hover light on cards, as named utilities so
+   pages stop repeating the values. */
+.mk-btn-gold {
+  background: var(--mk-gold-gradient);
+  color: var(--mk-ink);
+}
+.mk-glow-hover {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+@media (hover: hover) {
+  .mk-glow-hover:hover {
+    border-color: var(--mk-gold);
+    box-shadow: var(--mk-gold-glow);
+  }
+}
+.mk-glow-hover:focus-visible {
+  border-color: var(--mk-gold);
+  box-shadow: var(--mk-gold-glow);
 }
 
 /* RETIRED 2026-09-28, by Safi's decision: the site shows legal force

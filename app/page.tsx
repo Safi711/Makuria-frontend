@@ -5,8 +5,6 @@ import { getLocale } from "@/lib/i18n-server";
 import { t, type Locale } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
 import { LawBranches, type LawBranch } from "@/components/LawBranches";
-import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
-import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 import { SITE_NAME_AR, SITE_NAME_EN, SITE_URL, shareMeta } from "@/lib/site";
 
 /**
@@ -93,8 +91,8 @@ function BrowseCard({
   return (
     <Link
       href={href}
-      className="block rounded-2xl border p-5 transition-colors hover:border-[var(--mk-gold)]"
-      style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}
+      className="mk-glow-hover block rounded-card border border-[var(--cm-line)] p-5"
+      style={{ background: "var(--cm-surface)" }}
     >
       <p className="mb-1.5 font-semibold">{title}</p>
       <p className="text-sm leading-relaxed" style={{ color: "var(--cm-muted)" }}>
@@ -240,18 +238,8 @@ export default async function HomePage() {
       className="min-h-full"
       style={
         {
-          // safi's proposed palette (2026-12-13 design review), scoped to the
-          // homepage for the preview: the same navy and gold, a shade softer.
-          // If it is approved it can move into globals.css for the whole site.
-          "--cm-bg": "#0B1528",
-          "--cm-surface": "#12223B",
-          "--mk-gold": "#D9B85C",
-          "--cm-text": "#F3E9D4",
           background: "var(--cm-bg)",
           color: "var(--cm-text)",
-          // Self-hosted Arabic subset, two weights (~87 KB, font-display: swap,
-          // so text shows at once in the system font on a slow line).
-          fontFamily: '"IBM Plex Sans Arabic", Tahoma, "Segoe UI", "Geeza Pro", Arial, sans-serif',
         } as React.CSSProperties
       }
     >
@@ -266,8 +254,8 @@ export default async function HomePage() {
             className="mb-4 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold"
             style={{
               color: "var(--mk-gold-soft)",
-              borderColor: "rgba(228,193,67,0.45)",
-              background: "rgba(228,193,67,0.08)",
+              borderColor: "rgba(217,184,92,0.45)",
+              background: "rgba(217,184,92,0.08)",
             }}
           >
             <span aria-hidden>●</span>
@@ -303,8 +291,8 @@ export default async function HomePage() {
               type="submit"
               className="shrink-0 rounded-xl px-6 py-3 text-sm font-bold"
               style={{
-                background: "linear-gradient(180deg,#EACC82 0%,#DBB663 100%)",
-                color: "#071226",
+                background: "var(--mk-gold-gradient)",
+                color: "var(--mk-ink)",
               }}
             >
               {t(locale, "homeSearchBtn")}
@@ -348,10 +336,10 @@ export default async function HomePage() {
 
         {/* ───────────────────────────── the deep door: the advisor */}
         <section
-          className="mt-8 rounded-2xl border p-6 sm:mt-11 sm:p-8"
+          className="mt-section rounded-card border p-6 sm:mt-section-lg sm:p-8"
           style={{
-            background: "linear-gradient(135deg, rgba(228,193,67,0.10) 0%, var(--cm-surface) 55%)",
-            borderColor: "rgba(228,193,67,0.40)",
+            background: "linear-gradient(135deg, rgba(217,184,92,0.10) 0%, var(--cm-surface) 55%)",
+            borderColor: "rgba(217,184,92,0.40)",
           }}
         >
           <p
@@ -371,8 +359,8 @@ export default async function HomePage() {
             href="/abu-rannat"
             className="inline-block rounded-xl px-6 py-3 text-sm font-bold"
             style={{
-              background: "linear-gradient(180deg,#EACC82 0%,#DBB663 100%)",
-              color: "#071226",
+              background: "var(--mk-gold-gradient)",
+              color: "var(--mk-ink)",
             }}
           >
             {t(locale, "homeAdvisorCta")} {locale === "ar" ? "←" : "→"}
@@ -380,7 +368,7 @@ export default async function HomePage() {
         </section>
 
         {/* ───────────────────────────────────────── browse */}
-        <section className="mt-8 sm:mt-11">
+        <section className="mt-section sm:mt-section-lg">
           <h2 className="mb-4 text-xl font-bold sm:text-2xl">{t(locale, "homeBrowseTitle")}</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             <BrowseCard
@@ -413,7 +401,7 @@ export default async function HomePage() {
 
         {/* ───────────────────────── the most recent laws in force */}
         {laws.length > 0 && (
-          <section className="mt-8 sm:mt-11">
+          <section className="mt-section sm:mt-section-lg">
             <h2 className="mb-5 text-xl font-bold">{t(locale, "homeLatestTitle")}</h2>
             <ul className="divide-y [&>li]:border-[var(--mk-border)]">
               {laws.map((law) => (

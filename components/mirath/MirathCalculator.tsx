@@ -368,7 +368,7 @@ export function MirathCalculator() {
                 <div className="flex items-center gap-1">
                   <span
                     className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold"
-                    style={{ background: "rgba(228,193,67,0.12)", color: "var(--mk-gold-soft)" }}
+                    style={{ background: "rgba(217,184,92,0.12)", color: "var(--mk-gold-soft)" }}
                     aria-hidden="true"
                   >
                     {i + 1}
@@ -602,7 +602,7 @@ export function MirathCalculator() {
           type="button"
           onClick={onCalculate}
           className="min-h-[48px] w-full rounded-md px-8 py-3 text-base font-bold shadow-md transition hover:brightness-105 active:translate-y-px active:brightness-90 active:shadow-sm sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mk-gold-soft)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
-          style={{ background: "var(--mk-gold)", color: "#071226", WebkitTapHighlightColor: "transparent" }}
+          style={{ background: "var(--mk-gold)", color: "var(--mk-ink)", WebkitTapHighlightColor: "transparent" }}
         >
           احسب
         </button>

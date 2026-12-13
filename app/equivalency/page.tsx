@@ -45,7 +45,7 @@ export default async function EquivalencyHome() {
       <Link
         href="/equivalency/map"
         className="mt-6 flex items-center justify-between gap-3 rounded-xl border p-5 transition hover:border-[var(--mk-gold)]"
-        style={{ borderColor: "rgba(228,193,67,0.45)", background: "rgba(228,193,67,0.06)" }}
+        style={{ borderColor: "rgba(217,184,92,0.45)", background: "rgba(217,184,92,0.06)" }}
       >
         <span>
           <span className="text-lg font-bold">خريطة امتحانات المعادلة القانونية</span>

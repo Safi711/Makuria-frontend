@@ -100,7 +100,7 @@ export default async function ExamMapPage(props: PageProps<"/equivalency/map">) 
             ))}
           </select>
         </label>
-        <button type="submit" className="rounded-md px-4 py-2 text-sm font-bold" style={{ background: "var(--mk-gold)", color: "#071226" }}>
+        <button type="submit" className="rounded-md px-4 py-2 text-sm font-bold" style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}>
           عرض
         </button>
         {(q || subjectSlug) && (

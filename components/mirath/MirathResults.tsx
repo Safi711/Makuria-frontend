@@ -259,7 +259,7 @@ function OkResult({ r }: { r: CalcOk }) {
       </div>
 
       {r.notes.length > 0 && (
-        <div className="rounded-xl border p-4 sm:p-6" style={{ ...cardStyle, borderColor: "rgba(228,193,67,0.5)" }}>
+        <div className="rounded-xl border p-4 sm:p-6" style={{ ...cardStyle, borderColor: "rgba(217,184,92,0.5)" }}>
           <h2 className="mb-2 text-base font-bold" style={{ color: "var(--cm-text)" }}>
             ملاحظات
           </h2>

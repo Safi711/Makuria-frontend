@@ -220,7 +220,7 @@ export function ReportView({ report, onHafiza }: { report: BriefReport; onHafiza
                       type="button"
                       onClick={() => setFilter(active ? null : l.verdicts)}
                       className="rounded-lg px-2 py-1 text-start text-base hover:underline"
-                      style={active ? { background: "rgba(228,193,67,0.15)" } : undefined}
+                      style={active ? { background: "rgba(217,184,92,0.15)" } : undefined}
                     >
                       <span aria-hidden>{l.icon}</span> {l.text}
                     </button>
@@ -240,7 +240,7 @@ export function ReportView({ report, onHafiza }: { report: BriefReport; onHafiza
                 onClick={onHafiza}
                 disabled={hafizaCount === 0}
                 className="rounded-xl px-5 py-2.5 text-sm font-bold disabled:opacity-50"
-                style={{ background: "var(--cm-gold)", color: "#0b1930" }}
+                style={{ background: "var(--cm-gold)", color: "var(--mk-ink)" }}
               >
                 أنشئ حافظة الأسانيد ({hafizaCount})
               </button>

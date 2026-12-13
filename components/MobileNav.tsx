@@ -80,7 +80,7 @@ export function MobileNav({
                     {item.badge && (
                       <span
                         className="ms-2 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold"
-                        style={{ borderColor: "rgba(228,193,67,0.5)", color: "var(--mk-gold-soft)" }}
+                        style={{ borderColor: "rgba(217,184,92,0.5)", color: "var(--mk-gold-soft)" }}
                       >
                         {item.badge}
                       </span>

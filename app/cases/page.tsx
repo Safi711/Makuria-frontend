@@ -173,7 +173,7 @@ export default async function CasesPage(props: PageProps<"/cases">) {
           <button
             type="submit"
             className="rounded-md px-4 py-1.5 text-sm font-bold"
-            style={{ background: "var(--mk-gold)", color: "#071226" }}
+            style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}
           >
             {t(locale, "filterApply")}
           </button>

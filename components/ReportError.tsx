@@ -87,7 +87,7 @@ export function ReportError({
           type="submit"
           disabled={pending}
           className="rounded-md px-3 py-1.5 text-xs font-bold disabled:opacity-50"
-          style={{ background: "var(--mk-gold)", color: "#071226" }}
+          style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}
         >
           {pending ? "جارٍ الإرسال…" : "إرسال البلاغ"}
         </button>

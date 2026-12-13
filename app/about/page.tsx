@@ -103,7 +103,7 @@ export default async function AboutPage() {
           <div className="flex flex-wrap gap-2">
             <a
               href="#technology"
-              className="rounded-md bg-[var(--mk-gold)] px-5 py-2 font-bold text-[#071226]"
+              className="rounded-md bg-[var(--mk-gold)] px-5 py-2 font-bold text-ink"
             >
               اكتشف مكوريا
             </a>
@@ -260,7 +260,7 @@ export default async function AboutPage() {
           </div>
           <Link
             href="/mirath"
-            className="justify-self-start rounded-md bg-[var(--mk-gold)] px-5 py-2 font-bold text-[#071226]"
+            className="justify-self-start rounded-md bg-[var(--mk-gold)] px-5 py-2 font-bold text-ink"
           >
             احسب الأنصبة
           </Link>
@@ -279,7 +279,7 @@ export default async function AboutPage() {
           </div>
           <Link
             href="/abu-rannat/brief"
-            className="justify-self-start rounded-md bg-[var(--mk-gold)] px-5 py-2 font-bold text-[#071226]"
+            className="justify-self-start rounded-md bg-[var(--mk-gold)] px-5 py-2 font-bold text-ink"
           >
             راجع مذكرتي
           </Link>

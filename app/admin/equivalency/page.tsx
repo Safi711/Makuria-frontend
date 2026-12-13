@@ -41,7 +41,7 @@ export default async function AdminEquivalency(props: PageProps<"/admin/equivale
         <Link
           href="/admin/equivalency/new"
           className="rounded-md px-4 py-2 text-sm font-bold"
-          style={{ background: "var(--mk-gold)", color: "#071226" }}
+          style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}
         >
           إضافة امتحان سابق
         </Link>

@@ -188,7 +188,7 @@ const CARD_WIDTH =
   "w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(25%-0.5625rem)]";
 
 const CARD_CLASS =
-  "group flex h-full items-center gap-2.5 rounded-xl border p-3 transition-[border-color,box-shadow] duration-200 hover:border-[var(--mk-gold)] hover:shadow-[0_0_0_1px_rgba(217,184,92,0.35),0_8px_28px_-6px_rgba(217,184,92,0.28)] focus-visible:border-[var(--mk-gold)] sm:p-4";
+  "mk-glow-hover group flex h-full items-center gap-2.5 rounded-control border p-3 sm:p-4";
 
 export function LawBranches({
   branches,
@@ -209,7 +209,7 @@ export function LawBranches({
   if (visible.length === 0) return null;
 
   return (
-    <section className="mt-8 sm:mt-11" aria-labelledby="law-branches-title">
+    <section className="mt-section sm:mt-section-lg" aria-labelledby="law-branches-title">
       <h2 id="law-branches-title" className="mb-1 text-xl font-bold sm:text-2xl">
         {title}
       </h2>
@@ -221,8 +221,8 @@ export function LawBranches({
           <li key={b.slug} className={CARD_WIDTH}>
             <Link
               href={`/laws?category=${encodeURIComponent(b.slug)}`}
-              className={CARD_CLASS}
-              style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}
+              className={`${CARD_CLASS} border-[var(--cm-line)]`}
+              style={{ background: "var(--cm-surface)" }}
             >
               <Icon slug={b.slug} />
               <span className="min-w-0">
@@ -241,10 +241,9 @@ export function LawBranches({
         <li className={CARD_WIDTH}>
           <Link
             href="/laws"
-            className={CARD_CLASS}
+            className={`${CARD_CLASS} border-[rgba(217,184,92,0.45)]`}
             style={{
               background: "linear-gradient(135deg, rgba(217,184,92,0.14) 0%, var(--cm-surface) 70%)",
-              borderColor: "rgba(217,184,92,0.45)",
             }}
           >
             <Icon slug="" />
