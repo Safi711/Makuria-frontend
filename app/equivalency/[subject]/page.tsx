@@ -11,6 +11,8 @@ import {
   type Completeness,
   type SolutionKind,
 } from "@/lib/equivalency/labels";
+import { loadExamMap, questionPath, rankTopics, topicPath, EXAM_MAP_TITLE } from "@/lib/equivalency/topic-map";
+import { ExamMapDisclaimer, TopicStatsLine } from "@/components/equivalency/ExamMapParts";
 
 type SolutionSummary = { questions: number; solved: number; kinds: Set<SolutionKind>; provisional: boolean };
 
@@ -30,6 +32,7 @@ function solutionBadge(s: SolutionSummary | undefined): { text: string; muted: b
 
 export async function generateMetadata(props: PageProps<"/equivalency/[subject]">): Promise<Metadata> {
   const { subject } = await props.params;
+  const { topic } = await props.searchParams;
   const supabase = await createClient();
   const { data } = await supabase.from("eq_subjects").select("id, name_ar").eq("slug", subject).maybeSingle();
   if (!data) return { title: "مرجع المعادلة" };
@@ -47,12 +50,15 @@ export async function generateMetadata(props: PageProps<"/equivalency/[subject]"
     description,
     alternates: { canonical: `/equivalency/${subject}` },
     ...shareMeta({ title, description, path: `/equivalency/${subject}` }),
-    ...(count === 0 ? { robots: { index: false, follow: true } } : {}),
+    // A topic-filtered view is the same page narrowed down: keep it out of the index.
+    ...(count === 0 || topic ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
 export default async function SubjectPage(props: PageProps<"/equivalency/[subject]">) {
   const { subject: slug } = await props.params;
+  const sp = await props.searchParams;
+  const topicParam = typeof sp.topic === "string" ? sp.topic : "";
   const supabase = await createClient();
 
   const { data: subject } = await supabase
@@ -108,6 +114,22 @@ export default async function SubjectPage(props: PageProps<"/equivalency/[subjec
     ? await supabase.from("laws").select("slug, title_ar").in("slug", subject.law_slugs)
     : { data: [] as { slug: string; title_ar: string }[] };
 
+  // «حسب الموضوع»: topics of this subject from the exam map.
+  const examMap = await loadExamMap(supabase);
+  const subjectTopics = examMap.bySubject.get(subject.id) ?? [];
+  const topTopics = rankTopics(subjectTopics).slice(0, 5);
+  const selected = topicParam ? examMap.stats.get(topicParam) : undefined;
+  const selectedTopic = selected && selected.topic.subject_id === subject.id ? selected : undefined;
+  const selectedQuestions = selectedTopic
+    ? [...selectedTopic.questionIds, ...selectedTopic.termQuestionIds]
+        .map((id) => examMap.questions.get(id)!)
+        .sort((a, b) => {
+          const pa = examMap.papers.get(a.paper_id)!;
+          const pb = examMap.papers.get(b.paper_id)!;
+          return (pb.exam_year ?? 0) - (pa.exam_year ?? 0) || a.position - b.position;
+        })
+    : [];
+
   const byYear = new Map<string, typeof papers>();
   for (const p of papers ?? []) {
     const k = p.exam_year ? String(p.exam_year) : "بلا تاريخ";
@@ -158,6 +180,92 @@ export default async function SubjectPage(props: PageProps<"/equivalency/[subjec
           قريباً
         </span>
       </div>
+
+      {subjectTopics.length > 0 && (
+        <section className="mt-10" id="by-topic">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-lg font-bold">حسب الموضوع</h2>
+            <Link href={`/equivalency/map?subject=${subject.slug}`} className="text-xs underline hover:text-[var(--mk-gold)]">
+              {EXAM_MAP_TITLE}
+            </Link>
+          </div>
+          <form method="get" action="#by-topic" className="mt-3 flex flex-wrap items-end gap-3">
+            <label className="flex min-w-[16rem] flex-1 flex-col gap-1 text-xs">
+              اختر موضوعاً لترى أسئلته في كل الدورات
+              <select
+                name="topic"
+                defaultValue={selectedTopic?.topic.id ?? ""}
+                className="rounded-md border px-3 py-2 text-sm"
+                style={{ borderColor: "var(--mk-border)", background: "var(--cm-surface)" }}
+              >
+                <option value="">— كل الموضوعات —</option>
+                {subjectTopics.map((t) => [
+                  <option key={t.topic.id} value={t.topic.id}>
+                    {t.topic.name_ar} ({t.questionIds.size})
+                  </option>,
+                  ...t.children.map((c) => (
+                    <option key={c.topic.id} value={c.topic.id}>
+                      {"\u00a0\u00a0— "}
+                      {c.topic.name_ar} ({c.questionIds.size})
+                    </option>
+                  )),
+                ])}
+              </select>
+            </label>
+            <button type="submit" className="rounded-md px-4 py-2 text-sm font-bold" style={{ background: "var(--mk-gold)", color: "#071226" }}>
+              عرض
+            </button>
+            {selectedTopic && (
+              <Link href={`/equivalency/${subject.slug}`} className="py-2 text-xs underline">
+                إلغاء
+              </Link>
+            )}
+          </form>
+
+          {selectedTopic ? (
+            <div className="mt-4 rounded-xl border p-4" style={{ borderColor: "var(--mk-border)", background: "var(--cm-surface)" }}>
+              <p className="font-bold">{selectedTopic.topic.name_ar}</p>
+              <p className="mt-1">
+                <TopicStatsLine s={selectedTopic} />
+              </p>
+              <ul className="mt-3 space-y-1.5 text-sm">
+                {selectedQuestions.map((q) => (
+                  <li key={q.id}>
+                    <Link href={questionPath(q)} className="underline-offset-4 hover:text-[var(--mk-gold)] hover:underline">
+                      {paperTitle(examMap.papers.get(q.paper_id)!)} — السؤال {q.position}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href={topicPath(selectedTopic.topic.id)} className="mt-3 inline-block text-xs font-bold underline" style={{ color: "var(--mk-gold)" }}>
+                صفحة الموضوع: الحلول والمواد القانونية والسوابق المرتبطة
+              </Link>
+            </div>
+          ) : (
+            topTopics.length > 0 && (
+              <div className="mt-4">
+                <p className="text-xs" style={{ color: "var(--cm-muted)" }}>
+                  الأكثر تكراراً في هذه المادة:
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {topTopics.map((t) => (
+                    <li key={t.topic.id}>
+                      <Link
+                        href={`/equivalency/${subject.slug}?topic=${t.topic.id}#by-topic`}
+                        className="inline-block rounded-full border px-3 py-1 text-xs hover:border-[var(--mk-gold)]"
+                        style={{ borderColor: "var(--mk-border)" }}
+                      >
+                        {t.topic.name_ar} · {t.questionIds.size}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          )}
+          <ExamMapDisclaimer />
+        </section>
+      )}
 
       <h2 className="mt-10 text-lg font-bold">الدورات السابقة</h2>
       {byYear.size === 0 ? (

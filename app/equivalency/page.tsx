@@ -42,6 +42,20 @@ export default async function EquivalencyHome() {
         مصادره، ويحمل تنبيهاً بذلك. والمواد المستشهد بها تفتح نصها في مكتبة مكوريا.
       </p>
 
+      <Link
+        href="/equivalency/map"
+        className="mt-6 flex items-center justify-between gap-3 rounded-xl border p-5 transition hover:border-[var(--mk-gold)]"
+        style={{ borderColor: "rgba(228,193,67,0.45)", background: "rgba(228,193,67,0.06)" }}
+      >
+        <span>
+          <span className="text-lg font-bold">خريطة امتحانات المعادلة القانونية</span>
+          <span className="mt-1 block text-sm" style={{ color: "var(--cm-text-2)" }}>
+            الموضوعات الأكثر تكراراً في كل مادة: عدد الأسئلة والدورات وآخر دورة، مع الأسئلة والحلول والنصوص المرتبطة.
+          </span>
+        </span>
+        <span style={{ color: "var(--mk-gold)" }}>←</span>
+      </Link>
+
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {(subjects ?? []).map((s) => {
           const n = counts.get(s.id) ?? 0;

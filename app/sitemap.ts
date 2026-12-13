@@ -41,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/cases", null, "daily", 0.9),
     entry("/principles", null, "weekly", 0.7),
     entry("/equivalency", null, "weekly", 0.7),
+    entry("/equivalency/map", null, "weekly", 0.7),
     entry("/methodology", null, "monthly", 0.4),
     entry("/about", null, "monthly", 0.4),
     entry("/contact", null, "yearly", 0.3),
@@ -64,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // sitemap of the static routes rather than failing the build.
   if (!supabase) return staticRoutes;
 
-  const [laws, cases, principles, eqSubjects, eqPapers] = await Promise.all([
+  const [laws, cases, principles, eqSubjects, eqPapers, eqTopics] = await Promise.all([
     supabase
       .from("laws")
       .select("id, slug, updated_at, status, total_articles")
@@ -92,6 +93,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // reachable only through /equivalency, so search engines rarely found them.
     supabase.from("eq_subjects").select("id, slug").not("slug", "is", null).limit(100),
     supabase.from("eq_papers").select("id, subject_id, updated_at").eq("status", "published").limit(5000),
+    // Exam-map topic pages: main topics only (subtopics can be thin), and not
+    // the «متنوعة/متعددة الفروع» buckets.
+    supabase.from("eq_topics").select("id").is("parent_id", null).eq("is_general", false).limit(500),
   ]);
 
   // Fail loudly rather than shipping a truncated sitemap: a silent fallback
@@ -175,6 +179,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry(`/equivalency/papers/${p.id}`, p.updated_at, "monthly", 0.5)
   );
 
+  const eqTopicEntries = (eqTopics.data ?? []).map((t) => entry(`/equivalency/map/${t.id}`, null, "monthly", 0.5));
+
   return [
     ...staticRoutes,
     ...lawEntries,
@@ -183,5 +189,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...principleEntries,
     ...eqEntries,
     ...eqPaperEntries,
+    ...eqTopicEntries,
   ];
 }
