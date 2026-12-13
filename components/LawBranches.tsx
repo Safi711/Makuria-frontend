@@ -161,7 +161,7 @@ const BOOK = (
 function Icon({ slug }: { slug: string }) {
   return (
     <span
-      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+      className="inline-flex h-8 w-8 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-full"
       style={{ background: "rgba(217,184,92,0.10)", color: "var(--mk-gold)" }}
       aria-hidden
     >
@@ -188,7 +188,7 @@ const CARD_WIDTH =
   "w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(25%-0.5625rem)]";
 
 const CARD_CLASS =
-  "group flex h-full items-center gap-3 rounded-xl border p-3.5 transition-[border-color,box-shadow] duration-200 hover:border-[var(--mk-gold)] hover:shadow-[0_0_0_1px_rgba(217,184,92,0.35),0_8px_28px_-6px_rgba(217,184,92,0.28)] focus-visible:border-[var(--mk-gold)] sm:p-4";
+  "group flex h-full items-center gap-2.5 rounded-xl border p-3 transition-[border-color,box-shadow] duration-200 hover:border-[var(--mk-gold)] hover:shadow-[0_0_0_1px_rgba(217,184,92,0.35),0_8px_28px_-6px_rgba(217,184,92,0.28)] focus-visible:border-[var(--mk-gold)] sm:p-4";
 
 export function LawBranches({
   branches,
