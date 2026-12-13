@@ -31,8 +31,15 @@ function solutionBadge(s: SolutionSummary | undefined): { text: string; muted: b
 export async function generateMetadata(props: PageProps<"/equivalency/[subject]">): Promise<Metadata> {
   const { subject } = await props.params;
   const supabase = await createClient();
-  const { data } = await supabase.from("eq_subjects").select("name_ar").eq("slug", subject).maybeSingle();
+  const { data } = await supabase.from("eq_subjects").select("id, name_ar").eq("slug", subject).maybeSingle();
   if (!data) return { title: "مرجع المعادلة" };
+  // A subject with no published paper is a «قريباً» page: the sitemap already
+  // leaves it out, and it shouldn't be indexed either until a paper exists.
+  const { count } = await supabase
+    .from("eq_papers")
+    .select("id", { count: "exact", head: true })
+    .eq("subject_id", data.id)
+    .eq("status", "published");
   const title = `${data.name_ar} — امتحانات المعادلة السابقة`;
   const description = `أوراق امتحان تنظيم مهنة القانون في مادة ${data.name_ar} مرتبة حسب الدورة، مع الحلول.`;
   return {
@@ -40,6 +47,7 @@ export async function generateMetadata(props: PageProps<"/equivalency/[subject]"
     description,
     alternates: { canonical: `/equivalency/${subject}` },
     ...shareMeta({ title, description, path: `/equivalency/${subject}` }),
+    ...(count === 0 ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
