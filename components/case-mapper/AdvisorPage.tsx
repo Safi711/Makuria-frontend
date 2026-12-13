@@ -31,6 +31,7 @@ import type {
 import { articlePath } from "@/lib/share";
 import { createHash } from "node:crypto";
 import { TrackOnMount } from "@/components/analytics/TrackOnMount";
+import { excerptRepeatsPrinciple } from "@/lib/case-mapper/excerpt-repeats";
 
 /**
  * «المستشار القانوني الذكي» — /abu-rannat (was /case-mapper until 2026-10-12)
@@ -384,12 +385,16 @@ function CaseRow({ locale, c, criminal }: { locale: Locale; c: RetrievedCase; cr
         </p>
       )}
 
-      <p className="mt-2 mb-2 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
-        <span className="text-xs font-medium" style={{ color: "var(--cm-faint)" }}>
-          {t(locale, "cmRelevanceReason")}:{" "}
-        </span>
-        <Highlight html={c.excerptHtml} />
-      </p>
+      {/* Only when the matched passage adds something: if it is the
+          principle again, printing it twice under two labels says nothing. */}
+      {!excerptRepeatsPrinciple(c.excerptHtml, c.principle) && (
+        <p className="mt-2 mb-2 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
+          <span className="text-xs font-medium" style={{ color: "var(--cm-faint)" }}>
+            {t(locale, "cmRelevanceReason")}:{" "}
+          </span>
+          <Highlight html={c.excerptHtml} />
+        </p>
+      )}
 
       <MetaLine>
         {t(locale, "sourceLabel")}: {sourceNameAr(c.sourceUrl) ?? t(locale, "noSourceShort")}
