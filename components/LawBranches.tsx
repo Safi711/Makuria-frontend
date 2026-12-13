@@ -43,7 +43,7 @@ function lawsLabel(n: number, locale: Locale): string {
 
 // 24×24 line icons, drawn in currentColor (gold). Keyed by the category slug
 // already in the database; an unknown slug gets the book.
-const ICONS: Record<string, ReactNode> = {
+export const BRANCH_ICONS: Record<string, ReactNode> = {
   // pillared building
   constitutional: (
     <>
@@ -151,7 +151,7 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
-const BOOK = (
+export const BRANCH_ICON_FALLBACK = (
   <>
     <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5Z" />
     <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5Z" />
@@ -175,7 +175,7 @@ function Icon({ slug }: { slug: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        {ICONS[slug] ?? BOOK}
+        {BRANCH_ICONS[slug] ?? BRANCH_ICON_FALLBACK}
       </svg>
     </span>
   );
