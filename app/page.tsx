@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t, type Locale } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
+import { LawBranches, type LawBranch } from "@/components/LawBranches";
 import { SITE_NAME_AR, SITE_NAME_EN, SITE_URL, shareMeta } from "@/lib/site";
 
 /**
@@ -127,7 +128,7 @@ export default async function HomePage() {
 
   const articlesQuery = supabase.from("articles").select("id", { count: "exact", head: true });
 
-  const [lawCount, articleCount, caseCount, recent] = await Promise.all([
+  const [lawCount, articleCount, caseCount, recent, categoryRows, lawCategoryRows] = await Promise.all([
     // Only laws whose text is actually in the corpus are counted. A title-only
     // record (shown on /laws as «النص لم يُدخل بعد») is not yet a law a reader
     // can use, so it does not belong in the number on the front door.
@@ -157,9 +158,42 @@ export default async function HomePage() {
       .gt("total_articles", 0)
       .order("year_issued", { ascending: false, nullsFirst: false })
       .limit(6),
+    // Law branches: the existing categories, in their own order…
+    supabase
+      .from("categories")
+      .select("id, slug, name_ar, name_en")
+      .order("display_order", { ascending: true }),
+    // …and one small column per visible law, counted here. Same filters as
+    // /laws, so a card's number matches the page it opens. About a hundred
+    // UUIDs — cheaper than one count query per category.
+    supabase
+      .from("laws")
+      .select("category_id")
+      .neq("status", "draft")
+      .not("slug", "is", null)
+      .neq("slug", "site-migration-notice")
+      .not("category_id", "is", null),
   ]);
 
   const laws = recent.data ?? [];
+
+  // If either query failed, show no branches at all rather than cards with
+  // made-up zeros (the same rule as the stats row above).
+  let branches: LawBranch[] = [];
+  if (categoryRows.data && lawCategoryRows.data && !lawCategoryRows.error) {
+    const perCategory = new Map<string, number>();
+    for (const row of lawCategoryRows.data) {
+      if (row.category_id) perCategory.set(row.category_id, (perCategory.get(row.category_id) ?? 0) + 1);
+    }
+    branches = categoryRows.data
+      .filter((c) => c.slug)
+      .map((c) => ({
+        slug: c.slug as string,
+        name_ar: c.name_ar,
+        name_en: c.name_en,
+        count: perCategory.get(c.id) ?? 0,
+      }));
+  }
 
   const showStats =
     (lawCount.count ?? 0) > 0 &&
@@ -352,6 +386,14 @@ export default async function HomePage() {
             />
           </div>
         </section>
+
+        {/* ──────────────── law branches — below the main services */}
+        <LawBranches
+          branches={branches}
+          locale={locale}
+          title={t(locale, "homeBranchesTitle")}
+          subtitle={t(locale, "homeBranchesSub")}
+        />
 
         {/* ───────────────────────── the most recent laws in force */}
         {laws.length > 0 && (
