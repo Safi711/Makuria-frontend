@@ -181,7 +181,6 @@ export default async function PrinciplesPage(props: PageProps<"/principles">) {
       rulings,
       status: (p.current_status ?? "").replace(/^\s*حالة التوثيق\s*:\s*/, "").trim() || null,
       unverified: hasUnverifiedReservation(p.summary_ar, p.current_status),
-      match: matched ? matched.has(p.id) : true,
     };
   });
 
@@ -215,7 +214,7 @@ export default async function PrinciplesPage(props: PageProps<"/principles">) {
       </header>
 
       <PrinciplesExplorer
-        items={items}
+        items={matched ? items.filter((i) => matched.has(i.id)) : items}
         stats={stats}
         locale={locale}
         initial={{ q, cat, sort, view }}

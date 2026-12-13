@@ -24,8 +24,6 @@ export type PrincipleItem = {
   rulings: number;
   status: string | null;
   unverified: boolean;
-  /** False when a search is active and this principle does not match it. */
-  match: boolean;
 };
 
 type Stats = { principles: number; rulings: number; withStatus: number; unverified: number };
@@ -255,7 +253,8 @@ export function PrinciplesExplorer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query, serverQ, router]);
 
-  const matching = useMemo(() => items.filter((i) => i.match), [items]);
+  // The server already narrowed `items` to the search; only those are sent.
+  const matching = items;
 
   // Branch chips: whatever categories the published principles carry, most
   // populated first, each with its live count.
