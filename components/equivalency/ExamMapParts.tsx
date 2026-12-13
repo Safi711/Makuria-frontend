@@ -12,7 +12,7 @@ export function ExamMapDisclaimer() {
   return (
     <p
       className="mt-4 rounded-lg border px-4 py-3 text-xs leading-6"
-      style={{ borderColor: "rgba(228,193,67,0.45)", background: "rgba(228,193,67,0.06)", color: "var(--cm-text-2)" }}
+      style={{ borderColor: "rgba(217,184,92,0.45)", background: "rgba(217,184,92,0.06)", color: "var(--cm-text-2)" }}
     >
       {EXAM_MAP_DISCLAIMER}
     </p>

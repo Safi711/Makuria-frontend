@@ -201,7 +201,7 @@ export default async function TopicPage(props: PageProps<"/equivalency/map/[topi
         <Link
           href="/mirath"
           className="mt-4 flex items-center justify-between gap-3 rounded-xl border p-4 hover:border-[var(--mk-gold)]"
-          style={{ borderColor: "rgba(228,193,67,0.45)", background: "var(--cm-surface)" }}
+          style={{ borderColor: "rgba(217,184,92,0.45)", background: "var(--cm-surface)" }}
         >
           <span>
             <span className="font-bold">حاسبة الميراث</span>
@@ -257,7 +257,7 @@ export default async function TopicPage(props: PageProps<"/equivalency/map/[topi
                       )}
                       <span
                         className="rounded px-1.5 py-0.5"
-                        style={solved.has(id) ? { background: "rgba(228,193,67,0.12)", color: "var(--mk-gold-soft)" } : { color: "var(--cm-muted)" }}
+                        style={solved.has(id) ? { background: "rgba(217,184,92,0.12)", color: "var(--mk-gold-soft)" } : { color: "var(--cm-muted)" }}
                       >
                         {solved.has(id) ? "محلول" : "بلا حل بعد"}
                       </span>

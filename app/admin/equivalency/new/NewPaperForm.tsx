@@ -147,7 +147,7 @@ export function NewPaperForm({
         type="submit"
         disabled={!!busy}
         className="rounded-md px-5 py-2 text-sm font-bold disabled:opacity-50"
-        style={{ background: "var(--mk-gold)", color: "#071226" }}
+        style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}
       >
         حفظ كمسودة
       </button>

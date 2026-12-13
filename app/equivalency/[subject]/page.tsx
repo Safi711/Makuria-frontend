@@ -164,7 +164,7 @@ export default async function SubjectPage(props: PageProps<"/equivalency/[subjec
       {/* The mock exam is phase 3; the entry point is here so students know it's coming. */}
       <div
         className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4"
-        style={{ borderColor: "rgba(228,193,67,0.45)", background: "rgba(228,193,67,0.06)" }}
+        style={{ borderColor: "rgba(217,184,92,0.45)", background: "rgba(217,184,92,0.06)" }}
       >
         <div>
           <p className="font-bold">امتحنّي في {subject.name_ar}</p>
@@ -175,7 +175,7 @@ export default async function SubjectPage(props: PageProps<"/equivalency/[subjec
         <span
           aria-disabled="true"
           className="cursor-not-allowed rounded-md px-4 py-2 text-sm font-bold opacity-60"
-          style={{ background: "var(--mk-gold)", color: "#071226" }}
+          style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}
         >
           قريباً
         </span>
@@ -212,7 +212,7 @@ export default async function SubjectPage(props: PageProps<"/equivalency/[subjec
                 ])}
               </select>
             </label>
-            <button type="submit" className="rounded-md px-4 py-2 text-sm font-bold" style={{ background: "var(--mk-gold)", color: "#071226" }}>
+            <button type="submit" className="rounded-md px-4 py-2 text-sm font-bold" style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}>
               عرض
             </button>
             {selectedTopic && (
@@ -294,7 +294,7 @@ export default async function SubjectPage(props: PageProps<"/equivalency/[subjec
                             <span
                               className="rounded border px-2 py-0.5 text-xs"
                               style={{
-                                borderColor: b.muted ? "var(--mk-border)" : "rgba(228,193,67,0.5)",
+                                borderColor: b.muted ? "var(--mk-border)" : "rgba(217,184,92,0.5)",
                                 color: b.muted ? "var(--cm-muted)" : "var(--mk-gold-soft)",
                               }}
                             >

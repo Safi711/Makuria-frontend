@@ -83,7 +83,7 @@ export function Hafiza({ report, onClose }: { report: BriefReport; onClose: () =
   return (
     <div className="hafiza-overlay fixed inset-0 z-50 overflow-auto" style={{ background: "rgba(7,18,38,0.96)" }} role="dialog" aria-label="حافظة الأسانيد">
       <style>{HAFIZA_CSS}</style>
-      <div className="hafiza-controls mx-auto max-w-4xl px-4 py-6" style={{ color: "#F4E9D5" }}>
+      <div className="hafiza-controls mx-auto max-w-4xl px-4 py-6" style={{ color: "var(--cm-text)" }}>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-bold" style={{ color: "#F4DC94" }}>
             حافظة الأسانيد القانونية
@@ -97,11 +97,11 @@ export function Hafiza({ report, onClose }: { report: BriefReport; onClose: () =
               }}
               disabled={selected.length === 0}
               className="rounded-xl px-5 py-2 text-sm font-bold disabled:opacity-50"
-              style={{ background: "#E4C143", color: "#0b1930" }}
+              style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}
             >
               طباعة أو حفظ PDF
             </button>
-            <button type="button" onClick={onClose} className="rounded-xl border px-5 py-2 text-sm" style={{ borderColor: "#344763" }}>
+            <button type="button" onClick={onClose} className="rounded-xl border px-5 py-2 text-sm" style={{ borderColor: "var(--cm-line-2)" }}>
               إغلاق
             </button>
           </div>
@@ -119,7 +119,7 @@ export function Hafiza({ report, onClose }: { report: BriefReport; onClose: () =
                 value={value as string}
                 onChange={(e) => (set as (v: string) => void)(e.target.value)}
                 className="mt-1 block w-full rounded-lg border px-3 py-2 text-sm"
-                style={{ borderColor: "#344763", background: "#0B1930", color: "#F4E9D5" }}
+                style={{ borderColor: "var(--cm-line-2)", background: "var(--cm-surface-2)", color: "var(--cm-text)" }}
               />
             </label>
           ))}
@@ -129,7 +129,7 @@ export function Hafiza({ report, onClose }: { report: BriefReport; onClose: () =
           {order.map((id, i) => {
             const it = byId.get(id)!;
             return (
-              <li key={id} className="flex items-center gap-3 rounded-xl border px-3 py-2 text-sm" style={{ borderColor: "#263752", background: "#0E203B" }}>
+              <li key={id} className="flex items-center gap-3 rounded-xl border px-3 py-2 text-sm" style={{ borderColor: "var(--cm-line)", background: "var(--cm-surface)" }}>
                 <input
                   type="checkbox"
                   checked={chosen.has(id)}

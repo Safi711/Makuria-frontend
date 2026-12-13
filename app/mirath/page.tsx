@@ -37,8 +37,8 @@ export default function MirathPage() {
           <span
             className="rounded-full border px-3 py-1 text-xs font-semibold"
             style={{
-              background: "rgba(228,193,67,0.12)",
-              borderColor: "rgba(228,193,67,0.5)",
+              background: "rgba(217,184,92,0.12)",
+              borderColor: "rgba(217,184,92,0.5)",
               color: "var(--mk-gold-soft)",
             }}
           >

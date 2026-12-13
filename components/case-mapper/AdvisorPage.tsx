@@ -42,12 +42,10 @@ import { TrackOnMount } from "@/components/analytics/TrackOnMount";
  *
  * Three decisions worth knowing before editing this file:
  *
- * 1. THE DARK THEME IS SCOPED TO THIS PAGE, not to the site. The palette is
- *    declared as CSS variables on the outermost element here, so nothing
- *    outside /case-mapper changes and no global stylesheet had to be touched.
- *    If the whole site goes dark later, lift these five variables into
- *    globals.css and delete the `style` block — nothing else in this file
- *    needs to change.
+ * 1. THE PALETTE LIVES IN app/globals.css. It used to be declared here as
+ *    page-scoped CSS variables; the whole site went navy-and-gold, and on
+ *    2026-12-13 the local copy was deleted so the design tokens are the one
+ *    source (safi, PR 150 review).
  *
  * 2. THE RESULT CARDS ARE RENDERED INLINE rather than through the existing
  *    components/case-mapper/* sections. Those components are written for the
@@ -236,7 +234,7 @@ function Step({ n, title, body, locale }: { n: number; title: string; body: stri
     <li className="flex gap-3.5">
       <span
         className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-        style={{ background: "var(--cm-gold-bright)", color: "#071226" }}
+        style={{ background: "var(--cm-gold-bright)", color: "var(--mk-ink)" }}
       >
         {locale === "ar" ? AR_DIGITS[n] : n}
       </span>
@@ -612,7 +610,7 @@ function ClarificationPanel({
       className="mt-6 rounded-2xl border p-5 sm:p-6"
       style={{
         background: "var(--cm-surface)",
-        borderColor: "rgba(228,193,67,0.50)",
+        borderColor: "rgba(217,184,92,0.50)",
         borderInlineStartColor: "var(--cm-gold)",
         borderInlineStartWidth: "3px",
       }}
@@ -674,7 +672,7 @@ function ClarificationPanel({
         <button
           type="submit"
           className="rounded-xl px-6 py-2.5 text-sm font-bold"
-          style={{ background: "linear-gradient(180deg,#EACC82 0%,#DBB663 100%)", color: "#071226" }}
+          style={{ background: "var(--mk-gold-gradient)", color: "var(--mk-ink)" }}
         >
           {ar ? "أعد التحليل بالإجابات" : "Analyse again with answers"}
         </button>
@@ -748,21 +746,7 @@ export async function AdvisorPage({
         {
           background: "var(--cm-bg)",
           color: "var(--cm-text)",
-          // Scoped palette — see the note at the top of this file.
-          // Sampled pixel-by-pixel from Safi's own mockup
-          // (Makuria_Case_Mapper_Login_Page.html, 2026-09-29) rather than
-          // guessed from a screenshot by eye.
-          "--cm-bg": "#071226",
-          "--cm-surface": "#0E203B",
-          "--cm-surface-2": "#0B1930",
-          "--cm-line": "#263752",
-          "--cm-line-2": "#344763",
-          "--cm-text": "#F4E9D5",
-          "--cm-text-2": "#C6D2E0",
-          "--cm-muted": "#AEB9C4",
-          "--cm-faint": "#8897AA",
-          "--cm-gold": "#E4C143",
-          "--cm-gold-bright": "#F0D65C",
+          // Palette comes from the design tokens in app/globals.css.
         } as React.CSSProperties
       }
     >
@@ -827,7 +811,7 @@ export async function AdvisorPage({
             {isShared && (
               <p
                 className="mb-4 rounded-xl border px-4 py-3 text-xs leading-relaxed"
-                style={{ borderColor: "rgba(228,193,67,0.40)", background: "rgba(228,193,67,0.08)", color: "var(--cm-text-2)" }}
+                style={{ borderColor: "rgba(217,184,92,0.40)", background: "rgba(217,184,92,0.08)", color: "var(--cm-text-2)" }}
               >
                 {locale === "ar"
                   ? "هذا تحليل شاركه أحد مستخدمي أبو رنات. اكتب وقائعك أدناه لتحليل جديد."
@@ -980,8 +964,8 @@ export async function AdvisorPage({
           <p
             className="mt-6 rounded-xl border px-4 py-3 text-sm leading-relaxed"
             style={{
-              borderColor: "rgba(228,193,67,0.50)",
-              background: "rgba(228,193,67,0.09)",
+              borderColor: "rgba(217,184,92,0.50)",
+              background: "rgba(217,184,92,0.09)",
               color: "var(--cm-text-2)",
             }}
           >
@@ -1012,8 +996,8 @@ export async function AdvisorPage({
             <p
               className="mt-3 mb-1 rounded-xl border px-4 py-3 text-xs leading-relaxed"
               style={{
-                borderColor: "rgba(228,193,67,0.40)",
-                background: "rgba(228,193,67,0.08)",
+                borderColor: "rgba(217,184,92,0.40)",
+                background: "rgba(217,184,92,0.08)",
                 color: "var(--cm-text-2)",
               }}
             >
@@ -1149,7 +1133,7 @@ export async function AdvisorPage({
         {result && !errored && (
           <div
             className="mt-6 rounded-xl border px-4 py-3 text-sm leading-relaxed"
-            style={{ borderColor: "rgba(228,193,67,0.55)", background: "rgba(228,193,67,0.10)", color: "var(--cm-text)" }}
+            style={{ borderColor: "rgba(217,184,92,0.55)", background: "rgba(217,184,92,0.10)", color: "var(--cm-text)" }}
           >
             <p>
               قد يخطئ أبو رنات. تحقّق من النصوص والمراجع القانونية قبل الاستناد إليها. المعلومات

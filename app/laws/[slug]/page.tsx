@@ -302,7 +302,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
           know. A reader can follow the link and judge for themselves. */}
       <p
         className="mb-6 text-sm"
-        style={{ color: sourceName || sourceDocuments.length > 0 ? "#52525b" : "#8A6414" }}
+        style={{ color: sourceName || sourceDocuments.length > 0 ? "var(--cm-faint)" : "var(--mk-gold-soft)" }}
       >
         {sourceDocuments.length > 0 ? (
           <>

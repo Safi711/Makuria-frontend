@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t, type Locale } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
+import { LawBranches, type LawBranch } from "@/components/LawBranches";
 import { SITE_NAME_AR, SITE_NAME_EN, SITE_URL, shareMeta } from "@/lib/site";
 
 /**
@@ -90,8 +91,8 @@ function BrowseCard({
   return (
     <Link
       href={href}
-      className="block rounded-2xl border p-5 transition-colors hover:border-[var(--mk-gold)]"
-      style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}
+      className="mk-glow-hover block rounded-card border border-[var(--cm-line)] p-5"
+      style={{ background: "var(--cm-surface)" }}
     >
       <p className="mb-1.5 font-semibold">{title}</p>
       <p className="text-sm leading-relaxed" style={{ color: "var(--cm-muted)" }}>
@@ -127,7 +128,7 @@ export default async function HomePage() {
 
   const articlesQuery = supabase.from("articles").select("id", { count: "exact", head: true });
 
-  const [lawCount, articleCount, caseCount, recent] = await Promise.all([
+  const [lawCount, articleCount, caseCount, recent, categoryRows, lawCategoryRows] = await Promise.all([
     // Only laws whose text is actually in the corpus are counted. A title-only
     // record (shown on /laws as «النص لم يُدخل بعد») is not yet a law a reader
     // can use, so it does not belong in the number on the front door.
@@ -157,9 +158,44 @@ export default async function HomePage() {
       .gt("total_articles", 0)
       .order("year_issued", { ascending: false, nullsFirst: false })
       .limit(6),
+    // Law branches: the existing categories, in their own order…
+    supabase
+      .from("categories")
+      .select("id, slug, name_ar, name_en")
+      .order("display_order", { ascending: true }),
+    // …and one small column per visible law, counted here (the rows with no
+    // category still count toward the «كل التشريعات» card). Same filters as
+    // /laws, so a card's number matches the page it opens. About a hundred
+    // UUIDs — cheaper than one count query per category.
+    supabase
+      .from("laws")
+      .select("category_id")
+      .neq("status", "draft")
+      .not("slug", "is", null)
+      .neq("slug", "site-migration-notice"),
   ]);
 
   const laws = recent.data ?? [];
+
+  // If either query failed, show no branches at all rather than cards with
+  // made-up zeros (the same rule as the stats row above).
+  let branches: LawBranch[] = [];
+  let totalLaws: number | null = null;
+  if (categoryRows.data && lawCategoryRows.data && !lawCategoryRows.error) {
+    totalLaws = lawCategoryRows.data.length;
+    const perCategory = new Map<string, number>();
+    for (const row of lawCategoryRows.data) {
+      if (row.category_id) perCategory.set(row.category_id, (perCategory.get(row.category_id) ?? 0) + 1);
+    }
+    branches = categoryRows.data
+      .filter((c) => c.slug)
+      .map((c) => ({
+        slug: c.slug as string,
+        name_ar: c.name_ar,
+        name_en: c.name_en,
+        count: perCategory.get(c.id) ?? 0,
+      }));
+  }
 
   const showStats =
     (lawCount.count ?? 0) > 0 &&
@@ -211,15 +247,15 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
       />
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:py-11">
         {/* ─────────────────────────────── the quick door: search */}
         <div className="text-center">
           <p
             className="mb-4 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold"
             style={{
               color: "var(--mk-gold-soft)",
-              borderColor: "rgba(228,193,67,0.45)",
-              background: "rgba(228,193,67,0.08)",
+              borderColor: "rgba(217,184,92,0.45)",
+              background: "rgba(217,184,92,0.08)",
             }}
           >
             <span aria-hidden>●</span>
@@ -229,7 +265,7 @@ export default async function HomePage() {
           <h1 className="mb-3 text-3xl font-bold sm:text-4xl">{t(locale, "homeTitle")}</h1>
 
           <p
-            className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed sm:text-base"
+            className="mx-auto mb-6 max-w-2xl text-sm leading-relaxed sm:text-base"
             style={{ color: "var(--cm-muted)" }}
           >
             {t(locale, "homeSubtitle")}
@@ -255,8 +291,8 @@ export default async function HomePage() {
               type="submit"
               className="shrink-0 rounded-xl px-6 py-3 text-sm font-bold"
               style={{
-                background: "linear-gradient(180deg,#EACC82 0%,#DBB663 100%)",
-                color: "#071226",
+                background: "var(--mk-gold-gradient)",
+                color: "var(--mk-ink)",
               }}
             >
               {t(locale, "homeSearchBtn")}
@@ -290,7 +326,7 @@ export default async function HomePage() {
               «٠ مادة» at this moment for exactly this reason. Silence is
               honest; a confident zero is not. */}
           {showStats && (
-            <div className="mt-10 flex items-start justify-center gap-8 sm:gap-14">
+            <div className="mt-7 flex items-start justify-center gap-8 sm:gap-14">
               <Stat value={ar(lawCount.count!)} label={t(locale, "homeStatLaws")} />
               <Stat value={ar(articleCount.count!)} label={t(locale, "homeStatArticles")} />
               <Stat value={ar(caseCount.count!)} label={t(locale, "homeStatCases")} />
@@ -300,10 +336,10 @@ export default async function HomePage() {
 
         {/* ───────────────────────────── the deep door: the advisor */}
         <section
-          className="mt-12 rounded-2xl border p-6 sm:mt-16 sm:p-8"
+          className="mt-section rounded-card border p-6 sm:mt-section-lg sm:p-8"
           style={{
-            background: "linear-gradient(135deg, rgba(228,193,67,0.10) 0%, var(--cm-surface) 55%)",
-            borderColor: "rgba(228,193,67,0.40)",
+            background: "linear-gradient(135deg, rgba(217,184,92,0.10) 0%, var(--cm-surface) 55%)",
+            borderColor: "rgba(217,184,92,0.40)",
           }}
         >
           <p
@@ -323,8 +359,8 @@ export default async function HomePage() {
             href="/abu-rannat"
             className="inline-block rounded-xl px-6 py-3 text-sm font-bold"
             style={{
-              background: "linear-gradient(180deg,#EACC82 0%,#DBB663 100%)",
-              color: "#071226",
+              background: "var(--mk-gold-gradient)",
+              color: "var(--mk-ink)",
             }}
           >
             {t(locale, "homeAdvisorCta")} {locale === "ar" ? "←" : "→"}
@@ -332,9 +368,9 @@ export default async function HomePage() {
         </section>
 
         {/* ───────────────────────────────────────── browse */}
-        <section className="mt-12 sm:mt-16">
-          <h2 className="mb-5 text-xl font-bold">{t(locale, "homeBrowseTitle")}</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
+        <section className="mt-section sm:mt-section-lg">
+          <h2 className="mb-4 text-xl font-bold sm:text-2xl">{t(locale, "homeBrowseTitle")}</h2>
+          <div className="grid gap-3 sm:grid-cols-3">
             <BrowseCard
               href="/laws"
               title={t(locale, "navLaws")}
@@ -353,9 +389,19 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* ──────────────── law branches — below the main services */}
+        <LawBranches
+          branches={branches}
+          totalLaws={totalLaws}
+          locale={locale}
+          title={t(locale, "homeBranchesTitle")}
+          subtitle={t(locale, "homeBranchesSub")}
+          allLabel={t(locale, "homeBranchesAll")}
+        />
+
         {/* ───────────────────────── the most recent laws in force */}
         {laws.length > 0 && (
-          <section className="mt-12 sm:mt-16">
+          <section className="mt-section sm:mt-section-lg">
             <h2 className="mb-5 text-xl font-bold">{t(locale, "homeLatestTitle")}</h2>
             <ul className="divide-y [&>li]:border-[var(--mk-border)]">
               {laws.map((law) => (

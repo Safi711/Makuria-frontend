@@ -38,7 +38,7 @@ const card = "rounded-xl border p-4";
 const cs = { borderColor: "var(--mk-border)", background: "var(--cm-surface)" };
 const btn = "rounded-md border px-3 py-1.5 text-sm";
 const gold = "rounded-md px-4 py-2 text-sm font-bold";
-const goldS = { background: "var(--mk-gold)", color: "#071226" };
+const goldS = { background: "var(--mk-gold)", color: "var(--mk-ink)" };
 
 type Sol = {
   id: string;
