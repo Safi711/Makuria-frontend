@@ -11,8 +11,8 @@ import type { Metadata } from "next";
  */
 export const SITE_URL = "https://makuria.legal";
 
-export const SITE_NAME_AR = "مكوريا — معهد مكوريا القانوني";
-export const SITE_NAME_EN = "Makuria Legal Institute";
+export const SITE_NAME_AR = "مكوريا — معهد مكوريا للقانون والذكاء الاصطناعي";
+export const SITE_NAME_EN = "Makuria Institute for Law & Artificial Intelligence";
 
 /** Arabic label for a law's `status` value, used in page descriptions. */
 export function lawStatusWordAr(status?: string | null): string {

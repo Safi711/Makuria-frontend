@@ -50,7 +50,7 @@ export async function Header({ locale }: { locale: Locale }) {
       style={{ borderColor: "var(--mk-border)", background: "rgba(9,20,43,0.92)" }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap sm:gap-3.5">
+        <Link href="/" className="flex min-w-0 items-center gap-2 sm:shrink-0 sm:gap-3.5 sm:whitespace-nowrap">
           {/* eslint-disable-next-line @next/next/no-img-element -- small static PNG, plain img renders everywhere */}
           <img
             src="/brand/makuria-emblem-128.png"
@@ -58,20 +58,20 @@ export async function Header({ locale }: { locale: Locale }) {
             aria-hidden="true"
             width={96}
             height={96}
-            className="h-14 w-14 shrink-0 sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+            className="h-12 w-12 shrink-0 sm:h-20 sm:w-20 lg:h-24 lg:w-24"
           />
-          <span className="flex flex-col">
-            <span className="text-4xl font-extrabold leading-none sm:text-5xl lg:text-6xl" style={{ color: "var(--mk-gold)" }}>
+          <span className="flex min-w-0 flex-col">
+            <span className="text-[2rem] font-extrabold leading-none sm:text-5xl lg:text-6xl" style={{ color: "var(--mk-gold)" }}>
               {t(locale, "siteName")}
             </span>
-            <span className="mt-1 text-sm font-bold sm:mt-1.5 sm:text-lg lg:text-2xl" style={{ color: "var(--cm-text)" }}>
+            <span className="mt-1 text-balance text-[12px] font-bold leading-snug sm:mt-1.5 sm:text-lg lg:text-2xl" style={{ color: "var(--cm-text)" }}>
               {t(locale, "siteSubName")}
             </span>
           </span>
         </Link>
 
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <LocaleToggle locale={locale} />
           {isAuthed ? (
             <>

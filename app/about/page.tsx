@@ -13,7 +13,7 @@ import { shareMeta } from "@/lib/site";
 
 const PAGE_TITLE = "من نحن";
 const PAGE_DESCRIPTION =
-  "معهد مكوريا القانوني مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى العدالة.";
+  "معهد مكوريا للقانون والذكاء الاصطناعي مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى العدالة.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -93,7 +93,7 @@ export default async function AboutPage() {
             Preserving Sudan&apos;s Legal Heritage. Shaping Its Future.
           </p>
           <p className="mb-3 max-w-2xl text-lg text-[var(--cm-text-2)]">
-            معهد مكوريا القانوني مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية
+            معهد مكوريا للقانون والذكاء الاصطناعي مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية
             والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى
             العدالة.
           </p>
@@ -385,7 +385,7 @@ export default async function AboutPage() {
 
       {/* Closing */}
       <section className="border-t border-[var(--mk-border)] py-10 text-center">
-        <p className="text-lg font-semibold">معهد مكوريا القانوني</p>
+        <p className="text-lg font-semibold">معهد مكوريا للقانون والذكاء الاصطناعي</p>
         <p className="text-[var(--cm-text-2)]">المعرفة القانونية للجميع.</p>
         <p dir="ltr" className="text-[var(--mk-gold)]">
           www.makuria.legal
@@ -454,7 +454,7 @@ function HeroArt() {
     >
       <Image
         src="/brand/makuria-emblem.png"
-        alt="شعار معهد مكوريا القانوني"
+        alt="شعار معهد مكوريا للقانون والذكاء الاصطناعي"
         width={640}
         height={640}
         priority

@@ -24,7 +24,7 @@ export const EXAM_MAP_TITLE = "خريطة امتحانات المعادلة ال
 
 /** Wording fixed by safi (13 Dec 2026). Do not paraphrase. */
 export const EXAM_MAP_DISCLAIMER =
-  "تعكس هذه الإحصائيات أوراق الامتحانات المتوفرة في أرشيف معهد مكوريا القانوني، وقد تتأثر بنقص بعض الأوراق، ولا تمثل توقعاً مضموناً لموضوعات الامتحانات المقبلة.";
+  "تعكس هذه الإحصائيات أوراق الامتحانات المتوفرة في أرشيف معهد مكوريا للقانون والذكاء الاصطناعي، وقد تتأثر بنقص بعض الأوراق، ولا تمثل توقعاً مضموناً لموضوعات الامتحانات المقبلة.";
 
 export type MapSubject = { id: string; slug: string; name_ar: string; display_order: number | null; law_slugs: string[] | null };
 export type MapPaper = { id: string; subject_id: string; exam_year: number | null; session_month: string | null; title_ar: string | null };
