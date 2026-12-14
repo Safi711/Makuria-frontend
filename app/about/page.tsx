@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { createClient } from "@/lib/supabase/server";
-import { shareMeta } from "@/lib/site";
+import { INSTITUTE_AR, INSTITUTE_EN, MOTTO_AR, shareMeta } from "@/lib/site";
 
 // «من نحن» laid out after safi's HTML mockup (2026-12-07): hero, live corpus
 // numbers, four pillars, mission/vision, Abu Rannat, technology, the
@@ -13,7 +13,7 @@ import { shareMeta } from "@/lib/site";
 
 const PAGE_TITLE = "من نحن";
 const PAGE_DESCRIPTION =
-  "معهد مكوريا القانوني مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى العدالة.";
+  "معهد مكوريا للقانون بالذكاء الاصطناعي مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى العدالة.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -81,7 +81,7 @@ export default async function AboutPage() {
         <div>
           <p className="text-5xl font-bold leading-[1.3] text-[var(--mk-gold)] md:text-7xl">مكوريا</p>
           <p className={`${EYEBROW} mt-2`}>
-            <span dir="ltr">MAKURIA LEGAL INSTITUTE</span> · من نحن
+            <span dir="ltr">MAKURIA INSTITUTE FOR AI-POWERED LAW</span> · من نحن
           </p>
           <h1 className="mt-3 text-3xl font-bold leading-[1.45] md:text-5xl">
             ذاكرة القانون السوداني
@@ -93,7 +93,7 @@ export default async function AboutPage() {
             Preserving Sudan&apos;s Legal Heritage. Shaping Its Future.
           </p>
           <p className="mb-3 max-w-2xl text-lg text-[var(--cm-text-2)]">
-            معهد مكوريا القانوني مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية
+            معهد مكوريا للقانون بالذكاء الاصطناعي مؤسسة معرفية سودانية تجمع بين المعرفة القانونية والخبرة البحثية
             والتكنولوجيا الحديثة والذكاء الاصطناعي، وتسعى إلى تعزيز سيادة القانون وتيسير الوصول إلى
             العدالة.
           </p>
@@ -385,8 +385,12 @@ export default async function AboutPage() {
 
       {/* Closing */}
       <section className="border-t border-[var(--mk-border)] py-10 text-center">
-        <p className="text-lg font-semibold">معهد مكوريا القانوني</p>
-        <p className="text-[var(--cm-text-2)]">المعرفة القانونية للجميع.</p>
+        <p className="text-3xl font-extrabold text-[var(--mk-gold)]">مكوريا</p>
+        <p className="mt-2 text-lg font-semibold">{INSTITUTE_AR}</p>
+        <p dir="ltr" className="text-sm text-[var(--cm-muted)]">
+          {INSTITUTE_EN}
+        </p>
+        <p className="mt-3 font-semibold text-[var(--mk-accent)]">{MOTTO_AR}</p>
         <p dir="ltr" className="text-[var(--mk-gold)]">
           www.makuria.legal
         </p>
@@ -454,7 +458,7 @@ function HeroArt() {
     >
       <Image
         src="/brand/makuria-emblem.png"
-        alt="شعار معهد مكوريا القانوني"
+        alt="شعار معهد مكوريا للقانون بالذكاء الاصطناعي"
         width={640}
         height={640}
         priority
