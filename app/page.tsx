@@ -102,13 +102,13 @@ const GAVEL = (
 function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
   return (
     <div className="flex flex-1 flex-col items-center px-2 py-3 text-center sm:py-3">
-      <span className="[&>svg]:h-9 [&>svg]:w-9 sm:[&>svg]:h-12 sm:[&>svg]:w-12" style={{ color: "var(--mk-gold)" }}>
+      <span className="[&>svg]:h-9 [&>svg]:w-9 sm:[&>svg]:h-12 sm:[&>svg]:w-12" style={{ color: "var(--mk-accent)" }}>
         <Icon d={icon} size={48} stroke={2.1} />
       </span>
       <div className="mt-0.5 text-3xl font-extrabold leading-tight sm:text-[2.75rem]" style={{ color: "var(--cm-text)" }}>
         {value}
       </div>
-      <div className="text-sm font-bold sm:text-xl lg:text-2xl" style={{ color: "var(--cm-text-2)" }}>
+      <div className="text-sm font-bold sm:text-xl lg:text-2xl" style={{ color: "var(--cm-text)" }}>
         {label}
       </div>
     </div>
@@ -223,7 +223,7 @@ export default async function HomePage() {
 
   return (
     <div
-      className="min-h-full"
+      className="mk-print-screen min-h-full"
       style={
         {
           background: "var(--cm-bg)",
@@ -379,7 +379,7 @@ export default async function HomePage() {
               <h2 className="mb-1.5 text-3xl font-bold sm:text-4xl" style={{ color: "var(--cm-text)" }}>
                 {t(locale, "homeAdvisorTitle")}
               </h2>
-              <p className="mb-4 text-sm leading-relaxed sm:text-base" style={{ color: "var(--cm-text-2)" }}>
+              <p className="mb-4 text-[15px] font-medium leading-relaxed sm:text-lg" style={{ color: "var(--cm-text)" }}>
                 {t(locale, "homeAdvisorBody")}
               </p>
               <Link
@@ -409,6 +409,7 @@ export default async function HomePage() {
           locale={locale}
           title={t(locale, "homeBranchesTitle")}
           allLabel={t(locale, "homeBranchesAll")}
+          browseLabel={t(locale, "homeBranchesBrowse")}
         />
       </div>
     </div>

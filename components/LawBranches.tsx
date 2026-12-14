@@ -167,13 +167,13 @@ const BOOK = (
 function Icon({ slug }: { slug: string }) {
   return (
     <span
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center sm:h-11 sm:w-11"
-      style={{ color: "var(--mk-gold)" }}
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center sm:h-9 sm:w-9"
+      style={{ color: "var(--mk-accent)" }}
       aria-hidden
     >
       <svg
-        width="30"
-        height="30"
+        width="26"
+        height="26"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -194,7 +194,7 @@ const CARD_WIDTH =
   "w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(25%-0.5625rem)]";
 
 const CARD_CLASS =
-  "mk-glow-hover group flex h-full items-center gap-2.5 rounded-control border border-[var(--cm-line-2)] p-3 sm:gap-3 sm:p-4";
+  "mk-glow-hover group flex h-full items-center gap-2 rounded-control border border-[var(--cm-line-2)] px-2.5 py-2.5 sm:gap-2.5 sm:px-3 sm:py-3";
 
 export function LawBranches({
   branches,
@@ -202,12 +202,14 @@ export function LawBranches({
   locale,
   title,
   allLabel,
+  browseLabel,
 }: {
   branches: LawBranch[];
   totalLaws: number | null;
   locale: Locale;
   title: string;
   allLabel: string;
+  browseLabel: string;
 }) {
   const visible = branches.filter((b) => b.count > 0);
   if (visible.length === 0) return null;
@@ -215,7 +217,7 @@ export function LawBranches({
   return (
     <section className="mt-section sm:mt-section-lg" aria-labelledby="law-branches-title">
       <div className="mb-4 flex items-center gap-3">
-        <span style={{ color: "var(--mk-gold)" }} aria-hidden>
+        <span style={{ color: "var(--mk-accent)" }} aria-hidden>
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 4v16M8 20h8M5 7h14" />
             <path d="m5 7-2.5 6a2.5 2.5 0 0 0 5 0L5 7ZM19 7l-2.5 6a2.5 2.5 0 0 0 5 0L19 7Z" />
@@ -240,42 +242,44 @@ export function LawBranches({
             >
               <Icon slug={b.slug} />
               <span className="min-w-0">
-                <span className="block text-sm font-bold leading-snug group-hover:text-[var(--mk-gold)] sm:text-base">
+                <span className="block text-[14px] font-bold leading-snug group-hover:text-[var(--mk-accent)] sm:text-[15px]" style={{ color: "var(--cm-text)" }}>
                   {locale === "ar" ? b.name_ar : b.name_en || b.name_ar}
                 </span>
-                <span className="mt-0.5 block text-xs font-bold sm:text-sm" style={{ color: "var(--mk-gold)" }}>
+                <span className="mt-0.5 block text-xs font-bold sm:text-sm" style={{ color: "var(--mk-accent)" }}>
                   {lawsLabel(b.count, locale)}
                 </span>
               </span>
             </Link>
           </li>
         ))}
+        {/* The closing door, as the last card of the grid so it shares the
+            final row with the last branch (safi, 2026-12-14: «القوانين
+            الإدارية والتنظيمية» should not stand alone). It reaches the whole
+            index, including any law that sits in no category. */}
+        <li className={CARD_WIDTH}>
+          <Link
+            href="/laws"
+            className="mk-glow-hover group flex h-full items-center gap-2 rounded-control border-2 px-2.5 py-2.5 sm:gap-2.5 sm:px-3 sm:py-3"
+            style={{
+              borderColor: "var(--mk-gold)",
+              background: "linear-gradient(135deg, rgba(217,184,92,0.16) 0%, var(--cm-surface) 70%)",
+            }}
+          >
+            <Icon slug="__all" />
+            <span className="min-w-0">
+              <span className="block text-[14px] font-bold leading-snug sm:text-[15px]" style={{ color: "var(--cm-text)" }}>
+                {allLabel}
+                {totalLaws != null && totalLaws > 0 && (
+                  <span style={{ color: "var(--mk-accent)" }}> · {totalLaws.toLocaleString("en-US")}</span>
+                )}
+              </span>
+              <span className="mt-0.5 block text-xs font-bold sm:text-sm" style={{ color: "var(--mk-accent)" }}>
+                {browseLabel} <span aria-hidden>{locale === "ar" ? "←" : "→"}</span>
+              </span>
+            </span>
+          </Link>
+        </li>
       </ul>
-
-      {/* The closing door: the whole index, including any law that sits in no
-          category, so the branch counts are never the only way in. */}
-      <div className="mt-6 flex justify-center">
-        <Link
-          href="/laws"
-          className="mk-glow-hover inline-flex items-center gap-3 rounded-control border-2 px-6 py-3 text-base font-bold sm:px-10 sm:text-lg"
-          style={{
-            borderColor: "var(--mk-gold)",
-            background: "linear-gradient(135deg, rgba(217,184,92,0.16) 0%, var(--cm-surface) 70%)",
-            color: "var(--cm-text)",
-          }}
-        >
-          <span style={{ color: "var(--mk-gold)" }} aria-hidden>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              {BOOK}
-            </svg>
-          </span>
-          <span>
-            {allLabel}
-            {totalLaws != null && totalLaws > 0 && <> · {totalLaws.toLocaleString("en-US")}</>}
-          </span>
-          <span aria-hidden>{locale === "ar" ? "←" : "→"}</span>
-        </Link>
-      </div>
     </section>
   );
 }

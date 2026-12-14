@@ -30,12 +30,15 @@
    here and every page follows.
    ═══════════════════════════════════════════════════════════════════════ */
 :root {
+  /* The site is dark whatever the visitor's system setting: form controls,
+     scrollbars and autofill follow the navy, not the OS light theme. */
+  color-scheme: dark;
   --background: #0b1528;
   --foreground: #e6edf5;
 
   /* The Makuria palette */
   --mk-black: #0e1b31;
-  --mk-black-soft: #12223b;
+  --mk-black-soft: #13243c;
   --mk-gold: #d9b85c;
   --mk-gold-soft: #e8cd7e;
   /* Dark text that sits ON gold (buttons, chips). */
@@ -59,7 +62,7 @@
 
   /* Surfaces and type, sampled from the mockup */
   --cm-bg: #0b1528;
-  --cm-surface: #12223b;
+  --cm-surface: #13243c;
   --cm-surface-2: #0e1b31;
   --cm-line: #263752;
   --cm-line-2: #344763;
@@ -69,6 +72,9 @@
   --cm-faint: #8897aa;
   --cm-gold: #d9b85c;
   --cm-gold-bright: #e8cd7e;
+  /* Icons and counts — safi's finishing palette, 2026-12-14: background
+     #0B1528, cards #13243C, text #F3E9D4, icons and numbers #E5C478. */
+  --mk-accent: #e5c478;
 
   /* Type. IBM Plex Sans Arabic, self-hosted, Arabic subset, 400 and 700 only
      (~87 KB, font-display: swap — text shows at once in the system face on a
@@ -249,5 +255,26 @@ a[href="#main-content"]:focus {
   }
   a {
     color: #000 !important;
+  }
+  /* The homepage prints (or saves to PDF) as it looks on screen: navy,
+     cream text, gold icons, header and tab row included. Without this the
+     ink-on-paper rule above turned its text black on navy cards. */
+  body:has(.mk-print-screen) {
+    background: var(--cm-bg) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body:has(.mk-print-screen) header {
+    display: block !important;
+  }
+  .mk-print-screen,
+  body:has(.mk-print-screen) header {
+    color: var(--cm-text) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .mk-print-screen a,
+  body:has(.mk-print-screen) header a {
+    color: inherit !important;
   }
 }

@@ -104,7 +104,7 @@ export function NavTabs({ tabs, label }: { tabs: NavTab[]; label: string }) {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden
-                  style={active ? undefined : { color: "var(--mk-gold)" }}
+                  style={active ? undefined : { color: "var(--mk-accent)" }}
                 >
                   {ICONS[tab.icon]}
                 </svg>
