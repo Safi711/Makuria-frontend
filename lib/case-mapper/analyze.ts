@@ -3,6 +3,7 @@ import { mapLimited, rpcWithRetry, searchPrinciples, newSearchFailures, logSearc
 import { classifyWithLLM } from "./llm-classifier";
 import { semanticSearch } from "./semantic-search";
 import { matchPrinciples } from "./principle-match.mjs";
+import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
 import {
   analyzeTemporal,
@@ -3593,14 +3594,20 @@ async function analyzeCaseCore(
       const SEM_TERM = "بحث بالمعنى في متن مكوريا";
       // إ5 (Safi, 6 Nov): principles sharing ≥2 key words with the top article titles.
       // Read under the caller's RLS, so draft principles never appear.
-      const { data: principleRows } = await supabase
-        .from("legal_principles")
-        .select("id,title_ar,summary_ar,category,slug,current_status")
-        .neq("abu_rannat_reliance", "excluded") // published with reservation: not for Abu Rannat
-        .limit(500);
+      // Words of one legal concept meet through قاموس مكوريا (legal_terms), not by stemming.
+      const [{ data: principleRows }, legalTerms] = await Promise.all([
+        supabase
+          .from("legal_principles")
+          .select("id,title_ar,summary_ar,category,slug,current_status")
+          .neq("abu_rannat_reliance", "excluded") // published with reservation: not for Abu Rannat
+          .limit(500),
+        loadLegalTerms(supabase),
+      ]);
       const semPrinciples: RetrievedPrinciple[] = matchPrinciples(
         sem.hits.slice(0, 3).map((h) => h.titleAr ?? ""),
         (principleRows ?? []) as { id: string; title_ar: string | null; summary_ar: string | null; category: string | null; slug: string | null; current_status: string | null }[],
+        3,
+        legalTerms,
       ).map((r, i) => ({
         id: r.id, title: r.title_ar ?? "", category: r.category,
         ...digestOf(r.summary_ar, r.current_status, r.title_ar), slug: r.slug,
