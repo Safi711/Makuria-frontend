@@ -136,6 +136,8 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     // ——— الصفحة الرئيسية (بابان: بحث سريع، ومستشار) ———
     homeEyebrow: "أكبر قاعدة قانونية سودانية",
     homeTitle: "مرجعك الأول في القانون السوداني",
+    homeTitleLead: "مرجعك الأول في",
+    homeTitleAccent: "القانون السوداني",
     homeSubtitle:
       "نصوص القوانين كاملة بموادها، والسوابق القضائية، والمبادئ — مع بيان حالة نفاذ كل نص ومصدره.",
     homeSearchBtn: "بحث",
@@ -393,6 +395,8 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     // ——— Homepage (two doors: quick search, and the advisor) ———
     homeEyebrow: "Sudan's largest legal database",
     homeTitle: "Your first reference in Sudanese law",
+    homeTitleLead: "Your first reference in",
+    homeTitleAccent: "Sudanese law",
     homeSubtitle:
       "The full text of the laws article by article, the judicial precedents and the principles — each with its legal force and its source.",
     homeSearchBtn: "Search",

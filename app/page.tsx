@@ -236,106 +236,98 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
       />
       <div className="mx-auto max-w-5xl px-4 pb-10 pt-2 sm:pb-14 sm:pt-2">
-        {/* ─────────────────────────── hero — safi's final design, 2026-12-14
-            The scales-and-gavel picture is cropped from that mockup. */}
+        {/* ─────────────────────────── hero — safi's spec, 2026-12-14 evening
+            Title, line and search are the centre of attention; the scale on
+            its books is a quiet complement. 60/40 on a computer, text on the
+            right (start) and the picture on the left; on a phone the picture
+            comes small, after the search. */}
         <section className="relative">
-          {/* The hero picture sits behind the title on the start (right) side
-              and melts into the navy on every edge, as in the mockup; on a
-              phone it stays behind the title, dimmer, so the text reads. */}
-          <div className="relative flex min-h-[160px] items-center sm:min-h-[175px] lg:min-h-[185px]">
-            {/* Cropped from safi's own mockup (2026-12-14), 10 KB webp. Decorative, so empty alt. */}
-            {/* eslint-disable-next-line @next/next/no-img-element -- small static image, plain img renders everywhere */}
-            <img
-              src="/brand/hero-scales.webp"
-              alt=""
-              aria-hidden="true"
-              width={456}
-              height={190}
-              className="pointer-events-none absolute inset-y-0 start-0 h-full w-full object-cover opacity-35 sm:w-[52%] sm:opacity-100"
-              style={{
-                maskImage:
-                  "linear-gradient(to left, transparent 0%, #000 22%, #000 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to left, transparent 0%, #000 22%, #000 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%)",
-                maskComposite: "intersect",
-                WebkitMaskComposite: "source-in",
-              }}
-            />
-            <div className="relative z-10 w-full text-center sm:ms-auto sm:w-[55%]">
-              <h1 className="text-[1.75rem] font-bold leading-snug sm:text-[2.1rem] lg:text-[2.6rem]">{t(locale, "homeTitle")}</h1>
-              <p className="mt-2 text-sm font-bold sm:text-base lg:text-xl" style={{ color: "var(--cm-text)" }}>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6 lg:gap-8">
+            <div className="min-w-0 text-start sm:basis-[64%] lg:basis-[60%]">
+              <h1 className="text-[1.8rem] font-bold leading-[1.35] sm:text-[2.2rem] lg:text-[46px]" style={{ color: "var(--cm-text)" }}>
+                {t(locale, "homeTitleLead")}{" "}
+                <span style={{ color: "var(--mk-accent)" }}>{t(locale, "homeTitleAccent")}</span>
+              </h1>
+              <p className="mt-2 text-[15px] font-medium leading-relaxed sm:text-base lg:text-xl" style={{ color: "var(--cm-text)" }}>
                 {t(locale, "homeHeroLine")}
               </p>
-              <div
-                className="mx-auto mt-4 h-0.5 w-48 sm:w-64"
-                style={{ background: "linear-gradient(90deg, transparent, var(--mk-gold), transparent)" }}
-                aria-hidden
-              />
-            </div>
-          </div>
 
-          {/* ─────────────────────────────── the quick door: search */}
-          <form
-            action="/search"
-            className="relative mt-3 flex items-center gap-2 rounded-full border-2 p-1.5 sm:mt-4"
-            style={{
-              background: "#F6F1E6",
-              borderColor: "var(--mk-gold)",
-              boxShadow: "0 0 24px -6px rgba(217,184,92,0.55)",
-            }}
-          >
-            <label htmlFor="home-q" className="sr-only">
-              {t(locale, "homeSearchPlaceholder")}
-            </label>
-            {/* A keyboard mark at the start of the box, as in the design. Decorative only. */}
-            <svg
-              className="ms-3 hidden h-7 w-7 shrink-0 sm:block sm:h-8 sm:w-8"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#3b4150"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              aria-hidden
-            >
-              <rect x="2.5" y="6" width="19" height="12" rx="2.2" />
-              <path d="M6 9.5h.01M9 9.5h.01M12 9.5h.01M15 9.5h.01M18 9.5h.01M6 12h.01M9 12h.01M12 12h.01M15 12h.01M18 12h.01M8 15h8" />
-            </svg>
-            <input
-              id="home-q"
-              type="text"
-              name="q"
-              placeholder={t(locale, "homeSearchPlaceholder")}
-              className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-[15px] font-medium sm:px-4 outline-none placeholder:text-[#4a4f5c] sm:py-3 sm:text-xl"
-              style={{ color: "var(--mk-ink)", backgroundColor: "transparent", WebkitTextFillColor: "var(--mk-ink)" }}
-            />
-            <button
-              type="submit"
-              aria-label={t(locale, "homeSearchBtn")}
-              className="mk-btn-gold flex h-11 w-16 shrink-0 items-center justify-center rounded-full sm:h-14 sm:w-28"
-            >
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
-                <circle cx="10.5" cy="10.5" r="6" />
-                <path d="m15 15 5 5" />
-              </svg>
-            </button>
-          </form>
-
-          {/* Example queries. Not decoration — they teach a first-time visitor
-              what this corpus can be asked, which a placeholder alone does not. */}
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-sm font-bold sm:text-lg" style={{ color: "var(--mk-gold)" }}>
-              {t(locale, "homeExamplesLabel")}:
-            </span>
-            {EXAMPLES.map((ex) => (
-              <Link
-                key={ex}
-                href={`/search?q=${encodeURIComponent(ex)}`}
-                className="rounded-full border px-3.5 py-1 text-sm transition-colors sm:px-5 sm:text-base hover:border-[var(--mk-gold)]"
-                style={{ borderColor: "var(--cm-line-2)", color: "var(--cm-text)" }}
+              {/* ─────────────────────────────── the quick door: search */}
+              <form
+                action="/search"
+                className="relative mt-5 flex items-center gap-2 rounded-full border-2 p-1.5"
+                style={{
+                  background: "#F6F1E6",
+                  borderColor: "var(--mk-gold)",
+                  boxShadow: "0 0 24px -6px rgba(217,184,92,0.55)",
+                }}
               >
-                {ex}
-              </Link>
-            ))}
+                <label htmlFor="home-q" className="sr-only">
+                  {t(locale, "homeSearchPlaceholder")}
+                </label>
+                {/* A keyboard mark at the start of the box, as in the design. Decorative only. */}
+                <svg
+                  className="ms-3 hidden h-8 w-8 shrink-0 lg:block"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#3b4150"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  aria-hidden
+                >
+                  <rect x="2.5" y="6" width="19" height="12" rx="2.2" />
+                  <path d="M6 9.5h.01M9 9.5h.01M12 9.5h.01M15 9.5h.01M18 9.5h.01M6 12h.01M9 12h.01M12 12h.01M15 12h.01M18 12h.01M8 15h8" />
+                </svg>
+                <input
+                  id="home-q"
+                  type="text"
+                  name="q"
+                  placeholder={t(locale, "homeSearchPlaceholder")}
+                  className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-[15px] font-medium sm:px-4 outline-none placeholder:text-[#4a4f5c] sm:py-3 sm:text-lg lg:text-xl"
+                  style={{ color: "var(--mk-ink)", backgroundColor: "transparent", WebkitTextFillColor: "var(--mk-ink)" }}
+                />
+                <button
+                  type="submit"
+                  aria-label={t(locale, "homeSearchBtn")}
+                  className="mk-btn-gold flex h-11 w-16 shrink-0 items-center justify-center rounded-full sm:h-14 sm:w-28"
+                >
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+                    <circle cx="10.5" cy="10.5" r="6" />
+                    <path d="m15 15 5 5" />
+                  </svg>
+                </button>
+              </form>
+
+              {/* Example queries. Not decoration — they teach a first-time visitor
+                  what this corpus can be asked, which a placeholder alone does not. */}
+              <div className="mt-3 flex flex-wrap items-center justify-start gap-2">
+                <span className="text-sm font-bold sm:text-lg" style={{ color: "var(--mk-accent)" }}>
+                  {t(locale, "homeExamplesLabel")}:
+                </span>
+                {EXAMPLES.map((ex) => (
+                  <Link
+                    key={ex}
+                    href={`/search?q=${encodeURIComponent(ex)}`}
+                    className="rounded-full border px-3.5 py-1 text-sm transition-colors sm:px-5 sm:text-base hover:border-[var(--mk-gold)]"
+                    style={{ borderColor: "var(--cm-line-2)", color: "var(--cm-text)" }}
+                  >
+                    {ex}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            {/* The scale standing on three law books: an inline-drawn SVG,
+                4.5 KB, transparent, crisp at any size (replaces the low-res
+                crop from the mockup). Decorative, so empty alt. */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG, plain img renders everywhere */}
+            <img
+              src="/brand/hero-scale-books.svg"
+              alt=""
+              aria-hidden="true"
+              width={400}
+              height={370}
+              className="mx-auto mt-3 h-auto w-28 shrink-0 sm:mx-0 sm:mt-0 sm:w-auto sm:max-w-[250px] sm:basis-[36%] lg:max-w-[340px] lg:basis-[40%]"
+            />
           </div>
 
           {/* ───────────────────────────── the corpus, in numbers
