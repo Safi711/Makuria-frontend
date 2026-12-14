@@ -101,11 +101,11 @@ const GAVEL = (
 
 function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
   return (
-    <div className="flex flex-1 flex-col items-center px-2 py-3 text-center sm:py-5">
-      <span className="[&>svg]:h-8 [&>svg]:w-8 sm:[&>svg]:h-11 sm:[&>svg]:w-11" style={{ color: "var(--mk-gold)" }}>
-        <Icon d={icon} size={44} />
+    <div className="flex flex-1 flex-col items-center px-2 py-3 text-center sm:py-4">
+      <span className="[&>svg]:h-9 [&>svg]:w-9 sm:[&>svg]:h-12 sm:[&>svg]:w-12" style={{ color: "var(--mk-gold)" }}>
+        <Icon d={icon} size={48} stroke={2.1} />
       </span>
-      <div className="mt-1 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl" style={{ color: "var(--cm-text)" }}>
+      <div className="mt-0.5 text-3xl font-extrabold leading-tight sm:text-5xl" style={{ color: "var(--cm-text)" }}>
         {value}
       </div>
       <div className="text-sm font-bold sm:text-xl lg:text-2xl" style={{ color: "var(--cm-text-2)" }}>
@@ -235,24 +235,15 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
       />
-      <div className="mx-auto max-w-5xl px-4 pb-10 pt-6 sm:pb-14 sm:pt-8">
+      <div className="mx-auto max-w-5xl px-4 pb-10 pt-3 sm:pb-14 sm:pt-4">
         {/* ─────────────────────────── hero — safi's final design, 2026-12-14
             The scales-and-gavel picture is cropped from that mockup. */}
-        <section className="relative overflow-hidden">
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <div className="relative z-10 min-w-0 flex-1 text-center sm:text-start">
-              <h1 className="text-[1.7rem] font-bold leading-snug sm:text-4xl">{t(locale, "homeTitle")}</h1>
-              <p className="mt-2 text-sm sm:text-base" style={{ color: "var(--cm-text-2)" }}>
-                {t(locale, "homeHeroLine")}
-              </p>
-              <div
-                className="mx-auto mt-4 h-0.5 w-40 sm:mx-0"
-                style={{ background: "linear-gradient(90deg, transparent, var(--mk-gold), transparent)" }}
-                aria-hidden
-              />
-            </div>
-            {/* Cropped from safi's own mockup (2026-12-14), edges faded into
-                the navy; 10 KB webp. Decorative, so empty alt. */}
+        <section className="relative">
+          {/* The hero picture sits behind the title on the start (right) side
+              and melts into the navy on every edge, as in the mockup; on a
+              phone it stays behind the title, dimmer, so the text reads. */}
+          <div className="relative flex min-h-[170px] items-center sm:min-h-[200px] lg:min-h-[215px]">
+            {/* Cropped from safi's own mockup (2026-12-14), 10 KB webp. Decorative, so empty alt. */}
             {/* eslint-disable-next-line @next/next/no-img-element -- small static image, plain img renders everywhere */}
             <img
               src="/brand/hero-scales.webp"
@@ -260,14 +251,33 @@ export default async function HomePage() {
               aria-hidden="true"
               width={456}
               height={190}
-              className="h-auto w-full max-w-[340px] shrink-0 sm:w-[42%] sm:max-w-[456px]"
+              className="pointer-events-none absolute inset-y-0 start-0 h-full w-full object-cover opacity-35 sm:w-[52%] sm:opacity-100"
+              style={{
+                maskImage:
+                  "linear-gradient(to left, transparent 0%, #000 22%, #000 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to left, transparent 0%, #000 22%, #000 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%)",
+                maskComposite: "intersect",
+                WebkitMaskComposite: "source-in",
+              }}
             />
+            <div className="relative z-10 w-full text-center sm:ms-auto sm:w-[58%]">
+              <h1 className="text-[1.75rem] font-bold leading-snug sm:text-[2.1rem] lg:text-[2.6rem]">{t(locale, "homeTitle")}</h1>
+              <p className="mt-2 text-sm font-medium sm:text-base lg:text-xl" style={{ color: "var(--cm-text)" }}>
+                {t(locale, "homeHeroLine")}
+              </p>
+              <div
+                className="mx-auto mt-4 h-0.5 w-48 sm:w-64"
+                style={{ background: "linear-gradient(90deg, transparent, var(--mk-gold), transparent)" }}
+                aria-hidden
+              />
+            </div>
           </div>
 
           {/* ─────────────────────────────── the quick door: search */}
           <form
             action="/search"
-            className="relative mt-6 flex items-center gap-2 rounded-full border-2 p-1.5 sm:mt-8"
+            className="relative mt-3 flex items-center gap-2 rounded-full border-2 p-1.5 sm:mt-4"
             style={{
               background: "#F6F1E6",
               borderColor: "var(--mk-gold)",
@@ -277,6 +287,19 @@ export default async function HomePage() {
             <label htmlFor="home-q" className="sr-only">
               {t(locale, "homeSearchPlaceholder")}
             </label>
+            {/* A keyboard mark at the start of the box, as in the design. Decorative only. */}
+            <svg
+              className="ms-3 hidden h-7 w-7 shrink-0 sm:block sm:h-8 sm:w-8"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#3b4150"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              aria-hidden
+            >
+              <rect x="2.5" y="6" width="19" height="12" rx="2.2" />
+              <path d="M6 9.5h.01M9 9.5h.01M12 9.5h.01M15 9.5h.01M18 9.5h.01M6 12h.01M9 12h.01M12 12h.01M15 12h.01M18 12h.01M8 15h8" />
+            </svg>
             <input
               id="home-q"
               type="text"
@@ -299,15 +322,15 @@ export default async function HomePage() {
 
           {/* Example queries. Not decoration — they teach a first-time visitor
               what this corpus can be asked, which a placeholder alone does not. */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-sm font-bold" style={{ color: "var(--mk-gold)" }}>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <span className="text-sm font-bold sm:text-lg" style={{ color: "var(--mk-gold)" }}>
               {t(locale, "homeExamplesLabel")}:
             </span>
             {EXAMPLES.map((ex) => (
               <Link
                 key={ex}
                 href={`/search?q=${encodeURIComponent(ex)}`}
-                className="rounded-full border px-3.5 py-1 text-sm transition-colors hover:border-[var(--mk-gold)]"
+                className="rounded-full border px-3.5 py-1 text-sm transition-colors sm:px-5 sm:text-base hover:border-[var(--mk-gold)]"
                 style={{ borderColor: "var(--cm-line-2)", color: "var(--cm-text)" }}
               >
                 {ex}
@@ -325,7 +348,7 @@ export default async function HomePage() {
               his design, not the 100 that have full text). */}
           {showStats && (
             <div
-              className="mt-6 flex items-stretch divide-x divide-[var(--cm-line-2)] rounded-card border sm:mt-8"
+              className="mt-4 flex items-stretch divide-x divide-[var(--cm-line-2)] rounded-card border sm:mt-5"
               style={{ borderColor: "var(--cm-line-2)", background: "rgba(18,34,59,0.55)" }}
             >
               <Stat icon={BOOK} value={ar(totalLaws!)} label={t(locale, "homeStatLaws")} />

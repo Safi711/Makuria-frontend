@@ -82,11 +82,11 @@ export function NavTabs({ tabs, label }: { tabs: NavTab[]; label: string }) {
         {tabs.map((tab) => {
           const active = isActive(pathname, tab.href);
           return (
-            <li key={tab.href} className="min-w-[4.9rem] flex-1 snap-start sm:min-w-[6.5rem]">
+            <li key={tab.href} className="relative min-w-[4.9rem] flex-1 snap-start sm:min-w-[6.5rem] sm:not-first:before:absolute sm:not-first:before:inset-y-4 sm:not-first:before:-start-0.5 sm:not-first:before:w-px sm:not-first:before:bg-[rgba(217,184,92,0.3)] sm:not-first:before:content-['']">
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-full flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-center text-[13px] font-bold leading-tight transition-colors sm:min-h-[5.5rem] sm:rounded-xl sm:py-2.5 sm:text-base lg:min-h-[6rem] lg:text-lg ${
+                className={`flex h-full flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-center text-[13px] font-bold leading-tight transition-colors sm:min-h-[5.5rem] sm:rounded-xl sm:py-2.5 sm:text-lg lg:min-h-[6.25rem] lg:text-xl ${
                   active ? "" : "hover:text-[var(--mk-gold)]"
                 }`}
                 style={
@@ -96,11 +96,11 @@ export function NavTabs({ tabs, label }: { tabs: NavTab[]; label: string }) {
                 }
               >
                 <svg
-                  className="h-7 w-7 shrink-0 sm:h-9 sm:w-9"
+                  className="h-7 w-7 shrink-0 sm:h-10 sm:w-10"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.7"
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden
@@ -108,7 +108,17 @@ export function NavTabs({ tabs, label }: { tabs: NavTab[]; label: string }) {
                 >
                   {ICONS[tab.icon]}
                 </svg>
-                <span>{tab.label}</span>
+                {/* Two-word labels break onto two lines from tablet up, as in the design. */}
+                <span>
+                  {tab.sub
+                    ? tab.label
+                    : tab.label.split(" ").map((w, i) => (
+                        <span key={i} className="sm:block">
+                          {i > 0 ? " " : ""}
+                          {w}
+                        </span>
+                      ))}
+                </span>
                 {tab.sub && <span className="whitespace-nowrap text-[10px] font-medium opacity-80 sm:text-[13px] lg:text-sm">{tab.sub}</span>}
                 {tab.badge && (
                   <span
