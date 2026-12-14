@@ -76,17 +76,17 @@ export function NavTabs({ tabs, label }: { tabs: NavTab[]; label: string }) {
   return (
     <nav aria-label={label} className="mx-auto max-w-6xl px-2 pb-2 sm:px-4">
       <ul
-        className="flex snap-x gap-1 overflow-x-auto rounded-control border p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x gap-1 overflow-x-auto rounded-control border p-1 sm:rounded-card sm:p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ borderColor: "rgba(217,184,92,0.45)", background: "rgba(18,34,59,0.6)" }}
       >
         {tabs.map((tab) => {
           const active = isActive(pathname, tab.href);
           return (
-            <li key={tab.href} className="min-w-[4.4rem] flex-1 snap-start sm:min-w-[5.25rem]">
+            <li key={tab.href} className="min-w-[4.9rem] flex-1 snap-start sm:min-w-[6.5rem]">
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-full flex-col items-center justify-center gap-0.5 rounded-lg px-1.5 py-1.5 text-center text-[12px] font-bold leading-tight transition-colors sm:text-[13px] ${
+                className={`flex h-full flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-center text-[13px] font-bold leading-tight transition-colors sm:min-h-[5.5rem] sm:rounded-xl sm:py-2.5 sm:text-base lg:min-h-[6rem] lg:text-lg ${
                   active ? "" : "hover:text-[var(--mk-gold)]"
                 }`}
                 style={
@@ -96,8 +96,7 @@ export function NavTabs({ tabs, label }: { tabs: NavTab[]; label: string }) {
                 }
               >
                 <svg
-                  width="22"
-                  height="22"
+                  className="h-7 w-7 shrink-0 sm:h-9 sm:w-9"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -110,10 +109,10 @@ export function NavTabs({ tabs, label }: { tabs: NavTab[]; label: string }) {
                   {ICONS[tab.icon]}
                 </svg>
                 <span>{tab.label}</span>
-                {tab.sub && <span className="whitespace-nowrap text-[10px] font-medium opacity-80">{tab.sub}</span>}
+                {tab.sub && <span className="whitespace-nowrap text-[10px] font-medium opacity-80 sm:text-[13px] lg:text-sm">{tab.sub}</span>}
                 {tab.badge && (
                   <span
-                    className="rounded-full border px-1.5 text-[9px] font-semibold leading-4"
+                    className="rounded-full border px-1.5 text-[9px] font-semibold leading-4 sm:text-[11px]"
                     style={{ borderColor: "rgba(217,184,92,0.5)", color: active ? "var(--mk-ink)" : "var(--mk-gold-soft)" }}
                   >
                     {tab.badge}

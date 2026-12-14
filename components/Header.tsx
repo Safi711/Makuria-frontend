@@ -50,21 +50,21 @@ export async function Header({ locale }: { locale: Locale }) {
       style={{ borderColor: "var(--mk-border)", background: "rgba(9,20,43,0.92)" }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap sm:gap-3.5">
           {/* eslint-disable-next-line @next/next/no-img-element -- small static PNG, plain img renders everywhere */}
           <img
             src="/brand/makuria-emblem-128.png"
             alt=""
             aria-hidden="true"
-            width={52}
-            height={52}
-            className="h-[52px] w-[52px] shrink-0"
+            width={96}
+            height={96}
+            className="h-14 w-14 shrink-0 sm:h-20 sm:w-20 lg:h-24 lg:w-24"
           />
           <span className="flex flex-col">
-            <span className="text-3xl font-extrabold leading-none" style={{ color: "var(--mk-gold)" }}>
+            <span className="text-4xl font-extrabold leading-none sm:text-5xl lg:text-6xl" style={{ color: "var(--mk-gold)" }}>
               {t(locale, "siteName")}
             </span>
-            <span className="mt-1 text-xs font-bold sm:text-sm" style={{ color: "var(--cm-text)" }}>
+            <span className="mt-1 text-sm font-bold sm:mt-1.5 sm:text-lg lg:text-2xl" style={{ color: "var(--cm-text)" }}>
               {t(locale, "siteSubName")}
             </span>
           </span>
@@ -89,10 +89,10 @@ export async function Header({ locale }: { locale: Locale }) {
           ) : (
             <Link
               href="/login"
-              className="hidden items-center gap-1.5 rounded-control px-4 py-2 text-sm font-bold sm:flex"
+              className="hidden items-center gap-2 rounded-control px-4 py-2 text-sm font-bold sm:flex lg:px-6 lg:py-3 lg:text-lg"
               style={{ background: "var(--mk-gold-gradient)", color: "var(--mk-ink)" }}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden className="h-[18px] w-[18px] lg:h-6 lg:w-6">
                 <circle cx="12" cy="8" r="3.5" />
                 <path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5" />
               </svg>

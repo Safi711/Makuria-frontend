@@ -101,14 +101,14 @@ const GAVEL = (
 
 function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
   return (
-    <div className="flex flex-1 flex-col items-center px-2 py-3 text-center">
-      <span style={{ color: "var(--mk-gold)" }}>
-        <Icon d={icon} size={26} />
+    <div className="flex flex-1 flex-col items-center px-2 py-3 text-center sm:py-5">
+      <span className="[&>svg]:h-8 [&>svg]:w-8 sm:[&>svg]:h-11 sm:[&>svg]:w-11" style={{ color: "var(--mk-gold)" }}>
+        <Icon d={icon} size={44} />
       </span>
-      <div className="mt-1 text-2xl font-bold sm:text-4xl" style={{ color: "var(--cm-text)" }}>
+      <div className="mt-1 text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl" style={{ color: "var(--cm-text)" }}>
         {value}
       </div>
-      <div className="text-xs sm:text-sm" style={{ color: "var(--cm-text-2)" }}>
+      <div className="text-sm font-bold sm:text-xl lg:text-2xl" style={{ color: "var(--cm-text-2)" }}>
         {label}
       </div>
     </div>
