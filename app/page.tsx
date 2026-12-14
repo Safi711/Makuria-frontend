@@ -105,7 +105,7 @@ function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; la
       <span className="[&>svg]:h-8 [&>svg]:w-8 sm:[&>svg]:h-11 sm:[&>svg]:w-11" style={{ color: "var(--mk-gold)" }}>
         <Icon d={icon} size={44} />
       </span>
-      <div className="mt-1 text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl" style={{ color: "var(--cm-text)" }}>
+      <div className="mt-1 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl" style={{ color: "var(--cm-text)" }}>
         {value}
       </div>
       <div className="text-sm font-bold sm:text-xl lg:text-2xl" style={{ color: "var(--cm-text-2)" }}>
