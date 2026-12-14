@@ -84,11 +84,13 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M10 15.4c.9 1.2 2.9 2.1 5 2.1 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5" />
     </>
   ),
-  // house with heart
+  // family
   "personal-status": (
     <>
-      <path d="M4 11 12 4.5l8 6.5v8.5H4Z" />
-      <path d="M12 17s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7Z" />
+      <circle cx="8" cy="7.5" r="2.5" />
+      <circle cx="16" cy="7.5" r="2.5" />
+      <circle cx="12" cy="13" r="2" />
+      <path d="M3.5 18.5c.3-3 2.1-5 4.5-5M20.5 18.5c-.3-3-2.1-5-4.5-5M8.5 20c.4-2 1.8-3.3 3.5-3.3s3.1 1.3 3.5 3.3" />
     </>
   ),
   // clipboard with steps
@@ -105,27 +107,31 @@ const ICONS: Record<string, ReactNode> = {
       <path d="m12 8.5 1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3Z" />
     </>
   ),
-  // gear
+  // worker in a hard hat
   labor: (
     <>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" />
+      <path d="M7 10.5a5 5 0 0 1 10 0" />
+      <path d="M5.5 10.5h13M12 5.5v2" />
+      <path d="M8.5 12.5a3.5 3.5 0 0 0 7 0" />
+      <path d="M5 20.5c.6-2.8 3.4-4.5 7-4.5s6.4 1.7 7 4.5" />
     </>
   ),
-  // rising chart
+  // rising bars
   economic: (
     <>
-      <path d="M4 4v16h16" />
-      <path d="m7.5 15 4-4 3 3 5-6" />
-      <path d="M15.5 8h4v4" />
+      <path d="M4 20h16" />
+      <path d="M6.5 20v-4M10.5 20v-7M14.5 20v-5M18.5 20v-9" />
+      <path d="m5.5 11 4-4 3 2.5 6-5.5" />
+      <path d="M15.5 4h3v3" />
     </>
   ),
-  // people
+  // hands holding people
   social: (
     <>
-      <circle cx="9" cy="8.5" r="3" />
-      <path d="M3.5 19.5c.5-3 2.7-5 5.5-5s5 2 5.5 5" />
-      <path d="M16 6a2.6 2.6 0 0 1 0 5.2M17.5 14.6c1.7.6 2.8 2.4 3 4.9" />
+      <circle cx="9" cy="6.5" r="2" />
+      <circle cx="15" cy="6.5" r="2" />
+      <path d="M6.5 12c.4-1.6 1.3-2.5 2.5-2.5s2.1.9 2.5 2.5M12.5 12c.4-1.6 1.3-2.5 2.5-2.5s2.1.9 2.5 2.5" />
+      <path d="M3 13.5c2 0 3 1.5 4.5 3.5h9c1.5-2 2.5-3.5 4.5-3.5M7.5 17l1.5 3.5h6l1.5-3.5" />
     </>
   ),
   // leaf
@@ -161,13 +167,13 @@ const BOOK = (
 function Icon({ slug }: { slug: string }) {
   return (
     <span
-      className="inline-flex h-8 w-8 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-full"
-      style={{ background: "rgba(217,184,92,0.10)", color: "var(--mk-gold)" }}
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center sm:h-11 sm:w-11"
+      style={{ color: "var(--mk-gold)" }}
       aria-hidden
     >
       <svg
-        width="22"
-        height="22"
+        width="30"
+        height="30"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -188,21 +194,19 @@ const CARD_WIDTH =
   "w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(25%-0.5625rem)]";
 
 const CARD_CLASS =
-  "mk-glow-hover group flex h-full items-center gap-2.5 rounded-control border p-3 sm:p-4";
+  "mk-glow-hover group flex h-full items-center gap-2.5 rounded-control border border-[var(--cm-line-2)] p-3 sm:gap-3 sm:p-4";
 
 export function LawBranches({
   branches,
   totalLaws,
   locale,
   title,
-  subtitle,
   allLabel,
 }: {
   branches: LawBranch[];
   totalLaws: number | null;
   locale: Locale;
   title: string;
-  subtitle: string;
   allLabel: string;
 }) {
   const visible = branches.filter((b) => b.count > 0);
@@ -210,56 +214,68 @@ export function LawBranches({
 
   return (
     <section className="mt-section sm:mt-section-lg" aria-labelledby="law-branches-title">
-      <h2 id="law-branches-title" className="mb-1 text-xl font-bold sm:text-2xl">
-        {title}
-      </h2>
-      <p className="mb-4 text-sm" style={{ color: "var(--cm-muted)" }}>
-        {subtitle}
-      </p>
+      <div className="mb-4 flex items-center gap-3">
+        <span style={{ color: "var(--mk-gold)" }} aria-hidden>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 4v16M8 20h8M5 7h14" />
+            <path d="m5 7-2.5 6a2.5 2.5 0 0 0 5 0L5 7ZM19 7l-2.5 6a2.5 2.5 0 0 0 5 0L19 7Z" />
+          </svg>
+        </span>
+        <h2 id="law-branches-title" className="shrink-0 text-xl font-bold sm:text-2xl">
+          {title}
+        </h2>
+        <span
+          className="h-0.5 flex-1 max-w-48"
+          style={{ background: "linear-gradient(to left, var(--mk-gold), transparent)" }}
+          aria-hidden
+        />
+      </div>
       <ul className="flex flex-wrap justify-center gap-3">
         {visible.map((b) => (
           <li key={b.slug} className={CARD_WIDTH}>
             <Link
               href={`/laws?category=${encodeURIComponent(b.slug)}`}
-              className={`${CARD_CLASS} border-[var(--cm-line)]`}
+              className={CARD_CLASS}
               style={{ background: "var(--cm-surface)" }}
             >
               <Icon slug={b.slug} />
               <span className="min-w-0">
-                <span className="block text-sm font-bold leading-snug group-hover:text-[var(--mk-gold)] sm:text-[15px]">
+                <span className="block text-sm font-bold leading-snug group-hover:text-[var(--mk-gold)] sm:text-base">
                   {locale === "ar" ? b.name_ar : b.name_en || b.name_ar}
                 </span>
-                <span className="mt-0.5 block text-xs" style={{ color: "var(--cm-muted)" }}>
+                <span className="mt-0.5 block text-xs font-bold sm:text-sm" style={{ color: "var(--mk-gold)" }}>
                   {lawsLabel(b.count, locale)}
                 </span>
               </span>
             </Link>
           </li>
         ))}
-        {/* The closing door: the whole index, including the few laws that sit
-            in no category, so the branch counts are never the only way in. */}
-        <li className={CARD_WIDTH}>
-          <Link
-            href="/laws"
-            className={`${CARD_CLASS} border-[rgba(217,184,92,0.45)]`}
-            style={{
-              background: "linear-gradient(135deg, rgba(217,184,92,0.14) 0%, var(--cm-surface) 70%)",
-            }}
-          >
-            <Icon slug="" />
-            <span className="min-w-0">
-              <span className="block text-sm font-bold leading-snug sm:text-[15px]" style={{ color: "var(--mk-gold)" }}>
-                {allLabel}
-              </span>
-              {totalLaws != null && totalLaws > 0 && (
-                <span className="mt-0.5 block text-xs" style={{ color: "var(--cm-muted)" }}>
-                  {lawsLabel(totalLaws, locale)}
-                </span>
-              )}
-            </span>
-          </Link>
-        </li>
       </ul>
+
+      {/* The closing door: the whole index, including any law that sits in no
+          category, so the branch counts are never the only way in. */}
+      <div className="mt-6 flex justify-center">
+        <Link
+          href="/laws"
+          className="mk-glow-hover inline-flex items-center gap-3 rounded-control border-2 px-6 py-3 text-base font-bold sm:px-10 sm:text-lg"
+          style={{
+            borderColor: "var(--mk-gold)",
+            background: "linear-gradient(135deg, rgba(217,184,92,0.16) 0%, var(--cm-surface) 70%)",
+            color: "var(--cm-text)",
+          }}
+        >
+          <span style={{ color: "var(--mk-gold)" }} aria-hidden>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              {BOOK}
+            </svg>
+          </span>
+          <span>
+            {allLabel}
+            {totalLaws != null && totalLaws > 0 && <> · {totalLaws.toLocaleString("en-US")}</>}
+          </span>
+          <span aria-hidden>{locale === "ar" ? "←" : "→"}</span>
+        </Link>
+      </div>
     </section>
   );
 }

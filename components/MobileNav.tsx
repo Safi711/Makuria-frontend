@@ -4,7 +4,8 @@
 // audience»). Before this, the header hid its whole <nav> under `md`, so a phone had no way to
 // reach any section except by typing its address.
 //
-// Renders nothing at `md` and above, so the desktop header is unchanged.
+// Shown at every width since the icon tab bar (2026-12-14): the menu still
+// holds what the tabs do not, such as «البحث الذكي» and login.
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -48,7 +49,7 @@ export function MobileNav({
       <button
         ref={buttonRef}
         type="button"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border text-lg lg:hidden focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--mk-gold)]"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border text-lg focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--mk-gold)]"
         style={{ borderColor: "var(--mk-border)", color: "var(--cm-text)" }}
         aria-label={open ? closeLabel : menuLabel}
         aria-expanded={open}
@@ -63,7 +64,7 @@ export function MobileNav({
         <div
           id="mobile-nav-panel"
           ref={panelRef}
-          className="absolute inset-x-0 top-full border-b lg:hidden"
+          className="absolute inset-x-0 top-full border-b"
           style={{ borderColor: "var(--mk-border)", background: "rgb(9,20,43)" }}
         >
           <nav aria-label={menuLabel} className="mx-auto max-w-6xl px-4 py-3">

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t, type Locale } from "@/lib/i18n";
-import { LawStatusBadge } from "@/components/LawStatusBadge";
 import { LawBranches, type LawBranch } from "@/components/LawBranches";
 import { SITE_NAME_AR, SITE_NAME_EN, SITE_URL, shareMeta } from "@/lib/site";
 
@@ -53,52 +52,72 @@ export const metadata: Metadata = {
   ...shareMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/" }),
 };
 
-const EXAMPLES = [
-  "ما عقوبة السرقة؟",
-  "المادة 130",
-  "قانون الإجراءات الجنائية",
-  "غسل الأموال",
-  "الحضانة",
-];
+const EXAMPLES = ["عقوبة السرقة", "المادة 130", "غسل الأموال", "الحضانة"];
 
 // Western digits, like every other number on the site (safi, 2026-12-06).
 function ar(n: number): string {
   return n.toLocaleString("en-US");
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Icon({ d, size = 24 }: { d: React.ReactNode; size?: number }) {
   return (
-    <div className="text-center">
-      <div className="text-2xl font-bold sm:text-3xl" style={{ color: "var(--mk-gold-soft)" }}>
-        {value}
-      </div>
-      <div className="text-xs sm:text-sm" style={{ color: "var(--cm-muted)" }}>
-        {label}
-      </div>
-    </div>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {d}
+    </svg>
   );
 }
 
-function BrowseCard({
-  href,
-  title,
-  body,
-}: {
-  href: string;
-  title: string;
-  body: string;
-}) {
+const BOOK = (
+  <>
+    <path d="M3.5 6c3-1.3 5.8-1.3 8.5.5 2.7-1.8 5.5-1.8 8.5-.5v12.5c-3-1.3-5.8-1.3-8.5.5-2.7-1.8-5.5-1.8-8.5-.5Z" />
+    <path d="M12 6.5V19" />
+  </>
+);
+const DOC = (
+  <>
+    <path d="M6.5 3.5h8l4 4v13h-12Z" />
+    <path d="M14.5 3.5v4h4M9.5 11.5h6M9.5 14.5h6M9.5 17.5h4" />
+  </>
+);
+const GAVEL = (
+  <>
+    <path d="m13.5 5.5 5 5" />
+    <path d="m11 8 5 5" />
+    <path d="m12.2 6.8 4.9-1.9 1.9 1.9-1.9 4.9" />
+    <path d="M12.5 10.5 5 18" />
+    <path d="M4 20h9" />
+  </>
+);
+const SCALES = (
+  <>
+    <path d="M12 4v16M8 20h8M5 7h14" />
+    <path d="m5 7-2.5 6a2.5 2.5 0 0 0 5 0L5 7ZM19 7l-2.5 6a2.5 2.5 0 0 0 5 0L19 7Z" />
+  </>
+);
+
+function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
   return (
-    <Link
-      href={href}
-      className="mk-glow-hover block rounded-card border border-[var(--cm-line)] p-5"
-      style={{ background: "var(--cm-surface)" }}
-    >
-      <p className="mb-1.5 font-semibold">{title}</p>
-      <p className="text-sm leading-relaxed" style={{ color: "var(--cm-muted)" }}>
-        {body}
-      </p>
-    </Link>
+    <div className="flex flex-1 flex-col items-center px-2 py-3 text-center">
+      <span style={{ color: "var(--mk-gold)" }}>
+        <Icon d={icon} size={26} />
+      </span>
+      <div className="mt-1 text-2xl font-bold sm:text-4xl" style={{ color: "var(--cm-text)" }}>
+        {value}
+      </div>
+      <div className="text-xs sm:text-sm" style={{ color: "var(--cm-text-2)" }}>
+        {label}
+      </div>
+    </div>
   );
 }
 
@@ -128,7 +147,7 @@ export default async function HomePage() {
 
   const articlesQuery = supabase.from("articles").select("id", { count: "exact", head: true });
 
-  const [lawCount, articleCount, caseCount, recent, categoryRows, lawCategoryRows] = await Promise.all([
+  const [lawCount, articleCount, caseCount, categoryRows, lawCategoryRows] = await Promise.all([
     // Only laws whose text is actually in the corpus are counted. A title-only
     // record (shown on /laws as «النص لم يُدخل بعد») is not yet a law a reader
     // can use, so it does not belong in the number on the front door.
@@ -144,20 +163,6 @@ export default async function HomePage() {
       .from("cases")
       .select("id", { count: "exact", head: true })
       .eq("status", "published"),
-    // The same six-law teaser the homepage carried before, with the four
-    // corrections made on 23 Sep still in force: `status` selected so a
-    // repealed law cannot look live, only laws in force shown, title-only
-    // records excluded, and ordered by `year_issued` because 91 of 109 rows
-    // have no `date_issued` and NULLs sort first in Postgres.
-    supabase
-      .from("laws")
-      .select("id, title_ar, title_en, slug, year_issued, status")
-      .in("status", ["active", "published"])
-      .not("slug", "is", null)
-      .neq("slug", "site-migration-notice")
-      .gt("total_articles", 0)
-      .order("year_issued", { ascending: false, nullsFirst: false })
-      .limit(6),
     // Law branches: the existing categories, in their own order…
     supabase
       .from("categories")
@@ -175,7 +180,6 @@ export default async function HomePage() {
       .neq("slug", "site-migration-notice"),
   ]);
 
-  const laws = recent.data ?? [];
 
   // If either query failed, show no branches at all rather than cards with
   // made-up zeros (the same rule as the stats row above).
@@ -247,70 +251,77 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
       />
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:py-11">
-        {/* ─────────────────────────────── the quick door: search */}
-        <div className="text-center">
-          <p
-            className="mb-4 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold"
+      <div className="mx-auto max-w-5xl px-4 pb-10 pt-6 sm:pb-14 sm:pt-8">
+        {/* ─────────────────────────── hero — safi's final design, 2026-12-14
+            The design shows a photograph of scales and a gavel beside the
+            title. That needs a real image asset; until one is supplied the
+            place holds a large line drawing of the scales, which costs no
+            download. */}
+        <section className="relative overflow-hidden">
+          <div
+            className="pointer-events-none absolute -top-6 end-0 hidden opacity-25 sm:block"
+            style={{ color: "var(--mk-gold)" }}
+            aria-hidden
+          >
+            <Icon d={SCALES} size={190} />
+          </div>
+          <div className="relative text-center sm:text-start">
+            <h1 className="text-[1.7rem] font-bold leading-snug sm:text-4xl">{t(locale, "homeTitle")}</h1>
+            <p className="mt-2 text-sm sm:text-base" style={{ color: "var(--cm-text-2)" }}>
+              {t(locale, "homeHeroLine")}
+            </p>
+            <div
+              className="mx-auto mt-4 h-0.5 w-40 sm:mx-0"
+              style={{ background: "linear-gradient(90deg, transparent, var(--mk-gold), transparent)" }}
+              aria-hidden
+            />
+          </div>
+
+          {/* ─────────────────────────────── the quick door: search */}
+          <form
+            action="/search"
+            className="relative mt-6 flex items-center gap-2 rounded-full border-2 p-1.5 sm:mt-8"
             style={{
-              color: "var(--mk-gold-soft)",
-              borderColor: "rgba(217,184,92,0.45)",
-              background: "rgba(217,184,92,0.08)",
+              background: "#F6F1E6",
+              borderColor: "var(--mk-gold)",
+              boxShadow: "0 0 24px -6px rgba(217,184,92,0.55)",
             }}
           >
-            <span aria-hidden>●</span>
-            {t(locale, "homeEyebrow")}
-          </p>
-
-          <h1 className="mb-3 text-3xl font-bold sm:text-4xl">{t(locale, "homeTitle")}</h1>
-
-          <p
-            className="mx-auto mb-6 max-w-2xl text-sm leading-relaxed sm:text-base"
-            style={{ color: "var(--cm-muted)" }}
-          >
-            {t(locale, "homeSubtitle")}
-          </p>
-
-          <form action="/search" className="mx-auto flex max-w-2xl gap-2">
             <label htmlFor="home-q" className="sr-only">
-              {t(locale, "searchPlaceholder")}
+              {t(locale, "homeSearchPlaceholder")}
             </label>
             <input
               id="home-q"
               type="text"
               name="q"
-              placeholder={t(locale, "searchPlaceholder")}
-              className="min-w-0 flex-1 rounded-xl border px-4 py-3 text-sm outline-none focus:border-[var(--mk-gold)]"
-              style={{
-                background: "var(--cm-surface-2)",
-                borderColor: "var(--cm-line-2)",
-                color: "var(--cm-text)",
-              }}
+              placeholder={t(locale, "homeSearchPlaceholder")}
+              className="min-w-0 flex-1 bg-transparent px-4 py-2.5 text-base font-medium outline-none placeholder:text-[#4a4f5c] sm:text-lg"
+              style={{ color: "var(--mk-ink)", backgroundColor: "transparent", WebkitTextFillColor: "var(--mk-ink)" }}
             />
             <button
               type="submit"
-              className="shrink-0 rounded-xl px-6 py-3 text-sm font-bold"
-              style={{
-                background: "var(--mk-gold-gradient)",
-                color: "var(--mk-ink)",
-              }}
+              aria-label={t(locale, "homeSearchBtn")}
+              className="mk-btn-gold flex h-11 w-16 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-24"
             >
-              {t(locale, "homeSearchBtn")}
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+                <circle cx="10.5" cy="10.5" r="6" />
+                <path d="m15 15 5 5" />
+              </svg>
             </button>
           </form>
 
           {/* Example queries. Not decoration — they teach a first-time visitor
               what this corpus can be asked, which a placeholder alone does not. */}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-xs" style={{ color: "var(--cm-faint)" }}>
+            <span className="text-sm font-bold" style={{ color: "var(--mk-gold)" }}>
               {t(locale, "homeExamplesLabel")}:
             </span>
             {EXAMPLES.map((ex) => (
               <Link
                 key={ex}
                 href={`/search?q=${encodeURIComponent(ex)}`}
-                className="rounded-full border px-3 py-1 text-xs transition-colors hover:border-[var(--mk-gold)]"
-                style={{ borderColor: "var(--cm-line-2)", color: "var(--cm-text-2)" }}
+                className="rounded-full border px-3.5 py-1 text-sm transition-colors hover:border-[var(--mk-gold)]"
+                style={{ borderColor: "var(--cm-line-2)", color: "var(--cm-text)" }}
               >
                 {ex}
               </Link>
@@ -321,119 +332,75 @@ export default async function HomePage() {
               SHOWN ONLY IF ALL THREE COUNTS REALLY CAME BACK. If a query fails
               — a network blip, an expired key — `count` is null, and rendering
               `?? 0` would put «٠ قانون · ٠ مادة» on the front page of a legal
-              reference holding 5,821 articles.
-              That is not hypothetical: the old site on pplx.app is advertising
-              «٠ مادة» at this moment for exactly this reason. Silence is
-              honest; a confident zero is not. */}
+              reference. Silence is honest; a confident zero is not.
+              The laws figure counts laws whose text is entered, as /about
+              does; the «كل التشريعات» button below counts every published
+              record, as /laws does. Both labels say which. */}
           {showStats && (
-            <div className="mt-7 flex items-start justify-center gap-8 sm:gap-14">
-              <Stat value={ar(lawCount.count!)} label={t(locale, "homeStatLaws")} />
-              <Stat value={ar(articleCount.count!)} label={t(locale, "homeStatArticles")} />
-              <Stat value={ar(caseCount.count!)} label={t(locale, "homeStatCases")} />
+            <div
+              className="mt-6 flex items-stretch divide-x divide-[var(--cm-line-2)] rounded-card border sm:mt-8"
+              style={{ borderColor: "var(--cm-line-2)", background: "rgba(18,34,59,0.55)" }}
+            >
+              <Stat icon={BOOK} value={ar(lawCount.count!)} label={t(locale, "homeStatLaws")} />
+              <Stat icon={DOC} value={ar(articleCount.count!)} label={t(locale, "homeStatArticles")} />
+              <Stat icon={GAVEL} value={ar(caseCount.count!)} label={t(locale, "homeStatCases")} />
             </div>
           )}
-        </div>
-
-        {/* ───────────────────────────── the deep door: the advisor */}
-        <section
-          className="mt-section rounded-card border p-6 sm:mt-section-lg sm:p-8"
-          style={{
-            background: "linear-gradient(135deg, rgba(217,184,92,0.10) 0%, var(--cm-surface) 55%)",
-            borderColor: "rgba(217,184,92,0.40)",
-          }}
-        >
-          <p
-            className="mb-3 inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold"
-            style={{ background: "#EAE2CD", color: "#5A4A22" }}
-          >
-            {t(locale, "homeAdvisorTag")}
-          </p>
-          <h2 className="mb-2 text-xl font-bold sm:text-2xl">{t(locale, "homeAdvisorTitle")}</h2>
-          <p
-            className="mb-5 max-w-3xl text-sm leading-relaxed sm:text-base"
-            style={{ color: "var(--cm-text-2)" }}
-          >
-            {t(locale, "homeAdvisorBody")}
-          </p>
-          <Link
-            href="/abu-rannat"
-            className="inline-block rounded-xl px-6 py-3 text-sm font-bold"
-            style={{
-              background: "var(--mk-gold-gradient)",
-              color: "var(--mk-ink)",
-            }}
-          >
-            {t(locale, "homeAdvisorCta")} {locale === "ar" ? "←" : "→"}
-          </Link>
         </section>
 
-        {/* ───────────────────────────────────────── browse */}
-        <section className="mt-section sm:mt-section-lg">
-          <h2 className="mb-4 text-xl font-bold sm:text-2xl">{t(locale, "homeBrowseTitle")}</h2>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <BrowseCard
-              href="/laws"
-              title={t(locale, "navLaws")}
-              body={t(locale, "homeBrowseLawsBody")}
-            />
-            <BrowseCard
-              href="/cases"
-              title={t(locale, "navCases")}
-              body={t(locale, "homeBrowseCasesBody")}
-            />
-            <BrowseCard
-              href="/principles"
-              title={t(locale, "navPrinciples")}
-              body={t(locale, "homeBrowsePrinciplesBody")}
+        {/* ───────────────────────────── the deep door: the advisor
+            The design shows an illustrated figure here; until that artwork
+            exists the card carries Abu Rannat's own seal. */}
+        <section
+          className="relative mt-section overflow-hidden rounded-card border-2 p-5 sm:mt-section-lg sm:p-7"
+          style={{
+            background: "linear-gradient(135deg, rgba(217,184,92,0.16) 0%, var(--cm-surface) 60%)",
+            borderColor: "var(--mk-gold)",
+            boxShadow: "0 0 32px -8px rgba(217,184,92,0.45)",
+          }}
+        >
+          <div className="flex items-center gap-4 sm:gap-6">
+            <div className="min-w-0 flex-1">
+              <p
+                className="mb-2 inline-flex items-center rounded-full px-3 py-1 text-xs font-bold"
+                style={{ background: "#EAE2CD", color: "#5A4A22" }}
+              >
+                {t(locale, "homeAdvisorTag")}
+              </p>
+              <h2 className="mb-1.5 text-3xl font-bold sm:text-4xl" style={{ color: "var(--cm-text)" }}>
+                {t(locale, "homeAdvisorTitle")}
+              </h2>
+              <p className="mb-4 text-sm leading-relaxed sm:text-base" style={{ color: "var(--cm-text-2)" }}>
+                {t(locale, "homeAdvisorBody")}
+              </p>
+              <Link
+                href="/abu-rannat"
+                className="mk-btn-gold inline-block rounded-full px-7 py-2.5 text-base font-bold"
+              >
+                {t(locale, "homeAdvisorCta")} {locale === "ar" ? "←" : "→"}
+              </Link>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- small static image, plain img renders everywhere */}
+            <img
+              src="/abu-rannat/badge-240.png"
+              alt=""
+              aria-hidden="true"
+              width={120}
+              height={120}
+              loading="lazy"
+              className="h-20 w-20 shrink-0 sm:h-[120px] sm:w-[120px]"
             />
           </div>
         </section>
 
-        {/* ──────────────── law branches — below the main services */}
+        {/* ──────────────── law branches — the doors of the library */}
         <LawBranches
           branches={branches}
           totalLaws={totalLaws}
           locale={locale}
           title={t(locale, "homeBranchesTitle")}
-          subtitle={t(locale, "homeBranchesSub")}
           allLabel={t(locale, "homeBranchesAll")}
         />
-
-        {/* ───────────────────────── the most recent laws in force */}
-        {laws.length > 0 && (
-          <section className="mt-section sm:mt-section-lg">
-            <h2 className="mb-5 text-xl font-bold">{t(locale, "homeLatestTitle")}</h2>
-            <ul className="divide-y [&>li]:border-[var(--mk-border)]">
-              {laws.map((law) => (
-                <li key={law.id} className="py-4">
-                  <Link
-                    href={`/laws/${law.slug}`}
-                    className="group flex items-start justify-between gap-4"
-                  >
-                    <div className="min-w-0">
-                      <p className="font-medium group-hover:text-[var(--mk-gold)]">
-                        {law.title_ar || law.title_en}
-                      </p>
-                      {law.year_issued && (
-                        <p className="mt-1 text-xs" style={{ color: "var(--cm-faint)" }}>
-                          {law.year_issued}
-                        </p>
-                      )}
-                    </div>
-                    <LawStatusBadge status={law.status} locale={locale} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/laws"
-              className="mt-5 inline-block text-sm font-medium"
-              style={{ color: "var(--mk-gold-soft)" }}
-            >
-              {t(locale, "homeLatestAll")} {locale === "ar" ? "←" : "→"}
-            </Link>
-          </section>
-        )}
       </div>
     </div>
   );
