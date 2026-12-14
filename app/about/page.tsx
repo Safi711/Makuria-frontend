@@ -81,7 +81,7 @@ export default async function AboutPage() {
         <div>
           <p className="text-5xl font-bold leading-[1.3] text-[var(--mk-gold)] md:text-7xl">مكوريا</p>
           <p className={`${EYEBROW} mt-2`}>
-            <span dir="ltr">MAKURIA LEGAL INSTITUTE</span> · من نحن
+            <span dir="ltr">MAKURIA INSTITUTE FOR LAW &amp; AI</span> · من نحن
           </p>
           <h1 className="mt-3 text-3xl font-bold leading-[1.45] md:text-5xl">
             ذاكرة القانون السوداني
