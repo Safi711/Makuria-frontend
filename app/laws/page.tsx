@@ -16,6 +16,7 @@ import {
   ListingHero,
   ResultsHeading,
   SearchBox,
+  countAr,
   num,
   type BranchLink,
 } from "@/components/listing/Listing";
@@ -166,7 +167,7 @@ export default async function LawsPage(props: PageProps<"/laws">) {
           count={
             count != null
               ? ar
-                ? `${num(count)} تشريعاً${!q ? `، منها ${num(withText)} بنصوصها الكاملة` : ""}`
+                ? `${countAr(count, ["تشريع واحد", "تشريعان", "تشريعات", "تشريعاً"])}${!q ? `، منها ${num(withText)} بنصوصها الكاملة` : ""}`
                 : `${num(count)} laws${!q ? `, ${num(withText)} with full text` : ""}`
               : undefined
           }

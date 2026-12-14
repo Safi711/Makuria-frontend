@@ -17,6 +17,16 @@ import { BRANCH_ICONS, BRANCH_ICON_FALLBACK } from "@/components/LawBranches";
 
 export const num = (n: number) => n.toLocaleString("en-US");
 
+/** Arabic number agreement: [one, two, 3–10, 11+], e.g.
+ * ["حكم واحد", "حكمان", "أحكام", "حكماً"] → «حكم واحد», «حكمان», «5 أحكام», «340 حكماً». */
+export function countAr(n: number, [one, two, few, many]: [string, string, string, string]): string {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  const r = n % 100;
+  if (r >= 3 && r <= 10) return `${num(n)} ${few}`;
+  return `${num(n)} ${many}`;
+}
+
 // ───────────────────────────── icons
 
 /** A branch's line icon, keyed by the categories table slug. */

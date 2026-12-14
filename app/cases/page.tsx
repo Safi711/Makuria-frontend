@@ -16,6 +16,7 @@ import {
   ListingHero,
   ResultsHeading,
   SearchBox,
+  countAr,
   num,
   type BranchLink,
 } from "@/components/listing/Listing";
@@ -197,7 +198,7 @@ export default async function CasesPage(props: PageProps<"/cases">) {
       <ListingColumns sidebar={<BrowseSidebar title={ar ? "تصفح السوابق" : "Browse precedents"} items={[allLink, ...branches]} />}>
         <ResultsHeading
           title={topic ? name(topic) : q ? (ar ? "نتائج البحث" : "Search results") : ar ? "أحدث الأحكام" : "Latest judgments"}
-          count={count != null ? (ar ? `${num(count)} حكماً` : `${num(count)} judgments`) : undefined}
+          count={count != null ? (ar ? countAr(count, ["حكم واحد", "حكمان", "أحكام", "حكماً"]) : `${num(count)} judgments`) : undefined}
         >
           {/* Court and period stay as a plain GET form: works without
               JavaScript, and every filtered view has its own shareable URL. */}
