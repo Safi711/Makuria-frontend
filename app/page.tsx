@@ -261,7 +261,7 @@ export default async function HomePage() {
                 WebkitMaskComposite: "source-in",
               }}
             />
-            <div className="relative z-10 w-full text-center sm:ms-auto sm:w-[58%]">
+            <div className="relative z-10 w-full text-center sm:ms-auto sm:w-[55%]">
               <h1 className="text-[1.75rem] font-bold leading-snug sm:text-[2.1rem] lg:text-[2.6rem]">{t(locale, "homeTitle")}</h1>
               <p className="mt-2 text-sm font-medium sm:text-base lg:text-xl" style={{ color: "var(--cm-text)" }}>
                 {t(locale, "homeHeroLine")}
@@ -305,13 +305,13 @@ export default async function HomePage() {
               type="text"
               name="q"
               placeholder={t(locale, "homeSearchPlaceholder")}
-              className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-[15px] font-medium sm:px-4 outline-none placeholder:text-[#4a4f5c] sm:text-lg"
+              className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-[15px] font-medium sm:px-4 outline-none placeholder:text-[#4a4f5c] sm:py-3 sm:text-xl"
               style={{ color: "var(--mk-ink)", backgroundColor: "transparent", WebkitTextFillColor: "var(--mk-ink)" }}
             />
             <button
               type="submit"
               aria-label={t(locale, "homeSearchBtn")}
-              className="mk-btn-gold flex h-11 w-16 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-24"
+              className="mk-btn-gold flex h-11 w-16 shrink-0 items-center justify-center rounded-full sm:h-14 sm:w-28"
             >
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
                 <circle cx="10.5" cy="10.5" r="6" />
