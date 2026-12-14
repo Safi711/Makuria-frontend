@@ -98,12 +98,6 @@ const GAVEL = (
     <path d="M4 20h9" />
   </>
 );
-const SCALES = (
-  <>
-    <path d="M12 4v16M8 20h8M5 7h14" />
-    <path d="m5 7-2.5 6a2.5 2.5 0 0 0 5 0L5 7ZM19 7l-2.5 6a2.5 2.5 0 0 0 5 0L19 7Z" />
-  </>
-);
 
 function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
   return (
