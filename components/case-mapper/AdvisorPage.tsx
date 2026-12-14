@@ -1115,6 +1115,23 @@ export async function AdvisorPage({
               {item.conflictLine && (
                 <Muted className="mb-4">{item.conflictLine}</Muted>
               )}
+              {item.steps && item.steps.length > 0 && (
+                <ol className="mb-4 list-decimal space-y-1 ps-6 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
+                  {item.steps.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+              )}
+              {item.findings && item.findings.length > 0 && (
+                <div className="mb-4 space-y-2">
+                  {item.findings.map((f) => (
+                    <Muted key={f.label}>
+                      <strong style={{ color: "var(--cm-text-2)" }}>{f.label}:</strong>{" "}{f.answer}
+                    </Muted>
+                  ))}
+                </div>
+              )}
+              {item.cautionLine && !item.evidenceLine && (
+                <Muted className="mb-4">{item.cautionLine}</Muted>
+              )}
               {item.articles.length > 0 && (
                 <ul className="space-y-3">
                   {item.articles.map((law) => (

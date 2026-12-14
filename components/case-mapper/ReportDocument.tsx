@@ -154,6 +154,8 @@ export function ReportDocument({
             <h3>نقطة مفتوحة للمحامي: {d.label}</h3>
             {d.description && <p>{d.description}</p>}
             {d.evidenceLine && <p><b>قرائن تُفحص:</b> {d.evidenceLine}</p>}
+            {d.steps && d.steps.length > 0 && <ol>{d.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
+            {(d.findings ?? []).map((f) => <p key={f.label}><b>{f.label}:</b> {f.answer}</p>)}
             {d.cautionLine && <p>{d.cautionLine}</p>}
             {d.negationNote && <p>{d.negationNote}</p>}
             {d.conflictLine && <p>{d.conflictLine}</p>}

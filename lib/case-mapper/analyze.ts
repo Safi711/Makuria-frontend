@@ -4,6 +4,15 @@ import { classifyWithLLM } from "./llm-classifier";
 import { semanticSearch } from "./semantic-search";
 import { matchPrinciples } from "./principle-match.mjs";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
+import {
+  analyzeTemporal,
+  TEMPORAL_CONCEPT,
+  TEMPORAL_LABEL,
+  TEMPORAL_DESC,
+  TEMPORAL_CAUTION,
+  TEMPORAL_CRIMINAL_NOTE,
+  TEMPORAL_VERIFY_NOTE,
+} from "./temporal-law.mjs";
 
 /** First paragraph (≤ 300 chars), cautions and practice warning of a principle. */
 function digestOf(
@@ -250,6 +259,10 @@ export type DiscussItem = {
   negationNote?: string;
   /** Conflict note shown only when the admin-appointment gate returns "conflict". */
   conflictLine?: string;
+  /** Ordered reasoning steps (temporal path). Rendered as a numbered list. */
+  steps?: string[];
+  /** What the governing principle says for each legal position found in the facts. */
+  findings?: Array<{ label: string; answer: string }>;
   articles: RetrievedAuthority[];
 };
 
@@ -1244,8 +1257,9 @@ async function fetchAllArticlesForLaws<T>(
 async function buildCivilDiscussItem(
   concept: string,
   sbClient: SupabaseClient,
+  entriesOverride?: ConceptArticleEntry[],
 ): Promise<DiscussItem | undefined> {
-  const entries = DISCUSS_CONCEPT_TO_ARTICLES[concept] ?? [];
+  const entries = entriesOverride ?? DISCUSS_CONCEPT_TO_ARTICLES[concept] ?? [];
   if (!entries.length) return undefined;
 
   const lawSlugs = [...new Set(entries.map((e) => e.lawSlug))];
@@ -2549,9 +2563,78 @@ export async function analyzeCase(
     const clarification = buildClarification(input.facts, empty);
     return clarification ? { ...empty, clarification } : empty;
   }
-  const result = await analyzeCaseCore(supabase, input);
+  const core = await analyzeCaseCore(supabase, input);
+  const result = await withTemporalPath(supabase, input.facts, core);
   const clarification = buildClarification(input.facts, result);
   return clarification ? { ...result, clarification } : result;
+}
+
+/** Temporal conflict of laws (safi, 2026-12-14): when the facts say the law
+ * changed, add an open-point card with the reasoning steps, the answer of the
+ * published principle for each legal position named in the facts, and the
+ * texts to check, and put the principle (with its cautions) first. Never
+ * changes the classification above. */
+async function withTemporalPath(
+  supabase: SupabaseClient,
+  facts: string,
+  result: CaseMapResult,
+): Promise<CaseMapResult> {
+  const t = analyzeTemporal(facts);
+  if (!t) return result;
+
+  let articles: RetrievedAuthority[] = [];
+  if (t.articles.length) {
+    articles = (await buildCivilDiscussItem(TEMPORAL_CONCEPT, supabase, t.articles))?.articles ?? [];
+  }
+
+  const item: DiscussItem = t.criminal
+    ? {
+        concept: TEMPORAL_CONCEPT,
+        label: TEMPORAL_LABEL,
+        description: TEMPORAL_CRIMINAL_NOTE,
+        articles: [],
+      }
+    : {
+        concept: TEMPORAL_CONCEPT,
+        label: TEMPORAL_LABEL,
+        description: TEMPORAL_DESC,
+        steps: t.steps,
+        findings: t.situations.map((s) => ({ label: s.label, answer: s.answer })),
+        cautionLine: `${TEMPORAL_CAUTION} ${TEMPORAL_VERIFY_NOTE}`,
+        articles,
+      };
+
+  // The governing principle, read under RLS (published only), first in the list.
+  let principles = result.principles;
+  if (!principles.some((p) => p.slug === t.principleSlug)) {
+    const { data } = await supabase
+      .from("legal_principles")
+      .select("id,title_ar,slug,category,summary_ar,current_status")
+      .eq("slug", t.principleSlug)
+      .maybeSingle();
+    const row = data as {
+      id: string; title_ar: string | null; slug: string | null; category: string | null;
+      summary_ar: string | null; current_status: string | null;
+    } | null;
+    if (row) {
+      const d = digestOf(row.summary_ar, row.current_status, row.title_ar);
+      principles = [
+        {
+          id: row.id, title: row.title_ar ?? "", category: row.category ?? null,
+          summary: d.summary, cautions: d.cautions, practiceLimit: d.practiceLimit,
+          slug: row.slug, matchedTerms: [TEMPORAL_CONCEPT], rank: 100,
+        },
+        ...principles,
+      ];
+    }
+  }
+
+  return {
+    ...result,
+    principles,
+    discuss: [item, ...(result.discuss ?? [])],
+    hasAnyResults: true,
+  };
 }
 
 async function analyzeCaseCore(
