@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
 import { BRANCH_ICONS, BRANCH_ICON_FALLBACK } from "@/components/LawBranches";
 import { CATEGORY_ICON, CATEGORY_LABEL, CATEGORY_SHORT } from "@/lib/principle-categories";
+import { ListingHero } from "@/components/listing/Listing";
 
 export type SortKey = "added" | "newest" | "oldest" | "alpha";
 export type ViewKey = "cards" | "list";
@@ -332,64 +333,29 @@ export function PrinciplesExplorer({
 
   return (
     <>
-      {/* ───────────── hero: title, figures, search, and the homepage's scale art */}
-      <section
-        className="relative mb-5 overflow-hidden rounded-card border px-4 py-5 sm:px-7 sm:py-6"
-        style={{ borderColor: "var(--cm-line-2)", background: "radial-gradient(120% 140% at 0% 0%, rgba(229,196,120,0.10) 0%, rgba(19,36,60,0.65) 45%, var(--cm-bg) 100%)" }}
+      <ListingHero
+        icon={
+          <>
+            <path d="M2.5 5.5c3-.9 6.3-.6 9.5 1.2v13c-3.2-1.8-6.5-2.1-9.5-1.2Z" />
+            <path d="M21.5 5.5c-3-.9-6.3-.6-9.5 1.2v13c3.2-1.8 6.5-2.1 9.5-1.2Z" />
+          </>
+        }
+        title={ar ? "المبادئ القانونية" : "Legal principles"}
+        subtitle={ar ? "مبادئ مستخلصة من السوابق القضائية السودانية" : "Principles drawn from Sudanese judicial precedents"}
+        stats={[
+          { icon: "layers", value: stats.principles, label: ar ? "مبدأً منشوراً" : "published principles" },
+          { icon: "gavel", value: stats.rulings, label: ar ? "سابقة مرتبطة" : "linked rulings" },
+        ]}
+        note={
+          ar
+            ? `حالة التوثيق معلنة لكل مبدأ (${num(stats.withStatus)}/${num(stats.principles)})، ومنها ${num(stats.unverified)} بتحفظ «قيد التحقق». المسودات لا تظهر هنا.`
+            : `Documentation status declared for ${num(stats.withStatus)}/${num(stats.principles)}; ${num(stats.unverified)} under verification. Drafts are not shown.`
+        }
       >
-        <div className="flex items-center gap-4">
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-3 sm:gap-4">
-              <BookIcon />
-              <div>
-                <h1 className="text-2xl font-bold leading-tight sm:text-4xl" style={{ color: "var(--cm-text)" }}>
-                  {ar ? "المبادئ القانونية" : "Legal principles"}
-                </h1>
-                <p className="mt-1 text-sm sm:text-base" style={{ color: "var(--cm-text-2)" }}>
-                  {ar ? "مبادئ مستخلصة من السوابق القضائية السودانية" : "Principles drawn from Sudanese judicial precedents"}
-                </p>
-              </div>
-            </div>
-
-            {/* The figures pill: live counts, never typed in. */}
-            <div
-              className="mt-4 inline-flex flex-wrap items-center gap-x-4 gap-y-1 rounded-full border px-4 py-2 text-sm sm:text-base"
-              style={{ borderColor: "rgba(229,196,120,0.55)", background: "rgba(11,21,40,0.55)", color: "var(--cm-text)" }}
-            >
-              <span className="inline-flex items-center gap-2">
-                <LayersIcon />
-                <b style={{ color: "var(--mk-accent)" }}>{num(stats.principles)}</b>
-                {ar ? "مبدأً منشوراً" : "published principles"}
-              </span>
-              <span aria-hidden className="h-5 w-px" style={{ background: "var(--cm-line-2)" }} />
-              <span className="inline-flex items-center gap-2">
-                <GavelIcon />
-                <b style={{ color: "var(--mk-accent)" }}>{num(stats.rulings)}</b>
-                {ar ? "سابقة مرتبطة" : "linked rulings"}
-              </span>
-            </div>
-            <p className="mt-2 text-xs" style={{ color: "var(--cm-faint)" }}>
-              {ar
-                ? `حالة التوثيق معلنة لكل مبدأ (${num(stats.withStatus)}/${num(stats.principles)})، ومنها ${num(stats.unverified)} بتحفظ «قيد التحقق». المسودات لا تظهر هنا.`
-                : `Documentation status declared for ${num(stats.withStatus)}/${num(stats.principles)}; ${num(stats.unverified)} under verification. Drafts are not shown.`}
-            </p>
-          </div>
-          {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG shared with the homepage */}
-          <img
-            src="/brand/hero-scale-books.svg"
-            alt=""
-            aria-hidden="true"
-            width={400}
-            height={370}
-            className="hidden h-auto w-40 shrink-0 sm:block lg:w-56"
-          />
-        </div>
-
         <form
           action="/principles"
           method="get"
           role="search"
-          className="mt-4"
           onSubmit={(e) => {
             e.preventDefault();
             startTransition(() => router.replace(urlFor({ q: query.trim() }), { scroll: false }));
@@ -421,7 +387,7 @@ export function PrinciplesExplorer({
           {sort !== "added" && <input type="hidden" name="sort" value={sort} />}
           {view !== "cards" && <input type="hidden" name="view" value={view} />}
         </form>
-      </section>
+      </ListingHero>
 
       {/* ───────────── branch chips (all screens; the sidebar repeats them on desktop) */}
       <div className="-mx-4 mb-5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:overflow-visible sm:px-0">
@@ -578,15 +544,6 @@ export function PrinciplesExplorer({
         </Link>
       </aside>
     </>
-  );
-}
-
-function BookIcon() {
-  return (
-    <svg className="h-11 w-11 shrink-0 sm:h-16 sm:w-16" viewBox="0 0 24 24" fill="none" stroke="var(--mk-accent)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M2.5 5.5c3-.9 6.3-.6 9.5 1.2v13c-3.2-1.8-6.5-2.1-9.5-1.2Z" />
-      <path d="M21.5 5.5c-3-.9-6.3-.6-9.5 1.2v13c3.2-1.8 6.5-2.1 9.5-1.2Z" />
-    </svg>
   );
 }
 

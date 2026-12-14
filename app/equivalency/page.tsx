@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { shareMeta } from "@/lib/site";
+import { Badge, EmptyResults, IconCard, ListingHero, ResultsHeading } from "@/components/listing/Listing";
 
 const PAGE_TITLE = "مرجع المعادلة القانونية";
 const PAGE_DESCRIPTION =
@@ -30,65 +31,78 @@ export default async function EquivalencyHome() {
   const counts = new Map<string, number>();
   for (const p of papers ?? []) counts.set(p.subject_id, (counts.get(p.subject_id) ?? 0) + 1);
 
+  const published = subjects?.filter((s) => (counts.get(s.id) ?? 0) > 0).length ?? 0;
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <p className="text-xs font-bold" style={{ color: "var(--mk-gold)" }}>
-        امتحان تنظيم مهنة القانون
-      </p>
-      <h1 className="mt-1 text-2xl font-bold md:text-3xl">مرجع المعادلة القانونية</h1>
-      <p className="mt-3 max-w-2xl text-sm leading-7" style={{ color: "var(--cm-text-2)" }}>
-        اختر المادة، ثم اقرأ أوراق الدورات السابقة وحلولها. كل حل يبيّن نوعه: رسمي، أو استرشادي من
-        مكوريا راجعه محرر، أو منشور من مصدر خارجي بإذن صاحبه. وبعض الحلول منشور بتحفظ علمي حتى تكتمل
-        مصادره، ويحمل تنبيهاً بذلك. والمواد المستشهد بها تفتح نصها في مكتبة مكوريا.
-      </p>
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      <ListingHero
+        icon={
+          <>
+            <rect x="5" y="4.5" width="14" height="16" rx="2" />
+            <path d="M9 4.5V3.5h6v1M8.5 10h7M8.5 13.5h7M8.5 17h4" />
+          </>
+        }
+        title="مرجع المعادلة القانونية"
+        subtitle="امتحانات تنظيم مهنة القانون السابقة، مرتبة حسب المادة والدورة، مع حلولها"
+        stats={
+          papers
+            ? [
+                { icon: "paper", value: papers.length, label: "ورقة امتحان منشورة" },
+                { icon: "book", value: published, label: published >= 3 && published <= 10 ? "مواد" : "مادة" },
+              ]
+            : []
+        }
+        note="كل حل يبيّن نوعه: رسمي، أو استرشادي من مكوريا راجعه محرر، أو منشور من مصدر خارجي بإذن صاحبه. وبعض الحلول منشور بتحفظ علمي حتى تكتمل مصادره، ويحمل تنبيهاً بذلك. والمواد المستشهد بها تفتح نصها في مكتبة مكوريا."
+      />
 
       <Link
         href="/equivalency/map"
-        className="mt-6 flex items-center justify-between gap-3 rounded-xl border p-5 transition hover:border-[var(--mk-gold)]"
-        style={{ borderColor: "rgba(217,184,92,0.45)", background: "rgba(217,184,92,0.06)" }}
+        className="mk-glow-hover mb-5 flex items-center justify-between gap-3 rounded-card border p-5"
+        style={{ borderColor: "rgba(229,196,120,0.55)", background: "linear-gradient(135deg, rgba(229,196,120,0.12) 0%, var(--cm-surface) 70%)" }}
       >
         <span>
-          <span className="text-lg font-bold">خريطة امتحانات المعادلة القانونية</span>
+          <span className="text-lg font-bold" style={{ color: "var(--cm-text)" }}>خريطة امتحانات المعادلة القانونية</span>
           <span className="mt-1 block text-sm" style={{ color: "var(--cm-text-2)" }}>
             الموضوعات الأكثر تكراراً في كل مادة: عدد الأسئلة والدورات وآخر دورة، مع الأسئلة والحلول والنصوص المرتبطة.
           </span>
         </span>
-        <span style={{ color: "var(--mk-gold)" }}>←</span>
+        <span className="mk-btn-gold inline-flex min-h-11 shrink-0 items-center rounded-control px-5 text-sm font-bold">افتح الخريطة ‹</span>
       </Link>
 
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-        {(subjects ?? []).map((s) => {
-          const n = counts.get(s.id) ?? 0;
-          return (
-            <li key={s.id}>
-              <Link
+      <ResultsHeading title="المواد" />
+      {(subjects ?? []).length > 0 ? (
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {(subjects ?? []).map((s) => {
+            const n = counts.get(s.id) ?? 0;
+            return (
+              <IconCard
+                key={s.id}
                 href={`/equivalency/${s.slug}`}
-                className="block h-full rounded-xl border p-5 transition hover:border-[var(--mk-gold)]"
-                style={{ borderColor: "var(--mk-border)", background: "var(--cm-surface)" }}
-              >
-                <p className="text-lg font-bold">{s.name_ar}</p>
-                <p className="mt-2 text-xs" style={{ color: "var(--cm-muted)" }}>
-                  {n > 0 ? papersCount(n) : "لم تُنشر أوراق بعد"}
-                </p>
-                {s.description_ar && (
-                  <p className="mt-2 text-sm" style={{ color: "var(--cm-text-2)" }}>
-                    {s.description_ar}
-                  </p>
-                )}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-
-      {(!subjects || subjects.length === 0) && (
-        <p className="mt-8 text-sm" style={{ color: "var(--cm-muted)" }}>
-          المرجع قيد الإعداد.
-        </p>
+                iconSlug={SUBJECT_ICON[s.slug] ?? null}
+                title={s.name_ar}
+                badges={<Badge>{n > 0 ? papersCount(n) : "لم تُنشر أوراق بعد"}</Badge>}
+                excerpt={s.description_ar}
+                action="عرض الأوراق"
+              />
+            );
+          })}
+        </ul>
+      ) : (
+        <EmptyResults title="المرجع قيد الإعداد." />
       )}
     </div>
   );
 }
+
+/** The law-branch icon each subject borrows; unknown subjects get the book. */
+const SUBJECT_ICON: Record<string, string> = {
+  "criminal-procedure": "procedural",
+  "criminal-law": "criminal",
+  "personal-status": "personal-status",
+  evidence: "procedural",
+  contracts: "civil",
+  "civil-procedure": "procedural",
+};
 
 // العدد والمعدود: 1 ورقة واحدة، 2 ورقتان، 3–10 أوراق، 11 فما فوق ورقة.
 function papersCount(n: number): string {

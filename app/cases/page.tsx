@@ -5,6 +5,20 @@ import { t } from "@/lib/i18n";
 import { Pagination } from "@/components/Pagination";
 import type { Metadata } from "next";
 import { shareMeta } from "@/lib/site";
+import { orIlike, qParam, searchPatterns } from "@/lib/arabic-search";
+import {
+  Badge,
+  BranchChips,
+  BrowseSidebar,
+  EmptyResults,
+  IconCard,
+  ListingColumns,
+  ListingHero,
+  ResultsHeading,
+  SearchBox,
+  num,
+  type BranchLink,
+} from "@/components/listing/Listing";
 
 const PAGE_SIZE = 20;
 
@@ -33,7 +47,7 @@ export async function generateMetadata(props: PageProps<"/cases">): Promise<Meta
   const searchParams = await props.searchParams;
   const page = Math.max(1, Number(searchParams.page ?? "1") || 1);
   const filtered =
-    page > 1 || ["court", "topic", "decade"].some((k) => param(searchParams, k) !== undefined);
+    page > 1 || ["court", "topic", "decade", "q"].some((k) => param(searchParams, k) !== undefined);
   return {
     title: CASES_TITLE,
     description: CASES_DESCRIPTION,
@@ -46,12 +60,15 @@ export async function generateMetadata(props: PageProps<"/cases">): Promise<Meta
 export default async function CasesPage(props: PageProps<"/cases">) {
   const searchParams = await props.searchParams;
   const locale = await getLocale();
+  const ar = locale === "ar";
   const supabase = await createClient();
 
   const page = Math.max(1, Number(searchParams.page ?? "1") || 1);
   const courtSlug = param(searchParams, "court");
   const topicSlug = param(searchParams, "topic");
   const decade = parseDecade(param(searchParams, "decade"));
+  const q = qParam(searchParams, "q").slice(0, 80);
+  const patterns = searchPatterns(q);
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
@@ -84,7 +101,7 @@ export default async function CasesPage(props: PageProps<"/cases">) {
   }
 
   const name = (r: { name_ar: string | null; name_en: string | null }) =>
-    (locale === "ar" ? r.name_ar : r.name_en || r.name_ar) ?? "";
+    (ar ? r.name_ar : r.name_en || r.name_ar) ?? "";
   const courtOptions = (courts ?? [])
     .filter((c) => c.slug && courtCounts.has(c.id))
     .sort((a, b) => (courtCounts.get(b.id) ?? 0) - (courtCounts.get(a.id) ?? 0));
@@ -96,12 +113,12 @@ export default async function CasesPage(props: PageProps<"/cases">) {
   const court = courtSlug ? courts?.find((c) => c.slug === courtSlug) : undefined;
   const topic = topicSlug ? categories?.find((c) => c.slug === topicSlug) : undefined;
   const courtName = new Map((courts ?? []).map((c) => [c.id, name(c)]));
-  const topicName = new Map((categories ?? []).map((c) => [c.id, name(c)]));
+  const catById = new Map((categories ?? []).map((c) => [c.id, c]));
 
   let query = supabase
     .from("cases")
     .select(
-      "id, case_title_ar, slug, case_number, judgment_date, year, court_id, category_id, verified, is_landmark",
+      "id, case_title_ar, slug, case_number, judgment_date, year, court_id, category_id, verified, is_landmark, principle_ar, summary_ar",
       { count: "exact" }
     )
     .order("judgment_date", { ascending: false, nullsFirst: false })
@@ -112,6 +129,7 @@ export default async function CasesPage(props: PageProps<"/cases">) {
   if (courtSlug) query = query.eq("court_id", court?.id ?? "00000000-0000-0000-0000-000000000000");
   if (topicSlug) query = query.eq("category_id", topic?.id ?? "00000000-0000-0000-0000-000000000000");
   if (decade !== undefined) query = query.gte("year", decade).lte("year", decade + 9);
+  for (const p of patterns) query = query.or(orIlike(["case_title_ar", "case_number", "citation_ar", "principle_ar", "subject_ar"], p));
 
   const { data: cases, count } = await query;
 
@@ -119,116 +137,146 @@ export default async function CasesPage(props: PageProps<"/cases">) {
   if (courtSlug) active.court = courtSlug;
   if (topicSlug) active.topic = topicSlug;
   if (decade !== undefined) active.decade = String(decade);
+  if (q) active.q = q;
   const isFiltered = Object.keys(active).length > 0;
 
-  const selectClass = "w-full rounded-md border bg-transparent px-2 py-1.5 text-sm";
-  const selectStyle = { borderColor: "var(--mk-border)" };
+  const hrefWith = (next: Record<string, string | undefined>) => {
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries({ ...active, ...next })) if (v) p.set(k, v);
+    const s = p.toString();
+    return s ? `/cases?${s}` : "/cases";
+  };
+  const total = facets?.length ?? 0;
+  const branches: BranchLink[] = topicOptions.map((c) => ({
+    key: c.id,
+    label: name(c),
+    href: hrefWith({ topic: c.slug! }),
+    active: c.slug === topicSlug,
+    iconSlug: c.slug,
+    count: topicCounts.get(c.id),
+  }));
+  const allLink: BranchLink = { key: "all", label: ar ? "الكل" : "All", href: hrefWith({ topic: undefined }), active: !topicSlug, count: total };
+
+  const selectClass = "rounded-control border px-3 py-2 text-sm";
+  const selectStyle = { background: "var(--cm-surface-2)", borderColor: "var(--cm-line-2)" };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="mb-6 text-2xl font-bold">{t(locale, "navCases")}</h1>
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      <ListingHero
+        icon={
+          <>
+            <path d="m13.5 5.5 5 5" />
+            <path d="m11 8 5 5" />
+            <path d="m12.2 6.8 4.9-1.9 1.9 1.9-1.9 4.9" />
+            <path d="M12.5 10.5 5 18" />
+            <path d="M4 20h9" />
+          </>
+        }
+        title={ar ? "السوابق القضائية" : "Judicial precedents"}
+        subtitle={ar ? "أحكام المحكمة العليا والمحاكم السودانية: الوقائع والمسألة القانونية والحكم والمبدأ" : "Judgments of Sudan's Supreme Court and other courts: facts, issue, holding and principle"}
+        stats={
+          facets
+            ? [
+                { icon: "gavel", value: total, label: ar ? "حكماً منشوراً" : "published judgments" },
+                { icon: "court", value: courtOptions.length, label: ar ? "محاكم" : "courts" },
+              ]
+            : []
+        }
+      >
+        <SearchBox
+          action="/cases"
+          value={q}
+          label={ar ? "ابحث في السوابق" : "Search precedents"}
+          placeholder={ar ? "ابحث في السوابق (عنوان القضية، رقم الحكم، أو المبدأ…)" : "Search by case title, number or principle…"}
+          keep={{ court: courtSlug ?? "", topic: topicSlug ?? "", decade: decade !== undefined ? String(decade) : "" }}
+        />
+      </ListingHero>
 
-      {/* A plain GET form: works without JavaScript, and every filtered view
-          has its own shareable URL (/cases?court=…&topic=…&decade=…). */}
-      <form method="get" action="/cases" className="mb-6 grid gap-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
-        <label className="text-xs text-neutral-500">
-          {t(locale, "filterCourt")}
-          <select name="court" defaultValue={courtSlug ?? ""} className={`mt-1 ${selectClass}`} style={selectStyle}>
-            <option value="">{t(locale, "filterAll")}</option>
-            {courtOptions.map((c) => (
-              <option key={c.id} value={c.slug!}>
-                {name(c)} ({courtCounts.get(c.id)})
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-xs text-neutral-500">
-          {t(locale, "filterTopic")}
-          <select name="topic" defaultValue={topicSlug ?? ""} className={`mt-1 ${selectClass}`} style={selectStyle}>
-            <option value="">{t(locale, "filterAll")}</option>
-            {topicOptions.map((c) => (
-              <option key={c.id} value={c.slug!}>
-                {name(c)} ({topicCounts.get(c.id)})
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-xs text-neutral-500">
-          {t(locale, "filterPeriod")}
-          <select
-            name="decade"
-            defaultValue={decade !== undefined ? String(decade) : ""}
-            className={`mt-1 ${selectClass}`}
-            style={selectStyle}
-          >
-            <option value="">{t(locale, "filterAll")}</option>
-            {decadeOptions.map((d) => (
-              <option key={d} value={String(d)}>
-                {d}–{d + 9} ({decadeCounts.get(d)})
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="flex items-center gap-3">
-          <button
-            type="submit"
-            className="rounded-md px-4 py-1.5 text-sm font-bold"
-            style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}
-          >
-            {t(locale, "filterApply")}
-          </button>
-          {isFiltered && (
-            <Link href="/cases" className="text-xs text-neutral-500 underline hover:text-[var(--mk-gold)]">
-              {t(locale, "filterClear")}
-            </Link>
-          )}
-        </div>
-      </form>
+      <BranchChips items={[allLink, ...branches]} label={ar ? "التصفية حسب فرع القانون" : "Filter by branch"} />
 
-      {isFiltered && (
-        <p className="mb-2 text-sm text-neutral-500">
-          {count ?? 0} {t(locale, "filterResults")}
-        </p>
-      )}
+      <ListingColumns sidebar={<BrowseSidebar title={ar ? "تصفح السوابق" : "Browse precedents"} items={[allLink, ...branches]} />}>
+        <ResultsHeading
+          title={topic ? name(topic) : q ? (ar ? "نتائج البحث" : "Search results") : ar ? "أحدث الأحكام" : "Latest judgments"}
+          count={count != null ? (ar ? `${num(count)} حكماً` : `${num(count)} judgments`) : undefined}
+        >
+          {/* Court and period stay as a plain GET form: works without
+              JavaScript, and every filtered view has its own shareable URL. */}
+          <form method="get" action="/cases" className="flex flex-wrap items-center gap-2">
+            {topicSlug && <input type="hidden" name="topic" value={topicSlug} />}
+            {q && <input type="hidden" name="q" value={q} />}
+            <label className="sr-only" htmlFor="f-court">{t(locale, "filterCourt")}</label>
+            <select id="f-court" name="court" defaultValue={courtSlug ?? ""} className={selectClass} style={selectStyle}>
+              <option value="">{t(locale, "filterCourt")}: {t(locale, "filterAll")}</option>
+              {courtOptions.map((c) => (
+                <option key={c.id} value={c.slug!}>
+                  {name(c)} ({courtCounts.get(c.id)})
+                </option>
+              ))}
+            </select>
+            <label className="sr-only" htmlFor="f-decade">{t(locale, "filterPeriod")}</label>
+            <select id="f-decade" name="decade" defaultValue={decade !== undefined ? String(decade) : ""} className={selectClass} style={selectStyle}>
+              <option value="">{t(locale, "filterPeriod")}: {t(locale, "filterAll")}</option>
+              {decadeOptions.map((d) => (
+                <option key={d} value={String(d)}>
+                  {d}–{d + 9} ({decadeCounts.get(d)})
+                </option>
+              ))}
+            </select>
+            <button type="submit" className="mk-btn-gold rounded-control px-4 py-2 text-sm font-bold">
+              {t(locale, "filterApply")}
+            </button>
+            {isFiltered && (
+              <Link href="/cases" className="text-xs underline hover:text-[var(--mk-gold)]" style={{ color: "var(--cm-muted)" }}>
+                {t(locale, "filterClear")}
+              </Link>
+            )}
+          </form>
+        </ResultsHeading>
 
-      {cases && cases.length > 0 ? (
-        <ul className="divide-y [&>li]:border-[var(--mk-border)]">
-          {cases.map((c) => (
-            <li key={c.id} className="py-4">
-              <Link href={`/cases/${c.slug}`} className="flex items-start justify-between gap-4 group">
-                <div>
-                  <p className="font-medium group-hover:text-[var(--mk-gold)]">{c.case_title_ar}</p>
-                  <p className="mt-1 text-xs text-neutral-500">
+        {cases && cases.length > 0 ? (
+          <ul className="space-y-3">
+            {cases.map((c) => {
+              const cat = c.category_id ? catById.get(c.category_id) : undefined;
+              const excerpt = (c.principle_ar || c.summary_ar || "").replace(/\s+/g, " ").trim();
+              return (
+                <IconCard
+                  key={c.id}
+                  href={`/cases/${c.slug}`}
+                  iconSlug={cat?.slug}
+                  title={c.case_title_ar ?? c.case_number ?? ""}
+                  badges={cat ? <Badge>{name(cat)}</Badge> : null}
+                  excerpt={excerpt ? excerpt.slice(0, 240) : null}
+                  action={ar ? "عرض الحكم" : "View judgment"}
+                >
+                  <p>
                     {[
                       c.court_id ? courtName.get(c.court_id) : null,
-                      c.category_id ? topicName.get(c.category_id) : null,
                       c.case_number ? `${t(locale, "caseNumber")} ${c.case_number}` : null,
-                      c.judgment_date
-                        ? `${t(locale, "judgmentDate")} ${c.judgment_date}`
-                        : c.year
-                          ? String(c.year)
-                          : null,
+                      c.judgment_date ? `${t(locale, "judgmentDate")} ${c.judgment_date}` : c.year ? String(c.year) : null,
                     ]
                       .filter(Boolean)
                       .join(" · ")}
                   </p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-sm text-neutral-500">{t(locale, "noResults")}</p>
-      )}
+                </IconCard>
+              );
+            })}
+          </ul>
+        ) : (
+          <EmptyResults
+            title={ar ? "لا توجد أحكام تطابق اختيارك." : "No judgment matches your filters."}
+            hint={ar ? "جرّب كلمة أخرى أو فرعاً آخر، أو اسأل أبو رنات." : "Try another word or branch, or ask Abu Rannat."}
+          />
+        )}
 
-      <Pagination
-        basePath="/cases"
-        page={page}
-        pageSize={PAGE_SIZE}
-        totalCount={count ?? 0}
-        locale={locale}
-        extraParams={active}
-      />
+        <Pagination
+          basePath="/cases"
+          page={page}
+          pageSize={PAGE_SIZE}
+          totalCount={count ?? 0}
+          locale={locale}
+          extraParams={active}
+        />
+      </ListingColumns>
     </div>
   );
 }

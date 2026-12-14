@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { shareMeta } from "@/lib/site";
+import { searchPatterns } from "@/lib/arabic-search";
 import { hasUnverifiedReservation, parsePrincipleText, principleDigest } from "@/lib/principle-text";
 import {
   PrinciplesExplorer,
@@ -58,20 +59,6 @@ export async function generateMetadata(props: PageProps<"/principles">): Promise
 }
 
 const SORTS: SortKey[] = ["added", "newest", "oldest", "alpha"];
-
-/** Search words → ilike patterns. Diacritics and tatweel are dropped, and the
- * letters Arabic writers interchange (ا/أ/إ/آ, ة/ه, ي/ى) become the one-letter
- * wildcard, so «الاجراءات» finds «الإجراءات». Only letters and digits survive,
- * which also keeps the PostgREST filter syntax safe. */
-function searchPatterns(q: string): string[] {
-  return q
-    .replace(/[ً-ْٰـ]/g, "")
-    .split(/[\s/\\,،.؛:()\-]+/)
-    .map((w) => w.replace(/[^\p{L}\p{N}]/gu, ""))
-    .filter((w) => w.length >= 2)
-    .slice(0, 6)
-    .map((w) => w.replace(/[اأإآ]/g, "_").replace(/[ةه]/g, "_").replace(/[يى]/g, "_"));
-}
 
 type EventRow = {
   principle_id: string;
