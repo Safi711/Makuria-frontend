@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { shareMeta } from "@/lib/site";
-import { hasUnverifiedReservation, principleDigest } from "@/lib/principle-text";
+import { hasUnverifiedReservation, parsePrincipleText, principleDigest } from "@/lib/principle-text";
 import {
   PrinciplesExplorer,
   type PrincipleItem,
@@ -169,6 +169,12 @@ export default async function PrinciplesPage(props: PageProps<"/principles">) {
     const rulings = new Set(evs.map((e) => e.case_id ?? e.citation ?? `${e.event_year}`)).size;
     const digest = principleDigest(p.summary_ar, p.current_status);
     const summary = isAr || !p.summary_en ? digest.summary : p.summary_en;
+    // «السند»: the principle's own «السند التشريعي: …» line, when it has one.
+    // Nothing is inferred for the principles that do not state it.
+    const sanadBlock = parsePrincipleText(p.summary_ar).blocks.find(
+      (b) => b.kind === "labelled" && b.label.startsWith("السند") && b.text
+    );
+    const sanad = sanadBlock && sanadBlock.kind === "labelled" ? sanadBlock.text.replace(/\s+/g, " ").slice(0, 160) : null;
     return {
       id: p.id,
       slug: p.slug,
@@ -179,6 +185,7 @@ export default async function PrinciplesPage(props: PageProps<"/principles">) {
       added: p.created_at,
       ref,
       rulings,
+      sanad,
       status: (p.current_status ?? "").replace(/^\s*حالة التوثيق\s*:\s*/, "").trim() || null,
       unverified: hasUnverifiedReservation(p.summary_ar, p.current_status),
     };
@@ -192,26 +199,13 @@ export default async function PrinciplesPage(props: PageProps<"/principles">) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
       <nav className="mb-5 text-xs" style={{ color: "var(--cm-faint)" }} aria-label="مسار التنقل">
         <Link href="/" className="hover:text-[var(--mk-gold)]">{isAr ? "الرئيسية" : "Home"}</Link>
         <span className="mx-1.5">›</span>
         <span>{isAr ? "المبادئ القانونية" : "Legal principles"}</span>
       </nav>
 
-      <header className="mb-6">
-        <p className="mb-1 text-sm font-bold" style={{ color: "var(--mk-gold)" }}>
-          {isAr ? "خلاصة القضاء السوداني" : "The essence of Sudanese case law"}
-        </p>
-        <h1 className="mb-2 text-3xl font-bold leading-snug sm:text-4xl" style={{ color: "var(--cm-text)" }}>
-          {isAr ? "المبادئ القانونية" : "Legal principles"}
-        </h1>
-        <p className="max-w-2xl text-[15px] leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
-          {isAr
-            ? "استكشف القواعد القانونية المستخلصة من أحكام المحاكم السودانية، ولكل مبدأ مرجعه القضائي وحالة توثيقه."
-            : "Explore the legal rules drawn from the judgments of Sudanese courts, each with its judicial reference and documentation status."}
-        </p>
-      </header>
 
       <PrinciplesExplorer
         items={matched ? items.filter((i) => matched.has(i.id)) : items}

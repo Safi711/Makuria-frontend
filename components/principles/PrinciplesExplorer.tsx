@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import type { Locale } from "@/lib/i18n";
 import { BRANCH_ICONS, BRANCH_ICON_FALLBACK } from "@/components/LawBranches";
-import { CATEGORY_ICON, CATEGORY_SHORT } from "@/lib/principle-categories";
+import { CATEGORY_ICON, CATEGORY_LABEL, CATEGORY_SHORT } from "@/lib/principle-categories";
 
 export type SortKey = "added" | "newest" | "oldest" | "alpha";
 export type ViewKey = "cards" | "list";
@@ -22,6 +22,8 @@ export type PrincipleItem = {
   added: string;
   ref: PrincipleRef | null;
   rulings: number;
+  /** The principle's own «السند التشريعي» line, or null when it states none. */
+  sanad: string | null;
   status: string | null;
   unverified: boolean;
 };
@@ -86,12 +88,12 @@ function CategoryTag({ category }: { category: string | null }) {
   );
 }
 
-function UnverifiedTag({ ar }: { ar: boolean }) {
+function UnverifiedTag({ ar, status }: { ar: boolean; status?: string | null }) {
   return (
     <span
       className="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold"
       style={{ borderColor: "rgba(232,205,126,0.55)", color: "var(--mk-gold-soft)", background: "rgba(146,96,11,0.22)" }}
-      title={ar ? "على هذا المبدأ تحفظ «قيد التحقق»، ولا يعتمد عليه أبو رنات فيما يتصل بهذا التحفظ." : "This principle carries an «under verification» reservation."}
+      title={status ?? (ar ? "على هذا المبدأ تحفظ «قيد التحقق»." : "Under verification.")}
     >
       {ar ? "قيد التحقق" : "Under verification"}
     </span>
@@ -137,37 +139,82 @@ function RefLine({ item, ar }: { item: PrincipleItem; ar: boolean }) {
 function Card({ item, ar }: { item: PrincipleItem; ar: boolean }) {
   return (
     <li
-      className="mk-glow-hover relative flex flex-col rounded-card border p-5"
-      style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}
+      className="mk-glow-hover relative flex items-start gap-3 rounded-card border p-4 sm:items-center sm:gap-5 sm:p-5"
+      style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line-2)" }}
     >
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <CategoryTag category={item.category} />
-        {item.unverified && <UnverifiedTag ar={ar} />}
-      </div>
-      <h3 className="mb-2 text-lg font-bold leading-snug" style={{ color: "var(--cm-text)" }}>
-        {/* The title link covers the card, so the whole card opens the principle. */}
-        <Link href={`/principles/${item.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
-          {item.title}
-        </Link>
-      </h3>
-      {item.lead && (
-        <p className="mb-4 line-clamp-3 text-[15px] leading-[1.9]" style={{ color: "var(--cm-muted)" }}>
-          {item.lead}
-        </p>
-      )}
-      <div className="mt-auto space-y-2 border-t pt-3" style={{ borderColor: "var(--cm-line)" }}>
-        <RefLine item={item} ar={ar} />
+      {/* Branch tile: the same line icons as «فروع القانون السوداني». */}
+      <span
+        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border sm:h-20 sm:w-20"
+        style={{ borderColor: "rgba(229,196,120,0.55)", background: "rgba(229,196,120,0.06)", color: "var(--mk-accent)" }}
+        aria-hidden
+      >
+        <CategoryIcon category={item.category} size={34} />
+      </span>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <h3 className="text-base font-bold leading-snug sm:text-xl" style={{ color: "var(--cm-text)" }}>
+            {/* The title link covers the card, so the whole card opens the principle. */}
+            <Link href={`/principles/${item.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+              {item.title}
+            </Link>
+          </h3>
+          {item.category && (
+            <span
+              className="rounded-full border px-2.5 py-0.5 text-[11px] font-bold sm:text-xs"
+              style={{ borderColor: "rgba(229,196,120,0.4)", background: "rgba(229,196,120,0.10)", color: "var(--mk-accent)" }}
+            >
+              {catLabel(item.category)}
+            </span>
+          )}
+          {item.unverified && <UnverifiedTag ar={ar} status={item.status} />}
+        </div>
+        {item.lead && (
+          <p className="mt-1.5 line-clamp-2 text-sm leading-[1.85] sm:text-[15px]" style={{ color: "var(--cm-muted)" }}>
+            {item.lead}
+          </p>
+        )}
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-[13px]" style={{ color: "var(--cm-text-2)" }}>
+          {item.sanad && (
+            <span className="line-clamp-1 min-w-0 max-w-full">
+              <span className="font-bold" style={{ color: "var(--mk-accent)" }}>{ar ? "السند: " : "Basis: "}</span>
+              {item.sanad}
+            </span>
+          )}
+          {item.rulings > 0 && (
+            <span className="inline-flex shrink-0 items-center gap-1.5">
+              <GavelIcon />
+              {ar ? `سوابق: ${num(item.rulings)}` : `Rulings: ${num(item.rulings)}`}
+            </span>
+          )}
+        </div>
+        <div className="mt-1.5">
+          <RefLine item={item} ar={ar} />
+        </div>
         {item.status && (
-          <p className="line-clamp-2 text-[11px] leading-relaxed" style={{ color: "var(--cm-faint)" }}>
+          <p className="mt-1 line-clamp-1 text-[11px] leading-relaxed" style={{ color: "var(--cm-faint)" }} title={item.status}>
             <span className="font-bold">{ar ? "حالة التوثيق: " : "Documentation: "}</span>
             {item.status}
           </p>
         )}
-        <p className="pt-1 text-sm font-bold" style={{ color: "var(--mk-gold)" }} aria-hidden>
-          {ar ? "اقرأ المبدأ كاملاً ←" : "Read the full principle →"}
-        </p>
       </div>
+
+      <span
+        className="mk-btn-gold hidden min-h-11 shrink-0 items-center gap-2 rounded-control px-5 text-sm font-bold shadow-sm sm:inline-flex"
+        aria-hidden
+      >
+        {ar ? "عرض المبدأ" : "View principle"}
+        <span aria-hidden>{ar ? "‹" : "›"}</span>
+      </span>
     </li>
+  );
+}
+
+function GavelIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--mk-accent)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+      {BRANCH_ICONS.criminal}
+    </svg>
   );
 }
 
@@ -176,7 +223,7 @@ function Row({ item, ar }: { item: PrincipleItem; ar: boolean }) {
     <li className="relative border-b px-1 py-4 last:border-b-0" style={{ borderColor: "var(--cm-line)" }}>
       <div className="flex flex-wrap items-center gap-2">
         <CategoryTag category={item.category} />
-        {item.unverified && <UnverifiedTag ar={ar} />}
+        {item.unverified && <UnverifiedTag ar={ar} status={item.status} />}
       </div>
       <h3 className="mt-2 text-base font-bold leading-snug sm:text-[17px]" style={{ color: "var(--cm-text)" }}>
         <Link href={`/principles/${item.slug}`} className="after:absolute after:inset-0 after:content-[''] hover:text-[var(--mk-gold)]">
@@ -187,16 +234,6 @@ function Row({ item, ar }: { item: PrincipleItem; ar: boolean }) {
         <RefLine item={item} ar={ar} />
       </div>
     </li>
-  );
-}
-
-function StatTile({ value, label, note }: { value: string; label: string; note?: string }) {
-  return (
-    <div className="rounded-card border px-3 py-3 sm:px-4" style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}>
-      <p className="text-xl font-bold sm:text-2xl" style={{ color: "var(--mk-gold)" }}>{value}</p>
-      <p className="text-xs font-bold sm:text-sm" style={{ color: "var(--cm-text)" }}>{label}</p>
-      {note && <p className="mt-0.5 hidden text-xs sm:block" style={{ color: "var(--cm-faint)" }}>{note}</p>}
-    </div>
   );
 }
 
@@ -285,171 +322,241 @@ export function PrinciplesExplorer({
   const searching = pending || query.trim() !== serverQ;
 
   const chipClass = (active: boolean) =>
-    `inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm whitespace-nowrap transition-colors ${
+    `inline-flex shrink-0 items-center gap-1.5 rounded-control border px-3.5 py-2 text-sm whitespace-nowrap transition-colors ${
       active ? "font-bold" : "hover:border-[var(--mk-gold)]"
     }`;
   const chipStyle = (active: boolean) =>
     active
       ? { background: "var(--mk-gold)", borderColor: "var(--mk-gold)", color: "var(--mk-ink)" }
-      : { background: "var(--cm-surface)", borderColor: "var(--cm-line)", color: "var(--cm-text-2)" };
+      : { background: "var(--cm-surface)", borderColor: "var(--cm-line-2)", color: "var(--cm-text)" };
 
   return (
     <>
-      <section className="mb-6 grid grid-cols-3 gap-2 sm:gap-3" aria-label={ar ? "أرقام المبادئ" : "Figures"}>
-        <StatTile
-          value={num(stats.principles)}
-          label={ar ? "المبادئ القانونية" : "Legal principles"}
-          note={ar ? "منشورة بعد المراجعة؛ المسودات لا تظهر هنا" : "Published after review; drafts are not shown"}
-        />
-        <StatTile
-          value={num(stats.rulings)}
-          label={ar ? "السوابق المرتبطة" : "Linked rulings"}
-          note={ar ? "أحكام قضائية تستند إليها المبادئ" : "Court rulings the principles rest on"}
-        />
-        <StatTile
-          value={`${num(stats.withStatus)}/${num(stats.principles)}`}
-          label={ar ? "التوثيق العلمي" : "Documentation"}
-          note={
-            ar
-              ? `حالة توثيق معلنة لكل مبدأ، منها ${num(stats.unverified)} بتحفظ «قيد التحقق»`
-              : `Declared documentation status; ${num(stats.unverified)} under verification`
-          }
-        />
-      </section>
-
-      <form
-        action="/principles"
-        method="get"
-        role="search"
-        className="mb-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          startTransition(() => router.replace(urlFor({ q: query.trim() }), { scroll: false }));
-        }}
+      {/* ───────────── hero: title, figures, search, and the homepage's scale art */}
+      <section
+        className="relative mb-5 overflow-hidden rounded-card border px-4 py-5 sm:px-7 sm:py-6"
+        style={{ borderColor: "var(--cm-line-2)", background: "radial-gradient(120% 140% at 0% 0%, rgba(229,196,120,0.10) 0%, rgba(19,36,60,0.65) 45%, var(--cm-bg) 100%)" }}
       >
-        <label htmlFor="principle-q" className="sr-only">
-          {ar ? "ابحث في المبادئ" : "Search principles"}
-        </label>
-        <div className="relative">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cm-faint)" strokeWidth="2" strokeLinecap="round" aria-hidden className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          <input
-            id="principle-q"
-            name="q"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={ar ? "ابحث في عنوان المبدأ ومضمونه أو رقم الحكم…" : "Search titles, text or ruling number…"}
-            className="w-full rounded-control border py-3 pe-4 ps-11 text-[15px] outline-none focus:border-[var(--mk-gold)]"
-            style={{ background: "var(--cm-surface-2)", borderColor: "var(--cm-line-2)" }}
-            autoComplete="off"
-            enterKeyHint="search"
+        <div className="flex items-center gap-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <BookIcon />
+              <div>
+                <h1 className="text-2xl font-bold leading-tight sm:text-4xl" style={{ color: "var(--cm-text)" }}>
+                  {ar ? "المبادئ القانونية" : "Legal principles"}
+                </h1>
+                <p className="mt-1 text-sm sm:text-base" style={{ color: "var(--cm-text-2)" }}>
+                  {ar ? "مبادئ مستخلصة من السوابق القضائية السودانية" : "Principles drawn from Sudanese judicial precedents"}
+                </p>
+              </div>
+            </div>
+
+            {/* The figures pill: live counts, never typed in. */}
+            <div
+              className="mt-4 inline-flex flex-wrap items-center gap-x-4 gap-y-1 rounded-full border px-4 py-2 text-sm sm:text-base"
+              style={{ borderColor: "rgba(229,196,120,0.55)", background: "rgba(11,21,40,0.55)", color: "var(--cm-text)" }}
+            >
+              <span className="inline-flex items-center gap-2">
+                <LayersIcon />
+                <b style={{ color: "var(--mk-accent)" }}>{num(stats.principles)}</b>
+                {ar ? "مبدأً منشوراً" : "published principles"}
+              </span>
+              <span aria-hidden className="h-5 w-px" style={{ background: "var(--cm-line-2)" }} />
+              <span className="inline-flex items-center gap-2">
+                <GavelIcon />
+                <b style={{ color: "var(--mk-accent)" }}>{num(stats.rulings)}</b>
+                {ar ? "سابقة مرتبطة" : "linked rulings"}
+              </span>
+            </div>
+            <p className="mt-2 text-xs" style={{ color: "var(--cm-faint)" }}>
+              {ar
+                ? `حالة التوثيق معلنة لكل مبدأ (${num(stats.withStatus)}/${num(stats.principles)})، ومنها ${num(stats.unverified)} بتحفظ «قيد التحقق». المسودات لا تظهر هنا.`
+                : `Documentation status declared for ${num(stats.withStatus)}/${num(stats.principles)}; ${num(stats.unverified)} under verification. Drafts are not shown.`}
+            </p>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG shared with the homepage */}
+          <img
+            src="/brand/hero-scale-books.svg"
+            alt=""
+            aria-hidden="true"
+            width={400}
+            height={370}
+            className="hidden h-auto w-40 shrink-0 sm:block lg:w-56"
           />
         </div>
-        {/* Without JavaScript the form still works and keeps the other choices. */}
-        {cat && <input type="hidden" name="cat" value={cat} />}
-        {sort !== "added" && <input type="hidden" name="sort" value={sort} />}
-        {view !== "cards" && <input type="hidden" name="view" value={view} />}
-      </form>
 
-      <div className="-mx-4 mb-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:overflow-visible sm:px-0">
+        <form
+          action="/principles"
+          method="get"
+          role="search"
+          className="mt-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            startTransition(() => router.replace(urlFor({ q: query.trim() }), { scroll: false }));
+          }}
+        >
+          <label htmlFor="principle-q" className="sr-only">
+            {ar ? "ابحث في المبادئ" : "Search principles"}
+          </label>
+          <div className="relative">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cm-text-2)" strokeWidth="2" strokeLinecap="round" aria-hidden className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              id="principle-q"
+              name="q"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={ar ? "ابحث في المبادئ (مثال: الطاعة، الاختصاص، رقم الحكم…)" : "Search principles (title, text or ruling number)…"}
+              className="w-full rounded-full border py-3 pe-12 ps-5 text-[15px] outline-none focus:border-[var(--mk-gold)]"
+              style={{ background: "rgba(11,21,40,0.7)", borderColor: "var(--cm-line-2)" }}
+              autoComplete="off"
+              enterKeyHint="search"
+            />
+          </div>
+          {/* Without JavaScript the form still works and keeps the other choices. */}
+          {cat && <input type="hidden" name="cat" value={cat} />}
+          {sort !== "added" && <input type="hidden" name="sort" value={sort} />}
+          {view !== "cards" && <input type="hidden" name="view" value={view} />}
+        </form>
+      </section>
+
+      {/* ───────────── branch chips (all screens; the sidebar repeats them on desktop) */}
+      <div className="-mx-4 mb-5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:overflow-visible sm:px-0">
         <ul className="flex gap-2 sm:flex-wrap" aria-label={ar ? "التصفية حسب فرع القانون" : "Filter by branch"}>
           <li>
             <button type="button" className={chipClass(!cat)} style={chipStyle(!cat)} aria-pressed={!cat} onClick={() => update({ cat: "" })}>
               {ar ? "الكل" : "All"}
-              <span className="text-xs opacity-75">{num(matching.length)}</span>
             </button>
           </li>
-          {chips.map(([c, n]) => (
+          {chips.map(([c]) => (
             <li key={c}>
               <button type="button" className={chipClass(cat === c)} style={chipStyle(cat === c)} aria-pressed={cat === c} onClick={() => update({ cat: c })}>
-                <CategoryIcon category={c} size={15} />
+                <span style={{ color: cat === c ? "inherit" : "var(--mk-accent)" }}>
+                  <CategoryIcon category={c} size={17} />
+                </span>
                 {catLabel(c)}
-                <span className="text-xs opacity-75">{num(n)}</span>
               </button>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold" style={{ color: "var(--cm-text)" }} aria-live="polite">
-          {searching ? (
-            <span style={{ color: "var(--cm-muted)" }}>{ar ? "جارٍ البحث…" : "Searching…"}</span>
-          ) : (
-            <>
-              {ar ? "المبادئ القانونية المنشورة" : "Published principles"}
-              <span className="ms-2 text-sm font-normal" style={{ color: "var(--cm-muted)" }}>
-                {principlesLabel(list.length, ar)}
-              </span>
-            </>
-          )}
-        </h2>
-        <div className="flex items-center gap-2">
-          <label className="sr-only" htmlFor="principle-sort">{ar ? "الترتيب" : "Sort"}</label>
-          <select
-            id="principle-sort"
-            value={sort}
-            onChange={(e) => update({ sort: e.target.value as SortKey })}
-            className="rounded-control border px-3 py-2 text-sm"
-            style={{ background: "var(--cm-surface-2)", borderColor: "var(--cm-line-2)" }}
-          >
-            <option value="added">{ar ? "المضاف حديثاً" : "Recently added"}</option>
-            <option value="newest">{ar ? "الأحدث حكماً" : "Newest ruling"}</option>
-            <option value="oldest">{ar ? "الأقدم حكماً" : "Oldest ruling"}</option>
-            <option value="alpha">{ar ? "أبجدي" : "A–Z"}</option>
-          </select>
-          <div className="flex overflow-hidden rounded-control border" style={{ borderColor: "var(--cm-line-2)" }} role="group" aria-label={ar ? "طريقة العرض" : "View"}>
-            {(["cards", "list"] as ViewKey[]).map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={view === v}
-                onClick={() => update({ view: v })}
-                className="px-3 py-2 text-sm"
-                style={view === v ? { background: "var(--mk-gold)", color: "var(--mk-ink)", fontWeight: 700 } : { background: "var(--cm-surface-2)", color: "var(--cm-text-2)" }}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_270px]">
+        <div className="min-w-0">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-lg font-bold" style={{ color: "var(--cm-text)" }} aria-live="polite">
+              {searching ? (
+                <span style={{ color: "var(--cm-muted)" }}>{ar ? "جارٍ البحث…" : "Searching…"}</span>
+              ) : (
+                <>
+                  {cat ? (CATEGORY_LABEL[cat] ?? cat) : ar ? "المبادئ القانونية المنشورة" : "Published principles"}
+                  <span className="ms-2 text-sm font-normal" style={{ color: "var(--cm-muted)" }}>
+                    {principlesLabel(list.length, ar)}
+                  </span>
+                </>
+              )}
+            </h2>
+            <div className="flex items-center gap-2">
+              <label className="sr-only" htmlFor="principle-sort">{ar ? "الترتيب" : "Sort"}</label>
+              <select
+                id="principle-sort"
+                value={sort}
+                onChange={(e) => update({ sort: e.target.value as SortKey })}
+                className="rounded-control border px-3 py-2 text-sm"
+                style={{ background: "var(--cm-surface-2)", borderColor: "var(--cm-line-2)" }}
               >
-                {v === "cards" ? (ar ? "بطاقات" : "Cards") : ar ? "قائمة" : "List"}
-              </button>
-            ))}
+                <option value="added">{ar ? "المضاف حديثاً" : "Recently added"}</option>
+                <option value="newest">{ar ? "الأحدث حكماً" : "Newest ruling"}</option>
+                <option value="oldest">{ar ? "الأقدم حكماً" : "Oldest ruling"}</option>
+                <option value="alpha">{ar ? "أبجدي" : "A–Z"}</option>
+              </select>
+              <div className="flex overflow-hidden rounded-control border" style={{ borderColor: "var(--cm-line-2)" }} role="group" aria-label={ar ? "طريقة العرض" : "View"}>
+                {(["cards", "list"] as ViewKey[]).map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    aria-pressed={view === v}
+                    onClick={() => update({ view: v })}
+                    className="px-3 py-2 text-sm"
+                    style={view === v ? { background: "var(--mk-gold)", color: "var(--mk-ink)", fontWeight: 700 } : { background: "var(--cm-surface-2)", color: "var(--cm-text-2)" }}
+                  >
+                    {v === "cards" ? (ar ? "بطاقات" : "Cards") : ar ? "قائمة" : "List"}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div style={{ opacity: pending ? 0.55 : 1, transition: "opacity .15s" }}>
+            {list.length === 0 ? (
+              <div className="rounded-card border p-8 text-center" style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}>
+                <p className="mb-2 font-bold" style={{ color: "var(--cm-text)" }}>
+                  {ar ? "لا توجد مبادئ منشورة تطابق بحثك." : "No published principle matches your search."}
+                </p>
+                <p className="text-sm" style={{ color: "var(--cm-muted)" }}>
+                  {ar ? "جرّب كلمة أخرى أو فرعاً آخر، أو اسأل أبو رنات." : "Try another word or branch, or ask Abu Rannat."}
+                </p>
+              </div>
+            ) : view === "cards" ? (
+              <ul className="space-y-3">
+                {visible.map((i) => <Card key={i.id} item={i} ar={ar} />)}
+              </ul>
+            ) : (
+              <ul className="rounded-card border px-4" style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}>
+                {visible.map((i) => <Row key={i.id} item={i} ar={ar} />)}
+              </ul>
+            )}
+
+            {list.length > shown && (
+              <div className="mt-6 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShown((s) => s + PAGE)}
+                  className="rounded-control border px-6 py-2.5 text-sm font-bold hover:border-[var(--mk-gold)]"
+                  style={{ borderColor: "var(--cm-line-2)", color: "var(--mk-gold)", background: "var(--cm-surface)" }}
+                >
+                  {ar ? `عرض المزيد (${num(list.length - shown)} متبقٍ)` : `Show more (${num(list.length - shown)} left)`}
+                </button>
+              </div>
+            )}
           </div>
         </div>
-      </div>
 
-      <div style={{ opacity: pending ? 0.55 : 1, transition: "opacity .15s" }}>
-        {list.length === 0 ? (
-          <div className="rounded-card border p-8 text-center" style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}>
-            <p className="mb-2 font-bold" style={{ color: "var(--cm-text)" }}>
-              {ar ? "لا توجد مبادئ منشورة تطابق بحثك." : "No published principle matches your search."}
-            </p>
-            <p className="text-sm" style={{ color: "var(--cm-muted)" }}>
-              {ar ? "جرّب كلمة أخرى أو فرعاً آخر، أو اسأل أبو رنات." : "Try another word or branch, or ask Abu Rannat."}
-            </p>
-          </div>
-        ) : view === "cards" ? (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((i) => <Card key={i.id} item={i} ar={ar} />)}
-          </ul>
-        ) : (
-          <ul className="rounded-card border px-4" style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line)" }}>
-            {visible.map((i) => <Row key={i.id} item={i} ar={ar} />)}
-          </ul>
-        )}
-
-        {list.length > shown && (
-          <div className="mt-6 text-center">
-            <button
-              type="button"
-              onClick={() => setShown((s) => s + PAGE)}
-              className="rounded-control border px-6 py-2.5 text-sm font-bold hover:border-[var(--mk-gold)]"
-              style={{ borderColor: "var(--cm-line-2)", color: "var(--mk-gold)", background: "var(--cm-surface)" }}
-            >
-              {ar ? `عرض المزيد (${num(list.length - shown)} متبقٍ)` : `Show more (${num(list.length - shown)} left)`}
-            </button>
-          </div>
-        )}
+        {/* ───────────── «تصفح المبادئ»: every branch with its live count (desktop) */}
+        <aside className="hidden lg:block">
+          <nav
+            className="sticky top-28 rounded-card border p-4"
+            style={{ background: "var(--cm-surface)", borderColor: "var(--cm-line-2)" }}
+            aria-label={ar ? "تصفح المبادئ" : "Browse principles"}
+          >
+            <h2 className="mb-3 text-xl font-bold" style={{ color: "var(--cm-text)" }}>{ar ? "تصفح المبادئ" : "Browse principles"}</h2>
+            <ul>
+              {([["", matching.length] as [string, number], ...chips]).map(([c, n]) => {
+                const active = cat === c;
+                return (
+                  <li key={c || "all"} className="border-b last:border-b-0" style={{ borderColor: "var(--cm-line)" }}>
+                    <button
+                      type="button"
+                      onClick={() => update({ cat: c })}
+                      aria-pressed={active}
+                      className={`my-1 flex w-full items-center gap-3 rounded-control px-3 py-2 text-start text-[15px] ${active ? "font-bold" : "hover:text-[var(--mk-gold)]"}`}
+                      style={active ? { background: "var(--mk-gold-gradient)", color: "var(--mk-ink)" } : { color: "var(--cm-text)" }}
+                    >
+                      <span style={{ color: active ? "var(--mk-ink)" : "var(--mk-accent)" }}>
+                        {c ? <CategoryIcon category={c} size={20} /> : <LayersIcon size={20} color="currentColor" />}
+                      </span>
+                      <span className="flex-1">{c ? catLabel(c) : ar ? "الكل" : "All"}</span>
+                      <span className="text-sm" style={{ color: active ? "var(--mk-ink)" : "var(--cm-muted)" }}>({num(n)})</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </aside>
       </div>
 
       <aside
@@ -471,5 +578,23 @@ export function PrinciplesExplorer({
         </Link>
       </aside>
     </>
+  );
+}
+
+function BookIcon() {
+  return (
+    <svg className="h-11 w-11 shrink-0 sm:h-16 sm:w-16" viewBox="0 0 24 24" fill="none" stroke="var(--mk-accent)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M2.5 5.5c3-.9 6.3-.6 9.5 1.2v13c-3.2-1.8-6.5-2.1-9.5-1.2Z" />
+      <path d="M21.5 5.5c-3-.9-6.3-.6-9.5 1.2v13c3.2-1.8 6.5-2.1 9.5-1.2Z" />
+    </svg>
+  );
+}
+
+function LayersIcon({ size = 18, color = "var(--mk-accent)" }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+      <path d="m12 3 9 5-9 5-9-5Z" />
+      <path d="m3 13 9 5 9-5" />
+    </svg>
   );
 }
