@@ -147,17 +147,7 @@ export default async function HomePage() {
 
   const articlesQuery = supabase.from("articles").select("id", { count: "exact", head: true });
 
-  const [lawCount, articleCount, caseCount, categoryRows, lawCategoryRows] = await Promise.all([
-    // Only laws whose text is actually in the corpus are counted. A title-only
-    // record (shown on /laws as «النص لم يُدخل بعد») is not yet a law a reader
-    // can use, so it does not belong in the number on the front door.
-    // total_articles matched the real article rows for every law on 12 Oct 2026
-    // (79 = 79).
-    supabase
-      .from("laws")
-      .select("id", { count: "exact", head: true })
-      .neq("slug", "site-migration-notice")
-      .gt("total_articles", 0),
+  const [articleCount, caseCount, categoryRows, lawCategoryRows] = await Promise.all([
     noticeId ? articlesQuery.neq("law_id", noticeId) : articlesQuery,
     supabase
       .from("cases")
@@ -202,7 +192,7 @@ export default async function HomePage() {
   }
 
   const showStats =
-    (lawCount.count ?? 0) > 0 &&
+    (totalLaws ?? 0) > 0 &&
     (articleCount.count ?? 0) > 0 &&
     (caseCount.count ?? 0) > 0;
 
@@ -253,27 +243,30 @@ export default async function HomePage() {
       />
       <div className="mx-auto max-w-5xl px-4 pb-10 pt-6 sm:pb-14 sm:pt-8">
         {/* ─────────────────────────── hero — safi's final design, 2026-12-14
-            The design shows a photograph of scales and a gavel beside the
-            title. That needs a real image asset; until one is supplied the
-            place holds a large line drawing of the scales, which costs no
-            download. */}
+            The scales-and-gavel picture is cropped from that mockup. */}
         <section className="relative overflow-hidden">
-          <div
-            className="pointer-events-none absolute -top-6 end-0 hidden opacity-40 sm:block"
-            style={{ color: "var(--mk-gold)" }}
-            aria-hidden
-          >
-            <Icon d={SCALES} size={190} stroke={0.6} />
-          </div>
-          <div className="relative text-center sm:text-start">
-            <h1 className="text-[1.7rem] font-bold leading-snug sm:text-4xl">{t(locale, "homeTitle")}</h1>
-            <p className="mt-2 text-sm sm:text-base" style={{ color: "var(--cm-text-2)" }}>
-              {t(locale, "homeHeroLine")}
-            </p>
-            <div
-              className="mx-auto mt-4 h-0.5 w-40 sm:mx-0"
-              style={{ background: "linear-gradient(90deg, transparent, var(--mk-gold), transparent)" }}
-              aria-hidden
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <div className="relative z-10 min-w-0 flex-1 text-center sm:text-start">
+              <h1 className="text-[1.7rem] font-bold leading-snug sm:text-4xl">{t(locale, "homeTitle")}</h1>
+              <p className="mt-2 text-sm sm:text-base" style={{ color: "var(--cm-text-2)" }}>
+                {t(locale, "homeHeroLine")}
+              </p>
+              <div
+                className="mx-auto mt-4 h-0.5 w-40 sm:mx-0"
+                style={{ background: "linear-gradient(90deg, transparent, var(--mk-gold), transparent)" }}
+                aria-hidden
+              />
+            </div>
+            {/* Cropped from safi's own mockup (2026-12-14), edges faded into
+                the navy; 10 KB webp. Decorative, so empty alt. */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- small static image, plain img renders everywhere */}
+            <img
+              src="/brand/hero-scales.webp"
+              alt=""
+              aria-hidden="true"
+              width={456}
+              height={190}
+              className="h-auto w-full max-w-[340px] shrink-0 sm:w-[42%] sm:max-w-[456px]"
             />
           </div>
 
@@ -333,15 +326,15 @@ export default async function HomePage() {
               — a network blip, an expired key — `count` is null, and rendering
               `?? 0` would put «٠ قانون · ٠ مادة» on the front page of a legal
               reference. Silence is honest; a confident zero is not.
-              The laws figure counts laws whose text is entered, as /about
-              does; the «كل التشريعات» button below counts every published
-              record, as /laws does. Both labels say which. */}
+              The laws figure is every published law, the same number /laws
+              and the «كل التشريعات» button show (safi, 2026-12-14: 108 as in
+              his design, not the 100 that have full text). */}
           {showStats && (
             <div
               className="mt-6 flex items-stretch divide-x divide-[var(--cm-line-2)] rounded-card border sm:mt-8"
               style={{ borderColor: "var(--cm-line-2)", background: "rgba(18,34,59,0.55)" }}
             >
-              <Stat icon={BOOK} value={ar(lawCount.count!)} label={t(locale, "homeStatLaws")} />
+              <Stat icon={BOOK} value={ar(totalLaws!)} label={t(locale, "homeStatLaws")} />
               <Stat icon={DOC} value={ar(articleCount.count!)} label={t(locale, "homeStatArticles")} />
               <Stat icon={GAVEL} value={ar(caseCount.count!)} label={t(locale, "homeStatCases")} />
             </div>
@@ -349,8 +342,7 @@ export default async function HomePage() {
         </section>
 
         {/* ───────────────────────────── the deep door: the advisor
-            The design shows an illustrated figure here; until that artwork
-            exists the card carries Abu Rannat's own seal. */}
+            The figure is cropped from safi's mockup (2026-12-14), 8 KB webp. */}
         <section
           className="relative mt-section overflow-hidden rounded-card border-2 p-5 sm:mt-section-lg sm:p-7"
           style={{
@@ -382,13 +374,13 @@ export default async function HomePage() {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element -- small static image, plain img renders everywhere */}
             <img
-              src="/abu-rannat/badge-240.png"
+              src="/abu-rannat/robot.webp"
               alt=""
               aria-hidden="true"
-              width={120}
-              height={120}
+              width={220}
+              height={194}
               loading="lazy"
-              className="h-20 w-20 shrink-0 sm:h-[120px] sm:w-[120px]"
+              className="h-auto w-[110px] shrink-0 sm:w-[200px]"
             />
           </div>
         </section>
