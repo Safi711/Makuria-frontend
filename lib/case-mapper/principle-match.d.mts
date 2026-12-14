@@ -2,3 +2,4 @@ export type PrincipleRow = { id: string; title_ar: string | null; summary_ar: st
 export function foldWord(w: string): string;
 export function keyWords(text: string | null | undefined): string[];
 export function matchPrinciples<T extends PrincipleRow>(articleTitles: string[], principles: T[], max?: number): T[];
+export function principleCore(p: { title_ar: string | null; summary_ar: string | null }): string;
