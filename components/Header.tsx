@@ -64,7 +64,7 @@ export async function Header({ locale }: { locale: Locale }) {
             <span className="text-[2rem] font-extrabold leading-none sm:text-5xl lg:text-6xl" style={{ color: "var(--mk-gold)" }}>
               {t(locale, "siteName")}
             </span>
-            <span className="mt-1 text-balance text-[12px] font-bold leading-snug sm:mt-1.5 sm:text-lg lg:text-2xl" style={{ color: "var(--cm-text)" }}>
+            <span className="mt-1 hidden text-balance font-bold leading-snug sm:block sm:mt-1.5 sm:text-lg lg:text-2xl" style={{ color: "var(--cm-text)" }}>
               {t(locale, "siteSubName")}
             </span>
           </span>

@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t, type Locale } from "@/lib/i18n";
 import { LawBranches, type LawBranch } from "@/components/LawBranches";
-import { SITE_NAME_AR, SITE_NAME_EN, SITE_URL, shareMeta } from "@/lib/site";
+import { MOTTO_AR, SITE_NAME_AR, SITE_NAME_EN, SITE_URL, shareMeta } from "@/lib/site";
 
 /**
  * TWO DOORS — Safi, 2026-09-29: «ماذا إذا جعلنا هذه الصفحة الرئيسية والمستشار
@@ -201,6 +201,7 @@ export default async function HomePage() {
         "@id": `${SITE_URL}/#org`,
         name: SITE_NAME_AR,
         alternateName: SITE_NAME_EN,
+        slogan: MOTTO_AR,
         url: SITE_URL,
         logo: `${SITE_URL}/opengraph-image.png`,
         email: "mustafaelshiek@makuria.legal",
