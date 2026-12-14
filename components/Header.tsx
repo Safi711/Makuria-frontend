@@ -4,6 +4,7 @@ import { Locale, t } from "@/lib/i18n";
 import { LocaleToggle } from "@/components/LocaleToggle";
 import { LogoutButton } from "@/components/LogoutButton";
 import { MobileNav, type NavItem } from "@/components/MobileNav";
+import { NavTabs, type NavTab } from "@/components/NavTabs";
 
 export async function Header({ locale }: { locale: Locale }) {
   const supabase = await createClient();
@@ -26,53 +27,51 @@ export async function Header({ locale }: { locale: Locale }) {
     { href: "/search", label: t(locale, "navSearch") },
   ];
 
+  // The icon tab row — safi's final design, 2026-12-14. Seven doors in his
+  // order; «البحث الذكي» is not a tab because the homepage search box is the
+  // door to it, and it stays in the ☰ menu.
+  const tabs: NavTab[] = [
+    { href: "/", label: t(locale, "navHome"), icon: "home" },
+    { href: "/laws", label: t(locale, "navLaws"), icon: "laws" },
+    { href: "/cases", label: t(locale, "navCases"), icon: "cases" },
+    { href: "/principles", label: t(locale, "navPrinciples"), icon: "principles" },
+    { href: "/mirath", label: t(locale, "navTabMirath"), badge: t(locale, "navMirathBadge") || undefined, icon: "mirath" },
+    { href: "/equivalency", label: t(locale, "navTabExams"), icon: "exams" },
+    { href: "/abu-rannat", label: t(locale, "navTabAdvisor"), sub: t(locale, "navTabAdvisorSub"), icon: "advisor" },
+  ];
+
   return (
     // The one place on the site whose background was hard-coded white rather
     // than inherited. Now navy, slightly deeper than the page so the bar
     // reads as chrome and not as another card. (Safi, 2026-09-29: the design
     // applies to every page.)
     <header
-      className="sticky top-0 z-40 border-b backdrop-blur"
+      className="relative z-40 border-b backdrop-blur lg:sticky lg:top-0"
       style={{ borderColor: "var(--mk-border)", background: "rgba(9,20,43,0.92)" }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
+        <Link href="/" className="flex min-w-0 items-center gap-2 sm:shrink-0 sm:gap-3.5 sm:whitespace-nowrap">
           {/* eslint-disable-next-line @next/next/no-img-element -- small static PNG, plain img renders everywhere */}
           <img
             src="/brand/makuria-emblem-128.png"
             alt=""
             aria-hidden="true"
-            width={52}
-            height={52}
-            className="h-[52px] w-[52px] shrink-0"
+            width={96}
+            height={96}
+            className="h-12 w-12 shrink-0 sm:h-20 sm:w-20 lg:h-24 lg:w-24"
           />
-          <span className="text-3xl font-extrabold leading-none" style={{ color: "var(--mk-gold)" }}>
-            {t(locale, "siteName")}
+          <span className="flex min-w-0 flex-col">
+            <span className="text-[2rem] font-extrabold leading-none sm:text-5xl lg:text-6xl" style={{ color: "var(--mk-gold)" }}>
+              {t(locale, "siteName")}
+            </span>
+            <span className="mt-1 hidden text-balance font-bold leading-snug sm:block sm:mt-1.5 sm:text-lg lg:text-2xl" style={{ color: "var(--cm-text)" }}>
+              {t(locale, "siteSubName")}
+            </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-5">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="hover:text-[var(--mk-gold)]"
-              style={item.highlight ? { color: "var(--mk-gold)" } : undefined}
-            >
-              {item.label}
-              {item.badge && (
-                <span
-                  className="ms-1.5 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold"
-                  style={{ borderColor: "rgba(217,184,92,0.5)", color: "var(--mk-gold-soft)" }}
-                >
-                  {item.badge}
-                </span>
-              )}
-            </Link>
-          ))}
-        </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <LocaleToggle locale={locale} />
           {isAuthed ? (
             <>
@@ -90,9 +89,13 @@ export async function Header({ locale }: { locale: Locale }) {
           ) : (
             <Link
               href="/login"
-              className="hidden rounded-md px-3 py-1.5 text-xs font-bold lg:block"
-              style={{ background: "var(--mk-gold)", color: "var(--mk-ink)" }}
+              className="hidden items-center gap-2 rounded-control px-4 py-2 text-sm font-bold sm:flex lg:px-6 lg:py-3 lg:text-lg"
+              style={{ background: "var(--mk-gold-gradient)", color: "var(--mk-ink)" }}
             >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden className="h-[18px] w-[18px] lg:h-6 lg:w-6">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5" />
+              </svg>
               {t(locale, "navLogin")}
             </Link>
           )}
@@ -109,6 +112,7 @@ export async function Header({ locale }: { locale: Locale }) {
           />
         </div>
       </div>
+      <NavTabs tabs={tabs} label={t(locale, "navTabsLabel")} />
     </header>
   );
 }

@@ -5,7 +5,7 @@ import { shareMeta } from "@/lib/site";
 
 const PAGE_TITLE = "تواصل معنا";
 const PAGE_DESCRIPTION =
-  "راسل معهد مكوريا القانوني لتصحيح نص، أو إرسال مصدر، أو أي استفسار عن المنصة.";
+  "راسل معهد مكوريا للقانون بالذكاء الاصطناعي لتصحيح نص، أو إرسال مصدر، أو أي استفسار عن المنصة.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
