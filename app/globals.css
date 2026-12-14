@@ -243,38 +243,27 @@ a[href="#main-content"]:focus {
 /* Printing a principle (or saving it as PDF from the print dialog): ink on
    white paper, without the site's header, footer and buttons. */
 @media print {
-  header,
+  /* Everywhere but the homepage: ink on white paper, no chrome. */
+  body:not(:has(.mk-print-screen)) header,
   footer,
   .mk-no-print {
     display: none !important;
   }
-  body,
+  body:not(:has(.mk-print-screen)),
   .mk-print-plain {
     background: #fff !important;
     color: #000 !important;
   }
-  a {
+  body:not(:has(.mk-print-screen)) a {
     color: #000 !important;
   }
-  /* The homepage prints (or saves to PDF) as it looks on screen: navy,
-     cream text, gold icons, header and tab row included. Without this the
-     ink-on-paper rule above turned its text black on navy cards. */
+  /* The homepage prints (or saves to PDF) as it looks on screen — navy,
+     cream text, gold icons, header and tab row included. safi reviewed it as
+     a PDF on 2026-12-14 and the ink rule above had turned its text black on
+     navy cards and dropped the header. */
   body:has(.mk-print-screen) {
     background: var(--cm-bg) !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-  }
-  body:has(.mk-print-screen) header {
-    display: block !important;
-  }
-  .mk-print-screen,
-  body:has(.mk-print-screen) header {
-    color: var(--cm-text) !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  .mk-print-screen a,
-  body:has(.mk-print-screen) header a {
-    color: inherit !important;
   }
 }
