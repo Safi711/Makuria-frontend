@@ -82,7 +82,7 @@ export function NavTabs({ tabs, label }: { tabs: NavTab[]; label: string }) {
         {tabs.map((tab) => {
           const active = isActive(pathname, tab.href);
           return (
-            <li key={tab.href} className="min-w-[5.25rem] flex-1 snap-start">
+            <li key={tab.href} className="min-w-[4.4rem] flex-1 snap-start sm:min-w-[5.25rem]">
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}

@@ -59,7 +59,7 @@ function ar(n: number): string {
   return n.toLocaleString("en-US");
 }
 
-function Icon({ d, size = 24 }: { d: React.ReactNode; size?: number }) {
+function Icon({ d, size = 24, stroke = 1.6 }: { d: React.ReactNode; size?: number; stroke?: number }) {
   return (
     <svg
       width={size}
@@ -67,7 +67,7 @@ function Icon({ d, size = 24 }: { d: React.ReactNode; size?: number }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth={stroke}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -259,11 +259,11 @@ export default async function HomePage() {
             download. */}
         <section className="relative overflow-hidden">
           <div
-            className="pointer-events-none absolute -top-6 end-0 hidden opacity-25 sm:block"
+            className="pointer-events-none absolute -top-6 end-0 hidden opacity-40 sm:block"
             style={{ color: "var(--mk-gold)" }}
             aria-hidden
           >
-            <Icon d={SCALES} size={190} />
+            <Icon d={SCALES} size={190} stroke={0.6} />
           </div>
           <div className="relative text-center sm:text-start">
             <h1 className="text-[1.7rem] font-bold leading-snug sm:text-4xl">{t(locale, "homeTitle")}</h1>
@@ -295,7 +295,7 @@ export default async function HomePage() {
               type="text"
               name="q"
               placeholder={t(locale, "homeSearchPlaceholder")}
-              className="min-w-0 flex-1 bg-transparent px-4 py-2.5 text-base font-medium outline-none placeholder:text-[#4a4f5c] sm:text-lg"
+              className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-[15px] font-medium sm:px-4 outline-none placeholder:text-[#4a4f5c] sm:text-lg"
               style={{ color: "var(--mk-ink)", backgroundColor: "transparent", WebkitTextFillColor: "var(--mk-ink)" }}
             />
             <button
