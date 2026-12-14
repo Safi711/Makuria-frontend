@@ -7,6 +7,7 @@ import { getLocale } from "@/lib/i18n-server";
 import { SITE_URL, clampDescription, shareMeta } from "@/lib/site";
 import { articlePath } from "@/lib/share";
 import { CopyButton, PrincipleTools } from "@/components/PrincipleTools";
+import { CATEGORY_LABEL } from "@/lib/principle-categories";
 
 export async function generateMetadata(
   props: PageProps<"/principles/[slug]">
@@ -63,31 +64,6 @@ const EVENT_LABEL: Record<string, string> = {
   overruled: "اتجاه عُدل عنه",
   // safi, 12 Dec 2026: the dissent is shown apart from the majority holding.
   dissent: "رأي مخالف",
-};
-
-/** The stored category is one word («عمل»); the page names the field of law. */
-const CATEGORY_LABEL: Record<string, string> = {
-  "عمل": "قانون العمل",
-  "جنائي": "القانون الجنائي",
-  "مدني": "القانون المدني",
-  "دستوري": "القانون الدستوري",
-  "إداري": "القانون الإداري",
-  "تجاري": "القانون التجاري",
-  "إجراءات": "الإجراءات المدنية والجنائية",
-  "أحوال شخصية": "الأحوال الشخصية",
-  "دولي": "القانون الدولي العام",
-  "دولي خاص": "القانون الدولي الخاص",
-  "أراضٍ وعقارات": "الأراضي والعقارات",
-  "أراض وعقارات": "الأراضي والعقارات",
-  // Batch 8 (safi, 12 Dec 2026, section 5).
-  "تجاري وشركات": "القانون التجاري والشركات",
-  "مالي ومصرفي": "القانون المالي والمصرفي",
-  "ملكية فكرية": "الملكية الفكرية",
-  "جنائي وجمركي": "القانون الجنائي والجمركي",
-  "مالي وجمركي": "القانون المالي والجمركي",
-  "بحري": "القانون البحري",
-  // Batch 9 (safi, 12 Dec 2026).
-  "عسكري": "القانون العسكري",
 };
 
 /** First sentence of a holding, for the timeline line. */

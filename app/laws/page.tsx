@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
@@ -6,6 +5,21 @@ import { LawStatusBadge } from "@/components/LawStatusBadge";
 import { Pagination } from "@/components/Pagination";
 import type { Metadata } from "next";
 import { shareMeta } from "@/lib/site";
+import { orIlike, qParam, searchPatterns } from "@/lib/arabic-search";
+import {
+  Badge,
+  BranchChips,
+  BrowseSidebar,
+  EmptyResults,
+  IconCard,
+  ListingColumns,
+  ListingHero,
+  ResultsHeading,
+  SearchBox,
+  countAr,
+  num,
+  type BranchLink,
+} from "@/components/listing/Listing";
 
 const PAGE_SIZE = 20;
 
@@ -18,7 +32,7 @@ const LAWS_DESCRIPTION =
 export async function generateMetadata(props: PageProps<"/laws">): Promise<Metadata> {
   const searchParams = await props.searchParams;
   const page = Math.max(1, Number(searchParams.page ?? "1") || 1);
-  const filtered = page > 1 || typeof searchParams.category === "string";
+  const filtered = page > 1 || typeof searchParams.category === "string" || typeof searchParams.q === "string";
   return {
     title: LAWS_TITLE,
     description: LAWS_DESCRIPTION,
@@ -31,22 +45,37 @@ export async function generateMetadata(props: PageProps<"/laws">): Promise<Metad
 export default async function LawsPage(props: PageProps<"/laws">) {
   const searchParams = await props.searchParams;
   const locale = await getLocale();
+  const ar = locale === "ar";
   const supabase = await createClient();
 
   const page = Math.max(1, Number(searchParams.page ?? "1") || 1);
   const categorySlug = typeof searchParams.category === "string" ? searchParams.category : undefined;
+  const q = qParam(searchParams, "q").slice(0, 80);
+  const patterns = searchPatterns(q);
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
-  const { data: categories } = await supabase
-    .from("categories")
-    .select("id, name_ar, name_en, slug")
-    .order("display_order", { ascending: true });
+  // Every published law, three small columns: the branch counts, the figures
+  // in the hero, and the «with full text» number all come from this one list,
+  // so they always agree with the list below them.
+  const [{ data: categories }, { data: facets }] = await Promise.all([
+    supabase.from("categories").select("id, name_ar, name_en, slug").order("display_order", { ascending: true }),
+    supabase
+      .from("laws")
+      .select("category_id, total_articles")
+      .neq("status", "draft")
+      .not("slug", "is", null)
+      // Operational record, not a law.
+      .neq("slug", "site-migration-notice"),
+  ]);
 
-  let categoryId: string | undefined;
-  if (categorySlug) {
-    categoryId = categories?.find((c) => c.slug === categorySlug)?.id;
-  }
+  const categoryId = categorySlug ? categories?.find((c) => c.slug === categorySlug)?.id : undefined;
+  const all = facets ?? [];
+  const inBranch = categoryId ? all.filter((f) => f.category_id === categoryId) : all;
+  const withText = inBranch.filter((f) => (f.total_articles ?? 0) > 0).length;
+  const articles = all.reduce((n, f) => n + (f.total_articles ?? 0), 0);
+  const branchCounts = new Map<string, number>();
+  for (const f of all) if (f.category_id) branchCounts.set(f.category_id, (branchCounts.get(f.category_id) ?? 0) + 1);
 
   // Explicit field list + range() pagination + server-side filter —
   // never select('*') across the whole laws table.
@@ -62,12 +91,11 @@ export default async function LawsPage(props: PageProps<"/laws">) {
   let query = supabase
     .from("laws")
     .select(
-      "id, title_ar, title_en, slug, law_number, year_issued, category_id, status, verified, total_articles",
+      "id, title_ar, title_en, slug, law_number, year_issued, category_id, status, verified, total_articles, summary_ar",
       { count: "exact" }
     )
     .neq("status", "draft")
     .not("slug", "is", null)
-    // Operational record, not a law.
     .neq("slug", "site-migration-notice")
     .order("year_issued", { ascending: false, nullsFirst: false })
     // Many laws share a year, and Postgres returns ties in no fixed order, so
@@ -78,96 +106,124 @@ export default async function LawsPage(props: PageProps<"/laws">) {
     .order("id", { ascending: true })
     .range(from, to);
 
-  if (categoryId) query = query.eq("category_id", categoryId);
+  // An unknown branch matches nothing rather than silently showing everything.
+  if (categorySlug) query = query.eq("category_id", categoryId ?? "00000000-0000-0000-0000-000000000000");
+  for (const p of patterns) query = query.or(orIlike(["title_ar", "short_name_ar", "title_en"], p));
 
-  // Same filters, laws whose text is entered: the homepage and /about count
-  // only these, so the index says both numbers and the two never disagree.
-  let withTextQuery = supabase
-    .from("laws")
-    .select("id", { count: "exact", head: true })
-    .neq("status", "draft")
-    .not("slug", "is", null)
-    .neq("slug", "site-migration-notice")
-    .gt("total_articles", 0);
-  if (categoryId) withTextQuery = withTextQuery.eq("category_id", categoryId);
+  const { data: laws, count } = await query;
 
-  const [{ data: laws, count }, { count: withText }] = await Promise.all([query, withTextQuery]);
+  const name = (c: { name_ar: string | null; name_en: string | null }) => (ar ? c.name_ar : c.name_en || c.name_ar) ?? "";
+  const catById = new Map((categories ?? []).map((c) => [c.id, c]));
+  const href = (cat?: string) => {
+    const p = new URLSearchParams();
+    if (cat) p.set("category", cat);
+    if (q) p.set("q", q);
+    const s = p.toString();
+    return s ? `/laws?${s}` : "/laws";
+  };
+  // Branches with nothing published are not offered (safi, PR 150).
+  const branches: BranchLink[] = (categories ?? [])
+    .filter((c) => c.slug && branchCounts.has(c.id))
+    .map((c) => ({ key: c.id, label: name(c), href: href(c.slug!), active: c.slug === categorySlug, iconSlug: c.slug, count: branchCounts.get(c.id) }));
+  const allLink: BranchLink = { key: "all", label: ar ? "الكل" : "All", href: href(), active: !categorySlug, count: all.length };
+  const current = categoryId ? catById.get(categoryId) : undefined;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="mb-2 text-2xl font-bold">{t(locale, "navLaws")}</h1>
-      {count != null && (
-        <p className="mb-6 text-sm text-neutral-500">
-          {locale === "ar"
-            ? `عدد التشريعات: ${count}، منها ${withText ?? 0} بنصوصها الكاملة`
-            : `${count} laws, ${withText ?? 0} with full text`}
-        </p>
-      )}
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      <ListingHero
+        icon={
+          <>
+            <path d="M12 4v16M8 20h8M5 7h14" />
+            <path d="m5 7-2.5 6a2.5 2.5 0 0 0 5 0L5 7ZM19 7l-2.5 6a2.5 2.5 0 0 0 5 0L19 7Z" />
+          </>
+        }
+        title={ar ? "القوانين السودانية" : "Sudanese laws"}
+        subtitle={ar ? "النص الكامل للتشريعات السودانية بموادها، مع حالة النفاذ لكل قانون" : "The full text of Sudanese legislation, article by article, with each law's legal force"}
+        stats={
+          facets
+            ? [
+                { icon: "layers", value: all.length, label: ar ? "تشريعاً" : "laws" },
+                { icon: "book", value: all.filter((f) => (f.total_articles ?? 0) > 0).length, label: ar ? "بنصوصها الكاملة" : "with full text" },
+                { icon: "paper", value: articles, label: ar ? "مادة" : "articles" },
+              ]
+            : []
+        }
+        note={ar ? "التشريعات الملغاة تبقى في الفهرس لأغراض البحث، وتحمل وسم «ملغى»." : "Repealed laws stay in the index for research and are labelled as such."}
+      >
+        <SearchBox
+          action="/laws"
+          value={q}
+          label={ar ? "ابحث في عناوين القوانين" : "Search law titles"}
+          placeholder={ar ? "ابحث عن قانون (مثال: المعاملات المدنية، الإجراءات الجنائية…)" : "Search laws by title…"}
+          keep={categorySlug ? { category: categorySlug } : {}}
+        />
+      </ListingHero>
 
-      {categories && categories.length > 0 && (
-        <div className="mb-6 flex flex-wrap gap-2">
-          <Link
-            href="/laws"
-            className={`rounded-full border px-3 py-1 text-xs ${!categorySlug ? "border-[var(--mk-gold)]" : ""}`}
-            style={{ borderColor: !categorySlug ? "var(--mk-gold)" : "var(--mk-border)" }}
-          >
-            {locale === "ar" ? "الكل" : "All"}
-          </Link>
-          {categories.map((c) => (
-            <Link
-              key={c.id}
-              href={`/laws?category=${c.slug}`}
-              className="rounded-full border px-3 py-1 text-xs"
-              style={{
-                borderColor: categorySlug === c.slug ? "var(--mk-gold)" : "var(--mk-border)",
-              }}
-            >
-              {locale === "ar" ? c.name_ar : c.name_en || c.name_ar}
-            </Link>
-          ))}
-        </div>
-      )}
+      <BranchChips items={[allLink, ...branches]} label={ar ? "التصفية حسب فرع القانون" : "Filter by branch"} />
 
-      {laws && laws.length > 0 ? (
-        <ul className="divide-y [&>li]:border-[var(--mk-border)]">
-          {laws.map((law) => (
-            <li key={law.id} className="py-4">
-              <Link href={`/laws/${law.slug}`} className="flex items-start justify-between gap-4 group">
-                <div>
-                  <p className="font-medium group-hover:text-[var(--mk-gold)]">
-                    {law.title_ar || law.title_en}
-                  </p>
+      <ListingColumns sidebar={<BrowseSidebar title={ar ? "تصفح القوانين" : "Browse laws"} items={[allLink, ...branches]} />}>
+        <ResultsHeading
+          title={current ? name(current) : q ? (ar ? "نتائج البحث" : "Search results") : ar ? "كل التشريعات" : "All laws"}
+          count={
+            count != null
+              ? ar
+                ? `${countAr(count, ["تشريع واحد", "تشريعان", "تشريعات", "تشريعاً"])}${!q ? `، منها ${num(withText)} بنصوصها الكاملة` : ""}`
+                : `${num(count)} laws${!q ? `, ${num(withText)} with full text` : ""}`
+              : undefined
+          }
+        />
+
+        {laws && laws.length > 0 ? (
+          <ul className="space-y-3">
+            {laws.map((law) => {
+              const cat = law.category_id ? catById.get(law.category_id) : undefined;
+              const articlesN = law.total_articles ?? 0;
+              return (
+                <IconCard
+                  key={law.id}
+                  href={`/laws/${law.slug}`}
+                  iconSlug={cat?.slug}
+                  title={(ar ? law.title_ar : law.title_en || law.title_ar) ?? law.slug!}
+                  badges={
+                    <>
+                      {cat && <Badge>{name(cat)}</Badge>}
+                      <LawStatusBadge status={law.status} locale={locale} />
+                    </>
+                  }
+                  excerpt={law.summary_ar ? law.summary_ar.replace(/\s+/g, " ").slice(0, 240) : null}
+                  action={ar ? "عرض القانون" : "View law"}
+                >
                   {/* A title-only record says so here rather than after the
                       click, and an absent law number prints nothing at all. */}
-                  <p className="mt-1 text-xs text-neutral-500">
+                  <p>
                     {[
                       law.law_number ? `${t(locale, "lawNumber")} ${law.law_number}` : null,
-                      law.year_issued || null,
-                      (law.total_articles ?? 0) > 0
-                        ? `${law.total_articles} ${t(locale, "articlesCount")}`
-                        : t(locale, "textNotEnteredYet"),
+                      law.year_issued ? String(law.year_issued) : null,
+                      articlesN > 0 ? `${num(articlesN)} ${t(locale, "articlesCount")}` : t(locale, "textNotEnteredYet"),
                     ]
                       .filter(Boolean)
                       .join(" · ")}
                   </p>
-                </div>
-                <LawStatusBadge status={law.status} locale={locale} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-sm text-neutral-500">{t(locale, "noResults")}</p>
-      )}
+                </IconCard>
+              );
+            })}
+          </ul>
+        ) : (
+          <EmptyResults
+            title={ar ? "لا توجد تشريعات تطابق بحثك." : "No law matches your search."}
+            hint={ar ? "جرّب كلمة أخرى، أو ابحث في نصوص المواد من «البحث الذكي»." : "Try another word, or search article text from Smart Search."}
+          />
+        )}
 
-      <Pagination
-        basePath="/laws"
-        page={page}
-        pageSize={PAGE_SIZE}
-        totalCount={count ?? 0}
-        locale={locale}
-        extraParams={categorySlug ? { category: categorySlug } : {}}
-      />
+        <Pagination
+          basePath="/laws"
+          page={page}
+          pageSize={PAGE_SIZE}
+          totalCount={count ?? 0}
+          locale={locale}
+          extraParams={{ ...(categorySlug ? { category: categorySlug } : {}), ...(q ? { q } : {}) }}
+        />
+      </ListingColumns>
     </div>
   );
 }
