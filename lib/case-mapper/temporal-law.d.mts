@@ -16,3 +16,5 @@ export type TemporalResult = {
   principleSlug: string;
 };
 export function analyzeTemporal(facts: string): TemporalResult | null;
+export const CITATION_ONLY_SOURCES: Record<string, string>;
+export const TEMPORAL_MATCH_TERM: string;

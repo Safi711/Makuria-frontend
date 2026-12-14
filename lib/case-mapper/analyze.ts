@@ -12,6 +12,8 @@ import {
   TEMPORAL_CAUTION,
   TEMPORAL_CRIMINAL_NOTE,
   TEMPORAL_VERIFY_NOTE,
+  TEMPORAL_MATCH_TERM,
+  CITATION_ONLY_SOURCES,
 } from "./temporal-law.mjs";
 
 /** First paragraph (≤ 300 chars), cautions and practice warning of a principle. */
@@ -2622,19 +2624,95 @@ async function withTemporalPath(
         {
           id: row.id, title: row.title_ar ?? "", category: row.category ?? null,
           summary: d.summary, cautions: d.cautions, practiceLimit: d.practiceLimit,
-          slug: row.slug, matchedTerms: [TEMPORAL_CONCEPT], rank: 100,
+          slug: row.slug, matchedTerms: [TEMPORAL_MATCH_TERM], rank: 100,
         },
         ...principles,
       ];
     }
   }
 
+  const cases = await temporalPrecedents(supabase, t.principleSlug, result.cases);
+
   return {
     ...result,
     principles,
+    cases,
     discuss: [item, ...(result.discuss ?? [])],
     hasAnyResults: true,
   };
+}
+
+/** The published rulings on the principle's timeline, first in the precedents
+ * card. A ruling with no row in `cases` (citation-only event) is shown from
+ * the event itself, with its official page when known. Read under RLS, so a
+ * draft event or case never appears. */
+async function temporalPrecedents(
+  supabase: SupabaseClient,
+  principleSlug: string,
+  existing: RetrievedCase[],
+): Promise<RetrievedCase[]> {
+  const { data: p } = await supabase
+    .from("legal_principles").select("id").eq("slug", principleSlug).maybeSingle();
+  if (!p) return existing;
+  const { data: evRows } = await supabase
+    .from("legal_principle_events")
+    .select("id,case_id,event_year,court_name,case_name,citation,holding_summary,display_order")
+    .eq("principle_id", (p as { id: string }).id)
+    .order("display_order", { ascending: true });
+  type Ev = {
+    id: string; case_id: string | null; event_year: number | null; court_name: string | null;
+    case_name: string | null; citation: string | null; holding_summary: string | null;
+  };
+  const events = (evRows ?? []) as Ev[];
+  if (!events.length) return existing;
+
+  const caseIds = events.map((e) => e.case_id).filter((x): x is string => Boolean(x));
+  type CaseRow = {
+    id: string; case_title_ar: string | null; year: number | null; judgment_date: string | null;
+    citation_ar: string | null; case_number: string | null; principle_ar: string | null;
+    source_url: string | null; slug: string | null; verified: boolean | null;
+    authority_status: string | null; keywords: unknown; tags: unknown;
+  };
+  const byId = new Map<string, CaseRow>();
+  if (caseIds.length) {
+    const { data } = await supabase
+      .from("cases")
+      .select("id,case_title_ar,year,judgment_date,citation_ar,case_number,principle_ar,source_url,slug,verified,authority_status,keywords,tags")
+      .in("id", caseIds);
+    for (const r of (data ?? []) as CaseRow[]) byId.set(r.id, r);
+  }
+
+  const seen = new Set(existing.map((c) => c.id));
+  const added: RetrievedCase[] = [];
+  for (const e of events) {
+    const row = e.case_id ? byId.get(e.case_id) : undefined;
+    if (e.case_id && !row) continue; // case not visible (draft) — never shown
+    const id = row?.id ?? e.id;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const principle = row?.principle_ar ?? e.holding_summary ?? null;
+    added.push({
+      id,
+      title: row?.case_title_ar ?? e.case_name ?? "",
+      courtName: e.court_name ?? null,
+      year: row?.year ?? e.event_year ?? null,
+      judgmentDate: row?.judgment_date ?? null,
+      citation: row?.citation_ar ?? e.citation ?? null,
+      caseNumber: row?.case_number ?? e.citation ?? null,
+      principle,
+      // Same text as the principle, so the card does not print it twice.
+      excerptHtml: principle ?? "",
+      authority: row ? caseAuthority(row) : "unverified",
+      slug: row?.slug ?? null,
+      sourceUrl: row?.source_url ?? (e.citation ? CITATION_ONLY_SOURCES[e.citation] ?? null : null),
+      matchedTerms: [TEMPORAL_MATCH_TERM],
+      inScope: true,
+      rank: 100,
+      keywords: Array.isArray(row?.keywords) ? (row!.keywords as string[]) : [],
+      tags: Array.isArray(row?.tags) ? (row!.tags as string[]) : [],
+    });
+  }
+  return [...added, ...existing.filter((c) => !added.some((a) => a.id === c.id))];
 }
 
 async function analyzeCaseCore(

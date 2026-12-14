@@ -22,6 +22,7 @@ import {
 } from "@/lib/case-mapper/clarification";
 import type {
   CaseMapResult,
+  DiscussItem,
   ForceStatus,
   IssueLens,
   RetrievedAuthority,
@@ -32,6 +33,7 @@ import { articlePath } from "@/lib/share";
 import { createHash } from "node:crypto";
 import { TrackOnMount } from "@/components/analytics/TrackOnMount";
 import { excerptRepeatsPrinciple } from "@/lib/case-mapper/excerpt-repeats";
+import { TEMPORAL_CONCEPT } from "@/lib/case-mapper/temporal-law.mjs";
 
 /**
  * «المستشار القانوني الذكي» — /abu-rannat (was /case-mapper until 2026-10-12)
@@ -355,6 +357,70 @@ function LawRow({
         <FullTextLink href={href} label={locale === "ar" ? "عرض القانون كاملاً ←" : "View full law →"} />
       )}
     </Row>
+  );
+}
+
+/** One open point for the lawyer (discuss), never mixed into ranked laws. */
+function DiscussCard({ locale, item, className = "mt-5" }: { locale: Locale; item: DiscussItem; className?: string }) {
+  return (
+    <section
+      className={`${className} rounded-2xl border p-5 sm:p-6`}
+      style={{
+        background: "var(--cm-surface)",
+        borderColor: "var(--cm-line)",
+        borderInlineStartColor: "var(--mk-gold-soft)",
+        borderInlineStartWidth: "3px",
+      }}
+    >
+      <CardTag>{"نقطة مفتوحة للمحامي"}</CardTag>
+      <CardTitle>{item.label}</CardTitle>
+      <Muted className="mb-4">
+        {item.description ?? "ليست هذه تصنيفاً — وإثبات هذه المسألة أو نفيها مهمة المحامي، والفصل فيها للمحكمة."}
+      </Muted>
+      {item.evidenceLine && (
+        <Muted className="mb-4">
+          <strong style={{ color: "var(--cm-text-2)" }}>{"قرائن تُفحص:"}</strong>
+          {" "}{item.evidenceLine}
+          {item.cautionLine && (
+            <><br />{item.cautionLine}</>
+          )}
+        </Muted>
+      )}
+      {item.negationNote && (
+        <Muted className="mb-4">{item.negationNote}</Muted>
+      )}
+      {item.conflictLine && (
+        <Muted className="mb-4">{item.conflictLine}</Muted>
+      )}
+      {item.steps && item.steps.length > 0 && (
+        <ol className="mb-4 list-decimal space-y-1 ps-6 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
+          {item.steps.map((step) => <li key={step}>{step}</li>)}
+        </ol>
+      )}
+      {item.findings && item.findings.length > 0 && (
+        <div className="mb-4 space-y-2">
+          {item.findings.map((f) => (
+            <Muted key={f.label}>
+              <strong style={{ color: "var(--cm-text-2)" }}>{f.label}:</strong>{" "}{f.answer}
+            </Muted>
+          ))}
+        </div>
+      )}
+      {item.cautionLine && !item.evidenceLine && (
+        <Muted className="mb-4">{item.cautionLine}</Muted>
+      )}
+      {item.articles.length > 0 && (
+        <ul className="space-y-3">
+          {item.articles.map((law) => (
+            <LawRow
+              key={law.id}
+              locale={locale}
+              law={law}
+            />
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 
@@ -1011,6 +1077,12 @@ export async function AdvisorPage({
           )}
           {!hasResult && <Muted className="mb-6">{t(locale, "cmResultsSub")}</Muted>}
 
+          {/* Temporal conflict of laws: shown first, above the result cards, so the
+              reasoning steps are read before the provisions (safi, 2026-12-14). */}
+          {result?.discuss?.filter((item) => item.concept === TEMPORAL_CONCEPT).map((item) => (
+            <DiscussCard key={item.concept} locale={locale} item={item} className="mt-2 mb-5" />
+          ))}
+
           {/* `items-start`: without it the grid stretches every card to the
               height of the tallest, and a case column holding one precedent
               beside a laws column holding six renders as a wall of empty
@@ -1084,66 +1156,8 @@ export async function AdvisorPage({
           </div>
 
           {/* 4 — open point for the lawyer (discuss), never mixed into ranked laws */}
-          {result?.discuss?.map((item) => (
-            <section
-              key={item.concept}
-              className="mt-5 rounded-2xl border p-5 sm:p-6"
-              style={{
-                background: "var(--cm-surface)",
-                borderColor: "var(--cm-line)",
-                borderInlineStartColor: "var(--mk-gold-soft)",
-                borderInlineStartWidth: "3px",
-              }}
-            >
-              <CardTag>{"نقطة مفتوحة للمحامي"}</CardTag>
-              <CardTitle>{item.label}</CardTitle>
-              <Muted className="mb-4">
-                {item.description ?? "ليست هذه تصنيفاً — وإثبات هذه المسألة أو نفيها مهمة المحامي، والفصل فيها للمحكمة."}
-              </Muted>
-              {item.evidenceLine && (
-                <Muted className="mb-4">
-                  <strong style={{ color: "var(--cm-text-2)" }}>{"قرائن تُفحص:"}</strong>
-                  {" "}{item.evidenceLine}
-                  {item.cautionLine && (
-                    <><br />{item.cautionLine}</>
-                  )}
-                </Muted>
-              )}
-              {item.negationNote && (
-                <Muted className="mb-4">{item.negationNote}</Muted>
-              )}
-              {item.conflictLine && (
-                <Muted className="mb-4">{item.conflictLine}</Muted>
-              )}
-              {item.steps && item.steps.length > 0 && (
-                <ol className="mb-4 list-decimal space-y-1 ps-6 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
-                  {item.steps.map((step) => <li key={step}>{step}</li>)}
-                </ol>
-              )}
-              {item.findings && item.findings.length > 0 && (
-                <div className="mb-4 space-y-2">
-                  {item.findings.map((f) => (
-                    <Muted key={f.label}>
-                      <strong style={{ color: "var(--cm-text-2)" }}>{f.label}:</strong>{" "}{f.answer}
-                    </Muted>
-                  ))}
-                </div>
-              )}
-              {item.cautionLine && !item.evidenceLine && (
-                <Muted className="mb-4">{item.cautionLine}</Muted>
-              )}
-              {item.articles.length > 0 && (
-                <ul className="space-y-3">
-                  {item.articles.map((law) => (
-                    <LawRow
-                      key={law.id}
-                      locale={locale}
-                      law={law}
-                    />
-                  ))}
-                </ul>
-              )}
-            </section>
+          {result?.discuss?.filter((item) => item.concept !== TEMPORAL_CONCEPT).map((item) => (
+            <DiscussCard key={item.concept} locale={locale} item={item} />
           ))}
         </div>
 
