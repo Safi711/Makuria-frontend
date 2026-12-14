@@ -101,11 +101,11 @@ const GAVEL = (
 
 function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
   return (
-    <div className="flex flex-1 flex-col items-center px-2 py-3 text-center sm:py-4">
+    <div className="flex flex-1 flex-col items-center px-2 py-3 text-center sm:py-3">
       <span className="[&>svg]:h-9 [&>svg]:w-9 sm:[&>svg]:h-12 sm:[&>svg]:w-12" style={{ color: "var(--mk-gold)" }}>
         <Icon d={icon} size={48} stroke={2.1} />
       </span>
-      <div className="mt-0.5 text-3xl font-extrabold leading-tight sm:text-5xl" style={{ color: "var(--cm-text)" }}>
+      <div className="mt-0.5 text-3xl font-extrabold leading-tight sm:text-[2.75rem]" style={{ color: "var(--cm-text)" }}>
         {value}
       </div>
       <div className="text-sm font-bold sm:text-xl lg:text-2xl" style={{ color: "var(--cm-text-2)" }}>
@@ -235,14 +235,14 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
       />
-      <div className="mx-auto max-w-5xl px-4 pb-10 pt-3 sm:pb-14 sm:pt-4">
+      <div className="mx-auto max-w-5xl px-4 pb-10 pt-2 sm:pb-14 sm:pt-2">
         {/* ─────────────────────────── hero — safi's final design, 2026-12-14
             The scales-and-gavel picture is cropped from that mockup. */}
         <section className="relative">
           {/* The hero picture sits behind the title on the start (right) side
               and melts into the navy on every edge, as in the mockup; on a
               phone it stays behind the title, dimmer, so the text reads. */}
-          <div className="relative flex min-h-[170px] items-center sm:min-h-[200px] lg:min-h-[215px]">
+          <div className="relative flex min-h-[160px] items-center sm:min-h-[175px] lg:min-h-[185px]">
             {/* Cropped from safi's own mockup (2026-12-14), 10 KB webp. Decorative, so empty alt. */}
             {/* eslint-disable-next-line @next/next/no-img-element -- small static image, plain img renders everywhere */}
             <img
@@ -263,7 +263,7 @@ export default async function HomePage() {
             />
             <div className="relative z-10 w-full text-center sm:ms-auto sm:w-[55%]">
               <h1 className="text-[1.75rem] font-bold leading-snug sm:text-[2.1rem] lg:text-[2.6rem]">{t(locale, "homeTitle")}</h1>
-              <p className="mt-2 text-sm font-medium sm:text-base lg:text-xl" style={{ color: "var(--cm-text)" }}>
+              <p className="mt-2 text-sm font-bold sm:text-base lg:text-xl" style={{ color: "var(--cm-text)" }}>
                 {t(locale, "homeHeroLine")}
               </p>
               <div
