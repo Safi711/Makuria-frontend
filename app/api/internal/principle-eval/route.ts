@@ -72,6 +72,14 @@ export async function GET(request: NextRequest) {
       const grades = new Map<string, import("@/lib/case-mapper/principle-semantic").Grade>();
       const [v1, v2] = await Promise.all([judgePrinciples(query, cands), judgePrinciples(query, cands, { version: 2, grades })]);
       const bySlugOut = <T,>(m: Map<string, T> | null) => (m ? Object.fromEntries([...m].map(([pid, v]) => [slugOf.get(pid), v])) : null);
+      if (sp.get("compact")) {
+        // One letter per candidate, in the order given: v1 Y/M/N, v2 D/S/C/N, «-» = no answer.
+        const order = slugs.split(",");
+        const pid = (s: string) => bySlug.get(s)?.id ?? "";
+        const v1s = order.map((s) => ({ yes: "Y", maybe: "M", no: "N" })[v1?.get(pid(s)) ?? ""] ?? "-").join("");
+        const v2s = order.map((s) => ({ direct: "D", supporting: "S", conditional: "C", none: "N" })[grades.get(pid(s)) ?? ""] ?? "-").join("");
+        return { id: id.slice(0, 8), v1: v1s, v2: v2s };
+      }
       return { id, v1: bySlugOut(v1), v2: bySlugOut(v2), grades: bySlugOut(grades) };
     };
     const out = [];
