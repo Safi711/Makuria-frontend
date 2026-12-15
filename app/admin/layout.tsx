@@ -36,6 +36,10 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         <Link href="/admin/reports" className="font-bold hover:text-[var(--mk-gold)]" style={{ color: "var(--cm-text)" }}>
           بلاغات الأخطاء
         </Link>
+        <span>·</span>
+        <Link href="/admin/terms" className="font-bold hover:text-[var(--mk-gold)]" style={{ color: "var(--cm-text)" }}>
+          قاموس المصطلحات
+        </Link>
         <span className="ms-auto text-xs">{user.email}</span>
       </nav>
       {children}

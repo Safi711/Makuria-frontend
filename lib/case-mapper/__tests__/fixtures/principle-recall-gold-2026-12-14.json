@@ -1,0 +1,178 @@
+{
+ "source": "Published principle events → linked cases → case_law_references → article titles (DB, 2026-12-14). Each principle should be found from the titles of the articles its own rulings cite.",
+ "cases": [
+  {
+   "slug": "accused-right-to-defence-counsel-sudan",
+   "arts": [
+    "سجل المحامين",
+    "تجديد الترخيص ودفع اشتراكات النقابة"
+   ]
+  },
+  {
+   "slug": "breach-notice-rescission-specific-performance-sudan",
+   "arts": [
+    "الإخلال بالعقد",
+    "الاتفاق على الفسخ",
+    "الفسخ الحكمي لعدم دفع الثمن"
+   ]
+  },
+  {
+   "slug": "circumstantial-evidence-sudan",
+   "arts": [
+    "البينة المنتجة في الدعوى",
+    "تقدير الشهادة"
+   ]
+  },
+  {
+   "slug": "confession-judicial-admission-sudan",
+   "arts": [
+    "حق الدفاع الشرعي",
+    "حجية الإقرار"
+   ]
+  },
+  {
+   "slug": "contract-damages-assessment-sudan",
+   "arts": [
+    "العبارات الواضحة",
+    "تعيين محل العقد"
+   ]
+  },
+  {
+   "slug": "contract-formation-proof-form-sudan",
+   "arts": [
+    "تمام العقد في المزاد"
+   ]
+  },
+  {
+   "slug": "contract-versus-tort-liability-sudan",
+   "arts": [
+    "تنفيذ العقد",
+    "بطلان الإعفاء من الضرر",
+    "حدود الإضـرار الشخصي الوظيفي والمهنى"
+   ]
+  },
+  {
+   "slug": "criminal-conspiracy-sudan",
+   "arts": [
+    "الإشتراك تنفيذاً لاتفاق جنائي",
+    "الاتفاق الجنائي",
+    "التحريض"
+   ]
+  },
+  {
+   "slug": "criminal-incapacity-insanity-intoxication-age-sudan",
+   "arts": [
+    "أفعال فاقد التمييز بسبب الجنون أو السكر أو نحوه",
+    "القتل العمد"
+   ]
+  },
+  {
+   "slug": "criminal-intent-in-homicide-sudan",
+   "arts": [
+    "القتل العمد",
+    "القتل شبه العمد"
+   ]
+  },
+  {
+   "slug": "criminal-jurisdiction-judicial-immunity-sudan",
+   "arts": [
+    "سلطات المحكمة الجنائية الأولى"
+   ]
+  },
+  {
+   "slug": "criminal-proceedings-stay-power-judicial-review-evolution-sudan",
+   "arts": [
+    "وقف الدعوى الجنائية"
+   ]
+  },
+  {
+   "slug": "currency-of-obligation-judgment-payment-sudan",
+   "arts": [
+    "آثار العقد الباطل"
+   ]
+  },
+  {
+   "slug": "hardship-contract-rebalancing-sudan",
+   "arts": [
+    "الظروف الطارئة"
+   ]
+  },
+  {
+   "slug": "inherent-powers-of-court-limits-sudan",
+   "arts": [
+    "سلطات المحكمة الجنائية الأولى"
+   ]
+  },
+  {
+   "slug": "lease-emergency-excuse-termination-sudan",
+   "arts": [
+    "فسخ العقد"
+   ]
+  },
+  {
+   "slug": "maritime-carrier-liability-sudan",
+   "arts": [
+    "الدية",
+    "التعويض إضافة للدية"
+   ]
+  },
+  {
+   "slug": "negligent-homicide-traffic-liability-sudan",
+   "arts": [
+    "القتل الخطأ",
+    "عقوبة تسبيب الجراح الخطأ"
+   ]
+  },
+  {
+   "slug": "notary-lawyer-professional-liability-sudan",
+   "arts": [
+    "التعويض عن الأضرار",
+    "لا مسئولية عن الضرر الناشئ عن سبب أجنبي",
+    "تقدير التعويض"
+   ]
+  },
+  {
+   "slug": "private-defence-conditions-limits-sudan",
+   "arts": [
+    "حق الدفاع الشرعي",
+    "حجية الإقرار"
+   ]
+  },
+  {
+   "slug": "sudden-grave-provocation-standard-sudan",
+   "arts": [
+    "القتل العمد"
+   ]
+  },
+  {
+   "slug": "supervisor-liability-for-others-acts-sudan",
+   "arts": [
+    "التعويض عن الأضرار",
+    "مسئولية الرقيب"
+   ]
+  },
+  {
+   "slug": "tort-liability-harmful-act-sudan",
+   "arts": [
+    "التعويض عن الأضرار",
+    "لا مسئولية عن الضرر الناشئ عن سبب أجنبي"
+   ]
+  },
+  {
+   "slug": "void-suspended-contracts-prescription-sudan",
+   "arts": [
+    "عقود المجنون والمعتوه ..إلخ",
+    "سقوط حق الإبطال بمضي المدة",
+    "آثار العقد الباطل"
+   ]
+  },
+  {
+   "slug": "witness-competence-child-expert-testimony-sudan",
+   "arts": [
+    "أهلية الشاهد",
+    "شهادة الخبراء",
+    "تقدير الشهادة"
+   ]
+  }
+ ]
+}
