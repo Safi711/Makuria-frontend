@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { semanticSearch } from "@/lib/case-mapper/semantic-search";
-import { loadPrincipleContext, rerankPrinciples } from "@/lib/case-mapper/principle-semantic";
+import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "@/lib/case-mapper/principle-semantic";
 import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-heldout-2026-12-15.json";
 import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-dev-negatives-2026-12-15.json";
 
@@ -64,11 +64,16 @@ export async function GET(request: NextRequest) {
     const query = sem?.query ?? "";
     const rr = query ? await rerankPrinciples(query, ctx, { excludeCaseId: q.caseId ?? null }) : null;
     const t2 = Date.now();
+    // Legal-relevance check on the 6 best by stage-2 score (ranking rules decide the rest offline).
+    const top6 = rr ? [...rr.full].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id]) => ctx.principles.find((p) => p.id === id)!) : [];
+    const verdicts = top6.length ? await judgePrinciples(query, top6) : null;
+    const t3 = Date.now();
     return {
       id: q.id, facts: q.facts, gold: q.gold, forbidden: q.forbidden ?? [],
       noIssue: Boolean(sem && !sem.query),
       articleTitles: (sem?.hits ?? []).slice(0, 3).map((h) => h.titleAr ?? ""),
-      ms: { semantic: t1 - t0, principles: t2 - t1 },
+      ms: { semantic: t1 - t0, principles: t2 - t1, judge: t3 - t2 },
+      judge: verdicts ? Object.fromEntries([...verdicts].map(([id, v]) => [slugOf.get(id), v])) : null,
       full: round(rr?.full ?? null), core: round(rr?.core ?? null), tokens: rr?.tokens ?? 0,
     };
   };

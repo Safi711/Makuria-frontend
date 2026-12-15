@@ -110,3 +110,58 @@ export async function rerankPrinciples(
     return null;
   }
 }
+
+const JUDGE_SYSTEM = `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع (قد تكون بالعامية السودانية) وقائمة مبادئ قضائية مرقمة.
+لكل مبدأ قرر: هل المسألة القانونية التي يحكمها هذا المبدأ مطروحة فعلاً في هذه الوقائع، بحيث يحتاج المحامي إلى الرجوع إليه؟
+- لا يكفي التشابه في الألفاظ أو في الموضوع العام (مثل: «إقرار ضريبي» ليس «إقراراً قضائياً»، و«شهادة ميلاد» ليست «شهادة شهود»).
+- السؤال الإجرائي أو الإداري العام الذي لا نزاع فيه ولا حق متنازع عليه (رسوم، أوراق، مواعيد، كيفية التسجيل) جوابه «لا» لكل المبادئ.
+- «ربما» فقط إذا كانت المسألة قد تُثار بحسب تفاصيل غير مذكورة في الوقائع.
+أجب بسطر واحد لكل مبدأ بالصيغة: الرقم: نعم أو ربما أو لا. لا تكتب شيئاً آخر.`;
+
+export type Verdict = "yes" | "maybe" | "no";
+
+/**
+ * Legal-relevance check on the shortlisted principles (Haiku): is the issue
+ * each principle governs actually raised by the facts? Semantic closeness is
+ * not enough. Receives the same redacted query as the other steps.
+ * Map principle id → verdict, or null on any failure (caller keeps scores).
+ */
+export async function judgePrinciples(
+  query: string,
+  candidates: Array<{ id: string; title_ar: string | null; summary_ar: string | null }>,
+): Promise<Map<string, Verdict> | null> {
+  const key = process.env.ANTHROPIC_API_KEY ?? "";
+  if (!key || !query.trim() || candidates.length === 0) return null;
+  try {
+    const list = candidates
+      .map((p, i) => `${i + 1}. ${principleDoc(p as PrincipleForMatch, [], null).slice(0, 450)}`)
+      .join("\n\n");
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
+      body: JSON.stringify({
+        model: "claude-haiku-4-5-20251001",
+        max_tokens: 120,
+        temperature: 0,
+        system: JUDGE_SYSTEM,
+        messages: [{ role: "user", content: `الوقائع:\n${query}\n\nالمبادئ:\n${list}` }],
+      }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!r.ok) throw new Error(`anthropic ${r.status}`);
+    const j = (await r.json()) as { content?: Array<{ text?: string }> };
+    const text = (j.content ?? []).map((c) => c.text ?? "").join("");
+    const out = new Map<string, Verdict>();
+    for (const line of text.split("\n")) {
+      const m = line.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).match(/^\s*(\d+)\s*[:.\-–)]\s*(نعم|ربما|لا)/);
+      if (!m) continue;
+      const c = candidates[Number(m[1]) - 1];
+      if (c) out.set(c.id, m[2] === "نعم" ? "yes" : m[2] === "ربما" ? "maybe" : "no");
+    }
+    // An answer that names none of the candidates is treated as a failure.
+    return out.size ? out : null;
+  } catch (e) {
+    console.error(`[principle_judge] failed: ${String((e as Error)?.message ?? e).slice(0, 200)}`);
+    return null;
+  }
+}
