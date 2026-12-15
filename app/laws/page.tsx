@@ -153,8 +153,8 @@ export default async function LawsPage(props: PageProps<"/laws">) {
           <>
             {ar ? "التشريعات الملغاة تبقى في الفهرس لأغراض البحث، وتحمل وسم «ملغى»." : "Repealed laws stay in the index for research and are labelled as such."}{" "}
             {/* Bills are kept apart from the laws in force (safi, 2026-12-15). */}
-            <Link href="/initiatives" className="underline underline-offset-4 hover:text-[var(--mk-gold)]">
-              {ar ? "مشروعات القوانين المقترحة في قسم «المبادرات والمشروعات التشريعية»" : "Proposed bills are under Legislative initiatives"}
+            <Link href="/lab" className="underline underline-offset-4 hover:text-[var(--mk-gold)]">
+              {ar ? "مشروعات القوانين المقترحة في «مختبر التشريع»" : "Proposed bills are in the Legislative Lab"}
             </Link>
           </>
         }

@@ -1,4 +1,4 @@
-import { INITIATIVES } from "@/lib/initiatives";
+import { BILLS } from "@/lib/lab";
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/site";
@@ -59,8 +59,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Inheritance calculator — experimental, indexed by Safi's decision (2026-11-30); the page
     // itself carries the «تجريبي — قيد المراجعة القانونية النهائية» badge.
     entry("/mirath", null, "monthly", 0.6),
-    entry("/initiatives", null, "monthly", 0.5),
-    ...INITIATIVES.map((i) => entry(`/initiatives/${i.slug}`, i.date, "monthly", 0.5)),
+    entry("/lab", null, "monthly", 0.5),
+    ...BILLS.map((i) => entry(`/lab/${i.slug}`, i.date, "monthly", 0.5)),
   ];
 
   const supabase = publicClient();

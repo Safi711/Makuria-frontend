@@ -4,25 +4,26 @@ import { notFound } from "next/navigation";
 import { FontSizeControl } from "@/components/FontSizeControl";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
-import { INITIATIVES, INITIATIVES_TITLE, articleCount, getInitiative } from "@/lib/initiatives";
+import { BillCard } from "@/components/lab/BillCard";
+import { BILLS, LAB_TITLE, getBill } from "@/lib/lab";
 import { clampDescription, shareMeta } from "@/lib/site";
 
 export function generateStaticParams() {
-  return INITIATIVES.map((i) => ({ slug: i.slug }));
+  return BILLS.map((i) => ({ slug: i.slug }));
 }
 
 export const dynamicParams = false;
 
-export async function generateMetadata(props: PageProps<"/initiatives/[slug]">): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/lab/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const ini = getInitiative(slug);
+  const ini = getBill(slug);
   if (!ini) return {};
   const description = clampDescription(`مشروع غير نافذ للنقاش العام. ${ini.summary}`);
   return {
     title: ini.title,
     description,
-    alternates: { canonical: `/initiatives/${ini.slug}` },
-    ...shareMeta({ title: ini.title, description, path: `/initiatives/${ini.slug}`, type: "article" }),
+    alternates: { canonical: `/lab/${ini.slug}` },
+    ...shareMeta({ title: ini.title, description, path: `/lab/${ini.slug}`, type: "article" }),
   };
 }
 
@@ -50,13 +51,12 @@ function WithNotes({ text }: { text: string }) {
 
 const anchor = (n: number) => `m-${n}`;
 
-export default async function InitiativePage(props: PageProps<"/initiatives/[slug]">) {
+export default async function BillPage(props: PageProps<"/lab/[slug]">) {
   const { slug } = await props.params;
-  const ini = getInitiative(slug);
+  const ini = getBill(slug);
   if (!ini) notFound();
   const locale = await getLocale();
   const { text } = ini;
-  const nArticles = articleCount(ini);
   const fontLabels = {
     group: t(locale, "fontSizeGroup"),
     smaller: t(locale, "fontSizeSmaller"),
@@ -66,36 +66,23 @@ export default async function InitiativePage(props: PageProps<"/initiatives/[slu
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:py-10" dir="rtl" lang="ar">
       <nav className="mb-4 text-sm" aria-label="مسار التصفح" style={{ color: "var(--cm-muted)" }}>
-        <Link href="/initiatives" className="underline underline-offset-4 hover:text-[var(--mk-gold)]">
-          {INITIATIVES_TITLE}
+        <Link href="/lab" className="underline underline-offset-4 hover:text-[var(--mk-gold)]">
+          {LAB_TITLE}
         </Link>
       </nav>
 
       {/* The first thing a reader sees: this is a proposal, not the law. */}
-      <div className="mb-5 rounded-md border border-s-[4px] px-4 py-3 text-sm leading-relaxed" style={NOTE_STYLE} role="note">
-        <p className="mb-1 font-bold">مشروع قانون مقترح — ليس قانوناً نافذاً</p>
-        <p>
-          مسودة تشريعية للنقاش العام والتحكيم العلمي، مقدّمة من معهد مكوريا، ولم تُقدَّم رسمياً لأي جهة تشريعية سودانية، ولا
-          يترتب عليها أي أثر قانوني ملزم. لا يُستشهد بموادها أمام المحاكم بوصفها قانوناً.
-        </p>
+      <div className="mb-4">
+        <BillCard bill={ini} readHref={`#${anchor(text.chapters[0].articles[0].number)}`} headingLevel={1} />
       </div>
-
-      <h1 className="mb-2 text-2xl font-bold leading-snug sm:text-3xl">{ini.title}</h1>
       <p className="mb-1 text-sm" style={{ color: "var(--cm-muted)" }}>
-        {[ini.version, `${text.chapters.length} فصلاً`, `${nArticles} مادة`, `نسخة ${ini.date.split("-").reverse().join("/")}`].join(" · ")}
+        إعداد وتقديم: {ini.author} · نسخة {ini.date.split("-").reverse().join("/")}
       </p>
-      <p className="mb-5 text-sm" style={{ color: "var(--cm-muted)" }}>
-        إعداد وتقديم: {ini.author}
+      <p className="mb-8 text-sm leading-relaxed" style={{ color: "var(--cm-muted)" }}>
+        لم يُقدَّم المشروع رسمياً لأي جهة تشريعية سودانية، ولا يترتب عليه أي أثر قانوني ملزم، ولا يُستشهد بمواده أمام المحاكم
+        بوصفها قانوناً. ويضم ملف PDF أيضاً الجداول والملاحق: الأساس المقارن، والتكامل مع التشريعات السودانية، ومقابلة المواد،
+        والغرامات الاسترشادية، وجدول التحقيق.
       </p>
-
-      <div className="mb-8 flex flex-wrap items-center gap-3">
-        <a href={ini.pdf} download className="mk-btn-gold inline-flex min-h-11 items-center gap-2 rounded-control px-5 text-sm font-bold">
-          تحميل النص الكامل (PDF)
-        </a>
-        <span className="text-xs" style={{ color: "var(--cm-faint)" }}>
-          يضم الملف أيضاً الجداول والملاحق: الأساس المقارن، والتكامل مع التشريعات السودانية، ومقابلة المواد، والغرامات الاسترشادية، وجدول التحقيق.
-        </span>
-      </div>
 
       {/* Contents */}
       <details className="mb-8 rounded-card border p-4" style={{ borderColor: "var(--cm-line-2)", background: "var(--cm-surface)" }}>

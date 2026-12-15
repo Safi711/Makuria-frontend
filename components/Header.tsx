@@ -24,10 +24,11 @@ export async function Header({ locale }: { locale: Locale }) {
     { href: "/laws", label: t(locale, "navLaws") },
     { href: "/cases", label: t(locale, "navCases") },
     { href: "/principles", label: t(locale, "navPrinciples") },
+    { href: "/lab", label: t(locale, "navLab") },
     { href: "/search", label: t(locale, "navSearch") },
   ];
 
-  // The icon tab row — safi's final design, 2026-12-14. Seven doors in his
+  // The icon tab row — safi's final design, 2026-12-14. Eight doors (the lab added 2026-12-15) in his
   // order; «البحث الذكي» is not a tab because the homepage search box is the
   // door to it, and it stays in the ☰ menu.
   const tabs: NavTab[] = [
@@ -35,6 +36,8 @@ export async function Header({ locale }: { locale: Locale }) {
     { href: "/laws", label: t(locale, "navLaws"), icon: "laws" },
     { href: "/cases", label: t(locale, "navCases"), icon: "cases" },
     { href: "/principles", label: t(locale, "navPrinciples"), icon: "principles" },
+    // «مختبر التشريع» beside المبادئ القانونية (safi, 2026-12-15).
+    { href: "/lab", label: t(locale, "navLab"), icon: "lab" },
     { href: "/mirath", label: t(locale, "navTabMirath"), badge: t(locale, "navMirathBadge") || undefined, icon: "mirath" },
     { href: "/equivalency", label: t(locale, "navTabExams"), icon: "exams" },
     { href: "/abu-rannat", label: t(locale, "navTabAdvisor"), sub: t(locale, "navTabAdvisorSub"), icon: "advisor" },
