@@ -31,6 +31,7 @@ export function Footer({ locale }: { locale: Locale }) {
           {[
             { href: "/about", ar: "من نحن", en: "About" },
             { href: "/methodology", ar: "المنهجية", en: "Methodology" },
+            { href: "/lab", ar: "مختبر التشريع", en: "Legislative Lab" },
             { href: "/contact", ar: "تواصل معنا", en: "Contact" },
             { href: "/privacy", ar: "سياسة الخصوصية", en: "Privacy" },
             { href: "/terms", ar: "شروط الاستخدام", en: "Terms" },

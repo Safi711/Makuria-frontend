@@ -1,7 +1,7 @@
 "use client";
 
 // The icon tab bar under the header — safi's final homepage design,
-// 2026-12-14 («القرار النهائي»). Seven doors, the current one filled gold.
+// 2026-12-14 («القرار النهائي»). Eight doors, the current one filled gold.
 // On a phone the row scrolls sideways rather than shrinking the labels.
 // Inline SVG only: no icon font, no image requests.
 import Link from "next/link";
@@ -14,7 +14,7 @@ export type NavTab = {
   /** A second, smaller line under the label, e.g. «(المستشار الذكي)». */
   sub?: string;
   badge?: string;
-  icon: "home" | "laws" | "cases" | "principles" | "mirath" | "exams" | "advisor";
+  icon: "home" | "laws" | "cases" | "principles" | "lab" | "mirath" | "exams" | "advisor";
 };
 
 const ICONS: Record<NavTab["icon"], ReactNode> = {
@@ -43,6 +43,13 @@ const ICONS: Record<NavTab["icon"], ReactNode> = {
     <>
       <path d="M3.5 6c3-1.3 5.8-1.3 8.5.5 2.7-1.8 5.5-1.8 8.5-.5v12.5c-3-1.3-5.8-1.3-8.5.5-2.7-1.8-5.5-1.8-8.5-.5Z" />
       <path d="M12 6.5V19" />
+    </>
+  ),
+  lab: (
+    <>
+      <path d="M13.5 3.5h-7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4" />
+      <path d="M8 8.5h5M8 12h4M8 15.5h3" />
+      <path d="m18.2 4.3 1.5 1.5-6.2 6.2-2.1.6.6-2.1Z" />
     </>
   ),
   mirath: (

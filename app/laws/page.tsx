@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
@@ -148,7 +149,15 @@ export default async function LawsPage(props: PageProps<"/laws">) {
               ]
             : []
         }
-        note={ar ? "التشريعات الملغاة تبقى في الفهرس لأغراض البحث، وتحمل وسم «ملغى»." : "Repealed laws stay in the index for research and are labelled as such."}
+        note={
+          <>
+            {ar ? "التشريعات الملغاة تبقى في الفهرس لأغراض البحث، وتحمل وسم «ملغى»." : "Repealed laws stay in the index for research and are labelled as such."}{" "}
+            {/* Bills are kept apart from the laws in force (safi, 2026-12-15). */}
+            <Link href="/lab" className="underline underline-offset-4 hover:text-[var(--mk-gold)]">
+              {ar ? "مشروعات القوانين المقترحة في «مختبر التشريع»" : "Proposed bills are in the Legislative Lab"}
+            </Link>
+          </>
+        }
       >
         <SearchBox
           action="/laws"

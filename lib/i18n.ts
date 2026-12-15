@@ -11,6 +11,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     navLaws: "القوانين",
     navCases: "السوابق القضائية",
     navPrinciples: "المبادئ القانونية",
+    navLab: "مختبر التشريع",
     navSearch: "البحث الذكي",
     navAdvisor: "المستشار القانوني الذكي",
     navMirath: "حاسبة المواريث",
@@ -275,6 +276,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     navLaws: "Laws",
     navCases: "Judicial Precedents",
     navPrinciples: "Legal Principles",
+    navLab: "Legislative Lab",
     navSearch: "Smart Search",
     navAdvisor: "Smart Legal Advisor",
     // The English label carries "(beta)" itself (spec §2), so no separate badge.
