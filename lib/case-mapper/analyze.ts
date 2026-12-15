@@ -3607,7 +3607,7 @@ async function analyzeCaseCore(
       ]);
       const principleRows = ctx?.principles ?? [];
       const lexical = matchPrinciples(sem.hits.slice(0, 3).map((h) => h.titleAr ?? ""), principleRows, 3, legalTerms);
-      const scores = ctx ? await rerankPrinciples(sem.query, ctx) : null;
+      const scores = ctx ? (await rerankPrinciples(sem.query, ctx))?.full ?? null : null;
       const chosen = scores
         ? rankPrinciples(principleRows, scores, { facts: input.facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms })
             .map((x) => ({ p: x.p, reserved: x.reserved }))

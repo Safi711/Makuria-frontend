@@ -64,29 +64,46 @@ export async function loadPrincipleContext(supabase: SupabaseClient): Promise<Pr
   return ctx;
 }
 
-/** Voyage rerank-2.5 relevance of every principle to the query.
- * Map principle id → score (0..1), or null on any failure. */
-export async function rerankPrinciples(
-  query: string,
-  ctx: PrincipleContext,
-  opts: { excludeCaseId?: string | null; docs?: "full" | "core" } = {},
-): Promise<Map<string, number> | null> {
-  const voyageKey = process.env.VOYAGE_API_KEY ?? "";
-  if (!voyageKey || !query.trim()) return null;
-  try {
-    const docs = ctx.principles.map((p) =>
-      opts.docs === "core"
-        ? principleDoc(p, [], null)
-        : principleDoc(p, ctx.rulings.get(p.id) ?? [], opts.excludeCaseId ?? null));
+const SHORTLIST = 25;
+const CORE_CAP = 500;
+
+async function rerank(query: string, documents: string[], voyageKey: string): Promise<{ scores: Array<{ index: number; relevance_score: number }>; tokens: number }> {
+  for (let attempt = 0; ; attempt++) {
     const r = await fetch("https://api.voyageai.com/v1/rerank", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${voyageKey}` },
-      body: JSON.stringify({ query, documents: docs, model: "rerank-2.5" }),
+      body: JSON.stringify({ query, documents, model: "rerank-2.5" }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
+    if (r.status === 429 && attempt < 2) { await new Promise((res) => setTimeout(res, 1500 * (attempt + 1))); continue; }
     if (!r.ok) throw new Error(`voyage rerank ${r.status}`);
-    const j = (await r.json()) as { data: Array<{ index: number; relevance_score: number }> };
-    return new Map(j.data.map((d) => [ctx.principles[d.index].id, d.relevance_score]));
+    const j = (await r.json()) as { data: Array<{ index: number; relevance_score: number }>; usage?: { total_tokens?: number } };
+    return { scores: j.data, tokens: j.usage?.total_tokens ?? 0 };
+  }
+}
+
+/**
+ * Two stages, to keep cost and latency small as the principles grow:
+ *   1. every principle, by its title and opening statement (short text);
+ *   2. the best 25 again, now with the legal issues and holdings of their rulings.
+ * Returns principle id → stage-2 score for the shortlist (stage-1 scores for
+ * the rest are not used to show anything), or null on any failure.
+ */
+export async function rerankPrinciples(
+  query: string,
+  ctx: PrincipleContext,
+  opts: { excludeCaseId?: string | null } = {},
+): Promise<{ full: Map<string, number>; core: Map<string, number>; tokens: number } | null> {
+  const voyageKey = process.env.VOYAGE_API_KEY ?? "";
+  if (!voyageKey || !query.trim()) return null;
+  try {
+    const ps = ctx.principles;
+    const s1 = await rerank(query, ps.map((p) => principleDoc(p, [], null).slice(0, CORE_CAP)), voyageKey);
+    const core = new Map(s1.scores.map((d) => [ps[d.index].id, d.relevance_score]));
+    const short = [...s1.scores].sort((a, b) => b.relevance_score - a.relevance_score).slice(0, SHORTLIST).map((d) => ps[d.index]);
+    const s2 = await rerank(query, short.map((p) => principleDoc(p, ctx.rulings.get(p.id) ?? [], opts.excludeCaseId ?? null)), voyageKey);
+    const full = new Map(s2.scores.map((d) => [short[d.index].id, d.relevance_score]));
+    return { full, core, tokens: s1.tokens + s2.tokens };
   } catch (e) {
     // Error text only — never the facts.
     console.error(`[principle_semantic] failed: ${String((e as Error)?.message ?? e).slice(0, 200)}`);

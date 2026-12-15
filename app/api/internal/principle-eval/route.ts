@@ -60,23 +60,18 @@ export async function GET(request: NextRequest) {
     const sem = await semanticSearch(supabase, q.facts, 7);
     const t1 = Date.now();
     const query = sem?.query ?? "";
-    const [full, core] = query
-      ? await Promise.all([
-          rerankPrinciples(query, ctx, { excludeCaseId: q.caseId ?? null, docs: "full" }),
-          rerankPrinciples(query, ctx, { docs: "core" }),
-        ])
-      : [null, null];
+    const rr = query ? await rerankPrinciples(query, ctx, { excludeCaseId: q.caseId ?? null }) : null;
     const t2 = Date.now();
     return {
       id: q.id, facts: q.facts, gold: q.gold, forbidden: q.forbidden ?? [],
       noIssue: Boolean(sem && !sem.query),
       articleTitles: (sem?.hits ?? []).slice(0, 3).map((h) => h.titleAr ?? ""),
       ms: { semantic: t1 - t0, principles: t2 - t1 },
-      full: round(full), core: round(core),
+      full: round(rr?.full ?? null), core: round(rr?.core ?? null), tokens: rr?.tokens ?? 0,
     };
   };
-  // At most 6 queries in flight, to stay inside the providers' rate limits.
+  // At most 3 queries in flight, to stay inside the providers' rate limits.
   const results: Awaited<ReturnType<typeof one>>[] = [];
-  for (let i = 0; i < queries.length; i += 6) results.push(...(await Promise.all(queries.slice(i, i + 6).map(one))));
+  for (let i = 0; i < queries.length; i += 3) results.push(...(await Promise.all(queries.slice(i, i + 3).map(one))));
   return NextResponse.json({ set, offset, limit, total, results });
 }
