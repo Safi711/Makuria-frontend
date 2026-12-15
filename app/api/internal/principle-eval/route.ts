@@ -1,0 +1,79 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+import { semanticSearch } from "@/lib/case-mapper/semantic-search";
+import { loadPrincipleContext, rerankPrinciples } from "@/lib/case-mapper/principle-semantic";
+import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-heldout-2026-12-15.json";
+
+/**
+ * Benchmark for principle matching by meaning — PREVIEW DEPLOYMENTS ONLY.
+ * Runs the real pipeline (redact → restate → articles → principle rerank) on
+ * fixed test sets and returns raw scores; ranking rules are applied offline by
+ * lib/case-mapper/__tests__/test-principle-semantic.mjs. Takes no free text,
+ * so it cannot be used to send anything else to the external services.
+ *   ?set=cases   facts of published rulings linked to published principles
+ *   ?set=heldout lay facts written before any run (fixtures/…heldout…json)
+ *   &offset=0&limit=6
+ */
+export const maxDuration = 300;
+
+export async function GET(request: NextRequest) {
+  if (process.env.VERCEL_ENV !== "preview") return new NextResponse(null, { status: 404 });
+  const sp = request.nextUrl.searchParams;
+  const set = sp.get("set") === "heldout" ? "heldout" : "cases";
+  const offset = Math.max(0, Number(sp.get("offset") ?? 0) | 0);
+  const limit = Math.min(10, Math.max(1, Number(sp.get("limit") ?? 6) | 0));
+  const supabase = await createClient();
+  const ctx = await loadPrincipleContext(supabase);
+  if (!ctx) return NextResponse.json({ error: "context" }, { status: 500 });
+  const slugOf = new Map(ctx.principles.map((p) => [p.id, p.slug ?? p.id]));
+
+  type Q = { id: string; facts: string; gold: string[]; forbidden?: string[]; caseId?: string };
+  let queries: Q[] = [];
+  let total = 0;
+  if (set === "heldout") {
+    const items = (heldout as { items: Q[] }).items;
+    total = items.length;
+    queries = items.slice(offset, offset + limit);
+  } else {
+    const byCase = new Map<string, string[]>();
+    for (const [pid, rs] of ctx.rulings) for (const r of rs) {
+      if (!r.caseId) continue;
+      const l = byCase.get(r.caseId) ?? [];
+      const s = slugOf.get(pid);
+      if (s && !l.includes(s)) l.push(s);
+      byCase.set(r.caseId, l);
+    }
+    const ids = [...byCase.keys()].sort();
+    const { data } = await supabase.from("cases").select("id,facts_ar").in("id", ids.slice(0, 1000)).not("facts_ar", "is", null);
+    const facts = new Map(((data ?? []) as { id: string; facts_ar: string }[])
+      .filter((c) => c.facts_ar.replace(/<[^>]+>/g, "").trim().length > 80)
+      .map((c) => [c.id, c.facts_ar.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()]));
+    const usable = ids.filter((id) => facts.has(id));
+    total = usable.length;
+    queries = usable.slice(offset, offset + limit).map((id) => ({ id, caseId: id, facts: facts.get(id)!, gold: byCase.get(id)! }));
+  }
+
+  const round = (m: Map<string, number> | null) =>
+    m ? Object.fromEntries([...m].map(([id, s]) => [slugOf.get(id), Math.round(s * 10000) / 10000])) : null;
+  const results = await Promise.all(queries.map(async (q) => {
+    const t0 = Date.now();
+    const sem = await semanticSearch(supabase, q.facts, 7);
+    const t1 = Date.now();
+    const query = sem?.query ?? "";
+    const [full, core] = query
+      ? await Promise.all([
+          rerankPrinciples(query, ctx, { excludeCaseId: q.caseId ?? null, docs: "full" }),
+          rerankPrinciples(query, ctx, { docs: "core" }),
+        ])
+      : [null, null];
+    const t2 = Date.now();
+    return {
+      id: q.id, gold: q.gold, forbidden: q.forbidden ?? [],
+      noIssue: Boolean(sem && !sem.query),
+      articleTitles: (sem?.hits ?? []).slice(0, 3).map((h) => h.titleAr ?? ""),
+      ms: { semantic: t1 - t0, principles: t2 - t1 },
+      full: round(full), core: round(core),
+    };
+  }));
+  return NextResponse.json({ set, offset, limit, total, results });
+}
