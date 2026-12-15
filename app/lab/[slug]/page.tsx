@@ -5,7 +5,7 @@ import { FontSizeControl } from "@/components/FontSizeControl";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import { BillCard } from "@/components/lab/BillCard";
-import { BILLS, LAB_TITLE, getBill } from "@/lib/lab";
+import { BILLS, LAB_TITLE, getBill, type BillChapter, type MemoBlock } from "@/lib/lab";
 import { clampDescription, shareMeta } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -49,7 +49,46 @@ function WithNotes({ text }: { text: string }) {
   );
 }
 
-const anchor = (n: number) => `m-${n}`;
+const anchor = (c: BillChapter, n: number) => `${c.anchorPrefix ?? "m"}-${n}`;
+const chapterHeading = (c: BillChapter) => (c.number ? `الفصل ${c.number}: ${c.title}` : c.title);
+
+function MemoPart({ block }: { block: MemoBlock }) {
+  if (typeof block === "string") return <p><WithNotes text={block} /></p>;
+  if ("sub" in block) return <h4 className="pt-2 font-bold" style={{ color: "var(--mk-gold)" }}>{block.sub}</h4>;
+  if ("source" in block) return <p className="text-xs" style={{ color: "var(--cm-muted)" }}>{block.source}</p>;
+  if ("box" in block)
+    return (
+      <div className="rounded-md border border-s-[4px] px-4 py-3 text-sm leading-relaxed" style={NOTE_STYLE}>
+        <p className="mb-1 font-bold">{block.box.title}</p>
+        {block.box.paras.map((p, i) => (
+          <p key={i} className="mt-1">{p}</p>
+        ))}
+      </div>
+    );
+  const [head, ...rows] = block.table;
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-sm leading-relaxed">
+        <thead>
+          <tr>
+            {head.map((h, i) => (
+              <th key={i} className="border px-2 py-1.5 text-start font-bold" style={{ borderColor: "var(--mk-border)", background: "var(--cm-surface)" }}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              {r.map((c, j) => (
+                <td key={j} className="border px-2 py-1.5 align-top" style={{ borderColor: "var(--mk-border)" }}>{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export default async function BillPage(props: PageProps<"/lab/[slug]">) {
   const { slug } = await props.params;
@@ -73,41 +112,50 @@ export default async function BillPage(props: PageProps<"/lab/[slug]">) {
 
       {/* The first thing a reader sees: this is a proposal, not the law. */}
       <div className="mb-4">
-        <BillCard bill={ini} readHref={`#${anchor(text.chapters[0].articles[0].number)}`} headingLevel={1} />
+        <BillCard bill={ini} readHref={`#${anchor(text.chapters[0], text.chapters[0].articles[0].number)}`} headingLevel={1} />
       </div>
       <p className="mb-1 text-sm" style={{ color: "var(--cm-muted)" }}>
-        إعداد وتقديم: {ini.author} · نسخة {ini.date.split("-").reverse().join("/")}
+        إعداد وتقديم: {ini.author} · نسخة {ini.dateLabel ?? ini.date.split("-").reverse().join("/")}
       </p>
       <p className="mb-8 text-sm leading-relaxed" style={{ color: "var(--cm-muted)" }}>
         لم يُقدَّم المشروع رسمياً لأي جهة تشريعية سودانية، ولا يترتب عليه أي أثر قانوني ملزم، ولا يُستشهد بمواده أمام المحاكم
-        بوصفها قانوناً. ويضم ملف PDF أيضاً الجداول والملاحق: الأساس المقارن، والتكامل مع التشريعات السودانية، ومقابلة المواد،
-        والغرامات الاسترشادية، وجدول التحقيق.
+        بوصفها قانوناً.{ini.pdfNote ? ` ${ini.pdfNote}` : ""}
       </p>
 
       {/* Contents */}
       <details className="mb-8 rounded-card border p-4" style={{ borderColor: "var(--cm-line-2)", background: "var(--cm-surface)" }}>
-        <summary className="cursor-pointer font-bold">فهرس الفصول</summary>
+        <summary className="cursor-pointer font-bold">الفهرس</summary>
         <ol className="mt-3 space-y-1.5 text-sm">
           {text.chapters.map((c) => (
             <li key={c.number}>
-              <a href={`#${anchor(c.articles[0].number)}`} className="hover:text-[var(--mk-gold)]">
-                الفصل {c.number}: {c.title}
+              <a href={`#${anchor(c, c.articles[0].number)}`} className="hover:text-[var(--mk-gold)]">
+                {chapterHeading(c)}
               </a>
               <span className="ms-2 text-xs" style={{ color: "var(--cm-faint)" }}>
-                (م {c.articles[0].number}–{c.articles[c.articles.length - 1].number})
+                ({c.articleLabel ? c.articleLabel : "م"} {c.articles[0].number}–{c.articles[c.articles.length - 1].number})
               </span>
             </li>
           ))}
         </ol>
         <p className="mt-3 text-sm">
-          <a href="#memo" className="hover:text-[var(--mk-gold)]">المذكرة الإيضاحية</a>
-          {" · "}
-          <a href="#notes" className="hover:text-[var(--mk-gold)]">الحواشي</a>
+          <a href="#memo" className="hover:text-[var(--mk-gold)]">{ini.memoTitle ?? "المذكرة الإيضاحية"}</a>
+          {ini.review && (
+            <>
+              {" · "}
+              <a href="#review" className="hover:text-[var(--mk-gold)]">{ini.review.title}</a>
+            </>
+          )}
+          {Object.keys(text.footnotes).length > 0 && (
+            <>
+              {" · "}
+              <a href="#notes" className="hover:text-[var(--mk-gold)]">الحواشي</a>
+            </>
+          )}
         </p>
       </details>
 
       <section className="mb-8 space-y-3 text-[15px] leading-[1.95]">
-        <h2 className="text-lg font-bold">الديباجة</h2>
+        {text.preamble.length > 0 && <h2 className="text-lg font-bold">الديباجة</h2>}
         {text.preamble.map((p, i) => (
           <p key={i}><WithNotes text={p} /></p>
         ))}
@@ -124,19 +172,22 @@ export default async function BillPage(props: PageProps<"/lab/[slug]">) {
       {text.chapters.map((c) => (
         <section key={c.number} className="mb-10">
           <h2 className="mb-4 border-b pb-2 text-xl font-bold" style={{ borderColor: "var(--mk-border)", color: "var(--mk-gold)" }}>
-            الفصل {c.number}: {c.title}
+            {chapterHeading(c)}
           </h2>
+          {c.intro?.map((p, i) => (
+            <p key={i} className="mb-3 text-sm leading-relaxed" style={{ color: "var(--cm-muted)" }}>{p}</p>
+          ))}
           <ol className="space-y-4">
             {c.articles.map((a) => (
               <li
                 key={a.number}
-                id={anchor(a.number)}
+                id={anchor(c, a.number)}
                 className="scroll-mt-24 rounded-lg border p-4 target:border-[var(--mk-gold)]"
                 style={{ borderColor: "var(--mk-border)" }}
               >
                 <h3 className="mb-2 text-sm font-semibold">
-                  <a href={`#${anchor(a.number)}`} style={{ color: "var(--mk-gold)" }}>
-                    المادة ({a.number})
+                  <a href={`#${anchor(c, a.number)}`} style={{ color: "var(--mk-gold)" }}>
+                    {c.articleLabel ?? "المادة"} ({a.number})
                   </a>
                   <span style={{ color: "var(--cm-muted)" }}> — {a.title}</span>
                 </h3>
@@ -166,20 +217,34 @@ export default async function BillPage(props: PageProps<"/lab/[slug]">) {
       </p>
 
       <section id="memo" className="mb-10 scroll-mt-24 space-y-3 text-[15px] leading-[1.95]">
-        <h2 className="text-xl font-bold" style={{ color: "var(--mk-gold)" }}>المذكرة الإيضاحية</h2>
+        <h2 className="text-xl font-bold" style={{ color: "var(--mk-gold)" }}>{ini.memoTitle ?? "المذكرة الإيضاحية"}</h2>
         {text.memo.map((s) => (
           <div key={s.heading} className="space-y-2">
             <h3 className="pt-2 font-bold">{s.heading}</h3>
             {s.paras.map((p, i) => (
-              <p key={i}><WithNotes text={p} /></p>
+              <MemoPart key={i} block={p} />
             ))}
           </div>
         ))}
-        <p className="text-sm" style={{ color: "var(--cm-muted)" }}>
-          الحكمة التشريعية لكل مادة تظهر تحت المادة نفسها. وبقية المذكرة (الأساس التشريعي المقارن، والتكامل مع التشريعات
-          السودانية، وجداول المقابلة والغرامات والتحقيق) في <a href={ini.pdf} download className="underline underline-offset-4">ملف PDF</a>.
-        </p>
+        {ini.memoNote && (
+          <p className="text-sm" style={{ color: "var(--cm-muted)" }}>
+            {ini.memoNote}{" "}
+            <a href={ini.pdf} download className="underline underline-offset-4">تحميل ملف PDF</a>
+          </p>
+        )}
       </section>
+
+      {ini.review && (
+        <section id="review" className="mb-10 scroll-mt-24 rounded-card border p-5 text-[15px] leading-[1.95]" style={{ borderColor: "var(--mk-gold)" }}>
+          <h2 className="mb-2 text-xl font-bold" style={{ color: "var(--mk-gold)" }}>{ini.review.title}</h2>
+          <p className="mb-3">{ini.review.intro}</p>
+          <ol className="list-decimal space-y-2 ps-5 text-sm leading-relaxed">
+            {ini.review.items.map((it, i) => (
+              <li key={i}>{it}</li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section className="mb-10 rounded-md border border-s-[4px] px-4 py-3 text-sm leading-relaxed" style={NOTE_STYLE}>
         <h2 className="mb-2 font-bold">تنبيه ختامي</h2>
@@ -190,8 +255,9 @@ export default async function BillPage(props: PageProps<"/lab/[slug]">) {
         </ul>
       </section>
 
-      <p className="mb-10 text-[15px] italic leading-[1.95]">{text.closing}</p>
+      {text.closing && <p className="mb-10 text-[15px] italic leading-[1.95]">{text.closing}</p>}
 
+      {Object.keys(text.footnotes).length > 0 && (
       <section id="notes" className="scroll-mt-24 border-t pt-4 text-xs leading-relaxed" style={{ borderColor: "var(--mk-border)", color: "var(--cm-muted)" }}>
         <h2 className="mb-2 text-sm font-bold">الحواشي</h2>
         <ol className="space-y-2">
@@ -205,6 +271,7 @@ export default async function BillPage(props: PageProps<"/lab/[slug]">) {
           ))}
         </ol>
       </section>
+      )}
     </div>
   );
 }
