@@ -134,7 +134,8 @@ const JUDGE_SYSTEM_V2 = `أنت مساعد بحث قانوني في القانو
 - التشابه اللغوي لا يعني الصلة القانونية، والصلة القانونية لا تعني بالضرورة انطباق المبدأ على الواقعة.
 - مجرد ذكر مرحلة التقاضي (استئناف، فحص، تأييد، المحكمة العليا) لا يجعل مبادئ تلك المرحلة مطروحة؛ يلزم نزاع موصوف فيها.
 - انتبه لنوع الدعوى (جنائية/مدنية/إدارية/أحوال شخصية) ولمحل الطعن (حكم قضائي، تشريع، قرار إداري).
-أجب بسطر واحد لكل مبدأ بالصيغة: الرقم: مباشرة أو مساندة أو مشروطة أو لا. لا تكتب شيئاً آخر.`;
+أجب بسطر واحد لكل مبدأ بالصيغة: الرقم: مباشرة أو مساندة أو مشروطة أو لا.
+وإذا كانت الدرجة «مشروطة» فأضف بعدها « — » ثم سؤالاً قصيراً للمستخدم عن الواقعة الناقصة التي يتوقف عليها انطباق المبدأ (مثل: «— متى نشأ الحق المطالب به؟»). لا تكتب شيئاً آخر.`;
 
 export type Verdict = "yes" | "maybe" | "no";
 export type Grade = "direct" | "supporting" | "conditional" | "none";
@@ -153,7 +154,7 @@ export const GRADE_VERDICT: Record<Grade, Verdict> = { direct: "yes", supporting
 export async function judgePrinciples(
   query: string,
   candidates: Array<{ id: string; title_ar: string | null; summary_ar: string | null }>,
-  opts: { version?: 1 | 2; grades?: Map<string, Grade> } = {},
+  opts: { version?: 1 | 2; grades?: Map<string, Grade>; conditions?: Map<string, string> } = {},
 ): Promise<Map<string, Verdict> | null> {
   const v2 = opts.version === 2;
   const key = process.env.ANTHROPIC_API_KEY ?? "";
@@ -167,7 +168,7 @@ export async function judgePrinciples(
       headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: "claude-haiku-4-5-20251001",
-        max_tokens: v2 ? 160 : 120,
+        max_tokens: v2 ? 400 : 120,
         temperature: 0,
         system: v2 ? JUDGE_SYSTEM_V2 : JUDGE_SYSTEM,
         messages: [{ role: "user", content: `الوقائع:\n${query}\n\nالمبادئ:\n${list}` }],
@@ -187,6 +188,10 @@ export async function judgePrinciples(
         if (!c) continue;
         const g: Grade = m[2] === "مباشرة" ? "direct" : m[2] === "مساندة" ? "supporting" : m[2] === "مشروطة" ? "conditional" : "none";
         opts.grades?.set(c.id, g);
+        if (g === "conditional") {
+          const q = digits.split(/\s[—–-]\s/).slice(1).join(" - ").trim();
+          if (q) opts.conditions?.set(c.id, q.slice(0, 200));
+        }
         out.set(c.id, GRADE_VERDICT[g]);
         continue;
       }
