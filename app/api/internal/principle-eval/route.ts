@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { semanticSearch } from "@/lib/case-mapper/semantic-search";
 import { loadPrincipleContext, rerankPrinciples } from "@/lib/case-mapper/principle-semantic";
 import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-heldout-2026-12-15.json";
+import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-dev-negatives-2026-12-15.json";
 
 /**
  * Benchmark for principle matching by meaning — PREVIEW DEPLOYMENTS ONLY.
@@ -12,6 +13,7 @@ import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-hel
  * so it cannot be used to send anything else to the external services.
  *   ?set=cases   facts of published rulings linked to published principles
  *   ?set=heldout lay facts written before any run (fixtures/…heldout…json)
+ *   ?set=devneg  everyday questions with no applicable principle (tuning only)
  *   &offset=0&limit=6
  */
 export const maxDuration = 300;
@@ -19,7 +21,7 @@ export const maxDuration = 300;
 export async function GET(request: NextRequest) {
   if (process.env.VERCEL_ENV !== "preview") return new NextResponse(null, { status: 404 });
   const sp = request.nextUrl.searchParams;
-  const set = sp.get("set") === "heldout" ? "heldout" : "cases";
+  const set = sp.get("set") === "heldout" ? "heldout" : sp.get("set") === "devneg" ? "devneg" : "cases";
   const offset = Math.max(0, Number(sp.get("offset") ?? 0) | 0);
   const limit = Math.min(60, Math.max(1, Number(sp.get("limit") ?? 6) | 0));
   const supabase = await createClient();
@@ -30,8 +32,8 @@ export async function GET(request: NextRequest) {
   type Q = { id: string; facts: string; gold: string[]; forbidden?: string[]; caseId?: string };
   let queries: Q[] = [];
   let total = 0;
-  if (set === "heldout") {
-    const items = (heldout as { items: Q[] }).items;
+  if (set === "heldout" || set === "devneg") {
+    const items = ((set === "heldout" ? heldout : devNegatives) as { items: Q[] }).items;
     total = items.length;
     queries = items.slice(offset, offset + limit);
   } else {

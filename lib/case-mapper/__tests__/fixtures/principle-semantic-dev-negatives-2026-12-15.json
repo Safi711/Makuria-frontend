@@ -1,0 +1,30 @@
+{
+  "_note": "DEV negatives for tuning (written 2026-12-15 after the first held-out run showed the DEV set had no negatives). Everyday or administrative questions that share words with a principle but raise none of them. gold [] = nothing should be shown; forbidden = look-alike principles that must not appear. Never mixed with the held-out set.",
+  "items": [
+    {"id": "d01", "facts": "عاوز أجدد رخصة القيادة وانتهت قبل شهر، في غرامة؟", "gold": [], "forbidden": ["negligent-homicide-traffic-liability-sudan"]},
+    {"id": "d02", "facts": "كم رسوم استخراج شهادة بحث للأرض من التسجيلات؟", "gold": [], "forbidden": ["small-land-shares-below-minimum-registration-sudan", "adverse-possession-land-sudan"]},
+    {"id": "d03", "facts": "أبغى أعرف إجراءات توثيق عقد الزواج في المحكمة.", "gold": [], "forbidden": ["marriage-guardianship-order-of-guardians-sudan"]},
+    {"id": "d04", "facts": "الشركة ما صرفت لي مرتب الشهر دا لسه، متى المفروض يصرفوه؟", "gold": [], "forbidden": ["unfair-dismissal-sudan"]},
+    {"id": "d05", "facts": "داير أفتح حساب في البنك باسم ولدي القاصر.", "gold": [], "forbidden": ["protection-of-minors-property-sudan"]},
+    {"id": "d06", "facts": "عاوز أسجل علامة تجارية جديدة لمنتجي، كم بتاخد من الوقت؟", "gold": [], "forbidden": ["trademarks-sudan"]},
+    {"id": "d07", "facts": "كيف أستخرج صحيفة الحالة الجنائية للسفر؟", "gold": [], "forbidden": ["criminal-review-revision-powers-limits-sudan"]},
+    {"id": "d08", "facts": "عاوز أعمل توكيل عام لمحامي يتابع معاملاتي في الأراضي.", "gold": [], "forbidden": ["agency-agent-undisclosed-principal-sudan", "notary-lawyer-professional-liability-sudan"]},
+    {"id": "d09", "facts": "الإقرار الجمركي للبضاعة المستوردة بيتعبى كيف؟", "gold": [], "forbidden": ["confession-judicial-admission-sudan"]},
+    {"id": "d10", "facts": "عاوز أعرف مواعيد امتحان المعادلة للمحامين.", "gold": []},
+    {"id": "d11", "facts": "كم سن المعاش في الخدمة المدنية؟", "gold": [], "forbidden": ["labour-social-insurance-integration-better-benefit-sudan"]},
+    {"id": "d12", "facts": "عاوز أسافر بالعربية لمصر، بحتاج أوراق شنو من الجمارك؟", "gold": [], "forbidden": ["customs-smuggling-vehicle-confiscation-owner-sudan"]},
+    {"id": "d13", "facts": "هل بقدر أشتغل وأنا طالب في الجامعة بدوام جزئي؟", "gold": [], "forbidden": ["employment-contract-subordination-test-sudan"]},
+    {"id": "d14", "facts": "داير أكتب وصية لأولادي، بتتكتب كيف؟", "gold": [], "forbidden": ["gift-essential-elements-sudan"]},
+    {"id": "d15", "facts": "ماشي أشهد في عقد زواج صاحبي، في شروط للشاهد؟", "gold": [], "forbidden": ["witness-competence-child-expert-testimony-sudan", "dying-declaration-sudan"]},
+    {"id": "d16", "facts": "عاوز أستأجر شقة، شنو الأوراق المطلوبة لعقد الإيجار؟", "gold": [], "forbidden": ["lease-emergency-excuse-termination-sudan"]},
+    {"id": "d17", "facts": "أخوي اتقبض في كشة وأطلقوه بعد ساعتين، عاوز أعرف حقوقه.", "gold": [], "forbidden": ["exhaustion-of-remedies-preventive-detention-sudan"]},
+    {"id": "d18", "facts": "كيف أسجل شركة ذات مسؤولية محدودة؟", "gold": [], "forbidden": ["company-separate-legal-personality-sudan", "company-winding-up-liquidator-powers-sudan"]},
+    {"id": "d19", "facts": "عاوز أقدم طلب لجوء لدولة أوروبية من السودان.", "gold": [], "forbidden": ["asylum-seeker-criminal-proceedings-sudan"]},
+    {"id": "d20", "facts": "شنو الفرق بين المحامي والمستشار القانوني؟", "gold": []},
+    {"id": "d21", "facts": "عاوز أطبع كتابي وأنشره، محتاج إذن من جهة؟", "gold": [], "forbidden": ["copyright-infringement-knowledge-registration-sudan", "freedom-of-expression-press-restrictions-sudan"]},
+    {"id": "d22", "facts": "الدولار سعره كم في البنك المركزي اليوم؟", "gold": [], "forbidden": ["currency-dealing-exchange-vs-loan-characterisation-sudan"]},
+    {"id": "d23", "facts": "عاوز أشتري أرض سكنية في الخرطوم، أتأكد كيف إنها مسجلة؟", "gold": [], "forbidden": ["preemption-conditions-time-limits-sudan"]},
+    {"id": "d24", "facts": "هل في إجازة أمومة للموظفات في القطاع الخاص وكم مدتها؟", "gold": [], "forbidden": ["unfair-dismissal-sudan"]},
+    {"id": "d25", "facts": "داير أعرف مواعيد المحكمة في رمضان.", "gold": []}
+  ]
+}
