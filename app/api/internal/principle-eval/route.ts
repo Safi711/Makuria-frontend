@@ -76,8 +76,8 @@ export async function GET(request: NextRequest) {
         // One letter per candidate, in the order given: v1 Y/M/N, v2 D/S/C/N, «-» = no answer.
         const order = slugs.split(",");
         const pid = (s: string) => bySlug.get(s)?.id ?? "";
-        const v1s = order.map((s) => ({ yes: "Y", maybe: "M", no: "N" })[v1?.get(pid(s)) ?? ""] ?? "-").join("");
-        const v2s = order.map((s) => ({ direct: "D", supporting: "S", conditional: "C", none: "N" })[grades.get(pid(s)) ?? ""] ?? "-").join("");
+        const v1s = order.map((s) => (({ yes: "Y", maybe: "M", no: "N" }) as Record<string, string>)[v1?.get(pid(s)) ?? ""] ?? "-").join("");
+        const v2s = order.map((s) => (({ direct: "D", supporting: "S", conditional: "C", none: "N" }) as Record<string, string>)[grades.get(pid(s)) ?? ""] ?? "-").join("");
         return { id: id.slice(0, 8), v1: v1s, v2: v2s };
       }
       return { id, v1: bySlugOut(v1), v2: bySlugOut(v2), grades: bySlugOut(grades) };
