@@ -68,7 +68,7 @@ export async function GET(request: NextRequest) {
       : [null, null];
     const t2 = Date.now();
     return {
-      id: q.id, gold: q.gold, forbidden: q.forbidden ?? [],
+      id: q.id, facts: q.facts, gold: q.gold, forbidden: q.forbidden ?? [],
       noIssue: Boolean(sem && !sem.query),
       articleTitles: (sem?.hits ?? []).slice(0, 3).map((h) => h.titleAr ?? ""),
       ms: { semantic: t1 - t0, principles: t2 - t1 },
