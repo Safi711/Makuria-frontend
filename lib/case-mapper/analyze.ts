@@ -3,6 +3,8 @@ import { mapLimited, rpcWithRetry, searchPrinciples, newSearchFailures, logSearc
 import { classifyWithLLM } from "./llm-classifier";
 import { semanticSearch } from "./semantic-search";
 import { matchPrinciples } from "./principle-match.mjs";
+import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
+import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "./principle-semantic";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
 import {
@@ -3592,27 +3594,45 @@ async function analyzeCaseCore(
         laws: { source_url: string | null; status: string | null } | { source_url: string | null; status: string | null }[] | null };
       const metaById = new Map<string, Meta>(((metaRows ?? []) as Meta[]).map((m) => [m.id, m]));
       const SEM_TERM = "بحث بالمعنى في متن مكوريا";
-      // إ5 (Safi, 6 Nov): principles sharing ≥2 key words with the top article titles.
-      // Read under the caller's RLS, so draft principles never appear.
-      // Words of one legal concept meet through قاموس مكوريا (legal_terms), not by stemming.
-      const [{ data: principleRows }, legalTerms] = await Promise.all([
-        supabase
-          .from("legal_principles")
-          .select("id,title_ar,summary_ar,category,slug,current_status")
-          .neq("abu_rannat_reliance", "excluded") // published with reservation: not for Abu Rannat
-          .limit(500),
+      // Principles (Safi, 15 Dec 2026): matched to the FACTS by meaning — Voyage
+      // rerank-2.5 over each principle's text, the legal issues and holdings of
+      // its rulings — plus the lexical match on the top article titles and
+      // قاموس مكوريا (legal_terms) as a bonus (principle-semantic-core.mjs).
+      // Nothing is shown when relevance is weak. Read under the caller's RLS,
+      // so drafts never appear. If the semantic step fails, the lexical match
+      // (إ5, Safi 6 Nov) is used exactly as before.
+      const [ctx, legalTerms] = await Promise.all([
+        loadPrincipleContext(supabase),
         loadLegalTerms(supabase),
       ]);
-      const semPrinciples: RetrievedPrinciple[] = matchPrinciples(
-        sem.hits.slice(0, 3).map((h) => h.titleAr ?? ""),
-        (principleRows ?? []) as { id: string; title_ar: string | null; summary_ar: string | null; category: string | null; slug: string | null; current_status: string | null }[],
-        3,
-        legalTerms,
-      ).map((r, i) => ({
+      const principleRows = ctx?.principles ?? [];
+      const lexical = matchPrinciples(sem.hits.slice(0, 3).map((h) => h.titleAr ?? ""), principleRows, 3, legalTerms);
+      const scores = ctx ? (await rerankPrinciples(sem.query, ctx))?.full ?? null : null;
+      // Legal-relevance check on the 6 best: is the issue each principle governs
+      // actually raised by the facts? «لا» is never shown (Safi, 15 Dec: legal
+      // relevance, not linguistic similarity). On failure, scores alone decide.
+      const shortlist = scores
+        ? [...scores].sort((a, b) => b[1] - a[1]).slice(0, 6)
+            .map(([id]) => principleRows.find((p) => p.id === id))
+            .filter((p): p is (typeof principleRows)[number] => Boolean(p))
+        : [];
+      const verdicts = shortlist.length ? await judgePrinciples(sem.query, shortlist) : null;
+      const chosen = scores
+        ? rankPrinciples(principleRows, scores, { facts: input.facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms, verdicts })
+            .map((x) => ({ p: x.p, reserved: x.reserved }))
+        : lexical.map((p) => ({ p, reserved: isReserved(p) }));
+      // A principle with a reservation («قيد التحقق») may be cited with its
+      // note (Safi, 12 Dec) but is never the governing one: an unreserved
+      // principle, when there is one, goes first.
+      const firstClean = chosen.findIndex((x) => !x.reserved);
+      if (firstClean > 0) chosen.unshift(...chosen.splice(firstClean, 1));
+      const SEM_PRINCIPLE_TERM = scores ? "مطابقة بالمعنى على الوقائع" : SEM_TERM;
+      const semPrinciples: RetrievedPrinciple[] = chosen.map(({ p: r }, i) => ({
         id: r.id, title: r.title_ar ?? "", category: r.category,
         ...digestOf(r.summary_ar, r.current_status, r.title_ar), slug: r.slug,
-        matchedTerms: [SEM_TERM], rank: 3 - i,
+        matchedTerms: [SEM_PRINCIPLE_TERM], rank: 3 - i,
       }));
+      const governing = chosen[0] && !chosen[0].reserved ? semPrinciples[0] : null;
       const laws: RetrievedAuthority[] = sem.hits.map((h, i) => {
         const m = metaById.get(h.articleId);
         const law = Array.isArray(m?.laws) ? m?.laws[0] : m?.laws;
@@ -3634,7 +3654,7 @@ async function analyzeCaseCore(
         caseTypeLens: null,
         inferredCaseType: null,
         issues: [{ term: SEM_TERM, origin: "semantic", topLaw: laws[0] ?? null,
-          topCase: null, topPrinciple: semPrinciples[0] ?? null, searchedAndEmpty: false }],
+          topCase: null, topPrinciple: governing, searchedAndEmpty: false }],
         laws, cases: [], principles: semPrinciples,
         outOfScopeCount: 0, noConfidentMatch: false, hasAnyResults: true,
         ...(civilDiscussItems.length > 0 ? { discuss: civilDiscussItems } : {}),

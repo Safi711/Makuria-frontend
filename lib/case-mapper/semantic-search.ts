@@ -86,7 +86,7 @@ export async function semanticSearch(
   supabase: SupabaseClient,
   rawFacts: string,
   topN = 5,
-): Promise<{ hits: SemanticHit[]; rewrite: string } | null> {
+): Promise<{ hits: SemanticHit[]; rewrite: string; query: string } | null> {
   const anthropicKey = process.env.ANTHROPIC_API_KEY ?? "";
   const voyageKey = process.env.VOYAGE_API_KEY ?? "";
   if (!anthropicKey || !voyageKey) {
@@ -102,7 +102,7 @@ export async function semanticSearch(
       raisesLegalIssue(facts, anthropicKey).catch(() => true),
       rewriteFacts(facts, anthropicKey),
     ]);
-    if (!issue) return { hits: [], rewrite: "" };
+    if (!issue) return { hits: [], rewrite: "", query: "" };
     const query = rewrite ? `${rewrite}\n${facts}` : facts;
 
     const voyageH = { Authorization: `Bearer ${voyageKey}` };
@@ -144,7 +144,9 @@ export async function semanticSearch(
         legalStatus: r.legal_status, similarity: r.similarity, rerankScore: d.relevance_score,
       };
     });
-    return { hits, rewrite };
+    // `query` = the redacted restatement + redacted facts: the only form of the
+    // visitor's text that any external service sees (also used for principles).
+    return { hits, rewrite, query };
   } catch (e) {
     // Error text only — never the facts.
     console.error(`[semantic_search] failed: ${String((e as Error)?.message ?? e).slice(0, 200)}`);
