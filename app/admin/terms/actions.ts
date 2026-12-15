@@ -20,6 +20,7 @@ function fields(fd: FormData) {
     term_ar: term,
     forms: list(fd.get("forms")).filter((f) => f !== term),
     synonyms: list(fd.get("synonyms")).filter((f) => f !== term),
+    related: list(fd.get("related")).filter((f) => f !== term),
     note_ar: typeof note === "string" && note.trim() ? note.trim().slice(0, 1000) : null,
     status,
   };
@@ -33,7 +34,7 @@ export async function addTerm(fd: FormData) {
   revalidatePath("/admin/terms");
 }
 
-/** Edit a concept's forms, synonyms, note or status. */
+/** Edit a concept's forms, synonyms, related concepts, note or status. */
 export async function updateTerm(fd: FormData) {
   const { supabase, user } = await requireEditor();
   const id = fd.get("id");
