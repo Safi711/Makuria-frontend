@@ -34,7 +34,7 @@ function FingerprintShield() {
 export function BillCard({ bill, readHref, headingLevel = 2 }: { bill: Bill; readHref: string; headingLevel?: 1 | 2 }) {
   const H = headingLevel === 1 ? "h1" : "h2";
   const subject = encodeURIComponent(`رأي في ${bill.title} (${bill.versionMark})`);
-  const stats: [string, string][] = [
+  const stats: [string, string][] = bill.stats ?? [
     [String(bill.text.chapters.length), "فصلاً"],
     [String(articleCount(bill)), "مادة"],
     [bill.versionMark, "الإصدار"],
