@@ -15,6 +15,9 @@ import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semanti
  *   ?set=heldout lay facts written before any run (fixtures/…heldout…json)
  *   ?set=devneg  everyday questions with no applicable principle (tuning only)
  *   &offset=0&limit=6
+ *   &mode=judge&c=<caseId>:<slug>,<slug>;…  re-judge recorded candidates with
+ *     the current check (v1) and safi's four-grade scale (v2) on the same
+ *     restated query (set=cases only; ids must be published rulings).
  */
 export const maxDuration = 300;
 
@@ -52,7 +55,28 @@ export async function GET(request: NextRequest) {
       .map((c) => [c.id, c.facts_ar.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()]));
     const usable = ids.filter((id) => facts.has(id));
     total = usable.length;
-    queries = usable.slice(offset, offset + limit).map((id) => ({ id, caseId: id, facts: facts.get(id)!, gold: byCase.get(id)! }));
+    queries = (sp.get("mode") === "judge" ? usable : usable.slice(offset, offset + limit)).map((id) => ({ id, caseId: id, facts: facts.get(id)!, gold: byCase.get(id)! }));
+  }
+
+  if (sp.get("mode") === "judge" && set === "cases") {
+    const bySlug = new Map(ctx.principles.map((p) => [p.slug, p]));
+    const want = (sp.get("c") ?? "").split(";").map((x) => x.split(":")).filter((x) => x.length === 2).slice(0, 12);
+    const all = new Map(queries.map((q) => [q.id, q]));
+    const judgeOne = async ([id, slugs]: string[]) => {
+      const q = all.get(id);
+      if (!q) return { id, error: "unknown" };
+      const sem = await semanticSearch(supabase, q.facts, 7);
+      const query = sem?.query ?? "";
+      const cands = slugs.split(",").map((s) => bySlug.get(s)).filter(Boolean) as typeof ctx.principles;
+      if (!query || !cands.length) return { id, error: "no-query" };
+      const grades = new Map<string, import("@/lib/case-mapper/principle-semantic").Grade>();
+      const [v1, v2] = await Promise.all([judgePrinciples(query, cands), judgePrinciples(query, cands, { version: 2, grades })]);
+      const bySlugOut = <T,>(m: Map<string, T> | null) => (m ? Object.fromEntries([...m].map(([pid, v]) => [slugOf.get(pid), v])) : null);
+      return { id, v1: bySlugOut(v1), v2: bySlugOut(v2), grades: bySlugOut(grades) };
+    };
+    const out = [];
+    for (let i = 0; i < want.length; i += 3) out.push(...(await Promise.all(want.slice(i, i + 3).map(judgeOne))));
+    return NextResponse.json({ mode: "judge", results: out });
   }
 
   const round = (m: Map<string, number> | null) =>
