@@ -4,7 +4,7 @@ import { classifyWithLLM } from "./llm-classifier";
 import { semanticSearch } from "./semantic-search";
 import { matchPrinciples } from "./principle-match.mjs";
 import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
-import { loadPrincipleContext, rerankPrinciples } from "./principle-semantic";
+import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "./principle-semantic";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
 import {
@@ -3608,8 +3608,17 @@ async function analyzeCaseCore(
       const principleRows = ctx?.principles ?? [];
       const lexical = matchPrinciples(sem.hits.slice(0, 3).map((h) => h.titleAr ?? ""), principleRows, 3, legalTerms);
       const scores = ctx ? (await rerankPrinciples(sem.query, ctx))?.full ?? null : null;
+      // Legal-relevance check on the 6 best: is the issue each principle governs
+      // actually raised by the facts? «لا» is never shown (Safi, 15 Dec: legal
+      // relevance, not linguistic similarity). On failure, scores alone decide.
+      const shortlist = scores
+        ? [...scores].sort((a, b) => b[1] - a[1]).slice(0, 6)
+            .map(([id]) => principleRows.find((p) => p.id === id))
+            .filter((p): p is (typeof principleRows)[number] => Boolean(p))
+        : [];
+      const verdicts = shortlist.length ? await judgePrinciples(sem.query, shortlist) : null;
       const chosen = scores
-        ? rankPrinciples(principleRows, scores, { facts: input.facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms })
+        ? rankPrinciples(principleRows, scores, { facts: input.facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms, verdicts })
             .map((x) => ({ p: x.p, reserved: x.reserved }))
         : lexical.map((p) => ({ p, reserved: isReserved(p) }));
       // A principle with a reservation («قيد التحقق») may be cited with its
