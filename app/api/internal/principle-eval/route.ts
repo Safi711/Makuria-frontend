@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
   const sp = request.nextUrl.searchParams;
   const set = sp.get("set") === "heldout" ? "heldout" : "cases";
   const offset = Math.max(0, Number(sp.get("offset") ?? 0) | 0);
-  const limit = Math.min(10, Math.max(1, Number(sp.get("limit") ?? 6) | 0));
+  const limit = Math.min(60, Math.max(1, Number(sp.get("limit") ?? 6) | 0));
   const supabase = await createClient();
   const ctx = await loadPrincipleContext(supabase);
   if (!ctx) return NextResponse.json({ error: "context" }, { status: 500 });
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
 
   const round = (m: Map<string, number> | null) =>
     m ? Object.fromEntries([...m].map(([id, s]) => [slugOf.get(id), Math.round(s * 10000) / 10000])) : null;
-  const results = await Promise.all(queries.map(async (q) => {
+  const one = async (q: Q) => {
     const t0 = Date.now();
     const sem = await semanticSearch(supabase, q.facts, 7);
     const t1 = Date.now();
@@ -74,6 +74,9 @@ export async function GET(request: NextRequest) {
       ms: { semantic: t1 - t0, principles: t2 - t1 },
       full: round(full), core: round(core),
     };
-  }));
+  };
+  // At most 6 queries in flight, to stay inside the providers' rate limits.
+  const results: Awaited<ReturnType<typeof one>>[] = [];
+  for (let i = 0; i < queries.length; i += 6) results.push(...(await Promise.all(queries.slice(i, i + 6).map(one))));
   return NextResponse.json({ set, offset, limit, total, results });
 }
