@@ -23,6 +23,12 @@ export function RelatedCases({ locale, cases }: { locale: Locale; cases: Retriev
                   .filter(Boolean)
                   .join(" · ")}
               </p>
+              {c.authorityNote && (
+                <p className="mb-2 rounded-md border px-3 py-2 text-xs leading-relaxed" style={{ borderColor: "var(--mk-border)" }}>
+                  <span className="font-semibold" style={{ color: "var(--mk-gold)" }}>⚖ الحجية والنطاق القانوني: </span>
+                  {c.authorityNote}
+                </p>
+              )}
               {c.principle && (
                 <p className="mb-2 text-sm leading-relaxed">
                   <span className="font-medium">{locale === "ar" ? "المبدأ: " : "Principle: "}</span>

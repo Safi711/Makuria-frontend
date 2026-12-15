@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:authority": "node lib/__tests__/test-case-authority.mjs",
     "test:expansions": "node lib/case-mapper/__tests__/expansions.test.mjs",
     "test:brief": "node lib/brief-review/__tests__/test-engine.mjs && node --experimental-strip-types lib/brief-review/__tests__/test-review.ts"
   },
