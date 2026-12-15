@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { caseAuthority as documentAuthority, authoritySummary } from "../case-authority.mjs";
 import {
   arabicCount,
   extractCitations,
@@ -125,6 +126,7 @@ type DbCase = {
   court_id: string | null;
   authority_status: string | null;
   authority_note_ar: string | null;
+  metadata: unknown;
   source_url: string | null;
   updated_at: string | null;
 };
@@ -231,6 +233,8 @@ export async function reviewBrief(
   const precedentCitations = citations.filter((c) => c.kind === "precedent");
   let caseById = new Map<string, DbCase>();
   const courtById = new Map<string, string>();
+  type CourtInfo = { id: string; name_ar: string; slug: string | null; court_type: string | null };
+  const courtInfoById = new Map<string, CourtInfo>();
   if (precedentCitations.length) {
     const { data, error } = await supabase.from("cases").select("id, case_number, citation_ar").limit(5000);
     if (error) throw new Error("cases");
@@ -252,14 +256,17 @@ export async function reviewBrief(
     if (ids.length) {
       const { data: rows, error: e2 } = await supabase
         .from("cases")
-        .select("id, slug, case_number, case_title_ar, citation_ar, principle_ar, summary_ar, ruling_ar, year, court_id, authority_status, authority_note_ar, source_url, updated_at")
+        .select("id, slug, case_number, case_title_ar, citation_ar, principle_ar, summary_ar, ruling_ar, year, court_id, authority_status, authority_note_ar, metadata, source_url, updated_at")
         .in("id", ids);
       if (e2) throw new Error("cases");
       caseById = new Map(((rows ?? []) as DbCase[]).map((r) => [r.id, r]));
       const courtIds = [...new Set([...caseById.values()].flatMap((r) => (r.court_id ? [r.court_id] : [])))];
       if (courtIds.length) {
-        const { data: courts } = await supabase.from("courts").select("id, name_ar").in("id", courtIds);
-        for (const c of (courts ?? []) as { id: string; name_ar: string }[]) courtById.set(c.id, c.name_ar);
+        const { data: courts } = await supabase.from("courts").select("id, name_ar, slug, court_type").in("id", courtIds);
+        for (const c of (courts ?? []) as CourtInfo[]) {
+          courtById.set(c.id, c.name_ar);
+          courtInfoById.set(c.id, c);
+        }
       }
     }
   }
@@ -295,7 +302,16 @@ export async function reviewBrief(
       text: principle,
       status: st.text,
       statusOk: st.ok,
-      statusNote: r.authority_note_ar ?? st.note,
+      // Only the public authority lines, never Makuria's editorial log
+      // (safi, 15 Dec 2026: «الحجية والنطاق القانوني»).
+      statusNote:
+        authoritySummary(
+          documentAuthority({
+            authority_note_ar: r.authority_note_ar,
+            metadata: r.metadata,
+            court: r.court_id ? courtInfoById.get(r.court_id) : null,
+          })
+        ) ?? st.note,
       href: r.slug ? `/cases/${r.slug}` : null,
       sourceUrl: r.source_url,
       updatedAt: r.updated_at,

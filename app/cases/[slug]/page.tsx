@@ -8,6 +8,8 @@ import { SITE_URL, clampDescription, sourceNameAr, shareMeta } from "@/lib/site"
 import { ShareActions } from "@/components/ShareActions";
 import { FontSizeControl } from "@/components/FontSizeControl";
 import { articleName } from "@/lib/share";
+import { CaseAuthorityCard, DocumentTypeLine } from "@/components/CaseAuthorityCard";
+import { caseAuthority } from "@/lib/case-authority.mjs";
 import { earlierLawLabel, lawReferenceLabel, predatesLaw, referenceLabel } from "@/lib/case-links";
 
 /**
@@ -56,7 +58,7 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
   const { data: caseRow } = await supabase
     .from("cases")
     .select(
-      "id, case_title_ar, case_number, judgment_date, plaintiff_ar, defendant_ar, subject_ar, facts_ar, legal_issue_ar, ruling_ar, reasoning_ar, principle_ar, verified, court_id, source_url"
+      "id, case_title_ar, case_number, judgment_date, plaintiff_ar, defendant_ar, subject_ar, facts_ar, legal_issue_ar, ruling_ar, reasoning_ar, principle_ar, verified, court_id, source_url, authority_note_ar, metadata, court:courts(name_ar, slug, court_type)"
     )
     .eq("slug", slug)
     .maybeSingle();
@@ -64,6 +66,11 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
   if (!caseRow) notFound();
 
   const caseSource = sourceNameAr(caseRow.source_url);
+  const authority = caseAuthority({
+    authority_note_ar: caseRow.authority_note_ar,
+    metadata: caseRow.metadata,
+    court: caseRow.court as unknown as { name_ar: string | null; slug: string | null; court_type: string | null } | null,
+  });
   const { data: credits } = await supabase.rpc("report_credits", { p_type: "case", p_refs: [caseRow.id] });
   const creditNames = ((credits ?? []) as { reporter_name: string }[]).map((c) => c.reporter_name);
 
@@ -118,6 +125,8 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
           .join(" · ")}
       </p>
 
+      <DocumentTypeLine a={authority} />
+
       {/* Same rule as the law pages: name the source, or say there is none.
           42 of 224 published cases carry no source at all — that is a fact a
           reader needs, and a trust badge was hiding it. */}
@@ -142,6 +151,8 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
           t(locale, "noSourceRecorded")
         )}
       </p>
+
+      <CaseAuthorityCard a={authority} />
 
       <div className="space-y-6">
         {sections

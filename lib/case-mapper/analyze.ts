@@ -7,6 +7,7 @@ import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "./principle-semantic";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
+import { caseAuthority as documentAuthority, authoritySummary, type DocumentKind } from "@/lib/case-authority.mjs";
 import {
   analyzeTemporal,
   TEMPORAL_CONCEPT,
@@ -221,6 +222,12 @@ export type RetrievedCase = {
   keywords: string[];
   tags: string[];
   relevance?: PrecedentRelevance;
+  /** Sudanese ruling, international or foreign document (from the court).
+   * A non-Sudanese document never outranks a Sudanese precedent and its card
+   * says what force it has (safi, 15 Dec 2026). */
+  documentKind?: DocumentKind;
+  /** «الحجية والنطاق القانوني» in one line, or null. */
+  authorityNote?: string | null;
 };
 
 export type RetrievedPrinciple = {
@@ -1514,6 +1521,14 @@ function caseAuthority(row: { verified: boolean | null; authority_status: string
   return "unverified";
 }
 
+type CourtRow = { id: string; name_ar: string | null; slug: string | null; court_type: string | null };
+
+/** Sudanese rulings first: an international or foreign document is never
+ * ranked above a Sudanese precedent of the same relevance. */
+function kindOrder(c: RetrievedCase): number {
+  return c.documentKind && c.documentKind !== "sudanese" ? 1 : 0;
+}
+
 /**
  * Criminal-domain vocabulary: everyday Arabic narrative phrases mapped to the
  * statutory terms used in the Sudanese Criminal Act 1991.
@@ -2414,12 +2429,12 @@ async function analyzeCriminalConceptMap(
     court_id: string | null; year: number | null; judgment_date: string | null;
     case_number: string | null; citation_ar: string | null;
     principle_ar: string | null; source_url: string | null; category_id: string | null;
-    keywords: unknown; tags: unknown; metadata: unknown;
+    keywords: unknown; tags: unknown; metadata: unknown; authority_note_ar: string | null;
   };
   const { data: casesDetail } = caseIds.length
     ? await supabase
         .from("cases")
-        .select("id, verified, authority_status, court_id, year, judgment_date, case_number, citation_ar, principle_ar, source_url, category_id, keywords, tags, metadata")
+        .select("id, verified, authority_status, authority_note_ar, court_id, year, judgment_date, case_number, citation_ar, principle_ar, source_url, category_id, keywords, tags, metadata")
         .in("id", caseIds)
     : { data: [] as CaseDetailRow[] };
 
@@ -2427,11 +2442,10 @@ async function analyzeCriminalConceptMap(
     ...new Set(((casesDetail ?? []) as CaseDetailRow[]).map((c) => c.court_id).filter(Boolean)),
   ] as string[];
   const { data: courts } = courtIds.length
-    ? await supabase.from("courts").select("id, name_ar").in("id", courtIds)
-    : { data: [] as { id: string; name_ar: string | null }[] };
-  const courtNameById = new Map(
-    ((courts ?? []) as { id: string; name_ar: string | null }[]).map((c) => [c.id, c.name_ar])
-  );
+    ? await supabase.from("courts").select("id, name_ar, slug, court_type").in("id", courtIds)
+    : { data: [] as CourtRow[] };
+  const courtById = new Map(((courts ?? []) as CourtRow[]).map((c) => [c.id, c]));
+  const courtNameById = new Map([...courtById.values()].map((c) => [c.id, c.name_ar]));
   const caseDetailById = new Map(
     ((casesDetail ?? []) as CaseDetailRow[]).map((c) => [c.id, c])
   );
@@ -2447,6 +2461,15 @@ async function analyzeCriminalConceptMap(
     c.principle = d.principle_ar ?? null;
     c.sourceUrl = d.source_url ?? null;
     c.authority = caseAuthority(d);
+    {
+      const doc = documentAuthority({
+        authority_note_ar: d.authority_note_ar,
+        metadata: d.metadata,
+        court: d.court_id ? courtById.get(d.court_id) : null,
+      });
+      c.documentKind = doc.kind;
+      c.authorityNote = authoritySummary(doc);
+    }
     c.inScope = Boolean(caseTypeFull.categoryId && d.category_id === caseTypeFull.categoryId);
     c.keywords = parseKwArr(d.keywords);
     c.tags = parseKwArr(d.tags);
@@ -2476,6 +2499,7 @@ async function analyzeCriminalConceptMap(
     const aD = a.relevance!.outcome === "direct";
     const bD = b.relevance!.outcome === "direct";
     if (aD !== bD) return aD ? -1 : 1;
+    if (kindOrder(a) !== kindOrder(b)) return kindOrder(a) - kindOrder(b);
     if (authorityOrder[a.authority] !== authorityOrder[b.authority]) {
       return authorityOrder[a.authority] - authorityOrder[b.authority];
     }
@@ -3912,13 +3936,14 @@ async function analyzeCaseCore(
     caseIds.length
       ? supabase
           .from("cases")
-          .select("id, verified, authority_status, court_id, year, judgment_date, case_number, citation_ar, principle_ar, source_url, category_id, keywords, tags, metadata")
+          .select("id, verified, authority_status, authority_note_ar, court_id, year, judgment_date, case_number, citation_ar, principle_ar, source_url, category_id, keywords, tags, metadata")
           .in("id", caseIds)
       : Promise.resolve({ data: [] as Array<{
           id: string; verified: boolean | null; authority_status: string | null; court_id: string | null;
           year: number | null; judgment_date: string | null; case_number: string | null;
           citation_ar: string | null; principle_ar: string | null; source_url: string | null;
           category_id: string | null; keywords: unknown; tags: unknown; metadata: unknown;
+          authority_note_ar: string | null;
         }> }),
   ]);
 
@@ -3962,9 +3987,10 @@ async function analyzeCaseCore(
 
   const courtIds = [...new Set((casesDetail.data ?? []).map((c) => c.court_id).filter(Boolean))] as string[];
   const { data: courts } = courtIds.length
-    ? await supabase.from("courts").select("id, name_ar").in("id", courtIds)
-    : { data: [] as { id: string; name_ar: string | null }[] };
-  const courtNameById = new Map((courts ?? []).map((c) => [c.id, c.name_ar]));
+    ? await supabase.from("courts").select("id, name_ar, slug, court_type").in("id", courtIds)
+    : { data: [] as CourtRow[] };
+  const courtById = new Map(((courts ?? []) as CourtRow[]).map((c) => [c.id, c]));
+  const courtNameById = new Map([...courtById.values()].map((c) => [c.id, c.name_ar]));
   const caseDetailById = new Map((casesDetail.data ?? []).map((c) => [c.id, c]));
 
   for (const c of caseMap.values()) {
@@ -3978,6 +4004,15 @@ async function analyzeCaseCore(
     c.principle = d.principle_ar ?? null;
     c.sourceUrl = d.source_url ?? null;
     c.authority = caseAuthority(d);
+    {
+      const doc = documentAuthority({
+        authority_note_ar: d.authority_note_ar,
+        metadata: d.metadata,
+        court: d.court_id ? courtById.get(d.court_id) : null,
+      });
+      c.documentKind = doc.kind;
+      c.authorityNote = authoritySummary(doc);
+    }
     c.inScope = Boolean(caseTypeFull && d.category_id === caseTypeFull.categoryId);
     c.keywords = parseKwArr(d.keywords);
     c.tags = parseKwArr(d.tags);
@@ -4053,6 +4088,7 @@ async function analyzeCaseCore(
       const aD = a.relevance!.outcome === "direct";
       const bD = b.relevance!.outcome === "direct";
       if (aD !== bD) return aD ? -1 : 1;
+      if (kindOrder(a) !== kindOrder(b)) return kindOrder(a) - kindOrder(b);
       if (authorityOrder[a.authority] !== authorityOrder[b.authority]) {
         return authorityOrder[a.authority] - authorityOrder[b.authority];
       }
@@ -4069,6 +4105,7 @@ async function analyzeCaseCore(
       const aEM = caseExpandedMatchIds.has(a.id);
       const bEM = caseExpandedMatchIds.has(b.id);
       if (aEM !== bEM) return aEM ? -1 : 1;
+      if (kindOrder(a) !== kindOrder(b)) return kindOrder(a) - kindOrder(b);
       if (authorityOrder[a.authority] !== authorityOrder[b.authority]) {
         return authorityOrder[a.authority] - authorityOrder[b.authority];
       }

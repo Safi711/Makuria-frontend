@@ -443,6 +443,12 @@ function CaseRow({ locale, c, criminal }: { locale: Locale; c: RetrievedCase; cr
           تنبيه: {eraNotice}
         </p>
       )}
+      {c.authorityNote && (
+        <p className="mt-2 rounded-md border px-3 py-2 text-xs leading-relaxed" style={{ borderColor: "var(--cm-line-2)", color: "var(--cm-text-2)" }}>
+          <span className="font-semibold" style={{ color: "var(--mk-gold-soft)" }}>⚖ الحجية والنطاق القانوني: </span>
+          {c.authorityNote}
+        </p>
+      )}
 
       {c.principle && (
         <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
