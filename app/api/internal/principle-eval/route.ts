@@ -71,7 +71,9 @@ export async function GET(request: NextRequest) {
       if (!query || !cands.length) return { id, error: "no-query" };
       const grades = new Map<string, import("@/lib/case-mapper/principle-semantic").Grade>();
       const conditions = new Map<string, string>();
-      const [v1, v2] = await Promise.all([judgePrinciples(query, cands), judgePrinciples(query, cands, { version: 2, grades, conditions })]);
+      // jv=3 compares the condition-card judge (v3) instead of v2 in the second slot.
+      const second = sp.get("jv") === "3" ? 3 : 2;
+      const [v1, v2] = await Promise.all([judgePrinciples(query, cands), judgePrinciples(query, cands, { version: second, grades, conditions })]);
       const bySlugOut = <T,>(m: Map<string, T> | null) => (m ? Object.fromEntries([...m].map(([pid, v]) => [slugOf.get(pid), v])) : null);
       if (sp.get("compact")) {
         // One letter per candidate, in the order given: v1 Y/M/N, v2 D/S/C/N, «-» = no answer.
