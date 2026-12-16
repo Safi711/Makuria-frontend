@@ -5,6 +5,8 @@ import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "@/lib/c
 import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-heldout-2026-12-15.json";
 import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-dev-negatives-2026-12-15.json";
 import applicability from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout-2026-12-15.json";
+import applicability3 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout3-2026-12-16.json";
+import { missingRequiredFact } from "@/lib/case-mapper/principle-conditions.mjs";
 import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs";
 
 /**
@@ -22,7 +24,8 @@ import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs"
  *     restated query (set=cases only; ids must be published rulings).
  *   ?set=applicability&offset=0&limit=12  frozen applicability set (44
  *     hypothetical items): each item's principle judged alone by v1 and v3,
- *     plus the procedural gate on the restated query. Compact letters.
+ *     plus the procedural gate and the missing required fact (rf). &fx=3 =
+ *     third frozen set (32 items).
  */
 export const maxDuration = 300;
 
@@ -39,7 +42,7 @@ export async function GET(request: NextRequest) {
 
   if (sp.get("set") === "applicability") {
     const bySlug = new Map(ctx.principles.map((p) => [p.slug, p]));
-    const rows = (applicability as { rows: Array<{ n: number; facts: string; principle: string }> }).rows.slice(offset, offset + limit);
+    const rows = ((sp.get("fx") === "3" ? applicability3 : applicability) as { rows: Array<{ n: number; facts: string; principle: string }> }).rows.slice(offset, offset + limit);
     const one = async (r: (typeof rows)[number]) => {
       const p = bySlug.get(r.principle);
       const sem = await semanticSearch(supabase, r.facts, 7);
@@ -54,6 +57,7 @@ export async function GET(request: NextRequest) {
         v1: ({ yes: "Y", maybe: "M", no: "N" } as Record<string, string>)[v1?.get(p.id) ?? ""] ?? "-",
         v3: ({ direct: "D", supporting: "S", conditional: "C", none: "N" } as Record<string, string>)[grades.get(p.id) ?? ""] ?? "-",
         gate: re ? (re.test(r.facts) ? "pass" : "block") : "",
+        rf: missingRequiredFact(r.principle, r.facts) ?? "",
         ...(conditions.get(p.id) ? { q: conditions.get(p.id) } : {}),
       };
     };
