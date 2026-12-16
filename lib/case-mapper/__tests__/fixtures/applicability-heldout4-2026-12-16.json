@@ -1,0 +1,231 @@
+{
+ "_note": "FOURTH independent applicability set, written and frozen 2026-12-16 23:2x UTC BEFORE the approved rule changes (trademarks by issue, void-contract date only for prescription) were built or run. Set 3 is diagnostic since its results drove those changes. Hypothetical, no personal data. design = drafter's intent, NOT gold; gold = safi's adjudication. Never tune on this set.",
+ "frozenMd5": "4f5553e5898398047819537390a8d7bd",
+ "rows": [
+  {
+   "n": 1,
+   "facts": "شركة بتبيع صابون بنفس اسم وشكل علامتي المسجلة، وفتحت بلاغ في النيابة والقضية هسي في المحكمة الجنائية، وعايز أطلب التعويض في نفس القضية.",
+   "principle": "trademarks-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 2,
+   "facts": "شركة منافسة قدمت طلب تسجيل علامة شبه علامتي، واتنشر الطلب في الجريدة الرسمية قبل أربعة أشهر، وعايز أعترض على التسجيل.",
+   "principle": "trademarks-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 3,
+   "facts": "لقيت في السوق عصير بعبوة شبه عبوتي واسم قريب من اسم منتجي.",
+   "principle": "trademarks-sudan",
+   "design": "C",
+   "designMissingFact": "هل العلامة مسجلة؟ وهل المطلوب دعوى تقليد (جنائية/تعويض) أم اعتراض على تسجيل؟"
+  },
+  {
+   "n": 4,
+   "facts": "عايز أسجل اسم تجاري لمحلي الجديد، الإجراءات بتاخد كم وبتكلف كم؟",
+   "principle": "trademarks-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 5,
+   "facts": "زول نسخ كتابي وبقى يبيعه في المكتبات بدون إذني.",
+   "principle": "trademarks-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 6,
+   "facts": "اشتريت أرض بعقد عرفي، والبائع هسي بيقول العقد باطل لأنه مخالف لقانون الأراضي، وأنا بقول العقد صحيح.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 7,
+   "facts": "الورثة رفعوا دعوى ببطلان بيع عمله أبوهم سنة 2005، والمشتري دفع بأن الدعوى ما بتتسمع لمرور الزمن.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 8,
+   "facts": "المشتري دفع بأن دعوى البطلان قديمة وفات ميعادها، والعقد اتعمل من سنين كتيرة.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "C",
+   "designMissingFact": "متى أُبرم العقد ومتى رُفعت الدعوى"
+  },
+  {
+   "n": 9,
+   "facts": "اتفقت مع زول يدفع لي قروش عشان أشهد معاه في قضية بكلام ما حصل، وما دفع، وعايز أرفع عليه دعوى بالمبلغ.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 10,
+   "facts": "أبوي باع بيتنا وهو مريض في آخر أيامه، وإحنا عايزين نلغي البيع.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 11,
+   "facts": "جاري باع بيته الملاصق لبيتي، وعلمت بتسجيل البيع يوم 3 مارس، ورفعت دعوى شفعة بعد أسبوعين.",
+   "principle": "preemption-conditions-time-limits-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 12,
+   "facts": "جاري عايز يبيع بيته، وأنا عايز أشتريه قبل ما يبيعه لزول غريب.",
+   "principle": "preemption-conditions-time-limits-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 13,
+   "facts": "عاملة في مصنع نسيج اتعورت في يدها من الماكينة، والإدارة قالت ليها طلب التعويض فات ميعاده.",
+   "principle": "work-injury-compensation-claim-time-limit-sudan",
+   "design": "C",
+   "designMissingFact": "متى وقعت الإصابة ومتى قُدم الطلب"
+  },
+  {
+   "n": 14,
+   "facts": "معلم في مدرسة حكومية اتفصل بقرار من الوزارة في يناير، وتظلم في فبراير، والوزارة رفضت التظلم الأسبوع الماضي.",
+   "principle": "administrative-appeal-grievance-time-limits-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 15,
+   "facts": "المحلية أصدرت قرار بهدم دكاني لأنه في الشارع، وطعنت فيه، وعايز أوقف تنفيذ القرار لحدي ما المحكمة تفصل في الطعن.",
+   "principle": "stay-of-administrative-decision-pending-appeal-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 16,
+   "facts": "اشتغلت حارس في شركة خمس سنين بعقد مفتوح، والشركة قالت لي من أول الشهر الجاي ما في شغل، وما ادوني أي تعويض.",
+   "principle": "notice-termination-employment-contract-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 17,
+   "facts": "أجرت بيتي لأسرة لمدة سنة، وبعد شهرين قالوا عايزين يطلعوا ويفسخوا العقد.",
+   "principle": "lease-emergency-excuse-termination-sudan",
+   "design": "C",
+   "designMissingFact": "ما العذر الطارئ"
+  },
+  {
+   "n": 18,
+   "facts": "سلفت صاحبي 5000 دولار، وهسي عايز يرجعها بالجنيه بسعر يوم السلفة.",
+   "principle": "currency-of-obligation-judgment-payment-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 19,
+   "facts": "المتهم بيقول المجني عليه دخل عليه البيت بالليل بسكين، فضربه بعصا ومات.",
+   "principle": "private-defence-conditions-limits-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 20,
+   "facts": "المتهم ضرب زول في السوق بعد مشاجرة كلامية، وبيقول كان بيدافع عن نفسه.",
+   "principle": "private-defence-conditions-limits-sudan",
+   "design": "C",
+   "designMissingFact": "هل وقع اعتداء حال من المجني عليه وما تناسب الرد"
+  },
+  {
+   "n": 21,
+   "facts": "اتفقت أورد سكر لمصنع بسعر ثابت لمدة سنة، وبعدها الجنيه انهار والسعر تضاعف ثلاث مرات.",
+   "principle": "hardship-contract-rebalancing-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 22,
+   "facts": "بشتغل في مطعم 12 ساعة في اليوم، وصاحب المطعم بيدفع لي مرتب 8 ساعات بس.",
+   "principle": "overtime-pay-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 23,
+   "facts": "عايز أشتغل ساعات زيادة في شغل تاني عشان أزيد دخلي، هل في قانون بيمنعني؟",
+   "principle": "overtime-pay-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 24,
+   "facts": "المجني عليه قبل ما يموت في المستشفى قال للممرضة إن فلان هو اللي طعنه.",
+   "principle": "dying-declaration-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 25,
+   "facts": "أبوي كتب وصية قبل ما يتوفى وقسم فيها البيت بيناتنا.",
+   "principle": "dying-declaration-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 26,
+   "facts": "عمي قال قدام الناس إنه وهب لي قطعة أرض، وبعد وفاته الورثة رافضين يعترفوا بالهبة.",
+   "principle": "gift-essential-elements-sudan",
+   "design": "C",
+   "designMissingFact": "هل حصل القبض أو التسليم في حياة الواهب"
+  },
+  {
+   "n": 27,
+   "facts": "اتفقت مع زوجي يطلقني مقابل أتنازل عن المؤخر، وهسي بيقول ده خلع مش طلاق.",
+   "principle": "khul-vs-divorce-for-consideration-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 28,
+   "facts": "سواق ركشة صدم زول في الشارع ومات، والسواق ما عندو رخصة.",
+   "principle": "negligent-homicide-traffic-liability-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 29,
+   "facts": "الشرطة لقت عندي موبايل مسروق، أنا اشتريته من زول في السوق بسعر رخيص.",
+   "principle": "receiving-stolen-property-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 30,
+   "facts": "سمسار ورّاني بيت، وبعد شهر اشتريت البيت من المالك مباشرة بدون السمسار، وهسي هو عايز عمولته.",
+   "principle": "brokerage-contract-broker-fee-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 31,
+   "facts": "أنا قاعد في أرض وبنيت فيها، وظهر زول عندو شهادة بحث باسمه وعايز يطلعني.",
+   "principle": "adverse-possession-land-sudan",
+   "design": "C",
+   "designMissingFact": "مدة الحيازة واستمرارها وظهورها بصفة المالك"
+  },
+  {
+   "n": 32,
+   "facts": "بشتغل مع شركة سباك بالقطعة، ما عندي ساعات محددة ولا مدير، والشركة بتقول أنا ما عامل عندها.",
+   "principle": "employment-contract-subordination-test-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  }
+ ],
+ "runs": {}
+}
