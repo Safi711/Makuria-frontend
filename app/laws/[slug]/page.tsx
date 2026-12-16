@@ -20,6 +20,7 @@ import {
   sortByDateDesc,
 } from "@/lib/case-links";
 import { ARTICLES_PAGE_SIZE } from "@/lib/laws";
+import { assertRead } from "@/lib/static-twins";
 import { articleAnchor, articleName, articlePath, articlePermalink } from "@/lib/share";
 import { ReportCredits, ReportError } from "@/components/ReportError";
 import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr, westernDigits, shareMeta } from "@/lib/site";
@@ -73,7 +74,7 @@ export async function generateMetadata(
   const page = Math.max(1, Number(searchParams.page ?? "1") || 1);
 
   const supabase = await createClient();
-  const { data: law } = await supabase
+  const { data: law, error: lawError } = await supabase
     .from("laws")
     .select(
       "title_ar, title_en, law_number, year_issued, issuing_authority, summary_ar, status, total_articles"
@@ -81,6 +82,7 @@ export async function generateMetadata(
     .eq("slug", slug)
     .maybeSingle();
 
+  assertRead(lawError, "law");
   if (!law) return { title: "قانون غير موجود", robots: { index: false, follow: true } };
 
   const title = law.title_ar || law.title_en || slug;
@@ -134,7 +136,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
   const locale = await getLocale();
   const supabase = await createClient();
 
-  const { data: law } = await supabase
+  const { data: law, error: lawError } = await supabase
     .from("laws")
     .select(
       "id, title_ar, title_en, slug, law_number, year_issued, date_issued, issuing_authority, summary_ar, status, verified, total_articles, source_url, replaced_by_law_id, source_documents:metadata->source_documents"
@@ -142,6 +144,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
     .eq("slug", slug)
     .maybeSingle();
 
+  assertRead(lawError, "law");
   if (!law) notFound();
 
   // A repealed law names the law that repealed it, so a reader who lands on the
@@ -183,7 +186,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
 
   // Articles for one law only, field-selected + paginated — a law with
   // hundreds of articles never ships its full article set in one response.
-  const { data: articles, count } = await supabase
+  const { data: articles, count, error: articlesError } = await supabase
     .from("articles")
     // `status_note_ar` carries the editorial record for an article whose force
     // or text is qualified — e.g. «هذا النص من قانون 2001». Without it in the
@@ -209,14 +212,17 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
     .order("display_order", { ascending: true, nullsFirst: false })
     .order("article_number", { ascending: true })
     .range(from, to);
+  // PGRST103: a page number past the end of the law, not a failure.
+  assertRead(articlesError?.code === "PGRST103" ? null : articlesError, "articles");
 
   // Rulings linked to this law. A law has at most a few dozen links, so one
   // query takes them all and they are grouped here: per article on this page,
   // and the law-level ones (no article named) once, under the article list.
-  const { data: linkRows } = await supabase
+  const { data: linkRows, error: linksError } = await supabase
     .from("case_law_references")
     .select(CASE_LINK_SELECT)
     .eq("law_id", law.id);
+  assertRead(linksError, "case links");
   const caseLinks = sortByDateDesc((linkRows ?? []) as unknown as CaseLink[]);
   const linksByArticle = new Map<string, CaseLink[]>();
   for (const l of caseLinks) {

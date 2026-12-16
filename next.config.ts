@@ -1,8 +1,45 @@
 import type { NextConfig } from "next";
 
+// A visitor who is signed out and reading in Arabic: no Supabase sign-in cookie
+// (stored whole, or split into .0/.1 parts when long) and English not chosen.
+const SIGNED_OUT_ARABIC = [
+  { type: "cookie" as const, key: "sb-damzdxcutawghksuzoan-auth-token" },
+  { type: "cookie" as const, key: "sb-damzdxcutawghksuzoan-auth-token.0" },
+  { type: "cookie" as const, key: "makuria_locale", value: "en" },
+];
+
 const nextConfig: NextConfig = {
+  // Stored copies of the law and case pages — see lib/static-twins.ts.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/laws/:slug([a-z0-9-]+)",
+          has: [{ type: "query", key: "page", value: "(?<page>[1-9][0-9]{0,2})" }],
+          missing: SIGNED_OUT_ARABIC,
+          destination: "/s/laws/:slug/p/:page",
+        },
+        {
+          source: "/laws/:slug([a-z0-9-]+)",
+          missing: [...SIGNED_OUT_ARABIC, { type: "query", key: "page" }],
+          destination: "/s/laws/:slug",
+        },
+        {
+          source: "/cases/:slug([a-z0-9-]+)",
+          missing: SIGNED_OUT_ARABIC,
+          destination: "/s/cases/:slug",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
+      // The stored copies have no public address of their own.
+      { source: "/s/laws/:slug/p/:page", destination: "/laws/:slug?page=:page", permanent: false },
+      { source: "/s/laws/:slug", destination: "/laws/:slug", permanent: false },
+      { source: "/s/cases/:slug", destination: "/cases/:slug", permanent: false },
       // The advisor moved from /case-mapper to /abu-rannat on 2026-10-12.
       // Permanent (308) so search engines move the old URL's standing to the
       // new one. Query strings pass through unchanged, so a shared analysis

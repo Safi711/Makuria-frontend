@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { publicPath } from "@/lib/static-twins";
 
 export type NavTab = {
   href: string;
@@ -79,7 +80,8 @@ function isActive(pathname: string, href: string): boolean {
 }
 
 export function NavTabs({ tabs, label }: { tabs: NavTab[]; label: string }) {
-  const pathname = usePathname() ?? "/";
+  // Stored pages are built under /s/…; compare the address the visitor sees.
+  const pathname = publicPath(usePathname() ?? "/");
   return (
     <nav aria-label={label} className="mx-auto max-w-6xl px-2 pb-2 sm:px-4">
       <ul
