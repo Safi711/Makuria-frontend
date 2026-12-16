@@ -6,6 +6,7 @@ import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-hel
 import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-dev-negatives-2026-12-15.json";
 import applicability from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout-2026-12-15.json";
 import applicability3 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout3-2026-12-16.json";
+import applicability4 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout4-2026-12-16.json";
 import { missingRequiredFact } from "@/lib/case-mapper/principle-conditions.mjs";
 import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs";
 
@@ -25,7 +26,7 @@ import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs"
  *   ?set=applicability&offset=0&limit=12  frozen applicability set (44
  *     hypothetical items): each item's principle judged alone by v1 and v3,
  *     plus the procedural gate and the missing required fact (rf). &fx=3 =
- *     third frozen set (32 items).
+ *     third frozen set (32 items), &fx=4 = fourth frozen set (32 items).
  */
 export const maxDuration = 300;
 
@@ -42,7 +43,7 @@ export async function GET(request: NextRequest) {
 
   if (sp.get("set") === "applicability") {
     const bySlug = new Map(ctx.principles.map((p) => [p.slug, p]));
-    const rows = ((sp.get("fx") === "3" ? applicability3 : applicability) as { rows: Array<{ n: number; facts: string; principle: string }> }).rows.slice(offset, offset + limit);
+    const rows = ((sp.get("fx") === "4" ? applicability4 : sp.get("fx") === "3" ? applicability3 : applicability) as { rows: Array<{ n: number; facts: string; principle: string }> }).rows.slice(offset, offset + limit);
     const one = async (r: (typeof rows)[number]) => {
       const p = bySlug.get(r.principle);
       const sem = await semanticSearch(supabase, r.facts, 7);
