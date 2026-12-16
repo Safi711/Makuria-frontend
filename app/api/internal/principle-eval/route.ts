@@ -4,6 +4,8 @@ import { semanticSearch } from "@/lib/case-mapper/semantic-search";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "@/lib/case-mapper/principle-semantic";
 import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-heldout-2026-12-15.json";
 import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-dev-negatives-2026-12-15.json";
+import applicability from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout-2026-12-15.json";
+import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs";
 
 /**
  * Benchmark for principle matching by meaning — PREVIEW DEPLOYMENTS ONLY.
@@ -18,6 +20,9 @@ import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semanti
  *   &mode=judge&c=<caseId>:<slug>,<slug>;…  re-judge recorded candidates with
  *     the current check (v1) and safi's four-grade scale (v2) on the same
  *     restated query (set=cases only; ids must be published rulings).
+ *   ?set=applicability&offset=0&limit=12  frozen applicability set (44
+ *     hypothetical items): each item's principle judged alone by v1 and v3,
+ *     plus the procedural gate on the restated query. Compact letters.
  */
 export const maxDuration = 300;
 
@@ -31,6 +36,31 @@ export async function GET(request: NextRequest) {
   const ctx = await loadPrincipleContext(supabase);
   if (!ctx) return NextResponse.json({ error: "context" }, { status: 500 });
   const slugOf = new Map(ctx.principles.map((p) => [p.id, p.slug ?? p.id]));
+
+  if (sp.get("set") === "applicability") {
+    const bySlug = new Map(ctx.principles.map((p) => [p.slug, p]));
+    const rows = (applicability as { rows: Array<{ n: number; facts: string; principle: string }> }).rows.slice(offset, offset + limit);
+    const one = async (r: (typeof rows)[number]) => {
+      const p = bySlug.get(r.principle);
+      const sem = await semanticSearch(supabase, r.facts, 7);
+      const query = sem?.query ?? "";
+      if (!p || !query) return { n: r.n, error: p ? "no-query" : "no-principle" };
+      const conditions = new Map<string, string>();
+      const grades = new Map<string, import("@/lib/case-mapper/principle-semantic").Grade>();
+      const [v1, v3] = await Promise.all([judgePrinciples(query, [p]), judgePrinciples(query, [p], { version: 3, grades, conditions })]);
+      const re = (PROCEDURAL_GATES as Record<string, RegExp>)[r.principle];
+      return {
+        n: r.n,
+        v1: ({ yes: "Y", maybe: "M", no: "N" } as Record<string, string>)[v1?.get(p.id) ?? ""] ?? "-",
+        v3: ({ direct: "D", supporting: "S", conditional: "C", none: "N" } as Record<string, string>)[grades.get(p.id) ?? ""] ?? "-",
+        gate: re ? (re.test(r.facts) ? "pass" : "block") : "",
+        ...(conditions.get(p.id) ? { q: conditions.get(p.id) } : {}),
+      };
+    };
+    const out = [];
+    for (let i = 0; i < rows.length; i += 4) out.push(...(await Promise.all(rows.slice(i, i + 4).map(one))));
+    return NextResponse.json({ set: "applicability", results: out });
+  }
 
   type Q = { id: string; facts: string; gold: string[]; forbidden?: string[]; caseId?: string };
   let queries: Q[] = [];
