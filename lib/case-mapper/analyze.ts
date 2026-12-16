@@ -4,7 +4,8 @@ import { classifyWithLLM } from "./llm-classifier";
 import { semanticSearch } from "./semantic-search";
 import { matchPrinciples } from "./principle-match.mjs";
 import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
-import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "./principle-semantic";
+import { loadPrincipleContext, rerankPrinciples, judgePrinciples, type Grade } from "./principle-semantic";
+import { applicabilityDisplayEnabled, applyApplicability, orderByApplicability, type Applicability } from "./principle-applicability.mjs";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
 import { caseAuthority as documentAuthority, authoritySummary, type DocumentKind } from "@/lib/case-authority.mjs";
@@ -243,6 +244,9 @@ export type RetrievedPrinciple = {
   slug: string | null;
   matchedTerms: string[];
   rank: number;
+  /** «ينطبق مباشرة / مساند / ينطبق إذا ثبت…» (safi, 16 Dec 2026). Set only in
+   * the test environment (never in production); absent = shown as before. */
+  applicability?: Applicability;
 };
 
 export type IssueLens = {
@@ -3640,23 +3644,38 @@ async function analyzeCaseCore(
             .map(([id]) => principleRows.find((p) => p.id === id))
             .filter((p): p is (typeof principleRows)[number] => Boolean(p))
         : [];
-      const verdicts = shortlist.length ? await judgePrinciples(sem.query, shortlist) : null;
-      const chosen = scores
+      // Test environment only (safi, 16 Dec): the four-grade judge (v3) plus
+      // «الوقائع اللازمة»; a conditional principle is shown with its question
+      // instead of being dropped, and is never the governing one. Production
+      // keeps the current check unchanged.
+      const withApplicability = applicabilityDisplayEnabled();
+      const grades = new Map<string, Grade>();
+      const judged = shortlist.length
+        ? await judgePrinciples(sem.query, shortlist, withApplicability ? { version: 3, grades } : {})
+        : null;
+      const applied = withApplicability && judged && grades.size ? applyApplicability(grades, shortlist, input.facts) : null;
+      const verdicts = applied ? applied.verdicts : judged;
+      const applicabilityOf = (id: string) => applied?.applicability.get(id);
+      let chosen = scores
         ? rankPrinciples(principleRows, scores, { facts: input.facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms, verdicts })
             .map((x) => ({ p: x.p, reserved: x.reserved }))
         : lexical.map((p) => ({ p, reserved: isReserved(p) }));
+      if (applied) chosen = orderByApplicability(chosen, (x) => applicabilityOf(x.p.id));
       // A principle with a reservation («قيد التحقق») may be cited with its
       // note (Safi, 12 Dec) but is never the governing one: an unreserved
-      // principle, when there is one, goes first.
-      const firstClean = chosen.findIndex((x) => !x.reserved);
+      // principle, when there is one, goes first. A conditional one is never
+      // governing either.
+      const canGovern = (x: (typeof chosen)[number]) => !x.reserved && applicabilityOf(x.p.id)?.grade !== "conditional";
+      const firstClean = chosen.findIndex(canGovern);
       if (firstClean > 0) chosen.unshift(...chosen.splice(firstClean, 1));
       const SEM_PRINCIPLE_TERM = scores ? "مطابقة بالمعنى على الوقائع" : SEM_TERM;
       const semPrinciples: RetrievedPrinciple[] = chosen.map(({ p: r }, i) => ({
         id: r.id, title: r.title_ar ?? "", category: r.category,
         ...digestOf(r.summary_ar, r.current_status, r.title_ar), slug: r.slug,
         matchedTerms: [SEM_PRINCIPLE_TERM], rank: 3 - i,
+        ...(applicabilityOf(r.id) ? { applicability: applicabilityOf(r.id) } : {}),
       }));
-      const governing = chosen[0] && !chosen[0].reserved ? semPrinciples[0] : null;
+      const governing = chosen[0] && canGovern(chosen[0]) ? semPrinciples[0] : null;
       const laws: RetrievedAuthority[] = sem.hits.map((h, i) => {
         const m = metaById.get(h.articleId);
         const law = Array.isArray(m?.laws) ? m?.laws[0] : m?.laws;
