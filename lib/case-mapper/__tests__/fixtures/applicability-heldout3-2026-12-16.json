@@ -1,0 +1,230 @@
+{
+ "_note": "THIRD independent applicability set, written and frozen 2026-12-16 BEFORE the required-facts rule was built or run. Hypothetical, no personal data. design = drafter's intent, NOT gold; gold = safi's adjudication. Never tune on this set.",
+ "frozenMd5": "3b0cb3538f0748cce664fa36e9497686",
+ "rows": [
+  {
+   "n": 1,
+   "facts": "بعت عربيتي لزول بعقد مكتوب، وطلع العقد باطل لأن العربية كانت مرهونة للبنك وقت البيع. البيع كان في 2010 والمشتري رفع دعوى بطلان الشهر الماضي.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 2,
+   "facts": "في زول عايز يبطل عقد بيع بيت اتعمل زمان، وبيقول العقد باطل لأنو البائع كان قاصر.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "C",
+   "designMissingFact": "متى أُبرم العقد ومتى رُفعت الدعوى"
+  },
+  {
+   "n": 3,
+   "facts": "الحكومة عايزة تبطل عقد إيجار أرض زراعية لأنه مخالف للقانون، والمستأجر قال العقد صحيح.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "C",
+   "designMissingFact": "سبب البطلان وتاريخ العقد"
+  },
+  {
+   "n": 4,
+   "facts": "شريكي في البيت المشترك باع نصيبه لزول غريب، وسجل البيع في السجل قبل خمسة أشهر، وأنا ما عرفت إلا أمس.",
+   "principle": "preemption-conditions-time-limits-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 5,
+   "facts": "أخوي باع نصيبه في المزرعة اللي بيناتنا لتاجر، وأنا عايز أشفع.",
+   "principle": "preemption-conditions-time-limits-sudan",
+   "design": "C",
+   "designMissingFact": "متى علم بتسجيل البيع"
+  },
+  {
+   "n": 6,
+   "facts": "عامل بناء وقع من السقالة في رمضان الماضي وانكسرت رجله، وقدم طلب التعويض بعد شهرين من الحادث.",
+   "principle": "work-injury-compensation-claim-time-limit-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 7,
+   "facts": "سواق في شركة نقل حصل ليه حادث أثناء الشغل، والشركة رفضت تعوضه.",
+   "principle": "work-injury-compensation-claim-time-limit-sudan",
+   "design": "C",
+   "designMissingFact": "تاريخ الحادث وتاريخ المطالبة"
+  },
+  {
+   "n": 8,
+   "facts": "عامل اتعور في المصنع، وعايز يعرف هل يقدر يشتغل في مصنع تاني.",
+   "principle": "work-injury-compensation-claim-time-limit-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 9,
+   "facts": "موظفة في وزارة الصحة اتخصم من راتبها شهرين بقرار من المدير، وتظلمت للوكيل قبل ستين يوم وما ردوا عليها، وعايزة ترفع طعن إداري.",
+   "principle": "administrative-appeal-grievance-time-limits-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 10,
+   "facts": "مهندس في المحلية صدر قرار بإيقافه عن العمل، وعايز يطعن في القرار.",
+   "principle": "administrative-appeal-grievance-time-limits-sudan",
+   "design": "C",
+   "designMissingFact": "هل تظلم ومتى"
+  },
+  {
+   "n": 11,
+   "facts": "الشركة الخاصة اللي بشتغل فيها نقلتني من فرع الخرطوم لفرع بورتسودان.",
+   "principle": "administrative-appeal-grievance-time-limits-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 12,
+   "facts": "المحكمة حكمت لي ضد شركة، والشركة استأنفت، وبعدها ما حضرت أي جلسة ولا دفعت الرسوم لمدة سنة.",
+   "principle": "limits-of-right-to-appeal-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 13,
+   "facts": "اتفقت مع خصمي على صلح أمام المحكمة والمحكمة أصدرت حكم بالصلح، وهسي هو عايز يستأنف.",
+   "principle": "limits-of-right-to-appeal-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 14,
+   "facts": "خسرت القضية في المحكمة الابتدائية وعايز أستأنف.",
+   "principle": "limits-of-right-to-appeal-sudan",
+   "design": "C",
+   "designMissingFact": "هل فات ميعاد الطعن أو الحكم رضائي"
+  },
+  {
+   "n": 15,
+   "facts": "صاحب العمل أنهى عقدي في أول الشهر وقال لي ما تجي بكرة، وعقدي ما محدد بمدة.",
+   "principle": "notice-termination-employment-contract-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 16,
+   "facts": "الشركة قالت لي عقدك انتهى، وأنا اشتغلت معاهم سبع سنين.",
+   "principle": "notice-termination-employment-contract-sudan",
+   "design": "C",
+   "designMissingFact": "هل أُعطي إنذاراً ونوع العقد"
+  },
+  {
+   "n": 17,
+   "facts": "استأجرت دكان لمدة سنتين، وبعد ست شهور اتنقلت لولاية تانية بسبب الحرب وما بقدر أواصل، وعايز أفسخ الإيجار.",
+   "principle": "lease-emergency-excuse-termination-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 18,
+   "facts": "أنا مستأجر شقة وعايز أطلع منها قبل نهاية العقد.",
+   "principle": "lease-emergency-excuse-termination-sudan",
+   "design": "C",
+   "designMissingFact": "ما العذر الطارئ"
+  },
+  {
+   "n": 19,
+   "facts": "صاحب البيت عايز يزيد الإيجار وأنا رافض.",
+   "principle": "lease-emergency-excuse-termination-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 20,
+   "facts": "ولد عمره عشر سنين رمى حجر على عربية في الشارع وكسر زجاجها، وصاحب العربية رفع دعوى تعويض على أبوه.",
+   "principle": "supervisor-liability-for-others-acts-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 21,
+   "facts": "عامل في ورشتي كسر عربية زبون وهو بيصلحها، والزبون عايز تعويض مني.",
+   "principle": "supervisor-liability-for-others-acts-sudan",
+   "design": "C",
+   "designMissingFact": "هل المسؤولية عن تابع أم عن قاصر تحت الرقابة"
+  },
+  {
+   "n": 22,
+   "facts": "المتهم عمره 15 سنة وقت الجريمة، والمحكمة حاكمته كأنه بالغ.",
+   "principle": "criminal-incapacity-insanity-intoxication-age-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 23,
+   "facts": "المتهم بيقول إنه ما كان في وعيه وقت الحادث.",
+   "principle": "criminal-incapacity-insanity-intoxication-age-sudan",
+   "design": "C",
+   "designMissingFact": "سبب فقد الوعي (جنون/سكر) ودليله"
+  },
+  {
+   "n": 24,
+   "facts": "الشاهد الوحيد في القضية طفل عمره ثمانية سنين، والدفاع طعن في شهادته.",
+   "principle": "witness-competence-child-expert-testimony-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 25,
+   "facts": "أبوي توفى وعندنا أخ قاصر، وعمي عايز يبيع البيت اللي ورثناه.",
+   "principle": "protection-of-minors-property-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 26,
+   "facts": "أبوي توفى وعمي عايز يبيع البيت اللي ورثناه.",
+   "principle": "protection-of-minors-property-sudan",
+   "design": "C",
+   "designMissingFact": "هل بين الورثة قاصر"
+  },
+  {
+   "n": 27,
+   "facts": "زوجي طلقني بالتلفون وقال لي إنتي حرة، وبعدين قال ما كان قاصد الطلاق.",
+   "principle": "proof-of-divorce-intent-implicit-words-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 28,
+   "facts": "زوجي طلقني طلقة واحدة أمام المأذون وعايزة نفقة العدة.",
+   "principle": "proof-of-divorce-intent-implicit-words-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 29,
+   "facts": "البنك باع البيت المرهون ليه بالمزاد لأني ما سددت القرض، وأنا شايف السعر قليل وعايز أطعن في البيع أمام المحكمة.",
+   "principle": "mortgaged-property-bank-sale-statutory-arbitration-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 30,
+   "facts": "البنك عايز يحجز على بيتي.",
+   "principle": "mortgaged-property-bank-sale-statutory-arbitration-sudan",
+   "design": "C",
+   "designMissingFact": "هل البيت مرهون للبنك وهل بيع"
+  },
+  {
+   "n": 31,
+   "facts": "سجلت علامة تجارية لمنتجي، وشركة تانية بقت تبيع منتج بنفس الشكل والاسم.",
+   "principle": "trademarks-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 32,
+   "facts": "شركة منافسة فتحت محل جنب محلي وبتبيع نفس البضاعة بسعر أقل.",
+   "principle": "trademarks-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  }
+ ]
+}
