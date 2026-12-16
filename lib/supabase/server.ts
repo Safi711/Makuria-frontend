@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 /**
  * Server-side Supabase client for use in Server Components, Route
@@ -10,8 +11,10 @@ import { cookies } from "next/headers";
  * Uses only the anon key — RLS still applies. A signed-in user's session
  * is what grants them access to their own rows (e.g. matters, lawyer_profiles),
  * exactly as it already does for the existing platform.
+ *
+ * One client per request: the header, the metadata and the page share it.
  */
-export async function createClient() {
+export const createClient = cache(async () => {
   const cookieStore = await cookies();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -39,4 +42,4 @@ export async function createClient() {
       },
     },
   });
-}
+});

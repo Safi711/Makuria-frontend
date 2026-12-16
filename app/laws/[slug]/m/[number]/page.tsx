@@ -21,6 +21,7 @@ import {
   sortByDateDesc,
 } from "@/lib/case-links";
 import { ARTICLES_PAGE_SIZE } from "@/lib/laws";
+import { assertRead } from "@/lib/static-twins";
 import { articleAnchor, articleName, articlePath, articlePermalink } from "@/lib/share";
 import { SITE_URL, clampDescription, westernDigits, shareMeta } from "@/lib/site";
 
@@ -48,23 +49,78 @@ function decodeNumber(raw: string): string {
   }
 }
 
-/** The law and the article, read once and shared by metadata and the page. */
+/**
+ * The article numbers of a law, in reading order, kept in the server's memory
+ * for ten minutes. Neighbouring articles are usually opened one after another,
+ * and each page only needs its own position in the list.
+ */
+const ORDER_TTL_MS = 10 * 60 * 1000;
+const orderByLaw = new Map<string, { at: number; numbers: string[] }>();
+
+async function articleOrder(supabase: Awaited<ReturnType<typeof createClient>>, lawId: string): Promise<string[]> {
+  const hit = orderByLaw.get(lawId);
+  if (hit && Date.now() - hit.at < ORDER_TTL_MS) return hit.numbers;
+  const { data, error } = await supabase
+    .from("articles")
+    .select("article_number")
+    .eq("law_id", lawId)
+    .order("article_number_int", { ascending: true, nullsFirst: false })
+    .order("display_order", { ascending: true, nullsFirst: false })
+    .order("article_number", { ascending: true })
+    .range(0, 4999);
+  // A failed read is not remembered: the next visit asks again.
+  if (error || !data) return hit?.numbers ?? [];
+  const numbers = data.map((r) => (r.article_number ?? "").trim());
+  orderByLaw.set(lawId, { at: Date.now(), numbers });
+  return numbers;
+}
+
+type LawRow = {
+  id: string;
+  slug: string;
+  title_ar: string | null;
+  title_en: string | null;
+  law_number: string | number | null;
+  year_issued: number | null;
+  date_issued: string | null;
+  status: string | null;
+};
+type ArticleRow = {
+  id: string;
+  article_number: string;
+  title_ar: string | null;
+  content_ar: string | null;
+  status_note_ar: string | null;
+  law: LawRow;
+  chapter: { title_ar: string | null } | null;
+  links: CaseLink[];
+};
+
+const LAW_FIELDS = "id, slug, title_ar, title_en, law_number, year_issued, date_issued, status";
+
+/**
+ * The article with its law, chapter and rulings, in one read shared by the
+ * metadata and the page. These were four separate reads; article pages are by
+ * far the most visited (mostly by crawlers), so each one counts.
+ */
 const load = cache(async (slug: string, wanted: string) => {
   const supabase = await createClient();
-  const { data: law } = await supabase
-    .from("laws")
-    .select("id, slug, title_ar, title_en, law_number, year_issued, date_issued, status")
-    .eq("slug", slug)
-    .maybeSingle();
-  if (!law) return { law: null, article: null } as const;
-
-  const { data: article } = await supabase
+  const { data, error } = await supabase
     .from("articles")
-    .select("id, article_number, title_ar, content_ar, status_note_ar, chapter_id")
-    .eq("law_id", law.id)
+    .select(
+      `id, article_number, title_ar, content_ar, status_note_ar, law:laws!articles_law_id_fkey!inner(${LAW_FIELDS}), chapter:chapters!articles_chapter_id_fkey(title_ar), links:case_law_references!case_law_references_article_id_fkey(${CASE_LINK_SELECT})`
+    )
+    .eq("law.slug", slug)
     .eq("article_number", wanted)
     .maybeSingle();
-  return { law, article } as const;
+  assertRead(error, "article");
+  const article = data as unknown as ArticleRow | null;
+  if (article) return { law: article.law, article } as const;
+
+  // No such article: is the law itself there? Decides where the visitor lands.
+  const { data: law, error: lawError } = await supabase.from("laws").select(LAW_FIELDS).eq("slug", slug).maybeSingle();
+  assertRead(lawError, "law");
+  return { law: law as LawRow | null, article: null } as const;
 });
 
 export async function generateMetadata(props: PageProps<"/laws/[slug]/m/[number]">): Promise<Metadata> {
@@ -109,23 +165,11 @@ export default async function ArticlePage(props: PageProps<"/laws/[slug]/m/[numb
 
   // Position in the law, in the same order as the law page: gives the
   // previous/next article and the page of the law this article sits on.
-  const [{ data: order }, { data: chapter }, { data: linkRows }, { data: credits }] = await Promise.all([
-    supabase
-      .from("articles")
-      .select("article_number")
-      .eq("law_id", law.id)
-      .order("article_number_int", { ascending: true, nullsFirst: false })
-      .order("display_order", { ascending: true, nullsFirst: false })
-      .order("article_number", { ascending: true })
-      .range(0, 4999),
-    article.chapter_id
-      ? supabase.from("chapters").select("title_ar").eq("id", article.chapter_id).maybeSingle()
-      : Promise.resolve({ data: null }),
-    supabase.from("case_law_references").select(CASE_LINK_SELECT).eq("article_id", article.id),
+  const [numbers, { data: credits }] = await Promise.all([
+    articleOrder(supabase, law.id),
     supabase.rpc("report_credits", { p_type: "article", p_refs: [article.id] }),
   ]);
 
-  const numbers = (order ?? []).map((r) => (r.article_number ?? "").trim());
   const index = numbers.indexOf(article.article_number.trim());
   const prev = index > 0 ? numbers[index - 1] : null;
   const next = index >= 0 && index < numbers.length - 1 ? numbers[index + 1] : null;
@@ -134,7 +178,7 @@ export default async function ArticlePage(props: PageProps<"/laws/[slug]/m/[numb
     articleAnchor(article.article_number)
   )}`;
 
-  const caseLinks = sortByDateDesc((linkRows ?? []) as unknown as CaseLink[]);
+  const caseLinks = sortByDateDesc(article.links);
   const creditNames = ((credits ?? []) as { reporter_name: string }[]).map((c) => c.reporter_name);
 
   const shareLabels = {
@@ -207,7 +251,7 @@ export default async function ArticlePage(props: PageProps<"/laws/[slug]/m/[numb
         <a href={`/laws/${slug}`} className="underline underline-offset-2">
           {lawTitle}
         </a>
-        {chapter?.title_ar ? ` · ${chapter.title_ar}` : ""}
+        {article.chapter?.title_ar ? ` · ${article.chapter.title_ar}` : ""}
       </p>
 
       <div className="mb-3 flex justify-end">

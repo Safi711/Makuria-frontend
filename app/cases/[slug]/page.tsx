@@ -8,6 +8,7 @@ import { SITE_URL, clampDescription, sourceNameAr, shareMeta } from "@/lib/site"
 import { ShareActions } from "@/components/ShareActions";
 import { FontSizeControl } from "@/components/FontSizeControl";
 import { articleName } from "@/lib/share";
+import { assertRead } from "@/lib/static-twins";
 import { CaseAuthorityCard, DocumentTypeLine } from "@/components/CaseAuthorityCard";
 import { caseAuthority } from "@/lib/case-authority.mjs";
 import { earlierLawLabel, lawReferenceLabel, predatesLaw, referenceLabel } from "@/lib/case-links";
@@ -22,12 +23,13 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { slug } = await props.params;
   const supabase = await createClient();
-  const { data: c } = await supabase
+  const { data: c, error } = await supabase
     .from("cases")
     .select("case_title_ar, case_number, judgment_date, principle_ar, summary_ar, subject_ar")
     .eq("slug", slug)
     .maybeSingle();
 
+  assertRead(error, "case");
   if (!c) return { title: "سابقة غير موجودة", robots: { index: false, follow: true } };
 
   const title = c.case_title_ar || `قضية ${c.case_number ?? ""}`.trim();
@@ -55,7 +57,7 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
   const locale = await getLocale();
   const supabase = await createClient();
 
-  const { data: caseRow } = await supabase
+  const { data: caseRow, error: caseError } = await supabase
     .from("cases")
     .select(
       "id, case_title_ar, case_number, judgment_date, plaintiff_ar, defendant_ar, subject_ar, facts_ar, legal_issue_ar, ruling_ar, reasoning_ar, principle_ar, verified, court_id, source_url, authority_note_ar, metadata, court:courts(name_ar, slug, court_type)"
@@ -63,6 +65,7 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
     .eq("slug", slug)
     .maybeSingle();
 
+  assertRead(caseError, "case");
   if (!caseRow) notFound();
 
   const caseSource = sourceNameAr(caseRow.source_url);
@@ -82,12 +85,13 @@ export default async function CaseDetailPage(props: PageProps<"/cases/[slug]">) 
     law: { slug: string; title_ar: string | null; year_issued: number | null } | null;
     article: { article_number: string | null; article_number_int: number | null } | null;
   };
-  const { data: refRows } = await supabase
+  const { data: refRows, error: refsError } = await supabase
     .from("case_law_references")
     .select(
       "reference_type, note_ar, law:laws(slug, title_ar, year_issued), article:articles(article_number, article_number_int)"
     )
     .eq("case_id", caseRow.id);
+  assertRead(refsError, "case references");
   const articleRefs = ((refRows ?? []) as unknown as ArticleRef[])
     .filter((r) => r.law)
     .sort(
