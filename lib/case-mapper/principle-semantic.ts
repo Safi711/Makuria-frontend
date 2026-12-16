@@ -67,6 +67,15 @@ export async function loadPrincipleContext(supabase: SupabaseClient): Promise<Pr
 const SHORTLIST = 25;
 const CORE_CAP = 500;
 
+// A burst of concurrent callers (live case pages plus the principle-eval
+// benchmark, which runs several queries in parallel) can outrun Voyage's
+// rate limit together even though each caller alone stays under it — 32
+// benchmark calls hit this in one burst on 15 Dec 2026. On 429, honor
+// Voyage's own Retry-After when it sends one; otherwise back off
+// exponentially with jitter (capped at 8s/attempt) so concurrent retries
+// don't all land on the same instant (Safi, 15 Dec 2026).
+const RERANK_MAX_RETRIES = 4;
+
 async function rerank(query: string, documents: string[], voyageKey: string): Promise<{ scores: Array<{ index: number; relevance_score: number }>; tokens: number }> {
   for (let attempt = 0; ; attempt++) {
     const r = await fetch("https://api.voyageai.com/v1/rerank", {
@@ -75,7 +84,14 @@ async function rerank(query: string, documents: string[], voyageKey: string): Pr
       body: JSON.stringify({ query, documents, model: "rerank-2.5" }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    if (r.status === 429 && attempt < 2) { await new Promise((res) => setTimeout(res, 1500 * (attempt + 1))); continue; }
+    if (r.status === 429 && attempt < RERANK_MAX_RETRIES) {
+      const retryAfter = Number(r.headers.get("retry-after"));
+      const wait = Number.isFinite(retryAfter) && retryAfter > 0
+        ? retryAfter * 1000
+        : Math.min(8000, 1000 * 2 ** attempt) + Math.random() * 300;
+      await new Promise((res) => setTimeout(res, wait));
+      continue;
+    }
     if (!r.ok) throw new Error(`voyage rerank ${r.status}`);
     const j = (await r.json()) as { data: Array<{ index: number; relevance_score: number }>; usage?: { total_tokens?: number } };
     return { scores: j.data, tokens: j.usage?.total_tokens ?? 0 };

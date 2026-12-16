@@ -43,6 +43,34 @@ async function postJson(url: string, headers: Record<string, string>, body: unkn
   return r.json();
 }
 
+// Voyage specifically (embeddings + rerank below): retries a 429 with
+// backoff instead of failing the whole search immediately. Anthropic calls
+// above are unaffected — they weren't the ones rate-limiting (Safi, 15 Dec
+// 2026: "[semantic_search] failed: api.voyageai.com 429", recurring since
+// 31 Oct, and worse under the principle-eval benchmark's concurrency).
+const VOYAGE_MAX_RETRIES = 3;
+
+async function postJsonVoyage(url: string, headers: Record<string, string>, body: unknown): Promise<any> {
+  for (let attempt = 0; ; attempt++) {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (r.status === 429 && attempt < VOYAGE_MAX_RETRIES) {
+      const retryAfter = Number(r.headers.get("retry-after"));
+      const wait = Number.isFinite(retryAfter) && retryAfter > 0
+        ? retryAfter * 1000
+        : Math.min(8000, 1000 * 2 ** attempt) + Math.random() * 300;
+      await new Promise((res) => setTimeout(res, wait));
+      continue;
+    }
+    if (!r.ok) throw new Error(`${new URL(url).host} ${r.status}`);
+    return r.json();
+  }
+}
+
 /** A separate yes/no check: do the facts raise any legal issue at all?
  * Kept apart from the restatement on purpose — adding this rule to the
  * restatement prompt changed its wording for real disputes and cost three
@@ -110,7 +138,7 @@ export async function semanticSearch(
     if (!/^pa-[A-Za-z0-9_-]{20,}$/.test(voyageKey)) {
       console.error(`[semantic_search] VOYAGE_API_KEY looks wrong: length=${voyageKey.length} starts_with_pa=${voyageKey.startsWith("pa-")} has_space=${/\s/.test(voyageKey)}`);
     }
-    const emb = await postJson("https://api.voyageai.com/v1/embeddings", voyageH, {
+    const emb = await postJsonVoyage("https://api.voyageai.com/v1/embeddings", voyageH, {
       input: [query], model: "voyage-4", input_type: "query", output_dimension: 1024,
     });
     const vec: number[] = emb.data[0].embedding;
@@ -132,7 +160,7 @@ export async function semanticSearch(
 
     const docs = rows.map((r) =>
       `${r.law_title} — المادة ${r.article_number ?? ""}${r.title_ar ? ` (${r.title_ar})` : ""}\n${r.content_ar ?? ""}`);
-    const rr = await postJson("https://api.voyageai.com/v1/rerank", voyageH, {
+    const rr = await postJsonVoyage("https://api.voyageai.com/v1/rerank", voyageH, {
       query, documents: docs, model: "rerank-2.5", top_k: Math.min(topN, rows.length),
     });
 
