@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         {
+          source: "/laws/:slug([a-z0-9-]+)/m/:number",
+          missing: SIGNED_OUT_ARABIC,
+          destination: "/s/laws/:slug/m/:number",
+        },
+        {
           source: "/laws/:slug([a-z0-9-]+)",
           has: [{ type: "query", key: "page", value: "(?<page>[1-9][0-9]{0,2})" }],
           missing: SIGNED_OUT_ARABIC,
@@ -37,6 +42,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // The stored copies have no public address of their own.
+      { source: "/s/laws/:slug/m/:number", destination: "/laws/:slug/m/:number", permanent: false },
       { source: "/s/laws/:slug/p/:page", destination: "/laws/:slug?page=:page", permanent: false },
       { source: "/s/laws/:slug", destination: "/laws/:slug", permanent: false },
       { source: "/s/cases/:slug", destination: "/cases/:slug", permanent: false },
