@@ -14,9 +14,11 @@
  *
  * Freshness: a stored page is rebuilt after a day, and by every deployment.
  *
- * Article pages (/laws/{slug}/m/{n}) are deliberately NOT stored: there are
- * more than 8,000, and writing them all after each deployment could use up the
- * plan's separate allowance for stored-page writes.
+ * Article pages (/laws/{slug}/m/{n}) are stored too, since 2026-12-18: they
+ * are the pages crawlers open most, and were the main use of the allowance.
+ * There are more than 8,000, so none is built ahead (generateStaticParams
+ * returns nothing): each is stored the first time it is opened after a
+ * deployment, never all at once.
  */
 /**
  * Stops the page when a read it depends on failed. Without this, a moment of
