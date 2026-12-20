@@ -3,6 +3,7 @@
 // 2002 amendment, 2009 passage date, 2017 prosecution independence, 2020 Gazette 1904, 2025 reports,
 // and the MoJ 9th-edition cut-off (31/3/2015). Nothing is assumed: undocumented dates stay ranges,
 // no historical text is invented (missing text = null), nothing is marked verified.
+// rev3: 2009 article list = the 24 numbered in the Arabic amendment (safi full report, §5).
 // Run: node docs/design/temporal-pilot/cpa-1991-pilot.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { lawAsOf } from "../../../lib/case-mapper/law-as-of.mjs";
@@ -28,15 +29,16 @@ const ACTS = [
     src: "هوامش الطبعة المراجعة؛ صلته بالمرسوم المؤقت 4/2002 لم تُحسم، والمواد المتأثرة لم تُحصر" },
   { key: "7/2004", label: "القانون رقم 7 لسنة 2004", eff: yr(2004), articles: ["13", "180"], complete: true, src: SRC_MOJ },
   { key: "17/2009", label: "القانون رقم 17 لسنة 2009", eff: r("2009-05-20", "2009-12-31"), complete: false,
-    articles: ["3", "4", "5", "6", "8", "23", "103", "124", "127", "135", "192", "193"],
-    src: "أُجيز 20/5/2009 (وثيقة الأمم المتحدة A/64/566 ص32)؛ النفاذ من تاريخ التوقيع وهو غير مدوّن؛ الوثيقة العربية (REDRESS) تمس 24 مادة، والمحصور هنا 12" },
+    // 24 explicitly numbered articles in the Arabic amendment document (safi report §5: candidates before checking the final signed version)
+    articles: ["3", "4", "5", "6", "8", "15", "17", "18", "20", "22", "23", "37", "55", "58", "76", "103", "124", "127", "135", "165", "182", "188", "192", "193"],
+    src: "أُجيز 20/5/2009 (وثيقة الأمم المتحدة A/64/566 ص32)؛ النفاذ من تاريخ التوقيع وهو غير مدوّن؛ قائمة المواد من الوثيقة العربية (REDRESS) مرشحة قبل مطابقة النسخة الموقعة، وفيها قواعد استبدال عامة للمصطلحات" },
   { key: "20/2012", label: "قانون التعديلات المتنوعة رقم 20 لسنة 2012", eff: yr(2012), complete: true,
     articles: ["5", "6", "8", "15", "17", "18", "20", "23", "37", "55", "58", "76", "127", "135", "165", "182", "188", "192", "193"], src: SRC_MOJ },
   { key: "12/2020", label: "التشريع رقم 12 لسنة 2020", eff: r("2020-04-22", "2020-07-09"), articles: ["3", "4", "38"], complete: false,
     src: "الجريدة الرسمية العدد 1904 بتاريخ 13/7/2020 (ص 4، 13، 14)؛ أُجيز 22/4، وأُعلن التوقيع بحلول 9/7؛ النفاذ بالتوقيع لا بالنشر" },
 ];
 // Not versions (no documented text change of these articles): flags only.
-const INSTITUTIONAL = { "5": "استقلال النيابة 2017", "17": "استقلال النيابة 2017", "37": "استقلال النيابة 2017", "58": "استقلال النيابة 2017" };
+const INSTITUTIONAL = { "5": "استقلال النيابة 2017 (ومرسوم 7/2026 بشأن النيابة يحتاج فحصاً)", "17": "استقلال النيابة 2017 (ومرسوم 7/2026 بشأن النيابة يحتاج فحصاً)", "37": "استقلال النيابة 2017 (ومرسوم 7/2026 بشأن النيابة يحتاج فحصاً)", "58": "استقلال النيابة 2017 (ومرسوم 7/2026 بشأن النيابة يحتاج فحصاً)" };
 const REPORTED_ONLY = { "38": "تعديلات 2025 (إجازة 19/2/2025، وتقارير 21/9 عن المادة 38) موثقة إعلامياً فقط" };
 
 const CURRENT_MD5 = JSON.parse(readFileSync(new URL("cpa-1991-current-md5.json", here), "utf8"));
@@ -67,6 +69,7 @@ function versionsFor(article) {
   });
 }
 
+export { ACTS, versionsFor, flagsFor };
 const qs = JSON.parse(readFileSync(new URL("cpa-1991-questions-input.json", here), "utf8"));
 const all = new Set(ACTS.flatMap((a) => a.articles));
 const fixture = Object.fromEntries([...all].map((a) => [a, versionsFor(a)]));
@@ -77,7 +80,7 @@ function flagsFor(art, exam) {
   for (const a of partial) {
     if (a.articles.includes(art)) continue;
     if (a.key === "8/2002" && exam >= "2002") f.push("تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991");
-    if (a.key === "17/2009" && exam >= "2009-05") f.push("تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي");
+    if (a.key === "17/2009" && exam >= "2009-05") f.push("تعديل 2009 فيه قواعد استبدال عامة للمصطلحات خارج المواد المرقمة؛ قد يمس المادة");
   }
   if (INSTITUTIONAL[art]) f.push(`تغيير مؤسسي: ${INSTITUTIONAL[art]} (لا يمس تاريخ امتحان قبله)`);
   return f;
@@ -114,6 +117,6 @@ console.log(`articles with versions: ${all.size}, versions: ${Object.values(fixt
 console.log(`pairs: ${rows.length} over ${new Set(rows.map((x) => x.q)).size} questions; certain ${count((x) => x.status === "certain")}; basis ${count((x) => x.basis === "basis")}`);
 for (const k of ["historical_text_missing", "date_sensitive", "consolidated_text_version", "no_candidate"])
   console.log(`${k}: ${count((x) => x.kind === k)} pairs; Qs ${qsWith((x) => x.kind === k).join(",")}`);
-console.log(`pairs flagged (coverage/institutional): ${count((x) => x.flags.length)}; flagged 2009-list gap Qs ${qsWith((x) => x.flags.some((f) => f.includes("24 مادة"))).join(",")}`);
+console.log(`pairs flagged (coverage/institutional): ${count((x) => x.flags.length)}; flagged 2009 general-substitution Qs ${qsWith((x) => x.flags.some((f) => f.includes("استبدال"))).join(",")}`);
 for (const x of rows.filter((x) => x.kind === "date_sensitive")) console.log(`  date_sensitive Q${x.q} ${x.session} art ${x.article}`);
 console.log(`today ${TODAY}: ${today.map((t) => `${t.article}=${t.status}${t.candidates.length > 1 ? `(${t.candidates.length})` : ""}`).join(" ")}`);
