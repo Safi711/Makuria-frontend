@@ -1,1889 +1,2650 @@
-[
- {
-  "q": 1,
-  "session": "فبراير 2004",
-  "exam": "2004-02",
-  "decision": "معلّق لحين التحقق العلمي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 2,
-  "session": "فبراير 2004",
-  "exam": "2004-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 2,
-  "session": "فبراير 2004",
-  "exam": "2004-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 6,
-  "session": "فبراير 2004",
-  "exam": "2004-02",
-  "decision": "معتمد للتدريب على التحليل القانوني",
-  "article": "135",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 8,
-  "session": "فبراير 2004",
-  "exam": "2004-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "180",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 7 لسنة 2004"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 8,
-  "session": "فبراير 2004",
-  "exam": "2004-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "188",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 9,
-  "session": "فبراير 2004",
-  "exam": "2004-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "180",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 7 لسنة 2004"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 9,
-  "session": "فبراير 2004",
-  "exam": "2004-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "182",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 9,
-  "session": "فبراير 2004",
-  "exam": "2004-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "188",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 10,
-  "session": "أغسطس 2004",
-  "exam": "2004-08",
-  "decision": "معلّق لحين التحقق العلمي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 12,
-  "session": "أغسطس 2004",
-  "exam": "2004-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "17",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 12,
-  "session": "أغسطس 2004",
-  "exam": "2004-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "18",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 12,
-  "session": "أغسطس 2004",
-  "exam": "2004-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 13,
-  "session": "أغسطس 2004",
-  "exam": "2004-08",
-  "decision": "معلّق لحين التحقق العلمي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 13,
-  "session": "أغسطس 2004",
-  "exam": "2004-08",
-  "decision": "معلّق لحين التحقق العلمي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 16,
-  "session": "أغسطس 2004",
-  "exam": "2004-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "180",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 7 لسنة 2004"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 16,
-  "session": "أغسطس 2004",
-  "exam": "2004-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "182",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 16,
-  "session": "أغسطس 2004",
-  "exam": "2004-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "188",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 17,
-  "session": "فبراير 2005",
-  "exam": "2005-02",
-  "decision": "معلّق لحين التحقق العلمي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 18,
-  "session": "فبراير 2005",
-  "exam": "2005-02",
-  "decision": "معلّق لحين التحقق العلمي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 19,
-  "session": "فبراير 2005",
-  "exam": "2005-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 19,
-  "session": "فبراير 2005",
-  "exam": "2005-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "17",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 19,
-  "session": "فبراير 2005",
-  "exam": "2005-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 20,
-  "session": "فبراير 2005",
-  "exam": "2005-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 23,
-  "session": "فبراير 2005",
-  "exam": "2005-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 24,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 24,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "6",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 24,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "8",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 24,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "23",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 24,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "15",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 24,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "17",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 24,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "18",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 24,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "20",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 26,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 27,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معلّق لحين التحقق العلمي",
-  "article": "4",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 28,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "4",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 28,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "135",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 29,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "103",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 30,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "192",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 30,
-  "session": "يوليو 2005",
-  "exam": "2005-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "182",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 31,
-  "session": "فبراير 2006",
-  "exam": "2006-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 31,
-  "session": "فبراير 2006",
-  "exam": "2006-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "17",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 31,
-  "session": "فبراير 2006",
-  "exam": "2006-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 31,
-  "session": "فبراير 2006",
-  "exam": "2006-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 32,
-  "session": "فبراير 2006",
-  "exam": "2006-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 32,
-  "session": "فبراير 2006",
-  "exam": "2006-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 33,
-  "session": "فبراير 2006",
-  "exam": "2006-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "55",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 33,
-  "session": "فبراير 2006",
-  "exam": "2006-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "188",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 36,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 36,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 37,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "182",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 37,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "188",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 38,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 38,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "18",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 38,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "55",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 38,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 39,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتدريب على التحليل القانوني",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 39,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتدريب على التحليل القانوني",
-  "article": "188",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 40,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 40,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 42,
-  "session": "أغسطس 2006",
-  "exam": "2006-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 43,
-  "session": "أغسطس 2007",
-  "exam": "2007-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "4",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 45,
-  "session": "أغسطس 2007",
-  "exam": "2007-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "4",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 45,
-  "session": "أغسطس 2007",
-  "exam": "2007-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "135",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 46,
-  "session": "أغسطس 2007",
-  "exam": "2007-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 48,
-  "session": "أغسطس 2007",
-  "exam": "2007-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "192",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 48,
-  "session": "أغسطس 2007",
-  "exam": "2007-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "193",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 50,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 50,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 50,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 51,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "4",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 51,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 52,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "4",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 52,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "8",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 53,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "4",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 55,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 55,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 55,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 56,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "182",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 56,
-  "session": "فبراير 2008",
-  "exam": "2008-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "188",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 57,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "3",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 57,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "4",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 57,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 58,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "6",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 58,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "8",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 58,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "17",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 58,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "18",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 58,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "20",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 58,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "55",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 59,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "23",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 60,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 60,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 61,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 61,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 62,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "4",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 63,
-  "session": "أغسطس 2008",
-  "exam": "2008-08",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 64,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "6",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 64,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "8",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 64,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "17",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 64,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "55",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 65,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 66,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 66,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 66,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 67,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "17",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 67,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 67,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 68,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "76",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 70,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "135",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 70,
-  "session": "فبراير 2009",
-  "exam": "2009-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 71,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 71,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 72,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 72,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "17",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 72,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 72,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 73,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "4",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 73,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 73,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 74,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتدريب على التحليل القانوني",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 75,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 76,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتدريب على التحليل القانوني",
-  "article": "135",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991",
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "date_sensitive",
-  "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
- },
- {
-  "q": 76,
-  "session": "يوليو 2009",
-  "exam": "2009-07",
-  "decision": "معتمد للتدريب على التحليل القانوني",
-  "article": "182",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 78,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "135",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 79,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتدريب على التحليل القانوني",
-  "article": "76",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 79,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتدريب على التحليل القانوني",
-  "article": "192",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 80,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 81,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 81,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "188",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 83,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "5",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "بعد القانون رقم 17 لسنة 2009"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 83,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 83,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 84,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "37",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- },
- {
-  "q": 84,
-  "session": "فبراير 2010",
-  "exam": "2010-02",
-  "decision": "معتمد للتقييم الذاتي",
-  "article": "58",
-  "status": "uncertain",
-  "basis": "research_only",
-  "candidates": [
-   "النص الأصلي 1991"
-  ],
-  "kind": "pre_amendment_text_missing",
-  "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
- }
-]
+{
+ "exam": [
+  {
+   "q": 1,
+   "session": "فبراير 2004",
+   "exam": "2004-02",
+   "decision": "معلّق لحين التحقق العلمي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 2,
+   "session": "فبراير 2004",
+   "exam": "2004-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 2,
+   "session": "فبراير 2004",
+   "exam": "2004-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 6,
+   "session": "فبراير 2004",
+   "exam": "2004-02",
+   "decision": "معتمد للتدريب على التحليل القانوني",
+   "article": "135",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 8,
+   "session": "فبراير 2004",
+   "exam": "2004-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "180",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991",
+    "بعد القانون رقم 7 لسنة 2004"
+   ],
+   "kind": "date_sensitive",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
+  },
+  {
+   "q": 8,
+   "session": "فبراير 2004",
+   "exam": "2004-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "188",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 9,
+   "session": "فبراير 2004",
+   "exam": "2004-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "180",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991",
+    "بعد القانون رقم 7 لسنة 2004"
+   ],
+   "kind": "date_sensitive",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
+  },
+  {
+   "q": 9,
+   "session": "فبراير 2004",
+   "exam": "2004-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "182",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 9,
+   "session": "فبراير 2004",
+   "exam": "2004-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "188",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 10,
+   "session": "أغسطس 2004",
+   "exam": "2004-08",
+   "decision": "معلّق لحين التحقق العلمي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 12,
+   "session": "أغسطس 2004",
+   "exam": "2004-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "17",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 12,
+   "session": "أغسطس 2004",
+   "exam": "2004-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "18",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 12,
+   "session": "أغسطس 2004",
+   "exam": "2004-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 13,
+   "session": "أغسطس 2004",
+   "exam": "2004-08",
+   "decision": "معلّق لحين التحقق العلمي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 13,
+   "session": "أغسطس 2004",
+   "exam": "2004-08",
+   "decision": "معلّق لحين التحقق العلمي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 16,
+   "session": "أغسطس 2004",
+   "exam": "2004-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "180",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991",
+    "بعد القانون رقم 7 لسنة 2004"
+   ],
+   "kind": "date_sensitive",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
+  },
+  {
+   "q": 16,
+   "session": "أغسطس 2004",
+   "exam": "2004-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "182",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 16,
+   "session": "أغسطس 2004",
+   "exam": "2004-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "188",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 17,
+   "session": "فبراير 2005",
+   "exam": "2005-02",
+   "decision": "معلّق لحين التحقق العلمي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 18,
+   "session": "فبراير 2005",
+   "exam": "2005-02",
+   "decision": "معلّق لحين التحقق العلمي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 19,
+   "session": "فبراير 2005",
+   "exam": "2005-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 19,
+   "session": "فبراير 2005",
+   "exam": "2005-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "17",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 19,
+   "session": "فبراير 2005",
+   "exam": "2005-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 20,
+   "session": "فبراير 2005",
+   "exam": "2005-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 23,
+   "session": "فبراير 2005",
+   "exam": "2005-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 24,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 24,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "6",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 24,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "8",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 24,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "23",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 24,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "15",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 24,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "17",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 24,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "18",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 24,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "20",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 26,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 27,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معلّق لحين التحقق العلمي",
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 28,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 28,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "135",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 29,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "103",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 30,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "192",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 30,
+   "session": "يوليو 2005",
+   "exam": "2005-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "182",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 31,
+   "session": "فبراير 2006",
+   "exam": "2006-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 31,
+   "session": "فبراير 2006",
+   "exam": "2006-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "17",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 31,
+   "session": "فبراير 2006",
+   "exam": "2006-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 31,
+   "session": "فبراير 2006",
+   "exam": "2006-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 32,
+   "session": "فبراير 2006",
+   "exam": "2006-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 32,
+   "session": "فبراير 2006",
+   "exam": "2006-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 33,
+   "session": "فبراير 2006",
+   "exam": "2006-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "55",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 33,
+   "session": "فبراير 2006",
+   "exam": "2006-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "188",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 36,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 36,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 37,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "182",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 37,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "188",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 38,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 38,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "18",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 38,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "55",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 38,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 39,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتدريب على التحليل القانوني",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 39,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتدريب على التحليل القانوني",
+   "article": "188",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 40,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 40,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 42,
+   "session": "أغسطس 2006",
+   "exam": "2006-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 43,
+   "session": "أغسطس 2007",
+   "exam": "2007-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 45,
+   "session": "أغسطس 2007",
+   "exam": "2007-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 45,
+   "session": "أغسطس 2007",
+   "exam": "2007-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "135",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 46,
+   "session": "أغسطس 2007",
+   "exam": "2007-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 48,
+   "session": "أغسطس 2007",
+   "exam": "2007-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "192",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 48,
+   "session": "أغسطس 2007",
+   "exam": "2007-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "193",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 50,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 50,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 50,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 51,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 51,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 52,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 52,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "8",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 53,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 55,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 55,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 55,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 56,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "182",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 56,
+   "session": "فبراير 2008",
+   "exam": "2008-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "188",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 57,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "3",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 57,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 57,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 58,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "6",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 58,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "8",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 58,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "17",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 58,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "18",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 58,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "20",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 58,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "55",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 59,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "23",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 60,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 60,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 61,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 61,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 62,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 63,
+   "session": "أغسطس 2008",
+   "exam": "2008-08",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 64,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "6",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 64,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "8",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 64,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "17",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 64,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "55",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 65,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 66,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 66,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 66,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 67,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "17",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 67,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 67,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 68,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "76",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 70,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "135",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 70,
+   "session": "فبراير 2009",
+   "exam": "2009-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 71,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991",
+    "بعد القانون رقم 17 لسنة 2009"
+   ],
+   "kind": "date_sensitive",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
+  },
+  {
+   "q": 71,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 72,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991",
+    "بعد القانون رقم 17 لسنة 2009"
+   ],
+   "kind": "date_sensitive",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
+  },
+  {
+   "q": 72,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "17",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 72,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 72,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 73,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991",
+    "بعد القانون رقم 17 لسنة 2009"
+   ],
+   "kind": "date_sensitive",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
+  },
+  {
+   "q": 73,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 73,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 74,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتدريب على التحليل القانوني",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 75,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 76,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتدريب على التحليل القانوني",
+   "article": "135",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991",
+    "بعد القانون رقم 17 لسنة 2009"
+   ],
+   "kind": "date_sensitive",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ الواقعة غير محدد بدقة كافية ويقع على أكثر من نسخة محتملة؛ لا يُختار نص قبل تحديد التاريخ."
+  },
+  {
+   "q": 76,
+   "session": "يوليو 2009",
+   "exam": "2009-07",
+   "decision": "معتمد للتدريب على التحليل القانوني",
+   "article": "182",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 78,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "135",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد القانون رقم 17 لسنة 2009"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 79,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتدريب على التحليل القانوني",
+   "article": "76",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 79,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتدريب على التحليل القانوني",
+   "article": "192",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد القانون رقم 17 لسنة 2009"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 80,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد القانون رقم 17 لسنة 2009"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 81,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 81,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "188",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 83,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد القانون رقم 17 لسنة 2009"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 83,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 83,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 84,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "q": 84,
+   "session": "فبراير 2010",
+   "exam": "2010-02",
+   "decision": "معتمد للتقييم الذاتي",
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "النص الأصلي 1991"
+   ],
+   "kind": "historical_text_missing",
+   "flags": [
+    "تعديل 8/2002: المواد المتأثرة لم تُحصر، فقد يختلف نص ما قبل الامتحان عن نص 1991",
+    "تعديل 2009 يمس 24 مادة والمحصور 12؛ قد تكون المادة من الباقي",
+    "تغيير مؤسسي: استقلال النيابة 2017 (لا يمس تاريخ امتحان قبله)"
+   ],
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  }
+ ],
+ "today": [
+  {
+   "article": "3",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد التشريع رقم 12 لسنة 2020"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "4",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد التشريع رقم 12 لسنة 2020"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "5",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "6",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "8",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "13",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد القانون رقم 7 لسنة 2004"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "15",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "17",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "18",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "20",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "23",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "37",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "38",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد التشريع رقم 12 لسنة 2020"
+   ],
+   "reported": "تعديلات 2025 (إجازة 19/2/2025، وتقارير 21/9 عن المادة 38) موثقة إعلامياً فقط",
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "55",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "58",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "76",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "103",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد القانون رقم 17 لسنة 2009"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "124",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد القانون رقم 17 لسنة 2009"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "127",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "135",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "165",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "180",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد القانون رقم 7 لسنة 2004"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "182",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "188",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "188أ",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد القانون رقم 8 لسنة 1998"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "192",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  },
+  {
+   "article": "193",
+   "status": "uncertain",
+   "basis": "research_only",
+   "candidates": [
+    "بعد قانون التعديلات المتنوعة رقم 20 لسنة 2012"
+   ],
+   "reported": null,
+   "note": "تاريخ النفاذ غير موثق بدقة كافية؛ تُعرض النسخ المحتملة دون جزم."
+  }
+ ]
+}
