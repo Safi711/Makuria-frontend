@@ -23,6 +23,7 @@ import { ARTICLES_PAGE_SIZE } from "@/lib/laws";
 import { assertRead } from "@/lib/static-twins";
 import { articleAnchor, articleName, articlePath, articlePermalink } from "@/lib/share";
 import { ReportCredits, ReportError } from "@/components/ReportError";
+import { sourceCoverageNotice } from "@/lib/source-coverage";
 import { SITE_URL, clampDescription, lawStatusWordAr, sourceNameAr, westernDigits, shareMeta } from "@/lib/site";
 
 /**
@@ -139,7 +140,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
   const { data: law, error: lawError } = await supabase
     .from("laws")
     .select(
-      "id, title_ar, title_en, slug, law_number, year_issued, date_issued, issuing_authority, summary_ar, status, verified, total_articles, source_url, replaced_by_law_id, source_documents:metadata->source_documents"
+      "id, title_ar, title_en, slug, law_number, year_issued, date_issued, issuing_authority, summary_ar, status, verified, total_articles, source_url, replaced_by_law_id, source_documents:metadata->source_documents, source_edition:metadata->>source_edition, source_coverage_through:metadata->>source_coverage_through"
     )
     .eq("slug", slug)
     .maybeSingle();
@@ -179,6 +180,14 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
   const sourceDocuments: SourceDocument[] = Array.isArray(law.source_documents)
     ? (law.source_documents as unknown as SourceDocument[]).filter((d) => d && (d.label_ar || d.label_en))
     : [];
+
+  // The date the consolidated source covers legislation through — not the law's in-force date
+  // (safi 2026-12-20). Shown as a documentary note; it never changes the status badge.
+  const coverageNotice = sourceCoverageNotice(
+    law.source_edition,
+    law.source_coverage_through,
+    locale === "en" ? "en" : "ar",
+  );
 
   const page = Math.max(1, Number(searchParams.page ?? "1") || 1);
   const from = (page - 1) * ARTICLES_PAGE_SIZE;
@@ -354,6 +363,16 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
           t(locale, "noSourceRecorded")
         )}
       </p>
+
+      {coverageNotice && (
+        <p
+          data-testid="source-coverage-notice"
+          className="-mt-4 mb-6 rounded-md border border-s-[3px] px-4 py-3 text-sm leading-relaxed"
+          style={{ background: "#FBF6EA", borderColor: "#E9DDBF", borderInlineStartColor: "#B08D3C", color: "#5B4A1E" }}
+        >
+          {coverageNotice}
+        </p>
+      )}
 
       {/* When force is not established, the summary carries the warning about
           why — it must not read as ordinary descriptive prose. */}
