@@ -6,7 +6,7 @@
 -- Everything is ADDITIVE: no column is dropped, renamed or retyped.
 -- =====================================================================
 
-create extension if not exists btree_gist;
+create extension if not exists btree_gist with schema extensions;
 
 -- ---------- 1. Types ----------
 do $$ begin create type public.date_precision as enum ('day','month','year','unknown');
@@ -376,6 +376,14 @@ create view public.pub_legal_date_resolutions with (security_invoker = true) as
           or exists (select 1 from public.pub_article_versions v where v.id = r.article_version_id));
 grant select on public.pub_article_versions, public.pub_legal_date_claims, public.pub_legal_date_resolutions
   to anon, authenticated;
+-- F1 (Supabase test branch 20/12): the pub_* views are security_invoker, so the caller also needs SELECT on
+-- the underlying tables. Production's default ACL for postgres-owned tables in public gives anon nothing,
+-- so without these grants public Abu Rannat gets "permission denied" (fails closed, but broken).
+-- RLS above still limits the rows; anon gets SELECT only, never write.
+grant select on public.article_versions, public.legal_date_claims, public.legal_date_resolutions,
+  public.principle_event_article_versions to anon;
+-- articles uses column-level SELECT grants in production: the new column must be granted explicitly.
+grant select (norm_nature) on public.articles to anon, authenticated;
 -- Code rule (enforced by a test): lib/ code for public Abu Rannat may reference only pub_* for these data.
 
 -- Note (12-15 lesson): anon must be granted EXECUTE on any function a public policy calls,
@@ -386,7 +394,10 @@ grant select on public.pub_article_versions, public.pub_legal_date_claims, publi
 -- =====================================================================
 create table if not exists _archive.footnote_migration_log (
   batch_id text not null default 'footnotes-2026-12',
-  solution_id uuid primary key,
+  attempt_id uuid primary key default gen_random_uuid(),
+  -- F2 (test branch 20/12): solution_id was the primary key, so a migration could not be re-run after a
+  -- rollback (duplicate key). Now one row per attempt; at most one OPEN attempt per solution (index below).
+  solution_id uuid not null,
   md5_before text not null,          -- md5(application_ar) as approved on 20/12
   md5_after_application text,
   md5_after_subsequent text,
@@ -394,6 +405,8 @@ create table if not exists _archive.footnote_migration_log (
   migrated_at timestamptz,
   rolled_back_at timestamptz
 );
+create unique index if not exists footnote_migration_log_one_open
+  on _archive.footnote_migration_log (solution_id) where rolled_back_at is null;
 
 -- DRY RUN (changes nothing):
 -- select id, md5(application_ar) as md5_now,
