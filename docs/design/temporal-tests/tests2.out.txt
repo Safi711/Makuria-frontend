@@ -1,0 +1,116 @@
+               test               |                                                   r                                                   
+----------------------------------+-------------------------------------------------------------------------------------------------------
+ 13 day with two different values | rejected: new row for relation "article_versions" violates check constraint "article_versions_check1"
+ 13 day with null value           | rejected: new row for relation "article_versions" violates check constraint "article_versions_check1"
+ 13 year not 1 Jan..31 Dec        | rejected: new row for relation "article_versions" violates check constraint "article_versions_check1"
+ 13 unknown with a value          | rejected: new row for relation "article_versions" violates check constraint "article_versions_check1"
+ 13 valid month range             | accepted
+ 13 laws day with two values      | rejected: new row for relation "laws" violates check constraint "laws_published_ok"
+ 13 eq_solutions bad month        | rejected: new row for relation "eq_solutions" violates check constraint "eq_solutions_as_of_ok"
+ 13 event judgment date bad       | rejected: new row for relation "legal_principle_events" violates check constraint "lpe_judgment_ok"
+ 13 repealed version with text    | rejected: new row for relation "article_versions" violates check constraint "article_versions_check"
+ 13ب end equals start             | rejected: new row for relation "article_versions" violates check constraint "article_versions_check4"
+ 13ب end before start             | rejected: range lower bound must be less than or equal to range upper bound
+ 13ج ended, end date unknown      | accepted
+ 13ج end date without ended       | rejected: new row for relation "article_versions" violates check constraint "article_versions_check3"
+ 15ج verified without resolution  | rejected: verified start date needs a resolution
+ 17 mixed accepted                | accepted
+ 17 undefined nature rejected     | rejected: new row for relation "articles" violates check constraint "articles_norm_nature_check"
+(16 rows)
+
+                   test                    |                                                               r                                                                
+-------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------
+ 13د claim of another date kind            | rejected: claim 60000000-0000-0000-0000-000000000003 is a enacted date, resolution is for effective_from
+ 13د claim of another law                  | rejected: claim 60000000-0000-0000-0000-000000000002 belongs to another law/version
+ 13د stored date differs from claim        | rejected: enacted date differs from the resolved claim 60000000-0000-0000-0000-000000000003
+ 13د resolution of another law             | rejected: resolution 70000000-0000-0000-0000-000000000001 belongs to another law/version
+ 13د resolution of another version         | rejected: resolution c550aed5-b39e-41c4-94b5-fb8a1748c47a belongs to another law/version
+ 13هـ unresolved conflict produces a date  | rejected: unresolved conflict cannot produce a date (effective_from)
+ 13هـ unresolved conflict, unknown date    | accepted
+ 13و edit reason                           | rejected: resolutions are append-only; insert a new one with supersedes_id
+ 13و change chosen claim                   | rejected: resolutions are append-only; insert a new one with supersedes_id
+ 13و delete                                | rejected: resolutions are append-only; insert a new one with supersedes_id
+ 14 overlap of two certain published       | rejected: conflicting key value violates exclusion constraint "article_versions_no_overlap"
+ 14ب overlapping certain drafts            | accepted
+ 14ب promote overlapping draft             | rejected: conflicting key value violates exclusion constraint "article_versions_no_overlap"
+ 20 citation to version of another article | rejected: article_version 30000000-0000-0000-0000-000000000011 does not belong to article 20000000-0000-0000-0000-000000000008
+ 20 citation to version of same article    | accepted
+ 20 re-point citation to wrong article     | rejected: article_version 30000000-0000-0000-0000-000000000011 does not belong to article 20000000-0000-0000-0000-000000000008
+(16 rows)
+
+                            test                            |                                                         r                                                          
+------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------
+ H1 edit date of a published claim                          | rejected: claim 614fe8f9-3f45-4245-9f9e-e108e4c55ad7 is approved or relied on; record a correcting claim instead
+ H1 edit source title of a published claim                  | rejected: claim 614fe8f9-3f45-4245-9f9e-e108e4c55ad7 is approved or relied on; record a correcting claim instead
+ H1 change review stamp of a published claim                | rejected: claim 614fe8f9-3f45-4245-9f9e-e108e4c55ad7 review stamp is frozen
+ H1 delete a published claim                                | rejected: claim 614fe8f9-3f45-4245-9f9e-e108e4c55ad7 is approved or relied on; it cannot be deleted
+ H1 edit a DRAFT claim already chosen by a resolution       | rejected: claim 60000000-0000-0000-0000-0000000000f1 is approved or relied on; record a correcting claim instead
+ H1 edit an unused DRAFT claim                              | accepted
+ H1 claim inserted directly as published                    | rejected: new records start as draft
+ H1 claim without recorder                                  | rejected: new row for relation "legal_date_claims" violates check constraint "legal_date_claims_recorded_by_check"
+ H1 correcting claim for another date kind                  | rejected: a correcting claim must concern the same target and date kind
+ H1 correcting claim (same target/kind) accepted as new row | accepted
+(10 rows)
+
+                             test                             |                                                             r                                                             
+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------
+ H2 change reviewer                                           | rejected: resolutions are append-only; insert a new one with supersedes_id
+ H2 change reviewed_at                                        | rejected: resolutions are append-only; insert a new one with supersedes_id
+ H2 change target law                                         | rejected: resolutions are append-only; insert a new one with supersedes_id
+ H2 change supersedes_id                                      | rejected: resolutions are append-only; insert a new one with supersedes_id
+ H2 empty reviewer                                            | rejected: new row for relation "legal_date_resolutions" violates check constraint "legal_date_resolutions_reviewer_check"
+ H2 self-supersede                                            | rejected: superseded resolution 70000000-0000-0000-0000-0000000000aa does not exist
+ H2 supersede for another target                              | rejected: resolution d312647c-fe61-435b-af82-5e3df96e3556 can only supersede one for the same target and date kind
+ H2 supersede for another date kind                           | rejected: resolution 1f839b2e-54b6-4585-85bc-d9394fffb3e8 can only supersede one for the same target and date kind
+ H2 back-dated insert gets now()                              | rejected: PASS reviewed_at=now()
+ H2 append superseding resolution                             | accepted
+ H2 second successor (fork)                                   | rejected: duplicate key value violates unique constraint "legal_date_resolutions_one_successor"
+ H2 cycle attempt (old row re-pointed to new)                 | rejected: resolutions are append-only; insert a new one with supersedes_id
+ H2 relying on a superseded resolution                        | rejected: resolution 70000000-0000-0000-0000-000000000001 has been superseded; point to the newest one
+ H2 publish resolution approved→published (only status moves) | accepted
+ H2 superseding a version resolution downgrades the version   | rejected: PASS downgraded to partial, not certain
+(15 rows)
+
+                test                 |                                                   r                                                   
+-------------------------------------+-------------------------------------------------------------------------------------------------------
+ H3 open-ended without source        | rejected: new row for relation "article_versions" violates check constraint "article_versions_check5"
+ H3 open-ended without checker       | rejected: new row for relation "article_versions" violates check constraint "article_versions_check5"
+ H3 check date before start of force | rejected: new row for relation "article_versions" violates check constraint "article_versions_check5"
+ H3 check date in the future         | rejected: continuity check date 2027-01-19 is in the future
+ H3 law open-ended without source    | rejected: new row for relation "laws" violates check constraint "laws_open_ok"
+ H3 law open-ended complete          | accepted
+ H3 complete open-ended version      | accepted
+(7 rows)
+
+                    test                     |                                                       r                                                        
+---------------------------------------------+----------------------------------------------------------------------------------------------------------------
+ H4 version inserted directly as published   | rejected: new records start as draft
+ H4 draft straight to published              | rejected: publish_status cannot move from draft to published
+ H4 approve without review time              | rejected: new row for relation "article_versions" violates check constraint "article_versions_check6"
+ H4 edit text of a published version         | rejected: version 30000000-0000-0000-0000-000000000011 is approved; record a new version instead of editing it
+ H4 edit dates of a published version        | rejected: version 30000000-0000-0000-0000-000000000011 is approved; record a new version instead of editing it
+ H4 re-upgrade a downgraded approved version | rejected: version 30000000-0000-0000-0000-000000000081 is approved; re-verification needs a new version
+ H4 published → draft                        | rejected: publish_status cannot move from published to draft
+ H4 published → hidden → published           | accepted
+(8 rows)
+
+                            test                            |                                         r                                         
+------------------------------------------------------------+-----------------------------------------------------------------------------------
+ H4 editor cannot approve                                   | rejected: only a scholarly approver can approve or record a resolution
+ H4 editor can edit own draft                               | rows=1
+ H4 editor cannot touch published                           | rows=0
+ H4 editor cannot record a resolution                       | rejected: only a scholarly approver can approve or record a resolution
+ H4 approver approves; stamp = real approver                | rows=1
+ H4 approver cannot publish                                 | rejected: new row violates row-level security policy for table "article_versions"
+ H4 publisher without aal2 cannot publish                   | rows=0
+ H4 publisher with aal2 publishes                           | rows=1
+ H4 publisher cannot approve a draft (not an approver)      | rejected: only a scholarly approver can approve or record a resolution
+ H4 approver records a resolution; reviewer = real approver | rows=1
+ H4 anon cannot write                                       | rejected: permission denied for table legal_date_claims
+(11 rows)
+
+   check   | version_reviewed_by | resolution_reviewer 
+-----------+---------------------+---------------------
+ H4 stamps | مُعتمِد علمي اختباري  | مُعتمِد علمي اختباري
+(1 row)
+
