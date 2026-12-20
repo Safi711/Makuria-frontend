@@ -1,0 +1,146 @@
+                     test                      |  result   |     basis     |          versions_text          |                                             note                                              
+-----------------------------------------------+-----------+---------------+---------------------------------+-----------------------------------------------------------------------------------------------
+ 1 before amendment 2005                       | certain   | basis         | أ1 ن1: عشر سنوات                | نص موثق
+ 2 after amendment 2015                        | certain   | basis         | أ1 ن2: سبع سنوات                | نص موثق
+ 2b amendment day itself                       | certain   | basis         | أ1 ن2: سبع سنوات                | نص موثق
+ 3 in force sometime July 2009                 | uncertain | research_only | أ2 ن1 | أ2 ن2                   | نسخ محتملة دون جزم
+ 7 repealed law, fact before                   | certain   | basis         | أ5 ن1                           | نص موثق
+ 7b repealed law, fact after                   | repealed  | basis         | (ملغاة)                         | ثبت الإلغاء في هذا التاريخ؛ النص السابق يبقى حاكماً للوقائع السابقة في حدود الأحكام الانتقالية
+ 15 undocumented gap                           | uncertain | research_only |                                 | التاريخ في فجوة توثيق بين نسختين
+ 15ب after last continuity check               | uncertain | research_only | أ4 ن1 (نسخة وحيدة، نص غير مصدق) | لم يُتحقق من استمرار النفاذ بعد 2026-12-01
+ 15ب-2 before last check, unverified text (H5) | certain   | research_only | أ4 ن1 (نسخة وحيدة، نص غير مصدق) | نص غير مصدق: متاح للبحث ولا يوصف بالحرفي ولا يُعتمد سنداً مؤكداً
+ 15ج precise but unverified                    | uncertain | research_only | نص دقيق التاريخ غير متحقق زمنياً | نسخ محتملة دون جزم
+ 16 no version at all (only drafts)            | unknown   | none          |                                 | النص الحالي — قد لا يكون النص الذي كان نافذاً: النص الحالي أ3
+ 16c single version without dates              | unknown   | none          | نسخة منشورة في قانون مسودة      | بيانات غير كافية لتحديد النسخة
+(12 rows)
+
+    check    |           content_ar            | is_certain | text_verification_status | usable_as_basis 
+-------------+---------------------------------+------------+--------------------------+-----------------
+ H5 pub view | أ1 ن1: عشر سنوات                | t          | official_consolidated    | t
+ H5 pub view | أ4 ن1 (نسخة وحيدة، نص غير مصدق) | t          | historical_unofficial    | f
+(2 rows)
+
+ _t_approve_publish 
+--------------------
+ 
+ 
+ 
+(3 rows)
+
+--- probes ---
+  r   |                                                                                                           _t_probe                                                                                                           
+------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ anon | {"pub_av": 11, "av_table": 11, "pub_av_bad": 0, "pub_claims": 10, "law_as_of_a9": "unknown", "claims_18c_pub": 0, "pub_resolutions": 11, "claims_18c_table": 0, "in_draft_law_visible": false, "hidden_or_draft_visible": 0}
+(1 row)
+
+       r       |                                                                                                           _t_probe                                                                                                           
+---------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ authenticated | {"pub_av": 11, "av_table": 11, "pub_av_bad": 0, "pub_claims": 10, "law_as_of_a9": "unknown", "claims_18c_pub": 0, "pub_resolutions": 11, "claims_18c_table": 0, "in_draft_law_visible": false, "hidden_or_draft_visible": 0}
+(1 row)
+
+   r    |                                                                                                          _t_probe                                                                                                           
+--------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ editor | {"pub_av": 11, "av_table": 18, "pub_av_bad": 0, "pub_claims": 10, "law_as_of_a9": "unknown", "claims_18c_pub": 0, "pub_resolutions": 11, "claims_18c_table": 4, "in_draft_law_visible": true, "hidden_or_draft_visible": 6}
+(1 row)
+
+    r     |                                                                                                          _t_probe                                                                                                           
+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ approver | {"pub_av": 11, "av_table": 18, "pub_av_bad": 0, "pub_claims": 10, "law_as_of_a9": "unknown", "claims_18c_pub": 0, "pub_resolutions": 11, "claims_18c_table": 4, "in_draft_law_visible": true, "hidden_or_draft_visible": 6}
+(1 row)
+
+       r        |                                                                                                          _t_probe                                                                                                           
+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ publisher aal2 | {"pub_av": 11, "av_table": 18, "pub_av_bad": 0, "pub_claims": 10, "law_as_of_a9": "unknown", "claims_18c_pub": 0, "pub_resolutions": 11, "claims_18c_table": 4, "in_draft_law_visible": true, "hidden_or_draft_visible": 6}
+(1 row)
+
+     r      |                                                                                                          _t_probe                                                                                                           
+------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ admin aal2 | {"pub_av": 11, "av_table": 18, "pub_av_bad": 0, "pub_claims": 10, "law_as_of_a9": "unknown", "claims_18c_pub": 0, "pub_resolutions": 11, "claims_18c_table": 4, "in_draft_law_visible": true, "hidden_or_draft_visible": 6}
+(1 row)
+
+     r      |                                                                                                           _t_probe                                                                                                           
+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ admin aal1 | {"pub_av": 11, "av_table": 11, "pub_av_bad": 0, "pub_claims": 10, "law_as_of_a9": "unknown", "claims_18c_pub": 0, "pub_resolutions": 11, "claims_18c_table": 0, "in_draft_law_visible": false, "hidden_or_draft_visible": 0}
+(1 row)
+
+      r       |                                                                                                          _t_probe                                                                                                           
+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ service_role | {"pub_av": 11, "av_table": 18, "pub_av_bad": 0, "pub_claims": 10, "law_as_of_a9": "unknown", "claims_18c_pub": 0, "pub_resolutions": 11, "claims_18c_table": 4, "in_draft_law_visible": true, "hidden_or_draft_visible": 6}
+(1 row)
+
+            test             |                                         r                                         
+-----------------------------+-----------------------------------------------------------------------------------
+ 10 stale fingerprint aborts | rejected: 4a5d4ba3-9b56-4717-8a03-8e1b56106a02 md5 mismatch
+ 10 two separators abort     | rejected: c0b195fd-4aba-4fdd-a715-4ddaed9da888 must contain exactly one separator
+ 10 two of three ids abort   | rejected: aborted: 2 of 3 named rows found
+(3 rows)
+
+          step          | migrated | log_rows | unchanged 
+------------------------+----------+----------+-----------
+ after aborted attempts |        0 |        0 | t
+(1 row)
+
+ migrate  
+----------
+ accepted
+(1 row)
+
+                  id                  | lossless | log_ok | log_updated_ok 
+--------------------------------------+----------+--------+----------------
+ 682ad532-aebc-4920-8808-a523fc958275 | t        | t      | t
+ c0b195fd-4aba-4fdd-a715-4ddaed9da888 | t        | t      | t
+ 4a5d4ba3-9b56-4717-8a03-8e1b56106a02 | t        | t      | t
+(3 rows)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+                  test                  |                                 r                                 
+----------------------------------------+-------------------------------------------------------------------
+ 19 text edited                         | rejected: rollback aborted: 2 of 3 rows unchanged since migration
+ 19 footnote edited                     | rejected: rollback aborted: 2 of 3 rows unchanged since migration
+ 19 edited then restored                | rejected: rollback aborted: 2 of 3 rows unchanged since migration
+ 19 other column touched                | rejected: rollback aborted: 2 of 3 rows unchanged since migration
+ 19ب text update                        | rejected: PASS moved
+ 19ب explicit old updated_at overridden | rejected: PASS moved
+ 19ب temporal fields                    | rejected: PASS moved
+ 19ب editor via RLS                     | rejected: PASS moved
+(8 rows)
+
+ rollback |                          second_rollback                          | remigrate_after_rollback |                                    second_open_attempt                                     | rollback_again 
+----------+-------------------------------------------------------------------+--------------------------+--------------------------------------------------------------------------------------------+----------------
+ accepted | rejected: rollback aborted: 0 of 3 rows unchanged since migration | accepted                 | rejected: duplicate key value violates unique constraint "footnote_migration_log_one_open" | accepted
+(1 row)
+
+ step  | restored_exact | log_rows | open_rows 
+-------+----------------+----------+-----------
+ final | t              |        6 |         0
+(1 row)
+
+   t    |  classification  | rule_older | publication_precision 
+--------+------------------+------------+-----------------------
+ test 4 | تفسير قضائي لاحق | t          | unknown
+(1 row)
+
+   t    | article_number | approved_versions | ask_for_date 
+--------+----------------+-------------------+--------------
+ test 8 | 1              |                 2 | t
+ test 8 | 4              |                 1 | f
+(2 rows)
+
+   t    | effective_from_precision | temporal_verification_status |                         claims                          
+--------+--------------------------+------------------------------+---------------------------------------------------------
+ test 9 | unknown                  | conflicting                  | 1973-05-15 secondary ; 1974-05-15 official_consolidated
+(1 row)
+
+    s    | total | matched | mismatched 
+---------+-------+---------+------------
+ summary |   100 |     100 |          0
+(1 row)
+
+ seq | test | expected | actual | left 
+-----+------+----------+--------+------
+(0 rows)
+

@@ -1,0 +1,52 @@
+ _t_certain 
+------------
+ 
+(1 row)
+
+ _t_certain 
+------------
+ 
+(1 row)
+
+ _t_certain 
+------------
+ 
+(1 row)
+
+ _t_certain 
+------------
+ 
+(1 row)
+
+ _t_certain 
+------------
+ 
+(1 row)
+
+ _t_certain 
+------------
+ 
+(1 row)
+
+ _t_certain 
+------------
+ 
+(1 row)
+
+ _t_approve_publish 
+--------------------
+ 
+ 
+ 
+(3 rows)
+
+ _t_approve_publish 
+--------------------
+ 
+(1 row)
+
+   step   | versions | certain | published 
+----------+----------+---------+-----------
+ fixtures |       13 |       7 |        11
+(1 row)
+
