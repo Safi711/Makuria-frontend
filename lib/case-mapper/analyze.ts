@@ -19,6 +19,8 @@ import {
   TEMPORAL_MATCH_TERM,
   CITATION_ONLY_SOURCES,
 } from "./temporal-law.mjs";
+import { lawAsOf, type AsOfStatus, type AsOfBasis } from "./law-as-of.mjs";
+import { loadPublishedVersions, temporalEngineEnabled } from "./law-as-of-db";
 
 /** First paragraph (≤ 300 chars), cautions and practice warning of a principle. */
 function digestOf(
@@ -201,6 +203,21 @@ export type RetrievedAuthority = {
   /** True when this law/article belongs to the primary category or a companion
    * law set for the resolved case type. Used for ranking and suppression. */
   inScope: boolean;
+  /** Temporal engine (test environment only, behind TEMPORAL_ENGINE): which version of this
+   * article was in force at the incident date, and how sure that is. Absent in production. */
+  asOf?: LawAsOfView;
+};
+
+export type LawAsOfView = {
+  status: AsOfStatus;
+  /** 'basis' = the wording may be relied on; 'research_only' = shown for research, not as certain text. */
+  basis: AsOfBasis;
+  notes: string[];
+  question?: string;
+  /** Text of the version in force, when one was determined. */
+  versionText: string | null;
+  /** False when no version data could be read: the result then says only that. */
+  dataAvailable: boolean;
 };
 
 export type RetrievedCase = {
@@ -2593,9 +2610,42 @@ export async function analyzeCase(
     return clarification ? { ...empty, clarification } : empty;
   }
   const core = await analyzeCaseCore(supabase, input);
-  const result = await withTemporalPath(supabase, input.facts, core);
+  const temporal = await withTemporalPath(supabase, input.facts, core);
+  const result = temporalEngineEnabled()
+    ? await withLawAsOf(supabase, input.incidentDate, temporal)
+    : temporal;
   const clarification = buildClarification(input.facts, result);
   return clarification ? { ...result, clarification } : result;
+}
+
+/** Temporal engine, test environment only (safi, 2026-12-20): for each article in the results,
+ * the version in force at the incident date from the public versions view. Never changes ranking,
+ * classification or the article text shown; it only adds `asOf`. With no versions on record the
+ * answer says so — the current text is never presented as the text that was in force. */
+async function withLawAsOf(
+  supabase: SupabaseClient,
+  incidentDate: string | undefined,
+  result: CaseMapResult,
+): Promise<CaseMapResult> {
+  const ids = result.laws.filter((l) => l.type === "article").map((l) => l.id);
+  if (!ids.length) return result;
+  const byArticle = await loadPublishedVersions(supabase, ids);
+  const laws = result.laws.map((l): RetrievedAuthority => {
+    if (l.type !== "article") return l;
+    const r = lawAsOf(byArticle?.get(l.id) ?? [], incidentDate || null);
+    return {
+      ...l,
+      asOf: {
+        status: r.status,
+        basis: r.basis,
+        notes: byArticle ? r.notes : ["لم تُتح بعدُ بيانات نسخ المواد في هذه البيئة؛ النص المعروض هو النص الحالي للمقارنة فقط."],
+        ...(r.question ? { question: r.question } : {}),
+        versionText: r.version?.content_ar ?? null,
+        dataAvailable: Boolean(byArticle),
+      },
+    };
+  });
+  return { ...result, laws };
 }
 
 /** Temporal conflict of laws (safi, 2026-12-14): when the facts say the law

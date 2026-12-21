@@ -79,6 +79,8 @@ export function RelatedLaws({ locale, laws }: { locale: Locale; laws: RetrievedA
                   </p>
                 )}
 
+                {law.asOf && <AsOfNote asOf={law.asOf} />}
+
                 {/* Source, not a «verified / unverified» stamp. That stamp was
                     retired across the site on 2026-09-24: it told the reader
                     whether someone had ticked a box, not where the text came
@@ -104,5 +106,38 @@ export function RelatedLaws({ locale, laws }: { locale: Locale; laws: RetrievedA
         </ul>
       )}
     </section>
+  );
+}
+
+const AS_OF_LABEL: Record<string, string> = {
+  certain: "النسخة النافذة في تاريخ الواقعة: محددة",
+  uncertain: "النسخة النافذة في تاريخ الواقعة: غير محسومة",
+  unknown: "النسخة النافذة في تاريخ الواقعة: غير معروفة",
+  repealed: "النص ملغى في تاريخ الواقعة",
+  needs_date: "يتوقف النص الواجب التطبيق على تاريخ الواقعة",
+};
+
+/** Temporal engine note (test environment only; absent in production). */
+function AsOfNote({ asOf }: { asOf: NonNullable<RetrievedAuthority["asOf"]> }) {
+  return (
+    <div
+      className="mb-2 rounded border px-2 py-1 text-xs leading-relaxed"
+      style={{ borderColor: "var(--mk-border)" }}
+      data-testid="law-as-of"
+    >
+      <p className="font-medium">
+        {AS_OF_LABEL[asOf.status] ?? asOf.status} <span className="text-neutral-400">(تجريبي)</span>
+      </p>
+      {asOf.status === "certain" && asOf.versionText && (
+        <p className="mt-1">
+          {asOf.basis === "basis" ? "نص النسخة: " : "نص النسخة (للبحث فقط): "}
+          {asOf.versionText}
+        </p>
+      )}
+      {asOf.notes.map((n) => (
+        <p key={n} className="mt-1">{n}</p>
+      ))}
+      {asOf.question && <p className="mt-1 font-medium">{asOf.question}</p>}
+    </div>
   );
 }
