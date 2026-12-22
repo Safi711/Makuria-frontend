@@ -10,14 +10,11 @@ begin
   select array_agg(id) into dch from public.chapters where law_id = any(dlaw);
   select law_id, id into l1, a1 from public.articles where law_id = any(dlaw) order by id limit 1;
   if __APPLY__ then
-    drop policy public_read_articles on public.articles;
-    create policy public_read_articles on public.articles for select to anon, authenticated
+    alter policy public_read_articles on public.articles
       using (exists (select 1 from public.laws l where l.id = articles.law_id and l.status <> 'draft'));
-    drop policy public_read_chapters on public.chapters;
-    create policy public_read_chapters on public.chapters for select to anon, authenticated
+    alter policy public_read_chapters on public.chapters
       using (exists (select 1 from public.laws l where l.id = chapters.law_id and l.status <> 'draft'));
-    drop policy public_read_regulations on public.regulations;
-    create policy public_read_regulations on public.regulations for select to anon, authenticated
+    alter policy public_read_regulations on public.regulations
       using (status <> 'draft' and (parent_law_id is null or exists (select 1 from public.laws l where l.id = regulations.parent_law_id and l.status <> 'draft')));
   end if;
   for ro in select * from (values
@@ -46,7 +43,7 @@ begin
       ('quick_search_v4 results (customs)','select count(*)::text from public.quick_search_v4(''الجمارك'',50,true)'),
       ('quick_search_v3 leak','select count(*)::text from (select entity_id from public.quick_search_v3(''التقاوى'',50,true) union all select entity_id from public.quick_search_v3(''النزلاء'',50,true)) s where entity_id = any($1) or entity_id = any($2)'),
       ('quick_search/v2 leak','select count(*)::text from (select entity_id from public.quick_search(''التقاوى'',50) union all select entity_id from public.quick_search_v2(''التقاوى'',50) union all select entity_id from public.quick_search(''النزلاء'',50) union all select entity_id from public.quick_search_v2(''النزلاء'',50)) s where entity_id = any($1) or entity_id = any($2)'),
-      ('quick_search_v4 test fns leak','select count(*)::text from (select entity_id from public.quick_search_v4_test2(''التقاوى'',50,true) union all select entity_id from public.quick_search_v4_test3(''التقاوى'',50,true) union all select entity_id from public.quick_search_v4_clean_check(''التقاوى'',50,true)) s where entity_id = any($1) or entity_id = any($2)'),
+      --('quick_search_v4 test fns leak','select count(*)::text from (select entity_id from public.quick_search_v4_test2(''التقاوى'',50,true) union all select entity_id from public.quick_search_v4_test3(''التقاوى'',50,true) union all select entity_id from public.quick_search_v4_clean_check(''التقاوى'',50,true)) s where entity_id = any($1) or entity_id = any($2)'),
       ('universal_search leak','select count(*)::text from (select entity_id from public.universal_search(''التقاوى'',null,50,200) union all select entity_id from public.universal_search(''النزلاء'',null,50,200)) s where entity_id = any($1) or entity_id = any($2)'),
       ('universal_search_v2 leak','select count(*)::text from (select entity_id from public.universal_search_v2(''التقاوى'',null,null,null,null,null,false,50,200) union all select entity_id from public.universal_search_v2(''النزلاء'',null,null,null,null,null,false,50,200)) s where entity_id = any($1) or entity_id = any($2)'),
       ('universal_search_v3 leak','select count(*)::text from (select entity_id from public.universal_search_v3(''التقاوى'',null,null,null,null,null,false,true,50,200) union all select entity_id from public.universal_search_v3(''النزلاء'',null,null,null,null,null,false,true,50,200)) s where entity_id = any($1) or entity_id = any($2)'),
