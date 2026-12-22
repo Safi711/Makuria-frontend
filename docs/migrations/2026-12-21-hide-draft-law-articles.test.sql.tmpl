@@ -1,0 +1,63 @@
+-- Dry-run harness: everything is rolled back by the final RAISE. __APPLY__ = true applies fix policies first.
+do $$
+declare r text; acc text := ''; ro record; t record;
+  dlaw uuid[]; dart uuid[]; dch uuid[]; a1 uuid; l1 uuid;
+begin
+  set local lock_timeout = '5s';
+  set local statement_timeout = '60s';
+  select array_agg(id) into dlaw from public.laws where status='draft';
+  select array_agg(id) into dart from public.articles where law_id = any(dlaw);
+  select array_agg(id) into dch from public.chapters where law_id = any(dlaw);
+  select law_id, id into l1, a1 from public.articles where law_id = any(dlaw) order by id limit 1;
+  if __APPLY__ then
+    alter policy public_read_articles on public.articles
+      using (exists (select 1 from public.laws l where l.id = articles.law_id and l.status <> 'draft'));
+    alter policy public_read_chapters on public.chapters
+      using (exists (select 1 from public.laws l where l.id = chapters.law_id and l.status <> 'draft'));
+    alter policy public_read_regulations on public.regulations
+      using (status <> 'draft' and (parent_law_id is null or exists (select 1 from public.laws l where l.id = regulations.parent_law_id and l.status <> 'draft')));
+  end if;
+  for ro in select * from (values
+    ('anon','anon','{"role":"anon"}'),
+    ('user','authenticated','{"sub":"<REGULAR_USER_UUID>","role":"authenticated","aal":"aal1"}'),
+    ('editor','authenticated','{"sub":"<ADMIN_AAL2_USER_UUID>","role":"authenticated","aal":"aal2"}')) v(rn,role,claims) loop
+    for t in select * from (values
+      ('articles total','select count(*)::text from public.articles'),
+      ('articles of draft laws','select count(*)::text from public.articles where id = any($1)'),
+      ('chapters total','select count(*)::text from public.chapters'),
+      ('chapters of draft laws','select count(*)::text from public.chapters where id = any($2)'),
+      ('article_search_text of draft','select count(*)::text from public.article_search_text where article_id = any($1)'),
+      ('regulations','select count(*)::text from public.regulations'),
+      ('laws','select count(*)::text from public.laws'),
+      ('laws_public','select count(*)::text from public.laws_public'),
+      ('corpus_counts articles','select articles_total::text from public.corpus_counts()'),
+      ('site articles count (homepage)','select count(*)::text from public.articles a where a.law_id <> coalesce((select id from public.laws where slug=''site-migration-notice''),''00000000-0000-0000-0000-000000000000'')'),
+      ('site columns sample','select count(*)::text from (select id,article_number,title_ar,content_ar,status_note_ar,verified,legal_status from public.articles a where not (a.id = any($1)) limit 5) s'),
+      ('rpc get_law_chapters(draft)','select count(*)::text from public.get_law_chapters($4)'),
+      ('rpc get_article_full(draft)','select count(*)::text from public.get_article_full($3)'),
+      ('rpc match_article_in_law(draft)','select count(*)::text from public.match_article_in_law($4,''1'')'),
+      ('rpc get_article_siblings(draft)','select count(*)::text from public.get_article_siblings($3,5)'),
+      ('search_articles leak','select count(*)::text from (select article_id from public.search_articles(''التقاوى'',null,50) union all select article_id from public.search_articles(''النزلاء'',null,50) union all select article_id from public.search_articles(''الجمارك'',null,50)) s where article_id = any($1)'),
+      ('search_chapters leak','select count(*)::text from (select chapter_id from public.search_chapters(''التقاوى'',null,50) union all select chapter_id from public.search_chapters(''النزلاء'',null,50) union all select chapter_id from public.search_chapters(''الجمارك'',null,50)) s where chapter_id = any($2)'),
+      ('quick_search_v4 leak','select count(*)::text from (select entity_id from public.quick_search_v4(''التقاوى'',50,true) union all select entity_id from public.quick_search_v4(''النزلاء'',50,true) union all select entity_id from public.quick_search_v4(''الجمارك'',50,true)) s where entity_id = any($1) or entity_id = any($2)'),
+      ('quick_search_v4 results (customs)','select count(*)::text from public.quick_search_v4(''الجمارك'',50,true)'),
+      ('quick_search_v3 leak','select count(*)::text from (select entity_id from public.quick_search_v3(''التقاوى'',50,true) union all select entity_id from public.quick_search_v3(''النزلاء'',50,true)) s where entity_id = any($1) or entity_id = any($2)'),
+      ('quick_search/v2 leak','select count(*)::text from (select entity_id from public.quick_search(''التقاوى'',50) union all select entity_id from public.quick_search_v2(''التقاوى'',50) union all select entity_id from public.quick_search(''النزلاء'',50) union all select entity_id from public.quick_search_v2(''النزلاء'',50)) s where entity_id = any($1) or entity_id = any($2)'),
+      --('quick_search_v4 test fns leak','select count(*)::text from (select entity_id from public.quick_search_v4_test2(''التقاوى'',50,true) union all select entity_id from public.quick_search_v4_test3(''التقاوى'',50,true) union all select entity_id from public.quick_search_v4_clean_check(''التقاوى'',50,true)) s where entity_id = any($1) or entity_id = any($2)'),
+      ('universal_search leak','select count(*)::text from (select entity_id from public.universal_search(''التقاوى'',null,50,200) union all select entity_id from public.universal_search(''النزلاء'',null,50,200)) s where entity_id = any($1) or entity_id = any($2)'),
+      ('universal_search_v2 leak','select count(*)::text from (select entity_id from public.universal_search_v2(''التقاوى'',null,null,null,null,null,false,50,200) union all select entity_id from public.universal_search_v2(''النزلاء'',null,null,null,null,null,false,50,200)) s where entity_id = any($1) or entity_id = any($2)'),
+      ('universal_search_v3 leak','select count(*)::text from (select entity_id from public.universal_search_v3(''التقاوى'',null,null,null,null,null,false,true,50,200) union all select entity_id from public.universal_search_v3(''النزلاء'',null,null,null,null,null,false,true,50,200)) s where entity_id = any($1) or entity_id = any($2)'),
+      ('get_related_content leak','select count(*)::text from (select entity_id from public.get_related_content(''التقاوى'',null,50) union all select entity_id from public.get_related_content(''النزلاء'',null,50)) s where entity_id = any($1) or entity_id = any($2)')
+    ) q(tn,sql) loop
+      begin
+        perform set_config('request.jwt.claims', ro.claims, true);
+        execute 'set local role ' || ro.role;
+        execute t.sql into r using dart, dch, a1, l1;
+        acc := acc || ro.rn || '|' || t.tn || '|' || coalesce(r,'null') || E'\n';
+      exception when others then acc := acc || ro.rn || '|' || t.tn || '|ERR ' || sqlstate || ' ' || left(sqlerrm,80) || E'\n';
+      end;
+      execute 'reset role';
+    end loop;
+  end loop;
+  raise exception 'RESULTS apply=__APPLY__ elapsed=% (all rolled back)%', clock_timestamp()-now(), E'\n' || acc;
+end $$;
