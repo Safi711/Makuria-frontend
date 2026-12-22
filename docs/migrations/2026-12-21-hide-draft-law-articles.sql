@@ -1,4 +1,4 @@
--- PENDING: not applied to production. Apply only with safi's explicit approval (backup + tested rollback).
+-- APPLIED to production 2026-12-22 ~11:02 UTC via apply_migration (security_hide_draft_law_articles), approved by safi.
 -- Makuria: hide articles/chapters/regulations of unpublished (draft) laws from visitors.
 -- Policies only (ALTER POLICY: no window where a policy is missing). No data, grants or functions change.
 -- Admin read stays via admin_write_* (is_admin_aal2()).
