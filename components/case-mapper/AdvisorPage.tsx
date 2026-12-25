@@ -8,6 +8,12 @@ import { LawStatusBadge } from "@/components/LawStatusBadge";
 import { AuthorityBadge } from "@/components/case-mapper/AuthorityBadge";
 import { Highlight } from "@/components/case-mapper/Highlight";
 import { sourceNameAr } from "@/lib/site";
+import {
+  CASES_NOT_SEARCHED_AR,
+  CASES_SEE_PRINCIPLE_AR,
+  PRINCIPLE_RULINGS_INTRO_AR,
+  RESERVED_RULING_AR,
+} from "@/lib/case-mapper/principle-rulings.mjs";
 import { AbuRannatSeal } from "@/components/case-mapper/AbuRannatSeal";
 import AbuRannatStamp from "@/components/AbuRannatStamp";
 import { analyzeCase } from "@/lib/case-mapper/analyze";
@@ -25,6 +31,7 @@ import type {
   DiscussItem,
   ForceStatus,
   IssueLens,
+  PrincipleRuling,
   RetrievedAuthority,
   RetrievedCase,
   RetrievedPrinciple,
@@ -492,6 +499,53 @@ function CaseRow({ locale, c, criminal }: { locale: Locale; c: RetrievedCase; cr
   );
 }
 
+/** Why the rulings section is empty, in words that match what was searched. */
+function noCasesText(locale: Locale, result: CaseMapResult): string {
+  if (result.casesEmptyReason === "not_searched") return CASES_NOT_SEARCHED_AR;
+  if (result.casesEmptyReason === "see_principle") return CASES_SEE_PRINCIPLE_AR;
+  return t(locale, "cmNoCases");
+}
+
+/** A ruling the shown principle was drawn from, with its verification status. */
+function PrincipleRulingRow({ locale, c }: { locale: Locale; c: PrincipleRuling }) {
+  const number = c.caseNumber ?? c.citation;
+  const meta = [c.courtName, c.year ?? undefined, number ?? undefined, c.citation !== number ? c.citation ?? undefined : undefined]
+    .filter(Boolean)
+    .join(" · ");
+  return (
+    <Row>
+      <div className="mb-1 flex items-start justify-between gap-3">
+        <p className="text-sm font-semibold leading-relaxed">{c.title}</p>
+        <AuthorityBadge level={c.authority} locale={locale} />
+      </div>
+      {meta && <MetaLine>{meta}</MetaLine>}
+      <MetaLine>من سند المبدأ: {c.principleTitle}</MetaLine>
+      {[c.contrary, c.principleReserved ? RESERVED_RULING_AR : null, c.sourceCaution, c.authorityNote]
+        .filter((x): x is string => Boolean(x))
+        .map((x) => (
+          <p key={x} className="mt-2 rounded-md border px-3 py-2 text-xs font-medium leading-relaxed" style={{ borderColor: "var(--mk-gold)", color: "var(--cm-text-2)" }}>
+            ⚠ {x}
+          </p>
+        ))}
+      {c.principle && (
+        <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
+          <span className="font-semibold">خلاصة الحكم: </span>
+          {c.principle}
+        </p>
+      )}
+      <MetaLine>
+        {t(locale, "sourceLabel")}: {sourceNameAr(c.sourceUrl) ?? t(locale, "noSourceShort")}
+      </MetaLine>
+      {c.slug && (
+        <FullTextLink
+          href={`/cases/${c.slug}`}
+          label={locale === "ar" ? "عرض السابقة كاملة ←" : "View full precedent →"}
+        />
+      )}
+    </Row>
+  );
+}
+
 /** Historical / status cautions a principle carries on its own page. */
 function PrincipleCautions({ cautions }: { cautions: string[] }) {
   if (!cautions?.length) return null;
@@ -612,7 +666,9 @@ function MethodCard({ locale, result }: { locale: Locale; result: CaseMapResult 
                     {t(locale, "cmMapCase")}
                   </dt>
                   <dd style={{ color: "var(--cm-text-2)" }}>
-                    {issue.topCase ? issue.topCase.title : t(locale, "cmNoCases")}
+                    {issue.topCase ? issue.topCase.title : result.principleRulings?.length
+                      ? "انظر أحكام سند المبدأ في قسم «الأحكام ذات الصلة»."
+                      : noCasesText(locale, result)}
                   </dd>
                 </div>
                 <div>
@@ -1134,7 +1190,7 @@ export async function AdvisorPage({
               {!result ? (
                 <Muted>{t(locale, "cmCardCasesBody")}</Muted>
               ) : result.cases.length === 0 ? (
-                <Muted>{t(locale, "cmNoCases")}</Muted>
+                !result.principleRulings?.length && <Muted>{noCasesText(locale, result)}</Muted>
               ) : (
                 <ul className="mt-4 space-y-3">
                   {result.cases.map((c) => (
@@ -1146,6 +1202,16 @@ export async function AdvisorPage({
                     />
                   ))}
                 </ul>
+              )}
+              {result?.principleRulings && result.principleRulings.length > 0 && (
+                <div className="mt-4">
+                  <p className="mb-3 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>{PRINCIPLE_RULINGS_INTRO_AR}</p>
+                  <ul className="space-y-3">
+                    {result.principleRulings.map((c) => (
+                      <PrincipleRulingRow key={c.id} locale={locale} c={c} />
+                    ))}
+                  </ul>
+                </div>
               )}
             </Card>
 
