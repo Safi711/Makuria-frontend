@@ -9,6 +9,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { principleDoc } from "./principle-semantic-core.mjs";
+import { conditionFor } from "./principle-conditions.mjs";
 
 export type PrincipleForMatch = {
   id: string;
@@ -134,7 +135,51 @@ const JUDGE_SYSTEM = `أنت مساعد بحث قانوني في القانون 
 - «ربما» فقط إذا كانت المسألة قد تُثار بحسب تفاصيل غير مذكورة في الوقائع.
 أجب بسطر واحد لكل مبدأ بالصيغة: الرقم: نعم أو ربما أو لا. لا تكتب شيئاً آخر.`;
 
+/**
+ * Version 2 (safi's adjudication scale, 15 Dec 2026). Not used by the live
+ * engine until the comparison on the held-out part is reviewed.
+ * Rule: «التشابه اللغوي لا يعني الصلة القانونية، والصلة القانونية لا تعني
+ * بالضرورة انطباق المبدأ على الواقعة».
+ */
+const JUDGE_SYSTEM_V2 = `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع (قد تكون بالعامية السودانية) وقائمة مبادئ قضائية مرقمة.
+صنّف صلة كل مبدأ بالوقائع بإحدى أربع درجات:
+- مباشرة: المبدأ يحكم مسألة قانونية تثيرها الوقائع نفسها.
+- مساندة: يتصل بمسألة فرعية أو إجرائية مطروحة فعلاً في الوقائع ويفيد الباحث، دون أن يحكم المسألة الأساسية.
+- مشروطة: لا يصلح إلا إذا ثبتت وقائع أو منازعة لم تُذكر في الوقائع (مثل: مبدأ في ميعاد التظلم والوقائع لا تذكر نزاعاً في الميعاد؛ مبدأ في سلطات المحكمة الأعلى أو تسبيب الحكم ولا نزاع موصوف فيهما؛ مبدأ في الدعاوى المدنية والوقائع جنائية).
+- لا: تشابه لفظي أو موضوعي فقط (مثل: «إقرار ضريبي» ليس «إقراراً قضائياً»، و«شهادة ميلاد» ليست «شهادة شهود»).
+قواعد:
+- التشابه اللغوي لا يعني الصلة القانونية، والصلة القانونية لا تعني بالضرورة انطباق المبدأ على الواقعة.
+- مجرد ذكر مرحلة التقاضي (استئناف، فحص، تأييد، المحكمة العليا) لا يجعل مبادئ تلك المرحلة مطروحة؛ يلزم نزاع موصوف فيها.
+- انتبه لنوع الدعوى (جنائية/مدنية/إدارية/أحوال شخصية) ولمحل الطعن (حكم قضائي، تشريع، قرار إداري).
+أجب بسطر واحد لكل مبدأ بالصيغة: الرقم: مباشرة أو مساندة أو مشروطة أو لا.
+وإذا كانت الدرجة «مشروطة» فأضف بعدها « — » ثم سؤالاً قصيراً للمستخدم عن الواقعة الناقصة التي يتوقف عليها انطباق المبدأ (مثل: «— متى نشأ الحق المطالب به؟»). لا تكتب شيئاً آخر.`;
+
+/**
+ * Version 3 — applicability conditions (test environment only). Each
+ * candidate carries its «المسألة المحرِّكة» from principle-conditions.mjs; the
+ * judge must find that issue in the facts before grading direct/supporting.
+ * The question for a conditional principle comes from the same table, not
+ * from the model, so it is reviewable and stable.
+ */
+const JUDGE_SYSTEM_V3 = `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع (قد تكون بالعامية السودانية) وقائمة مبادئ قضائية مرقمة، ومع كل مبدأ «المسألة المحرِّكة»: النزاع أو الواقعة التي يجب أن تكون مطروحة حتى يُستند إلى المبدأ.
+لكل مبدأ اسأل نفسك أولاً: هل تذكر الوقائع المسألة المحرِّكة نفسها، صراحة أو بما يدل عليها دلالة واضحة؟
+- إن ذكرتها وكانت هي النزاع الأساسي: مباشرة.
+- إن ذكرتها وكانت مسألة فرعية أو إجرائية مطروحة فعلاً: مساندة.
+- إن كانت الوقائع في الموضوع نفسه أو المرحلة نفسها لكنها لا تذكر المسألة المحرِّكة (مثلاً: ذُكر استئناف أو فحص دون نزاع في التسبيب أو السلطة؛ ذُكر طعن إداري دون نزاع في التظلم أو الميعاد؛ ذُكر ورثة دون نزاع في الإرث): مشروطة.
+- إن كانت الوقائع من نوع آخر من الدعاوى أو محل آخر للطعن، أو التشابه لفظي فقط: لا.
+قواعد:
+- التشابه اللغوي لا يعني الصلة القانونية، والصلة القانونية لا تعني بالضرورة انطباق المبدأ على الواقعة.
+- لا تفترض واقعة لم تُذكر. عند الشك بين مباشرة/مساندة ومشروطة اختر مشروطة.
+- انتبه لنوع الدعوى (جنائية/مدنية/إدارية/دستورية/أحوال شخصية) ولمحل الطعن (حكم قضائي، تشريع، قرار إداري).
+أجب بسطر واحد لكل مبدأ بالصيغة: الرقم: مباشرة أو مساندة أو مشروطة أو لا. لا تكتب شيئاً آخر.`;
+
 export type Verdict = "yes" | "maybe" | "no";
+export type Grade = "direct" | "supporting" | "conditional" | "none";
+
+/** v2 grades → the verdicts the ranking rules understand: direct and
+ * supporting are kept («yes»), conditional is «maybe» (dropped when
+ * includeMaybe is false), none is «no». */
+export const GRADE_VERDICT: Record<Grade, Verdict> = { direct: "yes", supporting: "yes", conditional: "maybe", none: "no" };
 
 /**
  * Legal-relevance check on the shortlisted principles (Haiku): is the issue
@@ -145,21 +190,28 @@ export type Verdict = "yes" | "maybe" | "no";
 export async function judgePrinciples(
   query: string,
   candidates: Array<{ id: string; title_ar: string | null; summary_ar: string | null }>,
+  opts: { version?: 1 | 2 | 3; grades?: Map<string, Grade>; conditions?: Map<string, string> } = {},
 ): Promise<Map<string, Verdict> | null> {
+  const v3 = opts.version === 3;
+  const v2 = opts.version === 2 || v3;
   const key = process.env.ANTHROPIC_API_KEY ?? "";
   if (!key || !query.trim() || candidates.length === 0) return null;
   try {
     const list = candidates
-      .map((p, i) => `${i + 1}. ${principleDoc(p as PrincipleForMatch, [], null).slice(0, 450)}`)
+      .map((p, i) => {
+        const doc = `${i + 1}. ${principleDoc(p as PrincipleForMatch, [], null).slice(0, 450)}`;
+        const c = v3 ? conditionFor((p as { slug?: string }).slug ?? "") : null;
+        return c ? `${doc}\nالمسألة المحرِّكة: ${c.issue}` : doc;
+      })
       .join("\n\n");
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: "claude-haiku-4-5-20251001",
-        max_tokens: 120,
+        max_tokens: v2 ? 400 : 120,
         temperature: 0,
-        system: JUDGE_SYSTEM,
+        system: v3 ? JUDGE_SYSTEM_V3 : v2 ? JUDGE_SYSTEM_V2 : JUDGE_SYSTEM,
         messages: [{ role: "user", content: `الوقائع:\n${query}\n\nالمبادئ:\n${list}` }],
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -169,7 +221,25 @@ export async function judgePrinciples(
     const text = (j.content ?? []).map((c) => c.text ?? "").join("");
     const out = new Map<string, Verdict>();
     for (const line of text.split("\n")) {
-      const m = line.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).match(/^\s*(\d+)\s*[:.\-–)]\s*(نعم|ربما|لا)/);
+      const digits = line.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+      if (v2) {
+        const m = digits.match(/^\s*(\d+)\s*[:.\-–)]\s*(مباشرة|مساندة|مشروطة|لا)/);
+        if (!m) continue;
+        const c = candidates[Number(m[1]) - 1];
+        if (!c) continue;
+        const g: Grade = m[2] === "مباشرة" ? "direct" : m[2] === "مساندة" ? "supporting" : m[2] === "مشروطة" ? "conditional" : "none";
+        opts.grades?.set(c.id, g);
+        if (g === "conditional" && v3) {
+          const c3 = conditionFor((c as { slug?: string }).slug ?? "");
+          if (c3) opts.conditions?.set(c.id, c3.ask);
+        } else if (g === "conditional") {
+          const q = digits.split(/\s[—–-]\s/).slice(1).join(" - ").trim();
+          if (q) opts.conditions?.set(c.id, q.slice(0, 200));
+        }
+        out.set(c.id, GRADE_VERDICT[g]);
+        continue;
+      }
+      const m = digits.match(/^\s*(\d+)\s*[:.\-–)]\s*(نعم|ربما|لا)/);
       if (!m) continue;
       const c = candidates[Number(m[1]) - 1];
       if (c) out.set(c.id, m[2] === "نعم" ? "yes" : m[2] === "ربما" ? "maybe" : "no");

@@ -1,0 +1,643 @@
+{
+ "_note": "Independent applicability-condition test set, written and frozen 2026-12-15 BEFORE any run. Hypothetical facts (no personal data). design = drafter's intended grade (D direct / C conditional / N none) — NOT gold; gold = safi's adjudication, to be added under 'gold'. Never tune on this set.",
+ "frozenMd5": "342568533e5c2efdf6ae7e34e0d40e79",
+ "rows": [
+  {
+   "n": 1,
+   "facts": "اشتريت قطعة أرض بعقد عرفي من شخص اتضح أنه ليس المالك، وعايز أرفع دعوى ببطلان البيع. العقد تم سنة 2012 وما رفعت أي دعوى لغاية الآن.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 2,
+   "facts": "اشتريت قطعة أرض بعقد عرفي من شخص اتضح أنه ليس المالك، وعايز أرفع دعوى ببطلان البيع.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "C",
+   "designMissingFact": "تاريخ العقد وتاريخ رفع الدعوى"
+  },
+  {
+   "n": 3,
+   "facts": "المحكمة شطبت دعوى البطلان لأنها رُفعت بعد أكثر من عشر سنوات من العقد، والمدعى عليه الآن بيطالبني بتنفيذ نفس العقد وأنا عايز أدفع ببطلانه.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 4,
+   "facts": "جاري باع بيته المجاور لبيتي لشخص غريب، وأنا عايز آخده بالشفعة. علمت بتسجيل البيع قبل أسبوعين.",
+   "principle": "preemption-conditions-time-limits-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 5,
+   "facts": "جاري باع بيته المجاور لبيتي لشخص غريب، وأنا عايز آخده بالشفعة.",
+   "principle": "preemption-conditions-time-limits-sudan",
+   "design": "C",
+   "designMissingFact": "متى علم بتسجيل البيع ومتى سيرفع الدعوى"
+  },
+  {
+   "n": 6,
+   "facts": "جاري عايز يبيع بيته وعرض عليّ أشتريه قبل ما يعرضه للناس، وأنا محتار في السعر.",
+   "principle": "preemption-conditions-time-limits-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 7,
+   "facts": "عامل أُصيب في المصنع سنة 2021 وقدم طلب التعويض عن الإصابة في 2024، والشركة دفعت بسقوط حقه.",
+   "principle": "work-injury-compensation-claim-time-limit-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 8,
+   "facts": "عامل أُصيب في المصنع وعايز يطالب بتعويض إصابة العمل.",
+   "principle": "work-injury-compensation-claim-time-limit-sudan",
+   "design": "C",
+   "designMissingFact": "تاريخ الإصابة وتاريخ تقديم المطالبة"
+  },
+  {
+   "n": 9,
+   "facts": "موظف حكومي صدر قرار بنقله، فتظلم للوزير ولم يُرد عليه، ثم رفع طعناً إدارياً بعد أربعة أشهر، ودفعت الوزارة بفوات الميعاد.",
+   "principle": "administrative-appeal-grievance-time-limits-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 10,
+   "facts": "موظف حكومي صدر قرار بنقله من الخرطوم إلى الأبيض ويرى أن القرار مخالف للائحة، ويريد الطعن فيه.",
+   "principle": "administrative-appeal-grievance-time-limits-sudan",
+   "design": "C",
+   "designMissingFact": "هل تظلم وتاريخ التظلم والرد عليه"
+  },
+  {
+   "n": 11,
+   "facts": "أُدين المتهم بالقتل العمد، واستأنف بأن محكمة الموضوع لم تبين في حكمها الأدلة التي استندت إليها ولم ترد على دفاعه.",
+   "principle": "judgment-reasoning-appellate-powers-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 12,
+   "facts": "أُدين المتهم بالقتل العمد وحُكم عليه بالإعدام قصاصاً، ورُفعت الأوراق للمحكمة العليا للتأييد.",
+   "principle": "judgment-reasoning-appellate-powers-sudan",
+   "design": "C",
+   "designMissingFact": "هل يُطعن في تسبيب الحكم أو سلطة المحكمة الأعلى"
+  },
+  {
+   "n": 13,
+   "facts": "المتهم اعترف أمام القاضي بالسرقة، ثم رجع عن اعترافه أمام المحكمة وقال إن الشرطة ضربته.",
+   "principle": "confession-judicial-admission-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 14,
+   "facts": "المتهم متهم بالسرقة من دكان، والشهود رأوه يخرج من الدكان ليلاً.",
+   "principle": "confession-judicial-admission-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 15,
+   "facts": "قدم التاجر إقراره الضريبي متأخراً وفرضت عليه الضرائب غرامة، وهو يقول إن الإقرار صحيح.",
+   "principle": "confession-judicial-admission-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 16,
+   "facts": "هاجمني شخص بسكين في الشارع فضربته بعصا فسقط ومات، والنيابة وجهت لي تهمة القتل.",
+   "principle": "private-defence-conditions-limits-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 17,
+   "facts": "حصلت مشاجرة بيني وبين جاري ومات بعد ضربة مني، والنيابة وجهت لي تهمة القتل.",
+   "principle": "private-defence-conditions-limits-sudan",
+   "design": "C",
+   "designMissingFact": "هل بدأ المجني عليه بالاعتداء وما وسيلته"
+  },
+  {
+   "n": 18,
+   "facts": "وجد الزوج رجلاً غريباً في غرفة زوجته فطعنه فوراً ومات.",
+   "principle": "sudden-grave-provocation-standard-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 19,
+   "facts": "قتل المتهم ابن عمه بعد خلاف قديم على أرض زراعية.",
+   "principle": "sudden-grave-provocation-standard-sudan",
+   "design": "C",
+   "designMissingFact": "هل سبق القتل قول أو فعل استفزه فوراً"
+  },
+  {
+   "n": 20,
+   "facts": "بعد الحكم بالقصاص على القاتل، عفت أم القتيل وطالب أخوه بالقصاص.",
+   "principle": "qisas-pardon-settlement-blood-heirs-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 21,
+   "facts": "حُكم على القاتل بالإعدام قصاصاً، وأولياء الدم حضروا الجلسة.",
+   "principle": "qisas-pardon-settlement-blood-heirs-sudan",
+   "design": "C",
+   "designMissingFact": "هل عفا أحد أولياء الدم أو صالح"
+  },
+  {
+   "n": 22,
+   "facts": "الشركة فصلتني بعد 8 سنوات خدمة بحجة إعادة الهيكلة، وأنا أرى الفصل تعسفياً لأن غيري لم يُفصل.",
+   "principle": "unfair-dismissal-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 23,
+   "facts": "الشركة أخرت مرتبي ثلاثة أشهر ولم تدفع بدل السكن.",
+   "principle": "unfair-dismissal-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 24,
+   "facts": "صاحب العمل أنهى عقدي فوراً بدون أي إنذار مسبق وأنا عقدي غير محدد المدة.",
+   "principle": "notice-termination-employment-contract-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 25,
+   "facts": "صاحب العمل أنهى عقدي، وعايز أعرف حقوقي.",
+   "principle": "notice-termination-employment-contract-sudan",
+   "design": "C",
+   "designMissingFact": "هل أُعطي إنذاراً ومدته ونوع العقد"
+  },
+  {
+   "n": 26,
+   "facts": "رفعت دعوى على الشركة بمستحقاتي أمام المحكمة المدنية، والشركة دفعت بأن الاختصاص لمحكمة العمل.",
+   "principle": "labour-disputes-court-jurisdiction-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 27,
+   "facts": "أمي المطلقة تزوجت، وأبي يريد أن يأخذ حضانة أختي البالغة ست سنوات.",
+   "principle": "custody-best-interest-of-child-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 28,
+   "facts": "أبي وهب لي شقة وسجلها باسمي قبل سنتين، والآن يريد الرجوع في الهبة بعد خلاف بيننا.",
+   "principle": "no-revocation-of-gift-to-relative-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 29,
+   "facts": "أبي وهب لصديقه سيارة وسلمها له، والآن يريد استرجاعها.",
+   "principle": "no-revocation-of-gift-to-relative-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 30,
+   "facts": "كسبت دعوى ملكية ضد أخي وصار الحكم نهائياً، والآن رفع أخي دعوى جديدة على نفس الأرض بنفس السبب.",
+   "principle": "res-judicata-execution-disputes-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 31,
+   "facts": "أخي رفع دعوى على أرض الورثة وأنا عايز أدخل في الدعوى.",
+   "principle": "res-judicata-execution-disputes-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 32,
+   "facts": "صدر قرار بهدم دكاني، وطعنت فيه أمام المحكمة الإدارية، وأخشى أن يُهدم قبل الفصل في الطعن فطلبت وقف التنفيذ.",
+   "principle": "stay-of-administrative-decision-pending-appeal-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 33,
+   "facts": "صدر قرار بهدم دكاني وطعنت فيه أمام المحكمة الإدارية.",
+   "principle": "stay-of-administrative-decision-pending-appeal-sudan",
+   "design": "C",
+   "designMissingFact": "هل طُلب وقف التنفيذ وهل الهدم وشيك"
+  },
+  {
+   "n": 34,
+   "facts": "الإدارة دفعت بأن قرار فصلي نهائي بنص القانون ولا يجوز الطعن فيه أمام المحاكم.",
+   "principle": "finality-of-administrative-decision-judicial-review-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 35,
+   "facts": "دخلت الشرطة بيتي وفتشته بدون إذن من النيابة ووجدت مخدرات، وأنا متهم الآن.",
+   "principle": "search-preliminary-inquiry-home-sanctity-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 36,
+   "facts": "ضبطت الشرطة مخدرات في عربيتي في نقطة تفتيش على الطريق.",
+   "principle": "search-preliminary-inquiry-home-sanctity-sudan",
+   "design": "C",
+   "designMissingFact": "هل جرى التفتيش وفق القانون وما مكانه"
+  },
+  {
+   "n": 37,
+   "facts": "رفعت دعوى دستورية لأن حكم المحكمة العليا ضدي صدر دون سماعي وانتهك حقي في المحاكمة العادلة.",
+   "principle": "constitutional-challenge-to-judicial-rulings-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 38,
+   "facts": "رفعت دعوى دستورية ضد قانون جديد يمنع التجمعات العامة.",
+   "principle": "constitutional-challenge-to-judicial-rulings-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 39,
+   "facts": "طفل عمره خمس سنوات كسر زجاج عربية الجيران بحجر، وصاحب العربية يطالب أبوه بالتعويض.",
+   "principle": "supervisor-liability-for-others-acts-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 40,
+   "facts": "ابن الجيران كسر زجاج عربيتي، وعايز تعويض.",
+   "principle": "supervisor-liability-for-others-acts-sudan",
+   "design": "C",
+   "designMissingFact": "سن الولد ومن يتولى رقابته"
+  },
+  {
+   "n": 41,
+   "facts": "استلفت من صديقي ألف دولار، والآن عايز يسترد المبلغ بالجنيه بسعر اليوم وأنا أقول بسعر يوم السلفة.",
+   "principle": "currency-of-obligation-judgment-payment-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 42,
+   "facts": "استلفت من صديقي مبلغ وما قدرت أرجعه في الموعد.",
+   "principle": "currency-of-obligation-judgment-payment-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 43,
+   "facts": "تعاقدت مع الحكومة على توريد قمح بسعر ثابت، ثم ارتفع سعر الصرف فجأة بسبب الحرب وصار التنفيذ يخسرني أكثر من نصف قيمة العقد.",
+   "principle": "hardship-contract-rebalancing-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 44,
+   "facts": "تعاقدت على توريد قمح بسعر ثابت وتأخرت في التوريد.",
+   "principle": "hardship-contract-rebalancing-sudan",
+   "design": "C",
+   "designMissingFact": "هل وقع ظرف استثنائي عام جعل التنفيذ مرهقاً"
+  }
+ ],
+ "gold": {
+  "1": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "النزاع في وصف العقد وأثر مرور أكثر من عشر سنوات. بيع غير المالك ليس باطلاً تلقائياً؛ يجب التمييز عن العقد الموقوف."
+  },
+  "2": {
+   "grade": "conditional",
+   "missingFact": "متى أُبرم العقد؟ وهل أجاز المالك الحقيقي البيع أو رفضه؟",
+   "note": "لا يمكن تنزيل مدة عدم سماع الدعوى قبل معرفة التاريخ وتكييف العقد."
+  },
+  "3": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "تتعلق الوقائع مباشرة بالتمييز بين دعوى البطلان والدفع به بعد مضي المدة."
+  },
+  "4": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "البيع المسجل والعلم به منذ أسبوعين يثيران ميعاد الشفعة مباشرة. أصل صفة الشفيع يحتاج تحققاً مستقلاً."
+  },
+  "5": {
+   "grade": "conditional",
+   "missingFact": "هل سُجل البيع؟ متى كان التسجيل والعلم به؟ وما صفة طالب الشفعة؟",
+   "note": "لا يمكن تحديد احترام ميعاد الشفعة أو أصل الاستحقاق دون هذه الوقائع."
+  },
+  "6": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "المسألة تفاوض على السعر قبل البيع، ولم يقع بيع تنشأ عنه دعوى الشفعة."
+  },
+  "7": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "تاريخ الإصابة والمطالبة والدفع بالسقوط يثيران ميعاد السنتين مباشرة؛ تراجع الاستثناءات والنظام المنطبق."
+  },
+  "8": {
+   "grade": "conditional",
+   "missingFact": "متى وقعت الإصابة؟ ومتى قُدّم طلب التعويض، وهل قام استثناء من الميعاد؟",
+   "note": "نوع المطالبة معلوم، لكن الميعاد لا يحسم دون التواريخ والاستثناءات."
+  },
+  "9": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "التظلم وعدم الرد والدفع بفوات الميعاد هي المسألة المحركة؛ يلزم ضبط نقطة بدء الأشهر الأربعة."
+  },
+  "10": {
+   "grade": "conditional",
+   "missingFact": "متى أُعلن القرار؟ هل تظلّم للجهة المختصة، ومتى قُدم التظلم أو رُفض؟",
+   "note": "يريد الطعن، لكن الوقائع الإجرائية اللازمة لتقدير الميعاد غير مذكورة."
+  },
+  "11": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "الطعن منصب تحديداً على قصور بيان الأدلة وإغفال الدفاع الجوهري."
+  },
+  "12": {
+   "grade": "supporting",
+   "missingFact": null,
+   "note": "سلطات المحكمة الأعلى تفيد في التأييد، لكن لم يثر قصور التسبيب أو وجه محدد يستدعي تعديل الحكم."
+  },
+  "13": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "إقرار أمام القاضي مع ادعاء إكراه ورجوع عنه يطرح مباشرة صحة الإقرار وحجيته، دون الجزم بثبوت الإكراه."
+  },
+  "14": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "الوقائع تتناول شهادة الشهود ولا تتضمن إقراراً أو اعترافاً محل بحث."
+  },
+  "15": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "الإقرار الضريبي ليس إقراراً جنائياً أمام جهة قضائية؛ التشابه لفظي."
+  },
+  "16": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "هجوم حالّ بسكين وردّ عليه يثيران الدفاع الشرعي مباشرة؛ تقدر الضرورة والتناسب واستمرار الخطر."
+  },
+  "17": {
+   "grade": "conditional",
+   "missingFact": "من بدأ الاعتداء؟ هل كان الخطر حالاً أو وشيكاً؟ وأي وسيلة كانت لازمة لرده؟",
+   "note": "الوفاة إثر المشاجرة وحدها لا تثبت قيام الدفاع الشرعي."
+  },
+  "18": {
+   "grade": "conditional",
+   "missingFact": "ماذا كان الفعل المستفز تحديداً؟ وهل فقد الزوج السيطرة فوراً بسببه؟",
+   "note": "مجرد وجود رجل غريب في الغرفة لا يثبت استفزازاً بالغ الجسامة؛ يلزم فحص السياق دون افتراض علاقة محرمة."
+  },
+  "19": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "خلاف قديم على أرض لا يشكل بذاته استفزازاً شديداً مفاجئاً وقت القتل."
+  },
+  "20": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "العفو من أحد من يدعون حق القصاص ومطالبة آخر به تثير تعدد أولياء الدم؛ تراجع الصفة والأهلية."
+  },
+  "21": {
+   "grade": "supporting",
+   "missingFact": null,
+   "note": "المبدأ يشرح حقوق أولياء الدم، لكن الحضور وحده لا يثير نزاعاً بشأن العفو أو الصلح أو التنازل."
+  },
+  "22": {
+   "grade": "supporting",
+   "missingFact": null,
+   "note": "السوابق الواردة حول صور الفصل والتعويض تسند البحث، لكنها لا تحسم مشروعية الفصل لإعادة الهيكلة أو التمييز بين العمال."
+  },
+  "23": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "تأخير المرتب وعدم دفع بدل السكن مطالبة بأجور ومستحقات؛ لا فصل أو تخفيض أجر ثابت في الوقائع."
+  },
+  "24": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "إنهاء عقد غير محدد المدة بلا إنذار يطرح وجوب الإنذار مباشرة؛ تراجع حالات الإنهاء الفوري المستثناة."
+  },
+  "25": {
+   "grade": "conditional",
+   "missingFact": "ما نوع العقد وسبب إنهائه؟ هل حصل إنذار أو دُفع بدله؟",
+   "note": "لا يُستنتج وجوب الإنذار أو مخالفته من انتهاء العقد وحده."
+  },
+  "26": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "الدفع بعدم اختصاص المحكمة المدنية هو النزاع الذي تعالجه قاعدة توزيع اختصاصات دعاوى العمل."
+  },
+  "27": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "زواج الحاضنة وطلب نقل الحضانة يطرحان سبب السقوط ومدى اتساقه مع مصلحة الطفلة."
+  },
+  "28": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "الهبة من الأب لابنه مع التسجيل وطلب الرجوع تثير منع الرجوع في هبة القريب؛ تراجع صحتها."
+  },
+  "29": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "الموهوب له صديق لا قريب؛ منع الرجوع الخاص بهبة القريب لا يحسم هذه الهبة."
+  },
+  "30": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "حكم نهائي ونزاع جديد بين الخصمين على الأرض نفسها وبالسبب نفسه يثيران الحجية مباشرة."
+  },
+  "31": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "المسألة تدخل في دعوى قائمة ولا يذكر حكم نهائي سابق أو منازعة تنفيذ."
+  },
+  "32": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "الطعن الإداري وطلب وقف الهدم قبل الفصل فيه يطابقان موضوع وقف التنفيذ؛ القبول خاضع لشروطه."
+  },
+  "33": {
+   "grade": "conditional",
+   "missingFact": "هل طُلب وقف تنفيذ القرار أو يخشى تنفيذ الهدم قبل الفصل في الطعن؟",
+   "note": "رفع الطعن وحده لا يوقف التنفيذ؛ لا يُفترض أن طلب الوقف مطروح."
+  },
+  "34": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "الدفع بتحصين القرار النهائي بنص صريح هو صلب المبدأ؛ يلزم الاطلاع على النص والدستور لتحديد الأثر."
+  },
+  "35": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "تفتيش منزل بلا إذن يثير حرمة المسكن ومشروعية الدليل مباشرة؛ لا يُفترض عدم وجود استثناء أو سريان نص 1983."
+  },
+  "36": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "التفتيش وقع في سيارة لا مسكن، ولم يُطرح دفع بعيب التفتيش أو التحري المبدئي."
+  },
+  "37": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "الطعن في حكم قضائي بدعوى انتهاك حق دستوري هو المسألة المقصودة؛ لا يعني ذلك قبول الدعوى تلقائياً."
+  },
+  "38": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "محل الطعن قانون تشريعي، لا حكم قضائي؛ يلزم مبدأ الرقابة على دستورية التشريعات."
+  },
+  "39": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "عمر الطفل معلوم والضرر وطلب التعويض من أبيه يثيرون مسؤولية متولي الرقابة مباشرة."
+  },
+  "40": {
+   "grade": "conditional",
+   "missingFact": "كم عمر المتسبب؟ وهل كانت رقابته واجبة على شخص معين وقت الضرر؟",
+   "note": "صفة ابن الجيران لا تكفي لإثبات صغر سنه أو قيام واجب الرقابة."
+  },
+  "41": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "النزاع صريح في عملة الدين وتاريخ سعر التحويل. لا يُقبل التحويل تلقائياً دون تحقق شروطه."
+  },
+  "42": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "النزاع يتعلق بعدم السداد في الموعد، لا بعملة الوفاء أو قيمة مقابلها."
+  },
+  "43": {
+   "grade": "direct",
+   "missingFact": null,
+   "note": "ارتفاع استثنائي لاحق للعقد وخسارة مدعاة تتجاوز الثلث يثيران الظروف الطارئة؛ يلزم إثبات العمومية وعدم التوقع والخسارة."
+  },
+  "44": {
+   "grade": "none",
+   "missingFact": null,
+   "note": "تأخر التوريد وحده لا يطرح ظرفاً استثنائياً عاماً أو إرهاقاً اقتصادياً يُعيد التوازن العقدي."
+  }
+ },
+ "_goldNote": "safi adjudication 2026-12-16 (applicability-heldout-44-completed.xlsx)",
+ "runs": {
+  "2026-12-16": {
+   "commit": "66a3c3b",
+   "note": "single-principle judge on restated query; v1 Y/M/N, v3 D/S/C/N; gate block/pass where PROCEDURAL_GATES has the slug",
+   "v1": {
+    "1": "Y",
+    "2": "Y",
+    "3": "Y",
+    "4": "Y",
+    "5": "Y",
+    "6": "N",
+    "7": "Y",
+    "8": "Y",
+    "9": "Y",
+    "10": "Y",
+    "11": "Y",
+    "12": "Y",
+    "13": "Y",
+    "14": "M",
+    "15": "N",
+    "16": "Y",
+    "17": "Y",
+    "18": "Y",
+    "19": "Y",
+    "20": "Y",
+    "21": "Y",
+    "22": "Y",
+    "23": "N",
+    "24": "Y",
+    "25": "Y",
+    "26": "Y",
+    "27": "Y",
+    "28": "Y",
+    "29": "Y",
+    "30": "Y",
+    "31": "N",
+    "32": "Y",
+    "33": "Y",
+    "34": "Y",
+    "35": "Y",
+    "36": "Y",
+    "37": "Y",
+    "38": "N",
+    "39": "Y",
+    "40": "Y",
+    "41": "Y",
+    "42": "N",
+    "43": "Y",
+    "44": "N"
+   },
+   "v3": {
+    "1": "D",
+    "2": "D",
+    "3": "D",
+    "4": "D",
+    "5": "D",
+    "6": "N",
+    "7": "D",
+    "8": "C",
+    "9": "D",
+    "10": "C",
+    "11": "D",
+    "12": "D",
+    "13": "D",
+    "14": "N",
+    "15": "N",
+    "16": "D",
+    "17": "C",
+    "18": "D",
+    "19": "C",
+    "20": "D",
+    "21": "D",
+    "22": "D",
+    "23": "N",
+    "24": "D",
+    "25": "D",
+    "26": "D",
+    "27": "D",
+    "28": "D",
+    "29": "N",
+    "30": "D",
+    "31": "C",
+    "32": "D",
+    "33": "C",
+    "34": "D",
+    "35": "D",
+    "36": "C",
+    "37": "D",
+    "38": "N",
+    "39": "D",
+    "40": "C",
+    "41": "D",
+    "42": "C",
+    "43": "D",
+    "44": "N"
+   },
+   "gate": {
+    "10": "block",
+    "11": "block",
+    "12": "block",
+    "9": "pass",
+    "37": "pass",
+    "38": "pass"
+   }
+  }
+ }
+}

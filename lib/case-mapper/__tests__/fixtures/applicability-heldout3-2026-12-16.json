@@ -1,0 +1,501 @@
+{
+ "_note": "THIRD independent applicability set, written and frozen 2026-12-16 BEFORE the required-facts rule was built or run. Hypothetical, no personal data. design = drafter's intent, NOT gold; gold = safi's adjudication. Never tune on this set.",
+ "frozenMd5": "3b0cb3538f0748cce664fa36e9497686",
+ "rows": [
+  {
+   "n": 1,
+   "facts": "بعت عربيتي لزول بعقد مكتوب، وطلع العقد باطل لأن العربية كانت مرهونة للبنك وقت البيع. البيع كان في 2010 والمشتري رفع دعوى بطلان الشهر الماضي.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 2,
+   "facts": "في زول عايز يبطل عقد بيع بيت اتعمل زمان، وبيقول العقد باطل لأنو البائع كان قاصر.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "C",
+   "designMissingFact": "متى أُبرم العقد ومتى رُفعت الدعوى"
+  },
+  {
+   "n": 3,
+   "facts": "الحكومة عايزة تبطل عقد إيجار أرض زراعية لأنه مخالف للقانون، والمستأجر قال العقد صحيح.",
+   "principle": "void-suspended-contracts-prescription-sudan",
+   "design": "C",
+   "designMissingFact": "سبب البطلان وتاريخ العقد"
+  },
+  {
+   "n": 4,
+   "facts": "شريكي في البيت المشترك باع نصيبه لزول غريب، وسجل البيع في السجل قبل خمسة أشهر، وأنا ما عرفت إلا أمس.",
+   "principle": "preemption-conditions-time-limits-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 5,
+   "facts": "أخوي باع نصيبه في المزرعة اللي بيناتنا لتاجر، وأنا عايز أشفع.",
+   "principle": "preemption-conditions-time-limits-sudan",
+   "design": "C",
+   "designMissingFact": "متى علم بتسجيل البيع"
+  },
+  {
+   "n": 6,
+   "facts": "عامل بناء وقع من السقالة في رمضان الماضي وانكسرت رجله، وقدم طلب التعويض بعد شهرين من الحادث.",
+   "principle": "work-injury-compensation-claim-time-limit-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 7,
+   "facts": "سواق في شركة نقل حصل ليه حادث أثناء الشغل، والشركة رفضت تعوضه.",
+   "principle": "work-injury-compensation-claim-time-limit-sudan",
+   "design": "C",
+   "designMissingFact": "تاريخ الحادث وتاريخ المطالبة"
+  },
+  {
+   "n": 8,
+   "facts": "عامل اتعور في المصنع، وعايز يعرف هل يقدر يشتغل في مصنع تاني.",
+   "principle": "work-injury-compensation-claim-time-limit-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 9,
+   "facts": "موظفة في وزارة الصحة اتخصم من راتبها شهرين بقرار من المدير، وتظلمت للوكيل قبل ستين يوم وما ردوا عليها، وعايزة ترفع طعن إداري.",
+   "principle": "administrative-appeal-grievance-time-limits-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 10,
+   "facts": "مهندس في المحلية صدر قرار بإيقافه عن العمل، وعايز يطعن في القرار.",
+   "principle": "administrative-appeal-grievance-time-limits-sudan",
+   "design": "C",
+   "designMissingFact": "هل تظلم ومتى"
+  },
+  {
+   "n": 11,
+   "facts": "الشركة الخاصة اللي بشتغل فيها نقلتني من فرع الخرطوم لفرع بورتسودان.",
+   "principle": "administrative-appeal-grievance-time-limits-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 12,
+   "facts": "المحكمة حكمت لي ضد شركة، والشركة استأنفت، وبعدها ما حضرت أي جلسة ولا دفعت الرسوم لمدة سنة.",
+   "principle": "limits-of-right-to-appeal-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 13,
+   "facts": "اتفقت مع خصمي على صلح أمام المحكمة والمحكمة أصدرت حكم بالصلح، وهسي هو عايز يستأنف.",
+   "principle": "limits-of-right-to-appeal-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 14,
+   "facts": "خسرت القضية في المحكمة الابتدائية وعايز أستأنف.",
+   "principle": "limits-of-right-to-appeal-sudan",
+   "design": "C",
+   "designMissingFact": "هل فات ميعاد الطعن أو الحكم رضائي"
+  },
+  {
+   "n": 15,
+   "facts": "صاحب العمل أنهى عقدي في أول الشهر وقال لي ما تجي بكرة، وعقدي ما محدد بمدة.",
+   "principle": "notice-termination-employment-contract-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 16,
+   "facts": "الشركة قالت لي عقدك انتهى، وأنا اشتغلت معاهم سبع سنين.",
+   "principle": "notice-termination-employment-contract-sudan",
+   "design": "C",
+   "designMissingFact": "هل أُعطي إنذاراً ونوع العقد"
+  },
+  {
+   "n": 17,
+   "facts": "استأجرت دكان لمدة سنتين، وبعد ست شهور اتنقلت لولاية تانية بسبب الحرب وما بقدر أواصل، وعايز أفسخ الإيجار.",
+   "principle": "lease-emergency-excuse-termination-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 18,
+   "facts": "أنا مستأجر شقة وعايز أطلع منها قبل نهاية العقد.",
+   "principle": "lease-emergency-excuse-termination-sudan",
+   "design": "C",
+   "designMissingFact": "ما العذر الطارئ"
+  },
+  {
+   "n": 19,
+   "facts": "صاحب البيت عايز يزيد الإيجار وأنا رافض.",
+   "principle": "lease-emergency-excuse-termination-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 20,
+   "facts": "ولد عمره عشر سنين رمى حجر على عربية في الشارع وكسر زجاجها، وصاحب العربية رفع دعوى تعويض على أبوه.",
+   "principle": "supervisor-liability-for-others-acts-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 21,
+   "facts": "عامل في ورشتي كسر عربية زبون وهو بيصلحها، والزبون عايز تعويض مني.",
+   "principle": "supervisor-liability-for-others-acts-sudan",
+   "design": "C",
+   "designMissingFact": "هل المسؤولية عن تابع أم عن قاصر تحت الرقابة"
+  },
+  {
+   "n": 22,
+   "facts": "المتهم عمره 15 سنة وقت الجريمة، والمحكمة حاكمته كأنه بالغ.",
+   "principle": "criminal-incapacity-insanity-intoxication-age-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 23,
+   "facts": "المتهم بيقول إنه ما كان في وعيه وقت الحادث.",
+   "principle": "criminal-incapacity-insanity-intoxication-age-sudan",
+   "design": "C",
+   "designMissingFact": "سبب فقد الوعي (جنون/سكر) ودليله"
+  },
+  {
+   "n": 24,
+   "facts": "الشاهد الوحيد في القضية طفل عمره ثمانية سنين، والدفاع طعن في شهادته.",
+   "principle": "witness-competence-child-expert-testimony-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 25,
+   "facts": "أبوي توفى وعندنا أخ قاصر، وعمي عايز يبيع البيت اللي ورثناه.",
+   "principle": "protection-of-minors-property-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 26,
+   "facts": "أبوي توفى وعمي عايز يبيع البيت اللي ورثناه.",
+   "principle": "protection-of-minors-property-sudan",
+   "design": "C",
+   "designMissingFact": "هل بين الورثة قاصر"
+  },
+  {
+   "n": 27,
+   "facts": "زوجي طلقني بالتلفون وقال لي إنتي حرة، وبعدين قال ما كان قاصد الطلاق.",
+   "principle": "proof-of-divorce-intent-implicit-words-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 28,
+   "facts": "زوجي طلقني طلقة واحدة أمام المأذون وعايزة نفقة العدة.",
+   "principle": "proof-of-divorce-intent-implicit-words-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  },
+  {
+   "n": 29,
+   "facts": "البنك باع البيت المرهون ليه بالمزاد لأني ما سددت القرض، وأنا شايف السعر قليل وعايز أطعن في البيع أمام المحكمة.",
+   "principle": "mortgaged-property-bank-sale-statutory-arbitration-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 30,
+   "facts": "البنك عايز يحجز على بيتي.",
+   "principle": "mortgaged-property-bank-sale-statutory-arbitration-sudan",
+   "design": "C",
+   "designMissingFact": "هل البيت مرهون للبنك وهل بيع"
+  },
+  {
+   "n": 31,
+   "facts": "سجلت علامة تجارية لمنتجي، وشركة تانية بقت تبيع منتج بنفس الشكل والاسم.",
+   "principle": "trademarks-sudan",
+   "design": "D",
+   "designMissingFact": ""
+  },
+  {
+   "n": 32,
+   "facts": "شركة منافسة فتحت محل جنب محلي وبتبيع نفس البضاعة بسعر أقل.",
+   "principle": "trademarks-sudan",
+   "design": "N",
+   "designMissingFact": ""
+  }
+ ],
+ "runs": {
+  "2026-12-16": {
+   "commit": "cd3285c",
+   "note": "run ONCE before gold. v1 Y/M/N, v3 D/S/C/N; rf=x where the required-facts rule fired on the item's facts",
+   "v1": {
+    "1": "Y",
+    "2": "Y",
+    "3": "Y",
+    "4": "Y",
+    "5": "Y",
+    "6": "Y",
+    "7": "Y",
+    "8": "N",
+    "9": "Y",
+    "10": "Y",
+    "11": "N",
+    "12": "Y",
+    "13": "Y",
+    "14": "Y",
+    "15": "Y",
+    "16": "Y",
+    "17": "Y",
+    "18": "Y",
+    "19": "N",
+    "20": "Y",
+    "21": "Y",
+    "22": "Y",
+    "23": "Y",
+    "24": "Y",
+    "25": "Y",
+    "26": "M",
+    "27": "Y",
+    "28": "N",
+    "29": "Y",
+    "30": "Y",
+    "31": "Y",
+    "32": "N"
+   },
+   "v3": {
+    "1": "D",
+    "2": "D",
+    "3": "D",
+    "4": "D",
+    "5": "D",
+    "6": "D",
+    "7": "C",
+    "8": "C",
+    "9": "D",
+    "10": "C",
+    "11": "N",
+    "12": "D",
+    "13": "D",
+    "14": "C",
+    "15": "D",
+    "16": "D",
+    "17": "D",
+    "18": "D",
+    "19": "N",
+    "20": "D",
+    "21": "D",
+    "22": "D",
+    "23": "D",
+    "24": "D",
+    "25": "D",
+    "26": "C",
+    "27": "D",
+    "28": "N",
+    "29": "D",
+    "30": "C",
+    "31": "D",
+    "32": "N"
+   },
+   "rf": {
+    "1": false,
+    "2": true,
+    "3": true,
+    "4": false,
+    "5": true,
+    "6": false,
+    "7": true,
+    "8": true,
+    "9": false,
+    "10": true,
+    "11": true,
+    "12": false,
+    "13": false,
+    "14": true,
+    "15": false,
+    "16": true,
+    "17": false,
+    "18": true,
+    "19": true,
+    "20": false,
+    "21": true,
+    "22": false,
+    "23": true,
+    "24": false,
+    "25": false,
+    "26": true,
+    "27": false,
+    "28": false,
+    "29": false,
+    "30": true,
+    "31": false,
+    "32": true
+   }
+  }
+ },
+ "gold": {
+  "1": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "وصف العقد وأثر المدة بين بيع 2010 ودعوى البطلان مطروحان مباشرة. وجود الرهن لا يثبت بذاته أن البيع باطل لا موقوف أو نافذ بضوابط."
+  },
+  "2": {
+   "grade": "conditional",
+   "missingFact": "متى أُبرم عقد البيع ومتى رُفعت الدعوى؟ ما سن البائع وأهليته حينها؟ وهل صدرت إجازة معتبرة؟",
+   "note": "لفظ القاصر لا يحسم نوع البطلان أو الوقف، وعبارة «زمان» لا تكفي لحساب الميعاد."
+  },
+  "3": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "المنازعة في صحة العقد بسبب مخالفته للقانون تثير شق البطلان المتعلق بالقواعد الآمرة. يلزم تحديد النص وطبيعة المخالفة قبل تقرير النتيجة."
+  },
+  "4": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "بيع حصة شائعة مسجلة للغير منذ خمسة أشهر والعلم أمس يطرحان ميعاد الشفعة مباشرة؛ يلزم احترام الحد الأقصى والتحقق من أصل الاستحقاق."
+  },
+  "5": {
+   "grade": "conditional",
+   "missingFact": "هل سُجل البيع؟ ومتى تم التسجيل ومتى علمت به؟",
+   "note": "بيع الحصة المشتركة يثير الشفعة، لكن الميعاد لا يحسم دون تاريخ التسجيل والعلم به."
+  },
+  "6": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "الإصابة أثناء العمل وطلب التعويض بعد شهرين يقدمان الفاصل الزمني اللازم لفحص الميعاد، مع مراعاة القانون المنطبق."
+  },
+  "7": {
+   "grade": "conditional",
+   "missingFact": "متى وقع الحادث؟ ومتى قُدم طلب التعويض؟ وهل استند الرفض إلى فوات الميعاد؟",
+   "note": "رفض التعويض لا يثبت أو ينفي سقوط الحق بمرور المدة."
+  },
+  "8": {
+   "grade": "none",
+   "missingFact": "",
+   "note": "السؤال عن إمكانية العمل لدى مصنع آخر لا عن طلب تعويض الإصابة أو ميعاد المطالبة به."
+  },
+  "9": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "وجود تظلم قُدم قبل ستين يوماً دون رد وطلب الطعن يثير الرفض الضمني وإجراءات الطعن مباشرة؛ تُراجع جهة التظلم والميعاد المنطبق."
+  },
+  "10": {
+   "grade": "conditional",
+   "missingFact": "متى أُعلن قرار الإيقاف؟ وهل تظلّم الموظف إلى الجهة المختصة، ومتى؟ وهل صدر رد؟",
+   "note": "إرادة الطعن معلومة، لكن شروط الإجراءات والمواعيد لا تُحسم دون هذه الوقائع."
+  },
+  "11": {
+   "grade": "none",
+   "missingFact": "",
+   "note": "النقل بقرار شركة خاصة يطرح علاقة عمل خاصة وليس قراراً إدارياً صادراً في ممارسة سلطة عامة."
+  },
+  "12": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "الاستئناف ثم عدم متابعته وعدم دفع الرسوم لمدة سنة يثيران قاعدة عدم الجدية؛ لا يُفترض سقوطه آلياً دون تحقق المحكمة من الظروف."
+  },
+  "13": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "الحكم الرضائي الصادر إثر صلح وقبول الخصم له ثم طلب استئنافه يثير قيد الطعن مباشرة؛ يراعى أي نزاع في صحة الرضا."
+  },
+  "14": {
+   "grade": "none",
+   "missingFact": "",
+   "note": "الرغبة في استئناف حكم ابتدائي لا تتضمن عدم الجدية في متابعة طعن ولا حكماً رضائياً ولا تفويت الطعن بطلب مراجعة."
+  },
+  "15": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "الإنهاء الفوري لعقد غير محدد المدة دون إنذار كافٍ يطرح وجوب الإنذار والتعويض عنه؛ تراجع الاستثناءات القانونية."
+  },
+  "16": {
+   "grade": "conditional",
+   "missingFact": "هل العقد محدد المدة أم غير محدد؟ وهل انتهت مدته فعلاً أم أنهي قبل ذلك؟ هل سبق إنذار أو دفع بدله؟",
+   "note": "مدة الخدمة وحدها لا تحسم وجوب الإنذار عند انتهاء العقد أو إنهائه."
+  },
+  "17": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "انتقال المستأجر بسبب الحرب أثناء مدة الإجارة وطلب الفسخ لعذر طارئ يطابقان موضوع المبدأ. لم تُطابق السابقة المذكورة بأصلها وفق الخلاصة."
+  },
+  "18": {
+   "grade": "conditional",
+   "missingFact": "ما السبب الطارئ الذي يدفعك للخروج قبل انتهاء العقد، وهل يمنع استمرار الانتفاع؟",
+   "note": "الرغبة في المغادرة لا تثبت عذراً ملجئاً؛ يلزم بيان السبب وصلة أثره بالعقد."
+  },
+  "19": {
+   "grade": "none",
+   "missingFact": "",
+   "note": "النزاع حول زيادة الأجرة، وليس إنهاء الإجارة لعذر طارئ يلجئ أحد الطرفين إلى الفسخ."
+  },
+  "20": {
+   "grade": "supporting",
+   "missingFact": "",
+   "note": "مسؤولية الرقيب ذات صلة، لكن الحكم الملخص خاص بطفل دون السابعة؛ الطفل هنا عمره عشر سنوات. يلزم بحث القاعدة العامة لواجب الرقابة وأثر التمييز."
+  },
+  "21": {
+   "grade": "none",
+   "missingFact": "",
+   "note": "مسؤولية صاحب الورشة عن العامل أثناء تنفيذ عمله من باب مسؤولية المتبوع، لا القاعدة الخاصة بمتولي رقابة الصغير أو غير المميز."
+  },
+  "22": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "سن المتهم عند الواقعة ومعاملته كبالغ يطرحان مباشرة أثر صغر السن في المسؤولية؛ لا تُحسم النتيجة دون القانون النافذ وقت الفعل."
+  },
+  "23": {
+   "grade": "conditional",
+   "missingFact": "ما سبب فقدان الوعي وقت الحادث: مرض أو إغماء أو مادة مسكرة أو سبب آخر؟ وهل ثبت أثره على الإدراك والاختيار؟",
+   "note": "مجرد قول المتهم إنه لم يكن واعياً لا يثبت مانعاً للمسؤولية."
+  },
+  "24": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "سن الشاهد ثماني سنوات والطعن في شهادته الوحيدة يثيران أهلية الطفل ووزن شهادته ومدى حاجتها إلى التأييد مباشرة."
+  },
+  "25": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "وجود وارث قاصر وطلب بيع العقار الموروث يثيران حماية حصته واشتراط مصلحته؛ يلزم التحقق من صفة العم وإجراءات الإذن."
+  },
+  "26": {
+   "grade": "conditional",
+   "missingFact": "هل يوجد بين الورثة قاصر يملك حصة في العقار؟ وما صفة العم في التصرف فيه؟",
+   "note": "وفاة المورث وطلب البيع لا يثبتان وجود مال لقاصر حتى يطبق هذا المبدأ."
+  },
+  "27": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "عبارة محتملة للطلاق مع إنكار الزوج قصده تثير الكناية وإثبات النية؛ وسيلة الاتصال لا تحسم القصد وحدها."
+  },
+  "28": {
+   "grade": "none",
+   "missingFact": "",
+   "note": "المسألة نفقة العدة بعد طلاق صريح موثق لا نزاع في دلالة لفظ كناية أو قصد الطلاق."
+  },
+  "29": {
+   "grade": "direct",
+   "missingFact": "",
+   "note": "بيع المصرف عقاراً مرهوناً بالمزاد والطعن في ثمن البيع أمام المحكمة يثيران نطاق التحكيم الخاص والاختصاص؛ يلزم تحديد النظام القانوني المنطبق."
+  },
+  "30": {
+   "grade": "conditional",
+   "missingFact": "هل البيت مرهون للبنك؟ وهل بدأ البيع تحقيقاً للرهن وفق القانون الخاص، أم أن الإجراء حجز على مال غير مرهون؟",
+   "note": "الحجز وحده لا يثبت بيعاً لمال مرهون أو منازعة تخضع للتحكيم الخاص."
+  },
+  "31": {
+   "grade": "conditional",
+   "missingFact": "هل رُفعت دعوى جنائية عن التقليد وطُلب التعويض فيها؟ أو هل سُجلت علامة المنافس وتريد الاعتراض على تسجيلها؟",
+   "note": "المبدأ الملخص خاص باختصاص المحكمة الجنائية بالتعويض ومواعيد الاعتراض على التسجيل، لا يقرر بذاته تحقق التقليد."
+  },
+  "32": {
+   "grade": "none",
+   "missingFact": "",
+   "note": "المنافسة في بيع ذات البضائع بسعر أقل لا تتضمن ادعاء تقليد علامة مسجلة أو نزاعاً بشأن تسجيل علامة تجارية."
+  }
+ },
+ "_goldNote": "safi's adjudication received 2026-12-16 21:24 UTC (applicability-heldout3-32-completed.xlsx). Scored once against the run recorded before gold."
+}

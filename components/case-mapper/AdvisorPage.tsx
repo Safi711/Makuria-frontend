@@ -516,9 +516,41 @@ function MethodNote() {
   );
 }
 
+/** «ينطبق مباشرة / مساند / ينطبق إذا ثبت…» (safi, 16 Dec 2026; test env only).
+ * A conditional principle states the fact it depends on and asks for it. */
+function ApplicabilityBadge({ locale, p }: { locale: Locale; p: RetrievedPrinciple }) {
+  const a = p.applicability;
+  if (!a) return null;
+  const ar = locale === "ar";
+  if (a.grade !== "conditional") {
+    return (
+      <p className="mb-1 inline-block rounded-full border px-2 py-0.5 text-xs font-semibold" style={{ borderColor: "var(--mk-gold)", color: "var(--mk-gold)" }}>
+        {a.grade === "direct" ? (ar ? "ينطبق مباشرة على الوقائع" : "Applies directly to the facts") : (ar ? "مبدأ مساند" : "Supporting principle")}
+      </p>
+    );
+  }
+  return (
+    <div className="mb-2 rounded-md border-s-4 px-3 py-2 text-sm leading-relaxed" style={{ borderInlineStartColor: "#d97706", background: "var(--cm-surface-2, transparent)" }} role="note">
+      <p className="font-semibold" style={{ color: "#d97706" }}>
+        {ar ? "ينطبق إذا ثبت…" : "Applies only if…"}
+      </p>
+      {a.condition && <p className="mt-1">{ar ? "يتوقف انطباقه على: " : "Depends on: "}{a.condition}</p>}
+      {a.ask && (
+        <p className="mt-1 font-semibold">
+          {ar ? "سؤال أبو رنات: " : "Question: "}{a.ask}
+        </p>
+      )}
+      <p className="mt-1 text-xs" style={{ color: "var(--cm-text-2)" }}>
+        {ar ? "لا يُستند إلى هذا المبدأ قبل ثبوت هذه الواقعة. أضفها إلى الوقائع وأعد التحليل." : "Do not rely on this principle until this fact is established. Add it to the facts and run again."}
+      </p>
+    </div>
+  );
+}
+
 function PrincipleRow({ locale, p }: { locale: Locale; p: RetrievedPrinciple }) {
   return (
     <Row>
+      <ApplicabilityBadge locale={locale} p={p} />
       <p className="text-sm font-semibold leading-relaxed">{p.title}</p>
       {p.category && <MetaLine>{p.category}</MetaLine>}
       {p.citationOnly && (
@@ -1131,10 +1163,22 @@ export async function AdvisorPage({
                     <p className="mb-3 text-sm leading-relaxed">{CITATION_ONLY_ABSTAIN_AR}</p>
                   )}
                   <ul className="space-y-3">
-                    {result.principles.map((p) => (
+                    {result.principles.filter((p) => p.applicability?.grade !== "conditional").map((p) => (
                       <PrincipleRow key={p.id} locale={locale} p={p} />
                     ))}
                   </ul>
+                  {result.principles.some((p) => p.applicability?.grade === "conditional") && (
+                    <>
+                      <p className="mt-5 mb-3 text-sm font-semibold">
+                        {locale === "ar" ? "مبادئ تنطبق إذا ثبتت وقائع لم تُذكر" : "Principles that apply only if more facts are established"}
+                      </p>
+                      <ul className="space-y-3">
+                        {result.principles.filter((p) => p.applicability?.grade === "conditional").map((p) => (
+                          <PrincipleRow key={p.id} locale={locale} p={p} />
+                        ))}
+                      </ul>
+                    </>
+                  )}
                   <MethodNote />
                 </div>
               )}

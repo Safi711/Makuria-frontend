@@ -4,6 +4,11 @@ import { semanticSearch } from "@/lib/case-mapper/semantic-search";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "@/lib/case-mapper/principle-semantic";
 import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-heldout-2026-12-15.json";
 import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-dev-negatives-2026-12-15.json";
+import applicability from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout-2026-12-15.json";
+import applicability3 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout3-2026-12-16.json";
+import applicability4 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout4-2026-12-16.json";
+import { missingRequiredFact } from "@/lib/case-mapper/principle-conditions.mjs";
+import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs";
 
 /**
  * Benchmark for principle matching by meaning — PREVIEW DEPLOYMENTS ONLY.
@@ -15,6 +20,13 @@ import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semanti
  *   ?set=heldout lay facts written before any run (fixtures/…heldout…json)
  *   ?set=devneg  everyday questions with no applicable principle (tuning only)
  *   &offset=0&limit=6
+ *   &mode=judge&c=<caseId>:<slug>,<slug>;…  re-judge recorded candidates with
+ *     the current check (v1) and safi's four-grade scale (v2) on the same
+ *     restated query (set=cases only; ids must be published rulings).
+ *   ?set=applicability&offset=0&limit=12  frozen applicability set (44
+ *     hypothetical items): each item's principle judged alone by v1 and v3,
+ *     plus the procedural gate and the missing required fact (rf). &fx=3 =
+ *     third frozen set (32 items), &fx=4 = fourth frozen set (32 items).
  */
 export const maxDuration = 300;
 
@@ -28,6 +40,32 @@ export async function GET(request: NextRequest) {
   const ctx = await loadPrincipleContext(supabase);
   if (!ctx) return NextResponse.json({ error: "context" }, { status: 500 });
   const slugOf = new Map(ctx.principles.map((p) => [p.id, p.slug ?? p.id]));
+
+  if (sp.get("set") === "applicability") {
+    const bySlug = new Map(ctx.principles.map((p) => [p.slug, p]));
+    const rows = ((sp.get("fx") === "4" ? applicability4 : sp.get("fx") === "3" ? applicability3 : applicability) as { rows: Array<{ n: number; facts: string; principle: string }> }).rows.slice(offset, offset + limit);
+    const one = async (r: (typeof rows)[number]) => {
+      const p = bySlug.get(r.principle);
+      const sem = await semanticSearch(supabase, r.facts, 7);
+      const query = sem?.query ?? "";
+      if (!p || !query) return { n: r.n, error: p ? "no-query" : "no-principle" };
+      const conditions = new Map<string, string>();
+      const grades = new Map<string, import("@/lib/case-mapper/principle-semantic").Grade>();
+      const [v1, v3] = await Promise.all([judgePrinciples(query, [p]), judgePrinciples(query, [p], { version: 3, grades, conditions })]);
+      const re = (PROCEDURAL_GATES as Record<string, RegExp>)[r.principle];
+      return {
+        n: r.n,
+        v1: ({ yes: "Y", maybe: "M", no: "N" } as Record<string, string>)[v1?.get(p.id) ?? ""] ?? "-",
+        v3: ({ direct: "D", supporting: "S", conditional: "C", none: "N" } as Record<string, string>)[grades.get(p.id) ?? ""] ?? "-",
+        gate: re ? (re.test(r.facts) ? "pass" : "block") : "",
+        rf: missingRequiredFact(r.principle, r.facts) ?? "",
+        ...(conditions.get(p.id) ? { q: conditions.get(p.id) } : {}),
+      };
+    };
+    const out = [];
+    for (let i = 0; i < rows.length; i += 4) out.push(...(await Promise.all(rows.slice(i, i + 4).map(one))));
+    return NextResponse.json({ set: "applicability", results: out });
+  }
 
   type Q = { id: string; facts: string; gold: string[]; forbidden?: string[]; caseId?: string };
   let queries: Q[] = [];
@@ -52,7 +90,40 @@ export async function GET(request: NextRequest) {
       .map((c) => [c.id, c.facts_ar.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()]));
     const usable = ids.filter((id) => facts.has(id));
     total = usable.length;
-    queries = usable.slice(offset, offset + limit).map((id) => ({ id, caseId: id, facts: facts.get(id)!, gold: byCase.get(id)! }));
+    queries = (sp.get("mode") === "judge" ? usable : usable.slice(offset, offset + limit)).map((id) => ({ id, caseId: id, facts: facts.get(id)!, gold: byCase.get(id)! }));
+  }
+
+  if (sp.get("mode") === "judge" && set === "cases") {
+    const bySlug = new Map(ctx.principles.map((p) => [p.slug, p]));
+    const want = (sp.get("c") ?? "").split(";").map((x) => x.split(":")).filter((x) => x.length === 2).slice(0, 12);
+    const all = new Map(queries.map((q) => [q.id, q]));
+    const judgeOne = async ([id, slugs]: string[]) => {
+      const q = all.get(id);
+      if (!q) return { id, error: "unknown" };
+      const sem = await semanticSearch(supabase, q.facts, 7);
+      const query = sem?.query ?? "";
+      const cands = slugs.split(",").map((s) => bySlug.get(s)).filter(Boolean) as typeof ctx.principles;
+      if (!query || !cands.length) return { id, error: "no-query" };
+      const grades = new Map<string, import("@/lib/case-mapper/principle-semantic").Grade>();
+      const conditions = new Map<string, string>();
+      // jv=3 compares the condition-card judge (v3) instead of v2 in the second slot.
+      const second = sp.get("jv") === "3" ? 3 : 2;
+      const [v1, v2] = await Promise.all([judgePrinciples(query, cands), judgePrinciples(query, cands, { version: second, grades, conditions })]);
+      const bySlugOut = <T,>(m: Map<string, T> | null) => (m ? Object.fromEntries([...m].map(([pid, v]) => [slugOf.get(pid), v])) : null);
+      if (sp.get("compact")) {
+        // One letter per candidate, in the order given: v1 Y/M/N, v2 D/S/C/N, «-» = no answer.
+        const order = slugs.split(",");
+        const pid = (s: string) => bySlug.get(s)?.id ?? "";
+        const v1s = order.map((s) => (({ yes: "Y", maybe: "M", no: "N" }) as Record<string, string>)[v1?.get(pid(s)) ?? ""] ?? "-").join("");
+        const v2s = order.map((s) => (({ direct: "D", supporting: "S", conditional: "C", none: "N" }) as Record<string, string>)[grades.get(pid(s)) ?? ""] ?? "-").join("");
+        const cond = order.map((s) => conditions.get(pid(s))).filter(Boolean);
+        return { id: id.slice(0, 8), v1: v1s, v2: v2s, ...(cond.length ? { q: cond } : {}) };
+      }
+      return { id, v1: bySlugOut(v1), v2: bySlugOut(v2), grades: bySlugOut(grades) };
+    };
+    const out = [];
+    for (let i = 0; i < want.length; i += 3) out.push(...(await Promise.all(want.slice(i, i + 3).map(judgeOne))));
+    return NextResponse.json({ mode: "judge", results: out });
   }
 
   const round = (m: Map<string, number> | null) =>

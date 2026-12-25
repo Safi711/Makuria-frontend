@@ -1,0 +1,355 @@
+{
+ "_note": "safi adjudication 2026-12-16 of the 50 LINKED principles shown in baseline top-3 (test-real rulings in the 111 sample). Unifies the precision denominator.",
+ "rows": {
+  "1": {
+   "caseId": "0392f972-2e66-4b73-87cb-52079622dc17",
+   "principle": "company-winding-up-liquidator-powers-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "التصفية الاختيارية وسلطة المصفي واشتراط إذن المحكمة بموجب المادة 162 هي محل الدفع صراحة."
+  },
+  "2": {
+   "caseId": "096f54a5-87e5-42cf-83a6-be362a2774f4",
+   "principle": "hudud-averted-by-doubt-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الرجوع الضمني عن الإقرار في السرقة الحدية يثير مسقط الحد مباشرة."
+  },
+  "3": {
+   "caseId": "0b7c9d7a-b283-42b4-8f2c-e7e446b57b1d",
+   "principle": "general-average-maritime-losses-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "النزاع صريح حول تحقق العوارية العامة وتوزيع الخسارة البحرية ومسؤولية الناقل."
+  },
+  "4": {
+   "caseId": "0ea8d0a0-2666-4151-8ecf-71ea04cd24f0",
+   "principle": "witness-competence-child-expert-testimony-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "كفاية الشاهد الواحد ونصاب الشهادة للجرائم الحدية وغير الحدية هي المسألة المعروضة."
+  },
+  "5": {
+   "caseId": "11c3af9c-4603-44e9-b33c-e154aaf85ecb",
+   "principle": "criminal-intent-in-homicide-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "وقائع تقديم المادة المخلوطة ونتيجة الوفاة تثير استخلاص نية القتل من الملابسات، لا مجرد تحقق الوفاة."
+  },
+  "6": {
+   "caseId": "1541b0d0-52b1-4047-ba29-de6af8756092",
+   "principle": "sports-bodies-disputes-jurisdiction-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "الطعن في قرار اتحاد رياضي والدفع بمنع التقاضي يثيران طبيعة القرار واختصاص القضاء."
+  },
+  "7": {
+   "caseId": "1e65102b-4041-46dd-b859-c4a3e12e9a90",
+   "principle": "contract-damages-assessment-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الإخلال بالتزام تعاقدي والمطالبة بالتعويض عنه يطابقان القاعدة مباشرة."
+  },
+  "8": {
+   "caseId": "2e6960a1-c053-41bb-900d-87eba5dc97a2",
+   "principle": "nature-of-administrative-decision-competent-court-sudan",
+   "part": "test",
+   "grade": "conditional",
+   "note": "المذكور طعن بسبب التعسف ومخالفة القانون وشطبه لقصور تحديد النص. يلزم بيان نزاع فعلي حول طبيعة القرار أو المحكمة المختصة."
+  },
+  "9": {
+   "caseId": "33cd9a8c-35b2-4a75-a084-a2f28394f499",
+   "principle": "private-defence-conditions-limits-sudan",
+   "part": "tune",
+   "grade": "conditional",
+   "note": "وقعت مواجهة ثم قتل، لكن الملخص لا يبين وجود اعتداء حالّ أو دفع بالدفاع الشرعي أو الضرورة."
+  },
+  "10": {
+   "caseId": "3b043d5e-2d04-471f-84ec-af5bece9da84",
+   "principle": "accused-right-to-defence-counsel-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "عدم تمكن المتهم من فهم الإجراءات يثير حق الدفاع وضمان تمكينه من المشاركة في المحاكمة."
+  },
+  "11": {
+   "caseId": "3c9381c5-2c6b-4cd0-bd08-c90b05268680",
+   "principle": "witness-competence-child-expert-testimony-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "عدم اكتمال نصاب الشهادة لإثبات القصاص ووجود قرائن بديلة يطرح شروط النصاب ووزن الدليل."
+  },
+  "12": {
+   "caseId": "3e27bedb-2f5d-4aa7-9530-c008f25e6ae4",
+   "principle": "qisas-pardon-settlement-blood-heirs-sudan",
+   "part": "test",
+   "grade": "conditional",
+   "note": "الحكم بالقصاص وعرضه للتأييد لا يكفيان وحدهما. هل ثار نزاع بشأن صفة أولياء الدم أو طلبهم القصاص أو العفو أو الصلح؟"
+  },
+  "13": {
+   "caseId": "445c2e59-15a1-4022-9b6c-4a86806bbe1f",
+   "principle": "contract-formation-proof-form-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الدفع بعدم كتابة عقد بيع الأرض والطلب بالتنفيذ العيني يثيران انعقاد العقد وشكله وإثباته."
+  },
+  "14": {
+   "caseId": "468439be-664e-40de-aeaf-f1b5564a7754",
+   "principle": "hudud-averted-by-doubt-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الدفع بالعثور على الأبقار سائبة وعدم ثبوت الأخذ من الحرز يثير شبهة مؤثرة في حد السرقة."
+  },
+  "15": {
+   "caseId": "4e83e58e-fe0d-4b4d-a0f5-4d41a5444c6b",
+   "principle": "hudud-averted-by-doubt-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "اشتراك القاصر في السرقة وأثر ذلك على حد البالغ مسألة تتصل مباشرة بشروط الحد ومسقطاته."
+  },
+  "16": {
+   "caseId": "5af0ed97-28bf-4a5d-a2c2-887c8b1172b1",
+   "principle": "breach-notice-rescission-specific-performance-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "رد الشيك لعدم الرصيد وطلب فسخ العقد وعرض الوفاء بالباقي يثيران الإخلال الجزئي وأثره على الفسخ."
+  },
+  "17": {
+   "caseId": "5e981a19-cdc0-4554-b24b-ff6bfe8eef65",
+   "principle": "ordinary-documents-probative-force-personal-status-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "الاعتماد على الورقة العرفية واشتراط الشهادة لإثبات مضمونها يثير حجية المستند العادي مباشرة."
+  },
+  "18": {
+   "caseId": "5ecfc83f-7f50-4706-8ae5-42ff10683fc5",
+   "principle": "nature-of-administrative-decision-competent-court-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "تحديد المحكمة المختصة بالطعن في قرار رئيس الجمهورية أو مفوضه هو محل المسألة كما وردت."
+  },
+  "19": {
+   "caseId": "6159853c-73b3-4b66-b42f-cf593ad2560a",
+   "principle": "arab-bank-international-personality-staff-disputes-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الاستناد إلى نظام موظفي المصرف بدلاً من قانون العمل يثير القانون الخاص بالمصرف وشخصيته القانونية."
+  },
+  "20": {
+   "caseId": "63b1f471-805a-43c0-83fa-0a9f80304447",
+   "principle": "proof-of-harm-judicial-divorce-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "دعوى التطليق للضرب والسب والاعتماد على بينات متنازع في دلالتها تثير معيار إثبات الضرر."
+  },
+  "21": {
+   "caseId": "662f5a47-90f6-455d-aad2-29ae5f9d3f1d",
+   "principle": "framing-charges-conviction-other-offence-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الإدانة بمادة لم توجه بها تهمة مستقلة والاعتراض لاختلاف جنس الجريمة هما صلب المبدأ."
+  },
+  "22": {
+   "caseId": "6ceeb26f-9770-49d6-9195-2762c7e6529a",
+   "principle": "multiple-offences-penalties-non-retroactivity-sudan",
+   "part": "tune",
+   "grade": "none",
+   "note": "الموضوع المذكور تحديد القانون الإجرائي الواجب التطبيق؛ لا تعدد جرائم أو عقوبات ولا مسألة سريان زمني لعقوبة في الملخص."
+  },
+  "23": {
+   "caseId": "6e9fc03a-d45a-49d1-b090-736573e4670b",
+   "principle": "judicial-review-discretion-quasi-judicial-acts-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "الادعاء بأن النقل قصد به العقاب لا المصلحة العامة، ومخالفة اللائحة يثيران مشروعية السلطة التقديرية."
+  },
+  "24": {
+   "caseId": "6f7416d9-2f84-44aa-a9bd-85cf2c5af9fa",
+   "principle": "political-questions-constitutional-rights-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "الطعن الدستوري لفصل مدعى أنه سياسي مع تسمية حقوق دستورية يطرح الحد الفاصل بين السياسة المجردة والحقوق."
+  },
+  "25": {
+   "caseId": "6fb26907-bc70-4b4d-9cdc-c917283b42cd",
+   "principle": "circumstantial-evidence-sudan",
+   "part": "tune",
+   "grade": "supporting",
+   "note": "قاعدة تقدير الأدلة والقرائن تدعم بحث كفاية البينات، لكن النزاع المحدد هو تضارب الأقوال السابقة والشهادة والإقرار المؤيد؛ تلزم قواعدها الخاصة."
+  },
+  "26": {
+   "caseId": "8380230d-60a7-46fc-b054-3d936db2c8bb",
+   "principle": "criminal-proceedings-stay-power-judicial-review-evolution-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الطعن الإداري في قرار الوزير بشطب الاتهام وحدود سلطته هو موضوع وقف الدعوى والرقابة عليه."
+  },
+  "27": {
+   "caseId": "8a2012e5-850c-44bf-a1d9-689b7618652a",
+   "principle": "arbitration-procedure-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "شرط التحكيم في نزاع عمل فردي وأثره على اختصاص محكمة العمل يطابق مسألة التحكيم العمالي."
+  },
+  "28": {
+   "caseId": "8a558f73-f9c0-4b22-975d-2a0e22d6fdb9",
+   "principle": "breach-notice-rescission-specific-performance-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "إلغاء مالك المضخة الترخيص بما حال دون الوفاء بالتزام الري والمطالبة بالتعويض يطرحان الإخلال بالعقد."
+  },
+  "29": {
+   "caseId": "8e9cc27d-3e07-47f3-94db-4f2bf26e23d2",
+   "principle": "nature-of-administrative-decision-competent-court-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الدفع بأن الأمر المحلي ذو قوة القانون وليس قراراً إدارياً يثير تكييف القرار وتحديد جهة الطعن."
+  },
+  "30": {
+   "caseId": "909a4b74-5903-42d8-b0f7-5d8179359046",
+   "principle": "nature-of-administrative-decision-competent-court-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "شطب الطعن لعدم اندراج مجلس معاشات القضاة ضمن الجهات المحددة قانوناً يثير الاختصاص مباشرة."
+  },
+  "31": {
+   "caseId": "993f70e2-d652-4c95-8c2e-102e8d621791",
+   "principle": "foreign-proceedings-judgments-enforcement-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "أثر إجراءات جنائية أجنبية على الدعوى السودانية هو المسألة المعروضة. تنبيه: تاريخ الحكم في الملخص يختلف عن المبدأ؛ يُراجع المصدر."
+  },
+  "32": {
+   "caseId": "9aed196a-6b72-4810-824a-01da80bf7670",
+   "principle": "witness-competence-child-expert-testimony-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "الاعتماد على شهادة طفل غير محلوفة دون تأييد كافٍ يثير أهلية الشاهد ووزن شهادته مباشرة."
+  },
+  "33": {
+   "caseId": "a08192ad-7910-4b42-9d0c-dc4528e01a9f",
+   "principle": "currency-dealing-exchange-vs-loan-characterisation-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "التعامل في عملتين مع تأجيل المقابل والاختلاف في تكييفه بيعاً أو قرضاً يطابق المبدأ."
+  },
+  "34": {
+   "caseId": "a0b92de1-66b1-400a-a10c-11e7d7e50751",
+   "principle": "temporal-application-of-law-contract-validity-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الهبة وقت سريان قانون 1971 والدفع بإلغائه قبل رفع الدعوى يثيران سريان القانون زمنياً."
+  },
+  "35": {
+   "caseId": "a67a8511-d6db-4bdc-827a-01424391afa7",
+   "principle": "overtime-pay-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "الطعن في الحكم بالأجر الإضافي بمبلغ يتجاوز الطلب يطابق القاعدة الواردة في المبدأ تحديدا."
+  },
+  "36": {
+   "caseId": "a898c827-b521-4f20-a3b4-fbf0ee784f9b",
+   "principle": "finality-of-administrative-decision-judicial-review-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "النص الصريح على نهائية القرار وعدم جواز الطعن هو المسألة التي يعالجها المبدأ."
+  },
+  "37": {
+   "caseId": "a96f5b6e-3f69-4fea-a695-b7053865549e",
+   "principle": "criminal-incapacity-insanity-intoxication-age-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الدفع بصغر السن وقت ارتكاب الواقعة وتحديد سن المسؤولية الجنائية يطابق الشق الخاص بصغر السن."
+  },
+  "38": {
+   "caseId": "af41c2c9-198e-41aa-b182-4c548bb8bbac",
+   "principle": "custom-proof-land-rights-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "نزاع التسجيل والانتفاع بالأرض مقابل نصيب عرفي من المحصول يثير حجية العرف في إثبات الحقوق العقارية."
+  },
+  "39": {
+   "caseId": "b0b70fe2-bd2e-45c5-beb5-c472095cbf68",
+   "principle": "hudud-averted-by-doubt-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "الادعاء بالإكراه في جريمة حدية يثير القصد والشبهة المانعة من الحد مباشرة. يلاحظ أن المصدر فهرس."
+  },
+  "40": {
+   "caseId": "b39f568c-efa3-4f10-86c8-5abee81394f3",
+   "principle": "proof-of-hudud-oath-refusal-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "الإدانة في السرقة الحدية باليمين والشهادة يطرح كفاية طرق الإثبات الخاصة بالحد. لا يفترض توجيه اليمين للمتهم."
+  },
+  "41": {
+   "caseId": "b4ffd3d6-010e-438e-a95b-71bab27bc3a9",
+   "principle": "criminal-proceedings-stay-power-judicial-review-evolution-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "الأمر بوقف الإجراءات الجنائية دون الإبلاغ بالشكل المطلوب يثير مشروعية قرار وقف الدعوى وحدود الرقابة."
+  },
+  "42": {
+   "caseId": "b768c895-c277-48ee-b335-7e7ea7d528ab",
+   "principle": "proof-of-inheritance-takharuj-heirs-admission-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "طلب إدخال وارث أُغفل من الإعلام الشرعي هو من الحالات المنصوص عليها صراحة في المبدأ."
+  },
+  "43": {
+   "caseId": "bcffaa44-644a-4f23-b7d1-37d2a58403b9",
+   "principle": "documentary-credit-transfer-assignment-sudan",
+   "part": "test",
+   "grade": "conditional",
+   "note": "تحصيل مستندات الشحن وعقد محوّل لا يثبتان وجود اعتماد مستندي. يلزم بيان خطاب الاعتماد وصفة البنك وما إذا كان النزاع تحويل اعتماد أو حوالة مستحقاته."
+  },
+  "44": {
+   "caseId": "ceb6b4a9-698b-4df9-a93c-090bf3c72625",
+   "principle": "criminal-review-revision-powers-limits-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "امتداد نظر المحكمة الاستئنافية إلى كل الإجراءات وعدم قصره على أسباب الطعن هو موضوع المبدأ مباشرة."
+  },
+  "45": {
+   "caseId": "d69bf652-3b1f-4483-b185-d6fc94100151",
+   "principle": "civil-dispute-versus-crime-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "بلاغ خيانة الأمانة بين شركاء مع الشك في قيام الأساس الجنائي يطرح الفصل بين النزاع المدني والجريمة."
+  },
+  "46": {
+   "caseId": "ea2f1241-b8d8-46bd-9abe-6a41f5278355",
+   "principle": "diya-nature-assessment-qasama-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "تحديد طبيعة الدية وتمييزها عن الغرامة ومدى سلطة القاضي في تعديلها يطابق المبدأ مباشرة."
+  },
+  "47": {
+   "caseId": "ea429663-93ce-4f67-bacb-96add891c3bb",
+   "principle": "negligent-homicide-traffic-liability-sudan",
+   "part": "test",
+   "grade": "none",
+   "note": "المذكور اختصاصات قاضي المرور وتعارض القانون الخاص مع العام. لا تذكر الوقائع وفاة أو إهمالاً أو علاقة سببية."
+  },
+  "48": {
+   "caseId": "efeb2ac5-4746-4be2-b15e-9a170640f9c1",
+   "principle": "inherent-powers-of-court-limits-sudan",
+   "part": "tune",
+   "grade": "direct",
+   "note": "إنكار توكيل المحامي الذي ظهر في الحكم الرضائي يثير سلطة المحكمة الأصيلة في إلغاء حكمها عند ثبوت ذلك."
+  },
+  "49": {
+   "caseId": "f65f1e04-ef18-43b3-b332-86b717c7d10f",
+   "principle": "notice-termination-employment-contract-sudan",
+   "part": "test",
+   "grade": "direct",
+   "note": "تمديد الخدمة بعد التقاعد والمطالبة ببدل إنذار ستة أشهر يطابقان المبدأ. تاريخ الإنذار 7/4/2003 لا يتسق ظاهرياً مع تمديد يبدأ بعد 30/6/2003؛ يُراجع الأصل."
+  },
+  "50": {
+   "caseId": "f8a085e8-e068-49e2-a266-63f379354f80",
+   "principle": "fair-trial-right-of-defence-sudan",
+   "part": "tune",
+   "grade": "conditional",
+   "note": "الطعن يذكر دستورية المادة 271(2) دون تحديد الحقوق المهدرة. يلزم بيان إن كان الادعاء متعلقاً بالسماع أو إعداد الدفاع أو الإدانة دون تهمة."
+  }
+ }
+}

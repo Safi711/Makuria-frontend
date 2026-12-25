@@ -1,0 +1,850 @@
+{
+"_note": "Judge outputs on the adjudicated 111 (re-judged recorded top-6 candidates). v1=live judge Y/M/N; v2=4-grade prompt (commit 642fabf); v3=condition-card judge (commit ac72d10). Letters follow the candidate order in 'keys'. Gate = PROCEDURAL_GATES applied after v3 (see /tmp combo, reproduced in test-principle-applicability.mjs).",
+"keys": {
+"0392f972": [
+"labour-disputes-court-jurisdiction-sudan",
+"company-winding-up-liquidator-powers-sudan",
+"unfair-dismissal-sudan",
+"legal-objection-mixed-with-facts-deferral-sudan",
+"referral-to-competent-court-administrative-appeal-sudan",
+"arab-bank-international-personality-staff-disputes-sudan"
+],
+"096f54a5": [
+"hudud-averted-by-doubt-sudan",
+"confession-judicial-admission-sudan",
+"proof-of-hudud-oath-refusal-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"framing-charges-conviction-other-offence-sudan"
+],
+"0b7c9d7a": [
+"general-average-maritime-losses-sudan",
+"maritime-carrier-liability-sudan",
+"seller-obligations-commercial-sale-sudan",
+"contract-versus-tort-liability-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"tort-liability-harmful-act-sudan"
+],
+"1e65102b": [
+"breach-notice-rescission-specific-performance-sudan",
+"contract-damages-assessment-sudan",
+"contract-interpretation-common-intention-sudan",
+"contract-versus-tort-liability-sudan",
+"seller-obligations-commercial-sale-sudan",
+"void-suspended-contracts-prescription-sudan"
+],
+"33cd9a8c": [
+"private-defence-conditions-limits-sudan",
+"criminal-jurisdiction-judicial-immunity-sudan",
+"qisas-pardon-settlement-blood-heirs-sudan",
+"criminal-intent-in-homicide-sudan",
+"search-preliminary-inquiry-home-sanctity-sudan",
+"judgment-reasoning-appellate-powers-sudan"
+],
+"3b043d5e": [
+"accused-right-to-defence-counsel-sudan",
+"fair-trial-right-of-defence-sudan",
+"framing-charges-conviction-other-offence-sudan",
+"procedural-text-interpretation-favouring-accused-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"confession-judicial-admission-sudan"
+],
+"3c9381c5": [
+"witness-competence-child-expert-testimony-sudan",
+"confession-judicial-admission-sudan",
+"proof-of-hudud-oath-refusal-sudan",
+"qisas-pardon-settlement-blood-heirs-sudan",
+"circumstantial-evidence-sudan",
+"criminal-intent-in-homicide-sudan"
+],
+"445c2e59": [
+"contract-formation-proof-form-sudan",
+"breach-notice-rescission-specific-performance-sudan",
+"preemption-conditions-time-limits-sudan",
+"ship-sale-formality-registration-sudan",
+"adverse-possession-land-sudan",
+"agency-agent-undisclosed-principal-sudan"
+],
+"45449c37": [
+"circumstantial-evidence-sudan",
+"proof-of-hudud-oath-refusal-sudan",
+"fair-trial-right-of-defence-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"witness-competence-child-expert-testimony-sudan",
+"dying-declaration-sudan"
+],
+"468439be": [
+"hudud-averted-by-doubt-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"proof-of-hudud-oath-refusal-sudan",
+"framing-charges-conviction-other-offence-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"fraud-dealing-in-others-property-sudan"
+],
+"5af0ed97": [
+"contract-damages-assessment-sudan",
+"breach-notice-rescission-specific-performance-sudan",
+"void-suspended-contracts-prescription-sudan",
+"seller-obligations-commercial-sale-sudan",
+"contract-interpretation-common-intention-sudan",
+"contract-formation-proof-form-sudan"
+],
+"5ecfc83f": [
+"administrative-appeal-grievance-time-limits-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan",
+"referral-to-competent-court-administrative-appeal-sudan",
+"finality-of-administrative-decision-judicial-review-sudan",
+"stay-of-administrative-decision-pending-appeal-sudan"
+],
+"6159853c": [
+"unfair-dismissal-sudan",
+"arab-bank-international-personality-staff-disputes-sudan",
+"redundancy-economic-technical-reasons-judicial-review-sudan",
+"labour-disputes-court-jurisdiction-sudan",
+"notice-termination-employment-contract-sudan",
+"labour-social-insurance-integration-better-benefit-sudan"
+],
+"662f5a47": [
+"framing-charges-conviction-other-offence-sudan",
+"multiple-offences-penalties-non-retroactivity-sudan",
+"settlement-waiver-non-hudud-offences-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"fair-trial-right-of-defence-sudan",
+"procedural-text-interpretation-favouring-accused-sudan"
+],
+"6ceeb26f": [
+"negligent-homicide-traffic-liability-sudan",
+"multiple-offences-penalties-non-retroactivity-sudan",
+"subsidiary-legislation-limits-nature-challenge-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"framing-charges-conviction-other-offence-sudan"
+],
+"6fb26907": [
+"circumstantial-evidence-sudan",
+"concealing-crime-and-its-traces-sudan",
+"confession-judicial-admission-sudan",
+"framing-charges-conviction-other-offence-sudan",
+"witness-competence-child-expert-testimony-sudan",
+"criminal-intent-in-homicide-sudan"
+],
+"74a520e1": [
+"criminal-intent-in-homicide-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"negligent-homicide-traffic-liability-sudan",
+"contract-versus-tort-liability-sudan",
+"criminal-incapacity-insanity-intoxication-age-sudan",
+"tort-liability-harmful-act-sudan"
+],
+"74dee0f2": [
+"tort-liability-harmful-act-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"finality-of-administrative-decision-judicial-review-sudan",
+"referral-to-competent-court-administrative-appeal-sudan",
+"administrative-judgment-enforcement-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan"
+],
+"81888681": [
+"criminal-incapacity-insanity-intoxication-age-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"multiple-offences-penalties-non-retroactivity-sudan",
+"witness-competence-child-expert-testimony-sudan",
+"supervisor-liability-for-others-acts-sudan",
+"criminal-review-revision-powers-limits-sudan"
+],
+"8380230d": [
+"judicial-review-discretion-quasi-judicial-acts-sudan",
+"criminal-proceedings-stay-power-judicial-review-evolution-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"right-to-litigate-no-immunity-from-judicial-review-sudan",
+"prosecution-withdrawal-of-criminal-complaint-sudan",
+"finality-of-administrative-decision-judicial-review-sudan"
+],
+"88f1d475": [
+"gift-essential-elements-sudan",
+"no-revocation-of-gift-to-relative-sudan",
+"adverse-possession-land-sudan",
+"proof-of-inheritance-takharuj-heirs-admission-sudan",
+"protection-of-minors-property-sudan",
+"res-judicata-execution-disputes-sudan"
+],
+"8a2012e5": [
+"unfair-dismissal-sudan",
+"labour-disputes-court-jurisdiction-sudan",
+"arbitration-procedure-sudan",
+"mortgaged-property-bank-sale-statutory-arbitration-sudan",
+"employment-contract-subordination-test-sudan",
+"right-to-litigate-no-immunity-from-judicial-review-sudan"
+],
+"8a558f73": [
+"contract-versus-tort-liability-sudan",
+"tort-liability-harmful-act-sudan",
+"contract-damages-assessment-sudan",
+"breach-notice-rescission-specific-performance-sudan",
+"temporal-application-of-law-contract-validity-sudan",
+"contract-interpretation-common-intention-sudan"
+],
+"8e9cc27d": [
+"subsidiary-legislation-limits-nature-challenge-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"finality-of-administrative-decision-judicial-review-sudan",
+"referral-to-competent-court-administrative-appeal-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan",
+"administrative-appeal-grievance-time-limits-sudan"
+],
+"9094821f": [
+"criminal-proceedings-stay-power-judicial-review-evolution-sudan",
+"constitutional-challenge-to-judicial-rulings-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"fair-trial-right-of-defence-sudan",
+"exhaustion-of-remedies-before-constitutional-suit-sudan",
+"prosecution-withdrawal-of-criminal-complaint-sudan"
+],
+"993f70e2": [
+"criminal-jurisdiction-judicial-immunity-sudan",
+"foreign-proceedings-judgments-enforcement-sudan",
+"international-jurisdiction-parallel-foreign-proceedings-sudan",
+"criminal-proceedings-stay-power-judicial-review-evolution-sudan",
+"procedural-text-interpretation-favouring-accused-sudan",
+"asylum-seeker-criminal-proceedings-sudan"
+],
+"a08192ad": [
+"currency-dealing-exchange-vs-loan-characterisation-sudan",
+"currency-of-obligation-judgment-payment-sudan",
+"contract-damages-assessment-sudan",
+"contract-versus-tort-liability-sudan",
+"mortgaged-property-bank-sale-statutory-arbitration-sudan",
+"contract-formation-proof-form-sudan"
+],
+"a0b92de1": [
+"temporal-application-of-law-contract-validity-sudan",
+"gift-essential-elements-sudan",
+"no-revocation-of-gift-to-relative-sudan",
+"contract-formation-proof-form-sudan",
+"ordinary-documents-probative-force-personal-status-sudan",
+"void-suspended-contracts-prescription-sudan"
+],
+"a7df35f6": [
+"criminal-proceedings-stay-power-judicial-review-evolution-sudan",
+"prosecution-withdrawal-of-criminal-complaint-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"right-to-litigate-no-immunity-from-judicial-review-sudan"
+],
+"a898c827": [
+"finality-of-administrative-decision-judicial-review-sudan",
+"right-to-litigate-no-immunity-from-judicial-review-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan",
+"sports-bodies-disputes-jurisdiction-sudan",
+"administrative-appeal-grievance-time-limits-sudan",
+"nature-of-administrative-decision-competent-court-sudan"
+],
+"a96f5b6e": [
+"supervisor-liability-for-others-acts-sudan",
+"criminal-incapacity-insanity-intoxication-age-sudan",
+"civil-dispute-versus-crime-sudan",
+"tort-liability-harmful-act-sudan",
+"multiple-offences-penalties-non-retroactivity-sudan",
+"witness-competence-child-expert-testimony-sudan"
+],
+"b39f568c": [
+"hudud-averted-by-doubt-sudan",
+"proof-of-hudud-oath-refusal-sudan",
+"framing-charges-conviction-other-offence-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"diya-nature-assessment-qasama-sudan",
+"fraud-dealing-in-others-property-sudan"
+],
+"b768c895": [
+"proof-of-inheritance-takharuj-heirs-admission-sudan",
+"ordinary-documents-probative-force-personal-status-sudan",
+"proof-of-divorce-intent-implicit-words-sudan",
+"completing-evidence-before-higher-court-sudan",
+"burden-of-proving-contrary-to-apparent-marital-disputes-sudan",
+"dying-declaration-sudan"
+],
+"c569f109": [
+"nature-of-administrative-decision-competent-court-sudan",
+"referral-to-competent-court-administrative-appeal-sudan",
+"administrative-appeal-grievance-time-limits-sudan",
+"finality-of-administrative-decision-judicial-review-sudan",
+"legal-objection-mixed-with-facts-deferral-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan"
+],
+"c8b228ac": [
+"qisas-pardon-settlement-blood-heirs-sudan",
+"diya-nature-assessment-qasama-sudan",
+"confession-judicial-admission-sudan",
+"criminal-intent-in-homicide-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"settlement-waiver-non-hudud-offences-sudan"
+],
+"efeb2ac5": [
+"inherent-powers-of-court-limits-sudan",
+"limits-of-right-to-appeal-sudan",
+"res-judicata-execution-disputes-sudan",
+"constitutional-challenge-to-judicial-rulings-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"agency-agent-undisclosed-principal-sudan"
+],
+"f8a085e8": [
+"constitutional-review-legislation-vs-administrative-decision-sudan",
+"constitutional-challenge-to-judicial-rulings-sudan",
+"freedom-of-expression-press-restrictions-sudan",
+"right-to-litigate-no-immunity-from-judicial-review-sudan",
+"search-preliminary-inquiry-home-sanctity-sudan",
+"fair-trial-right-of-defence-sudan"
+],
+"0ea8d0a0": [
+"proof-of-hudud-oath-refusal-sudan",
+"witness-competence-child-expert-testimony-sudan",
+"circumstantial-evidence-sudan",
+"hudud-averted-by-doubt-sudan",
+"dying-declaration-sudan",
+"framing-charges-conviction-other-offence-sudan"
+],
+"11c3af9c": [
+"concealing-crime-and-its-traces-sudan",
+"criminal-intent-in-homicide-sudan",
+"qisas-pardon-settlement-blood-heirs-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"multiple-offences-penalties-non-retroactivity-sudan",
+"accused-right-to-defence-counsel-sudan"
+],
+"1541b0d0": [
+"sports-bodies-disputes-jurisdiction-sudan",
+"finality-of-administrative-decision-judicial-review-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan",
+"administrative-appeal-grievance-time-limits-sudan",
+"administrative-judgment-enforcement-sudan"
+],
+"2e6960a1": [
+"judicial-review-discretion-quasi-judicial-acts-sudan",
+"finality-of-administrative-decision-judicial-review-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"stay-of-administrative-decision-pending-appeal-sudan",
+"administrative-judgment-enforcement-sudan",
+"referral-to-competent-court-administrative-appeal-sudan"
+],
+"3e27bedb": [
+"judgment-reasoning-appellate-powers-sudan",
+"criminal-intent-in-homicide-sudan",
+"qisas-pardon-settlement-blood-heirs-sudan",
+"fair-trial-right-of-defence-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"criminal-jurisdiction-judicial-immunity-sudan"
+],
+"4d174800": [
+"fair-trial-right-of-defence-sudan",
+"constitutional-challenge-to-judicial-rulings-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"multiple-offences-penalties-non-retroactivity-sudan",
+"limits-of-right-to-appeal-sudan",
+"accused-right-to-defence-counsel-sudan"
+],
+"4e83e58e": [
+"hudud-averted-by-doubt-sudan",
+"criminal-incapacity-insanity-intoxication-age-sudan",
+"proof-of-hudud-oath-refusal-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"framing-charges-conviction-other-offence-sudan",
+"diya-nature-assessment-qasama-sudan"
+],
+"5e981a19": [
+"ordinary-documents-probative-force-personal-status-sudan",
+"proof-of-inheritance-takharuj-heirs-admission-sudan",
+"completing-evidence-before-higher-court-sudan",
+"witness-competence-child-expert-testimony-sudan",
+"agency-agent-undisclosed-principal-sudan",
+"contract-formation-proof-form-sudan"
+],
+"63b1f471": [
+"proof-of-harm-judicial-divorce-sudan",
+"completing-evidence-before-higher-court-sudan",
+"marriage-guardianship-order-of-guardians-sudan",
+"limits-of-right-to-appeal-sudan",
+"proof-of-divorce-intent-implicit-words-sudan",
+"criminal-review-revision-powers-limits-sudan"
+],
+"6e9fc03a": [
+"administrative-appeal-grievance-time-limits-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan",
+"finality-of-administrative-decision-judicial-review-sudan",
+"right-to-litigate-no-immunity-from-judicial-review-sudan",
+"stay-of-administrative-decision-pending-appeal-sudan"
+],
+"6f7416d9": [
+"unfair-dismissal-sudan",
+"constitutional-challenge-to-judicial-rulings-sudan",
+"political-questions-constitutional-rights-sudan",
+"constitutional-right-vs-legal-violation-sudan",
+"exhaustion-of-remedies-before-constitutional-suit-sudan",
+"right-to-litigate-no-immunity-from-judicial-review-sudan"
+],
+"909a4b74": [
+"referral-to-competent-court-administrative-appeal-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"administrative-appeal-grievance-time-limits-sudan",
+"finality-of-administrative-decision-judicial-review-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan",
+"sports-bodies-disputes-jurisdiction-sudan"
+],
+"9228372f": [
+"confession-judicial-admission-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"proof-of-hudud-oath-refusal-sudan",
+"multiple-offences-penalties-non-retroactivity-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"framing-charges-conviction-other-offence-sudan"
+],
+"9aed196a": [
+"witness-competence-child-expert-testimony-sudan",
+"proof-of-hudud-oath-refusal-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"circumstantial-evidence-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"criminal-incapacity-insanity-intoxication-age-sudan"
+],
+"9d7b79ea": [
+"tort-liability-harmful-act-sudan",
+"contract-versus-tort-liability-sudan",
+"contract-damages-assessment-sudan",
+"civil-dispute-versus-crime-sudan",
+"notary-lawyer-professional-liability-sudan",
+"supervisor-liability-for-others-acts-sudan"
+],
+"a2b5ee52": [
+"fraud-dealing-in-others-property-sudan",
+"civil-dispute-versus-crime-sudan",
+"contract-formation-proof-form-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"lost-property-owner-buyer-rights-sudan",
+"void-suspended-contracts-prescription-sudan"
+],
+"a67a8511": [
+"unfair-dismissal-sudan",
+"overtime-pay-sudan",
+"labour-social-insurance-integration-better-benefit-sudan",
+"notice-termination-employment-contract-sudan",
+"employment-contract-subordination-test-sudan",
+"labour-disputes-court-jurisdiction-sudan"
+],
+"af41c2c9": [
+"custom-proof-land-rights-sudan",
+"adverse-possession-land-sudan",
+"small-land-shares-below-minimum-registration-sudan",
+"proof-of-inheritance-takharuj-heirs-admission-sudan",
+"stay-of-administrative-decision-pending-appeal-sudan",
+"res-judicata-execution-disputes-sudan"
+],
+"b0b70fe2": [
+"hudud-averted-by-doubt-sudan",
+"proof-of-hudud-oath-refusal-sudan",
+"confession-judicial-admission-sudan",
+"framing-charges-conviction-other-offence-sudan",
+"civil-dispute-versus-crime-sudan",
+"judgment-reasoning-appellate-powers-sudan"
+],
+"b4ffd3d6": [
+"criminal-proceedings-stay-power-judicial-review-evolution-sudan",
+"prosecution-withdrawal-of-criminal-complaint-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"criminal-jurisdiction-judicial-immunity-sudan",
+"accused-right-to-defence-counsel-sudan",
+"right-to-litigate-no-immunity-from-judicial-review-sudan"
+],
+"bcffaa44": [
+"contract-damages-assessment-sudan",
+"documentary-credit-transfer-assignment-sudan",
+"contract-versus-tort-liability-sudan",
+"currency-of-obligation-judgment-payment-sudan",
+"breach-notice-rescission-specific-performance-sudan",
+"maritime-carrier-liability-sudan"
+],
+"c4363950": [
+"nature-of-administrative-decision-competent-court-sudan",
+"administrative-appeal-grievance-time-limits-sudan",
+"referral-to-competent-court-administrative-appeal-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan",
+"finality-of-administrative-decision-judicial-review-sudan",
+"stay-of-administrative-decision-pending-appeal-sudan"
+],
+"c9b4c17f": [
+"criminal-review-revision-powers-limits-sudan",
+"criminal-jurisdiction-judicial-immunity-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"confession-judicial-admission-sudan",
+"multiple-offences-penalties-non-retroactivity-sudan",
+"proof-of-hudud-oath-refusal-sudan"
+],
+"ceb6b4a9": [
+"criminal-review-revision-powers-limits-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"fair-trial-right-of-defence-sudan",
+"constitutional-challenge-to-judicial-rulings-sudan",
+"limits-of-right-to-appeal-sudan",
+"criminal-proceedings-stay-power-judicial-review-evolution-sudan"
+],
+"d69bf652": [
+"civil-dispute-versus-crime-sudan",
+"prosecution-withdrawal-of-criminal-complaint-sudan",
+"search-preliminary-inquiry-home-sanctity-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"civil-claim-fees-in-criminal-proceedings-sudan",
+"framing-charges-conviction-other-offence-sudan"
+],
+"e43a13e4": [
+"freedom-of-expression-press-restrictions-sudan",
+"criminal-proceedings-stay-power-judicial-review-evolution-sudan",
+"constitutional-challenge-to-judicial-rulings-sudan",
+"prosecution-withdrawal-of-criminal-complaint-sudan",
+"right-to-litigate-no-immunity-from-judicial-review-sudan",
+"political-questions-constitutional-rights-sudan"
+],
+"ea2f1241": [
+"diya-nature-assessment-qasama-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"qisas-pardon-settlement-blood-heirs-sudan",
+"multiple-offences-penalties-non-retroactivity-sudan",
+"customs-smuggling-vehicle-confiscation-owner-sudan",
+"criminal-proceedings-stay-power-judicial-review-evolution-sudan"
+],
+"ea429663": [
+"subsidiary-legislation-limits-nature-challenge-sudan",
+"negligent-homicide-traffic-liability-sudan",
+"criminal-jurisdiction-judicial-immunity-sudan",
+"criminal-review-revision-powers-limits-sudan",
+"judgment-reasoning-appellate-powers-sudan",
+"detainee-access-to-lawyer-criminal-case-sudan"
+],
+"f65f1e04": [
+"notice-termination-employment-contract-sudan",
+"labour-social-insurance-integration-better-benefit-sudan",
+"unfair-dismissal-sudan",
+"breach-notice-rescission-specific-performance-sudan",
+"labour-disputes-court-jurisdiction-sudan",
+"employment-contract-subordination-test-sudan"
+],
+"fdabee90": [
+"right-to-litigate-no-immunity-from-judicial-review-sudan",
+"constitutional-review-legislation-vs-administrative-decision-sudan",
+"constitutional-right-vs-legal-violation-sudan",
+"nature-of-administrative-decision-competent-court-sudan",
+"political-questions-constitutional-rights-sudan",
+"judicial-review-discretion-quasi-judicial-acts-sudan"
+]
+},
+"v2": {
+"0392f972": "DDSSNN",
+"096f54a5": "DDDSCN",
+"0b7c9d7a": "DSNDCN",
+"1e65102b": "DDSSNN",
+"33cd9a8c": "DSSDSC",
+"3b043d5e": "DDSSCN",
+"3c9381c5": "SCDSDD",
+"445c2e59": "DDNNSN",
+"45449c37": "DNSSSN",
+"468439be": "DSDCSN",
+"5af0ed97": "SDNSSS",
+"5ecfc83f": "SDSSCS",
+"6159853c": "DDDSSC",
+"662f5a47": "DSCSDN",
+"6ceeb26f": "DDCSSC",
+"6fb26907": "DNDCSD",
+"74a520e1": "CSDNSN",
+"74dee0f2": "DDSSCD",
+"81888681": "DSNNCS",
+"8380230d": "DDDDSD",
+"88f1d475": "DDSNNN",
+"8a2012e5": "DDCSND",
+"8a558f73": "DSDDCS",
+"8e9cc27d": "DDSSSC",
+"9094821f": "DDDSCS",
+"993f70e2": "DDDSSC",
+"a08192ad": "DDCSNN",
+"a0b92de1": "DDNCNS",
+"a7df35f6": "DDSDSD",
+"a898c827": "DDSNCS",
+"a96f5b6e": "DDSDCN",
+"b39f568c": "DDCSNN",
+"b768c895": "DDNSNN",
+"c569f109": "DSCCDD",
+"c8b228ac": "DDNDCN",
+"efeb2ac5": "SDDNCN",
+"f8a085e8": "DCNDCD"
+},
+"v3": {
+"0392f972": {
+"v1": "YYYMNN",
+"v3": "DDSCNN"
+},
+"096f54a5": {
+"v1": "YYYYYN",
+"v3": "DDDSSN"
+},
+"0b7c9d7a": {
+"v1": "YYNYNN",
+"v3": "DSNCNN"
+},
+"1e65102b": {
+"v1": "YYYYNN",
+"v3": "DDNNNN"
+},
+"33cd9a8c": {
+"v1": "YNYYYY",
+"v3": "DNCCNS"
+},
+"3b043d5e": {
+"v1": "YYMNYM",
+"v3": "DDCNCN"
+},
+"3c9381c5": {
+"v1": "YNYMYY",
+"v3": "CNDSDS"
+},
+"445c2e59": {
+"v1": "YYNNMN",
+"v3": "DDNNCN"
+},
+"45449c37": {
+"v1": "YNYYNN",
+"v3": "DNSSCN"
+},
+"5af0ed97": {
+"v1": "YYNNNN",
+"v3": "CDNNNC"
+},
+"6159853c": {
+"v1": "YYYNYM",
+"v3": "DSCNCN"
+},
+"662f5a47": {
+"v1": "YYMYYN",
+"v3": "DSCSDN"
+},
+"6ceeb26f": {
+"v1": "MYNYYY",
+"v3": "NDCSDC"
+},
+"6fb26907": {
+"v1": "YNYNMY",
+"v3": "DNSNCD"
+},
+"74a520e1": {
+"v1": "NYYNMN",
+"v3": "CSDNNN"
+},
+"74dee0f2": {
+"v1": "YYYYNY",
+"v3": "DDNSNC"
+},
+"468439be": {
+"v1": "YYYNYN",
+"v3": "DSDCSN"
+},
+"5ecfc83f": {
+"v1": "YYYYYM",
+"v3": "CDNNNN"
+},
+"81888681": {
+"v1": "YYNNNY",
+"v3": "DSNNNC"
+},
+"8380230d": {
+"v1": "YYYYYY",
+"v3": "DDCDDD"
+},
+"88f1d475": {
+"v1": "YYMNNN",
+"v3": "DNCCNN"
+},
+"8a2012e5": {
+"v1": "YYMNNY",
+"v3": "CDCNNS"
+},
+"8a558f73": {
+"v1": "YMYYNM",
+"v3": "DCDDNC"
+},
+"8e9cc27d": {
+"v1": "YYYNYN",
+"v3": "DDNNNN"
+},
+"9094821f": {
+"v1": "YYYYYM",
+"v3": "NDDCCS"
+},
+"993f70e2": {
+"v1": "YYYMNN",
+"v3": "DCNNNN"
+},
+"a08192ad": {
+"v1": "YYMMNN",
+"v3": "DDNNNN"
+},
+"a0b92de1": {
+"v1": "YYNNNY",
+"v3": "DSNNNC"
+},
+"a7df35f6": {
+"v1": "YYYYYY",
+"v3": "NNCDCD"
+},
+"a898c827": {
+"v1": "YYMNMM",
+"v3": "DDCNCC"
+},
+"a96f5b6e": {
+"v1": "YYNYNM",
+"v3": "SDNSNN"
+},
+"b39f568c": {
+"v1": "YYMYNN",
+"v3": "DDNSNN"
+},
+"b768c895": {
+"v1": "YYNMNN",
+"v3": "DSNNNN"
+},
+"c569f109": {
+"v1": "YMMMYY",
+"v3": "DCCCDC"
+},
+"c8b228ac": {
+"v1": "YYNMMN",
+"v3": "DCNCCN"
+},
+"efeb2ac5": {
+"v1": "YYYNNN",
+"v3": "DDNNNN"
+},
+"f8a085e8": {
+"v1": "YYNYNM",
+"v3": "DNNCNC"
+},
+"0ea8d0a0": {
+"v1": "YYYYNM",
+"v3": "CDNNNN"
+},
+"11c3af9c": {
+"v1": "YYMYYM",
+"v3": "DDNCNN"
+},
+"1541b0d0": {
+"v1": "YYYYMM",
+"v3": "DDDCCN"
+},
+"2e6960a1": {
+"v1": "YYYMMY",
+"v3": "DNCNNC"
+},
+"3e27bedb": {
+"v1": "YYMYYY",
+"v3": "DCCCSC"
+},
+"4d174800": {
+"v1": "YMYYMY",
+"v3": "DNSCNC"
+},
+"4e83e58e": {
+"v1": "YYYMNN",
+"v3": "DDCSNN"
+},
+"5e981a19": {
+"v1": "YYMYNN",
+"v3": "DCNDNS"
+},
+"63b1f471": {
+"v1": "YYNYNN",
+"v3": "DCNSNN"
+},
+"6e9fc03a": {
+"v1": "YYYMYM",
+"v3": "CCDNNN"
+},
+"6f7416d9": {
+"v1": "YYYYMY",
+"v3": "CDCDCC"
+},
+"909a4b74": {
+"v1": "YYMMMN",
+"v3": "DDCCCN"
+},
+"9228372f": {
+"v1": "YYYYYM",
+"v3": "DSDSSC"
+},
+"9aed196a": {
+"v1": "YNYYYN",
+"v3": "DNSDSN"
+},
+"9d7b79ea": {
+"v1": "YMNNNN",
+"v3": "DCNNNN"
+},
+"a2b5ee52": {
+"v1": "YYMYMN",
+"v3": "DDCDNC"
+},
+"a67a8511": {
+"v1": "YYMMNN",
+"v3": "CDCCNN"
+},
+"af41c2c9": {
+"v1": "YYNMNM",
+"v3": "DDNCNN"
+},
+"b0b70fe2": {
+"v1": "YYYMNY",
+"v3": "DSCNNC"
+},
+"b4ffd3d6": {
+"v1": "YYYYMY",
+"v3": "DDCNNS"
+},
+"bcffaa44": {
+"v1": "YYYMYN",
+"v3": "DDCNCN"
+},
+"c4363950": {
+"v1": "YMYYMM",
+"v3": "DCDSNN"
+},
+"c9b4c17f": {
+"v1": "YYYYMY",
+"v3": "DNSSNC"
+},
+"ceb6b4a9": {
+"v1": "YYYNMN",
+"v3": "DSCNNN"
+},
+"d69bf652": {
+"v1": "YYNYNY",
+"v3": "DSNSNS"
+},
+"e43a13e4": {
+"v1": "YYYYYY",
+"v3": "DDDDDS"
+},
+"ea2f1241": {
+"v1": "YYYYNN",
+"v3": "DSNNNN"
+},
+"ea429663": {
+"v1": "NMYYYN",
+"v3": "NCCDDN"
+},
+"f65f1e04": {
+"v1": "YMNNNN",
+"v3": "DCNNNN"
+},
+"fdabee90": {
+"v1": "YYYYMY",
+"v3": "NCDCNN"
+}
+}
+}

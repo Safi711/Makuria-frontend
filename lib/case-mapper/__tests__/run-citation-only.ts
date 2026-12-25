@@ -61,8 +61,10 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       const c = text.match(/\[جريمة:([^\]]+)\]/)?.[1];
       return reply({ content: [{ type: "text", text: JSON.stringify(c ? { type: "criminal", concept: c } : { type: "civil" }) }] });
     }
-    if (text.includes("المبادئ:")) // relevance check: everything relevant
-      return reply({ content: [{ type: "text", text: [...text.matchAll(/^(\d+)\. /gm)].map((m) => `${m[1]}: نعم`).join("\n") }] });
+    if (text.includes("المبادئ:")) { // relevance check: everything relevant
+      const yes = String(b.system).includes("المسألة المحرِّكة") ? "مباشرة" : "نعم";
+      return reply({ content: [{ type: "text", text: [...text.matchAll(/^(\d+)\. /gm)].map((m) => `${m[1]}: ${yes}`).join("\n") }] });
+    }
     return reply({ content: [{ type: "text", text: "نعم" }] });
   }
   throw new Error(`unexpected call: ${new URL(u).host}`);
@@ -111,6 +113,7 @@ async function main() {
     check(on.principles.every((p) => Boolean(p.citationOnly) === bad(p.slug)), "mark missing or misplaced");
     check(on.principles.every((p, i) => !p.citationOnly || on.principles.slice(i).every((x) => x.citationOnly)), "restricted before verified");
     check(off.principles.filter((p) => !bad(p.slug)).every((p) => on.principles.some((x) => x.id === p.id)), "a verified principle was lost");
+    check(on.principles.every((p) => !p.citationOnly || !("applicability" in p)), "a restricted principle is labelled as applying");
     check(off.principles.every((p) => !("citationOnly" in p)), "rule off but mark present");
     const lost = off.principles.filter((p) => bad(p.slug) && !on.principles.some((x) => x.id === p.id)).length;
     check(lost === 0, "a citation shown today was dropped");
