@@ -3,16 +3,16 @@
  * through the whole engine, as live today, then with pending rulings search
  * only. A model call both versions make is sent once and shared, so a
  * difference between them never comes from a repeated call. «Fully excluded» is
- * the second answer without its research leads (the same by construction,
+ * the second answer without the leads discovered from pending rulings (the same by construction,
  * proved offline by run-ruling-separation.ts).
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { analyzeCase, type CaseMapResult } from "./analyze";
 
 const summary = (r: CaseMapResult) => ({
-  principles: r.principles.map((p) => ({ slug: p.slug, ...(p.pendingBasis ? { pendingBasis: true } : {}) })),
+  principles: r.principles.map((p) => p.slug),
   leads: [...new Set(r.issues.map((i) => i.topPrinciple?.slug).filter(Boolean))],
-  research: (r.researchLeads ?? []).map((l) => l.slug),
+  research: (r.researchLeads ?? []).map((l) => ({ slug: l.slug, ...(l.fromAnswer ? { fromAnswer: true } : {}) })),
   statutes: r.laws.map((l) => ({ law: l.lawSlug, article: l.articleNumber, status: l.legalStatus })),
   rulings: r.cases.map((c) => ({ slug: c.slug, authority: c.authority, ...(c.pending ? { pending: true } : {}) })),
   leadingRulings: [...new Set(r.issues.map((i) => i.topCase?.slug).filter(Boolean))],
