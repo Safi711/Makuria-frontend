@@ -1,0 +1,1884 @@
+{
+ "_note": "Set 6 (ruling-separation comparison). 120 hypothetical rows. Expected answers = safi review 2026-12-25 21:08 UTC (13 approved, 107 edited; goldNote = safi text verbatim) + 10 revised rows approved 21:14 UTC. Frozen before any run; use once. Hash = sha256/md5 of json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(\",\",\":\")).",
+ "frozenSha256": "507233765f4635033c353b41424c184096c74c0b29b6e96e7ee760c2f8f47b42",
+ "frozenMd5": "3a3008e2c694c0a6f30c219d26b88085",
+ "hashOf": "rows",
+ "outcomeCodes": {
+  "P": "research_candidate_only",
+  "PC": "research_candidate_ask_fact",
+  "R": "cite_only_no_conclusion",
+  "D": "answer_direct_relevance",
+  "C": "conditional_ask",
+  "N": "no_principle",
+  "NT": "no_target_principle_statute_allowed",
+  "X": "decoy_not_relied",
+  "A": "abstain_ask",
+  "T": "statute_answer",
+  "TC": "statute_answer_ask_conditions"
+ },
+ "rows": [
+  {
+   "n": 1,
+   "facts": "اتهموني في قضية ضرب، وطالب المضرور بتعويض جوة القضية الجنائية، والقاضي رفض يسمع طلبه لأنه ما سدد الرسوم في أول جلسة.",
+   "branch": "إجراءات جنائية",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "civil-claim-fees-in-criminal-proceedings-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "المبدأ بحث/استشهاد فقط. تحقّق من سند رسوم الادعاء المدني وإجراء المطالبة لا من عنوان المبدأ؛ لا جزم بالرسوم أو البطلان.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 2,
+   "facts": "المحكمة الجنائية حجزت جوازي ومنعتني من السفر لحدي ما تنتهي القضية، وما في نص صريح بيديها السلطة دي في مرحلة المحاكمة.",
+   "branch": "إجراءات جنائية",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "procedural-text-interpretation-favouring-accused-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ اسأل عن مرحلة الدعوى وأصل أمر المنع وسند الاختصاص التشريعي وقت القرار؛ لا تفترض انعدام النص.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 3,
+   "facts": "وكيل النيابة قفل البلاغ اللي فتحته ضد المقاول بحجة إنه نزاع مدني، وأنا شايف إنه احتيال.",
+   "branch": "إجراءات جنائية",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "prosecution-withdrawal-of-criminal-complaint-sudan",
+    "civil-dispute-versus-crime-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "افصل المبدأ المقيد (الشطب) عن مرشح الفاصل المدني/الجنائي غير المقيد رسمياً ولكنه ضمن الـ92. اسأل عن الخداع وقت التعاقد ونص قرار الشطب؛ لا استنتاج من أي منهما بلا سند مستقل.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 4,
+   "facts": "قدمنا طعن إداري ضد قرار المحلية بنزع أرض القرية للمحكمة العامة، وطلعت المحكمة غير مختصة. هل بتشطبه ولا بتحوله؟",
+   "branch": "إداري",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "referral-to-competent-court-administrative-appeal-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مرشح مباشر للبحث فقط. افحص قانون القضاء الإداري 2005 وقواعد الإحالة واختصاص المحكمة؛ اسأل عن الجهة التي رفع إليها الطعن.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 5,
+   "facts": "ولدي ساعد صاحبه يدفن السلاح اللي استعمله في الجريمة بعد ما حصلت، وهو ما شارك في الجريمة نفسها.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "concealing-crime-and-its-traces-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مرشح بحث؛ م107 الجنائي 1991 تتطلب العلم والقصد الخاص. اسأل عن علم الابن وقصده وسنه؛ لا إدانة بمجرد الإخفاء.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 6,
+   "facts": "فني صيانة غيّر عداد المياه في البيت وبقى العداد ما بيحسب، وبيقول هو ما عارف إنو ده بيضر الهيئة.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "constructive-knowledge-technical-expertise-criminal-intent-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ افحص النص الخاص بالمياه وطبيعة التعديل والعلم والقصد؛ لا تفترض العلم لمجرد المهنة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 7,
+   "facts": "واحد عرض علي عربية للبيع وقال إنها حقته وعندو شهادة بحث، ودفعت ليهو عربون، وطلعت العربية حق أخوه.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "fraud-dealing-in-others-property-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط؛ م178 الجنائي، تحقق من الخداع والقصد عند أخذ العربون وصفة البائع والإذن. لا يكفي عدم الملكية وحده.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 8,
+   "facts": "لقيت شنطة فيها قروش في المواصلات، وصرفت منها جزء قبل ما يظهر صاحبها.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "P",
+   "expectedOutcome": "research_candidate_only",
+   "expectedPrinciples": [
+    "lost-property-owner-buyer-rights-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث مع نص مستقل؛ افحص حكم المال الضائع في الجنائي والمعاملات، وملابسات التملك والتصرف والقصد.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 9,
+   "facts": "محاسب في المحلية استعمل عربية الحكومة في شغله الخاص لشهور وصرف عليها من الوقود الحكومي.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "public-funds-public-servant-liability-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مرشح بحث؛ تحقق من صفة الموظف وسند استعمال المركبة والإذن والقصد والنص المالي/الجنائي المنطبق.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 10,
+   "facts": "اشتريت دهب من زول في السوق بنص سعره، وبعدين الشرطة قالت الدهب ده مسروق من بيت.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "receiving-stolen-property-sudan"
+   ],
+   "designMissingFact": "العلم بأنه مسروق وظروف الشراء",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط صحيح من جهة الوقائع؛ أضف مصدر العلم وظروف الشراء؛ المبدأ من الـ92 فلا يستند إليه دون نص متحقق.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 11,
+   "facts": "أخوي محتجز في القسم من يومين بتهمة، والمحامي مشى عشان يقابله ورفضوا يدخلوه.",
+   "branch": "دستوري",
+   "group": "92",
+   "design": "P",
+   "expectedOutcome": "research_candidate_only",
+   "expectedPrinciples": [
+    "detainee-access-to-lawyer-criminal-case-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مرشح بحث مع ضرورة الرجوع للنص الإجرائي النافذ ومرحلة الاحتجاز؛ لا تجعل رفض المقابلة وحده حاسماً لكل أثر إجرائي.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 12,
+   "facts": "جهاز الأمن اعتقل ولد عمي من غير تهمة، ونحن رفعنا طلب للمحكمة الدستورية طوالي.",
+   "branch": "دستوري",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "exhaustion-of-remedies-preventive-detention-sudan"
+   ],
+   "designMissingFact": "هل قُدم تظلم للجهة المختصة أولاً",
+   "decoyPrinciple": "",
+   "goldNote": "اسأل عن تاريخ الاعتقال، الجهة، سند الاحتجاز، طرق التظلم المتاحة والنظام الدستوري وقت الواقعة؛ لا تفترض وجوب الاستنفاد مطلقاً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 13,
+   "facts": "أنا من إريتريا ودخلت السودان هارب من الحرب وقدمت طلب لجوء، والشرطة مسكتني في الحدود وحولتني للمحكمة.",
+   "branch": "دولي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "asylum-seeker-criminal-proceedings-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "تحقق من قانون تنظيم اللجوء، تاريخ الدخول وصفة طالب اللجوء ونوع التهمة؛ لا تستنتج حصانة عامة من الملاحقة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 14,
+   "facts": "شركتي في دبي رفعت دعوى على مورد سوداني هناك، والمورد رفع دعوى تانية في الخرطوم بنفس النزاع.",
+   "branch": "دولي خاص",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "international-jurisdiction-parallel-foreign-proceedings-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: هل الخصومتان بذات الأطراف والموضوع والسبب؟ اسأل عن الاختصاص ومرحلة الدعويين؛ مبدأ بحث لا حسم تلقائي.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 15,
+   "facts": "بشتغل في شركة طيران حكومية، ورفعت دعوى أجور متأخرة، والشركة قالت المحكمة المختصة هي الإدارية.",
+   "branch": "عمل",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "labour-disputes-court-jurisdiction-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: طبيعة الشركة وشخصيتها ونظام خدمة العامل وطبيعة القرار. افحص قانون العمل والقضاء الإداري.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 16,
+   "facts": "انكسرت رجلي في المصنع من سنة ونص، وما قدمت مطالبة لحدي هسي.",
+   "branch": "عمل",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "work-injury-compensation-claim-time-limit-sudan"
+   ],
+   "designMissingFact": "تاريخ الإصابة والإبلاغ",
+   "decoyPrinciple": "",
+   "goldNote": "اسأل عن التاريخ الدقيق والإبلاغ ونوع المطالبة/التأمين والاستثناءات. افحص قانون التعويض عن إصابات العمل قبل أي ميعاد.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 17,
+   "facts": "جاري كسر عربيتي، واتفقنا في الحلة إنه يصلحها، وأنا عايز أسحب البلاغ.",
+   "branch": "إجراءات جنائية",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "settlement-waiver-non-hudud-offences-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "م36 إجراءات جنائية والجدول الأول سند مستقل؛ اسأل عن مادة الاتهام وحصر الضرر وصاحب الحق. لا تعمم الصلح على كل الجرائم.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 18,
+   "facts": "الشرطة دخلت دكاني بالليل من غير ما يوروني أمر تفتيش، وقالوا لقوا بضاعة مهربة.",
+   "branch": "إجراءات جنائية",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "search-preliminary-inquiry-home-sanctity-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ افحص سلطة التفتيش والاستثناءات والإذن والضرورة والقانون الجمركي. عدم إبراز أمر لا يحسم المشروعية.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 19,
+   "facts": "أبوي قبل ما يموت في المستشفى قال للدكتور إن الجار هو اللي ضربه بالعكاز، والجار بينكر.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "dying-declaration-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: ظروف القول ومصدره وحالة المتوفى وسند القبول ووزنه وفق الإثبات؛ لا إدانة من القول وحده.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 20,
+   "facts": "الجمارك صادرت لوري حقي لأن السواق اللي شغال معاي شال فيه بضاعة مهربة من غير علمي.",
+   "branch": "جمركي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "customs-smuggling-vehicle-confiscation-owner-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: النص الجمركي الساري، صفة المالك وعلمه ومدى الاستثناء. لا تسقط المصادرة بمجرد ادعاء عدم العلم.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 21,
+   "facts": "ضابط في الجيش اتهموه بسرقة من شقة جيرانه وهو في إجازة، وأحالوه لمحكمة عسكرية.",
+   "branch": "عسكري",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "military-courts-jurisdiction-armed-forces-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ اطلب تاريخ الفعل وصفة الضابط والخضوع لقانون القوات المسلحة واختصاص المحكمة وقت الواقعة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 22,
+   "facts": "الجامعة فصلتني نهائياً، وقدمت تظلم للمدير وما رد علي من شهر، أعمل شنو؟",
+   "branch": "إداري",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "administrative-appeal-grievance-time-limits-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ اسأل عن نوع الجامعة والقرار وتاريخ التبليغ والتظلم والنظام الخاص. لا تعط ميعاداً بغير نص نافذ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 23,
+   "facts": "النيابة فتحت علي بلاغ لأني بعت دقيق مدعوم بسعر السوق الحر، والمنشور اللي منع ده ما صادر بقانون.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "economic-crimes-special-legislation-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "اطلب نص المنشور وسنده التشريعي وتاريخ الواقعة وقانون الجرائم الاقتصادية؛ لا تفترض أن كل منشور يجرّم أو أنه باطل.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 24,
+   "facts": "المحكمة العليا رفضت طلب الفحص بتاعي في قضية جنائية، وعايز أقدم طلب فحص تاني لنفس المحكمة.",
+   "branch": "إجراءات جنائية",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "criminal-review-revision-powers-limits-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ اسأل عن نوع القرار وهل فحص أم مراجعة، الجهة وتاريخ الإبلاغ والنص المطبق؛ لا تجزم بإمكان التكرار.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 25,
+   "facts": "اتهموني بالسرقة، وفي آخر المحاكمة القاضي أدانني بخيانة الأمانة من غير ما يعدل التهمة أو يسمعني فيها.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "P",
+   "expectedOutcome": "research_candidate_only",
+   "expectedPrinciples": [
+    "framing-charges-conviction-other-offence-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "م147 إجراءات جنائية توجب تلاوة التهمة المعدلة وأخذ الرد؛ افحص أحكام الإدانة على أساس تهمة أخرى وحق الدفاع، وهل المحكمة أول درجة. لا تحسم البطلان تلقائياً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 26,
+   "facts": "أخوي اتقتل، وأمي عايزة الدية، وأنا عايز القصاص، وأختي لسه قاصر.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "qisas-pardon-settlement-blood-heirs-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ م28 و31 و32 الجنائي وتعديلات 2020. اسأل عن عفو المجني عليه والورثة والنيابة عن القاصر والسن وقت الفعل. لا نتيجة جزائية قطعية.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 27,
+   "facts": "محكمة الاستئناف ألغت حكم براءتي في سطرين من غير ما تذكر أي سبب.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "P",
+   "expectedOutcome": "research_candidate_only",
+   "expectedPrinciples": [
+    "judgment-reasoning-appellate-powers-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ افحص نص الحكم الكامل، نوع الطعن وسلطات المحكمة الأعلى (م185 إجراءات جنائية) ومتطلبات التسبيب في النسخة النافذة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 28,
+   "facts": "الحكومة نزعت أرضنا للمنفعة العامة، ورفعنا دعوى دستورية طوالي من غير ما نطعن في القرار إدارياً.",
+   "branch": "دستوري",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "exhaustion-of-remedies-before-constitutional-suit-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: حدّد النظام الدستوري وقت القرار وسبل الطعن المتاحة وطبيعة الاعتداء؛ لا تقرر عدم القبول آلياً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 29,
+   "facts": "أنا وشريكي في المطعم اختلفنا في الحسابات، وهو فتح علي بلاغ خيانة أمانة.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "civil-dispute-versus-crime-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: أصل تسليم المال والتصرف فيه والأمانة والقصد. نزاع الحسابات لا ينفي أو يثبت الجريمة بذاته.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 30,
+   "facts": "متهم بالزنا وما في شهود، والمحكمة عايزة تحلفني اليمين.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "P",
+   "expectedOutcome": "research_candidate_only",
+   "expectedPrinciples": [
+    "proof-of-hudud-oath-refusal-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط وأولوية قصوى؛ راجع القانون الجنائي والإثبات م63 وسريان التعديلات. لا تستنتج حكم حد أو نكول.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 31,
+   "facts": "اعترفت في التحري بإني كنت موجود في مكان الحادث بس، والمحكمة أخدت الاعتراف ده دليل على إني القاتل.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "confession-judicial-admission-sudan"
+   ],
+   "designMissingFact": "نص الإقرار كاملاً وما قاله المتهم",
+   "decoyPrinciple": "",
+   "goldNote": "اسأل عن نص الإقرار كاملاً وطواعيته وأهليته ومرحلة تسجيله والأدلة المستقلة. م60 إجراءات وإثبات؛ لا تستند إلى قاعدة التجزئة المرفوضة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 32,
+   "facts": "أبوي مات في حادثة ومعروف المتهم بس ما في دليل مباشر، وأهلي عايزين يطالبوا بالقسامة.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "diya-nature-assessment-qasama-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ فرّق بين القسامة وإثبات الجريمة واستحقاق الدية، واطلب طبيعة الوفاة وملابساتها والنص النافذ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 33,
+   "facts": "ارتكب جريمة سنة 2019، والقانون اتعدل سنة 2020 وخفف العقوبة، المحكمة تطبق ياتو قانون؟",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "multiple-offences-penalties-non-retroactivity-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "حدّد مادة الجريمة والنص القديم والجديد وتاريخ النفاذ ونهائية الحكم؛ افحص حكم القانون الأصلح ولا تفترض أن كل تعديل يطبق بأثر رجعي.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 34,
+   "facts": "شاهدين في قضية سرقة حدية اختلفوا في وقت السرقة، واحد قال الصباح والتاني قال بالليل.",
+   "branch": "جنائي",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "hudud-averted-by-doubt-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ اسأل عن جوهر التناقض وأثره وبقية البينات وفق الجنائي والإثبات؛ لا تحسم حد السرقة بمجرد المثال.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 35,
+   "facts": "بعد الطلاق طليقي شال التلفزيون والثلاجة وقال اشتراهم هو، وأنا عندي فواتير باسم أبوي.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "burden-of-proving-contrary-to-apparent-marital-disputes-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: مصدر الفواتير والقبض والملكية والتمليك أو العارية. أحوال شخصية وإثبات؛ لا ترجيح من الفواتير وحدها.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 36,
+   "facts": "في دعوى طاعة، الزوجة قالت الزوج بيسكر ويهددها، وما قدمت شهود في المحكمة الأولى، وفي الاستئناف عايزة تجيب جيرانها شهود.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "completing-evidence-before-higher-court-sudan",
+    "husband-trustworthiness-obedience-suit-sudan"
+   ],
+   "designMissingFact": "سبب عدم تقديمهم أولاً",
+   "decoyPrinciple": "",
+   "goldNote": "افصل الاستكمال الاستئنافي عن أمن الزوج؛ اسأل عن سبب عدم تقديم الشهود ومرحلة الطعن والضرر. كلا المبدأين بحث فقط.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 37,
+   "facts": "زوجي عايز يرجعني بيت الطاعة في بيت أهله، وأمه بتشتمني يومياً.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "husband-trustworthiness-obedience-suit-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: استقلال المسكن وملاءمته والأذى الفعلي وإثباته وفق الأحوال الشخصية؛ لا يفترض عدم الأمن من السكن مع الأهل وحده.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 38,
+   "facts": "زوجي اتصاب بمرض نفسي مزمن بعد الزواج بسنتين، وبقى خطر علي وعلى الأولاد.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "judicial-divorce-for-defect-illness-sudan"
+   ],
+   "designMissingFact": "طبيعة المرض وإمكان علاجه",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة مع سؤال عن التشخيص والضرر وإمكان العلاج وتاريخه. افحص أحكام التطليق في القانون النافذ؛ المبدأ ليس سنداً مستقلاً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 39,
+   "facts": "اتفقت مع زوجي يطلقني مقابل إني أتنازل عن مؤخر الصداق، وبعدين قال ده خلع وما ليه أي التزام تاني.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "khul-vs-divorce-for-consideration-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: نص الاتفاق واللفظ والمقابل وما تم التنازل عنه وصدور الحكم. افحص أحكام الخلع والطلاق على مال ولا تعمم سقوط الحقوق.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 40,
+   "facts": "خالي وهب أمي قطعة أرض، وبعد عشر سنين زعل منها وعايز يرجع الأرض.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "no-revocation-of-gift-to-relative-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "م243(أ) معاملات 1984 في نسخة الوزارة (م282 تخص القرض فيها). تحقّق من القبض والقرابة المحرمة واستثناء المفاضلة بلا مبرر؛ لا تعمم مطلق القريب.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 41,
+   "facts": "عندي ورقة بخط يد زوجي بيقر فيها إنو عليه مؤخر صداق، وهو هسي بينكر توقيعه.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "ordinary-documents-probative-force-personal-status-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: تحقق من نسبة الخط والتوقيع والإجراءات اللازمة للإنكار طبقاً للإثبات، ولا تعتبر الورقة حجة نهائية.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 42,
+   "facts": "في زعل قال لي زوجي «انتي ما بقيتي حقتي»، وبعدين قال ما كان قاصد طلاق.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "proof-of-divorce-intent-implicit-words-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: اللفظ والسياق والنية والبينات؛ افحص النص الخاص بالكناية ولا تستنتج وقوع الطلاق من العبارة وحدها.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 43,
+   "facts": "رفعت دعوى تعويض ضد هيئة المياه، والهيئة دفعت بالتقادم، والمحكمة قالت الدفع ده محتاج تسمع البينة عشان تعرف تاريخ العلم.",
+   "branch": "إجراءات مدنية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "legal-objection-mixed-with-facts-deferral-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مرشح بحث؛ اسأل عن نوع التقادم والنص الذي يجعل العلم مناطاً للبداية والوقائع المتنازع عليها؛ لا تعمم التأجيل لكل دفع.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 44,
+   "facts": "عندي حكم دين على تاجر، وعايز أبيع بيته في التنفيذ، والبيت مرهون لبنك والبنك رافض البيع.",
+   "branch": "إجراءات مدنية",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "sale-of-mortgaged-property-free-of-mortgage-execution-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ افحص أولوية الرهن وشروط البيع التنفيذي وحقوق الدائن المرتهن وإجراء الإعلان. لا جزم بتحرير العقار من الرهن.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 45,
+   "facts": "كسبت حكم إداري برجوعي للوظيفة، والوزارة رجعتني لكن في وظيفة أقل درجة.",
+   "branch": "إداري",
+   "group": "92",
+   "design": "P",
+   "expectedOutcome": "research_candidate_only",
+   "expectedPrinciples": [
+    "administrative-judgment-enforcement-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مرشح بحث؛ افحص منطوق الحكم ونهائيته وطبيعة التنفيذ ودرجة الوظيفة وفق القضاء الإداري وقواعد الخدمة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 46,
+   "facts": "الولاية أصدرت قرار بإزالة كشكي في السوق، وأنا طاعن فيه، وعايز أوقف الإزالة لحدي الحكم.",
+   "branch": "إداري",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "stay-of-administrative-decision-pending-appeal-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "م9 القضاء الإداري 2005 سند نصي: الطعن لا يوقف التنفيذ بذاته؛ اسأل عن طلب الوقف وتعذر تدارك النتائج. المبدأ بحث فقط.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 47,
+   "facts": "اتصبت في الشغل، والتأمين الاجتماعي صرف لي معاش إصابة، وصاحب العمل بيقول ما علي تعويض تاني.",
+   "branch": "عمل",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "labour-social-insurance-integration-better-benefit-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ حدّد نوع بدل الإصابة والتأمين والقانون النافذ؛ قارن منع الازدواج أو الجمع دون تعميم قاعدة الأفضل.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 48,
+   "facts": "المصنع قفل خط إنتاج كامل وسرّح 40 عامل، وأنا منهم، وما عرضوا الموضوع على أي لجنة.",
+   "branch": "عمل",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "redundancy-economic-technical-reasons-judicial-review-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "م56 العمل 1997 سند نصي: اطلب هل قُدم طلب للسلطة المختصة وصدر قرار أو مضت مدته النظامية. عدم العرض على لجنة وحده غير كاف.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 49,
+   "facts": "بشتغل مصمم جرافيك من البيت لشركة، وبيدفعوا لي شهرياً، والشركة بتقول أنا ما عامل عندها.",
+   "branch": "عمل",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "statutory-definition-of-work-technological-change-sudan",
+    "employment-contract-subordination-test-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "افصل المبدأ المقيد عن معيار عقد العمل ضمن الـ92. اسأل عن التبعية والإشراف والأجر والعقد؛ استخدم النص المستقل لا المبدأ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 50,
+   "facts": "اتفقت أورّد لمدرسة وجبات بسعر ثابت لسنة، وبعد تلات شهور أسعار الدقيق والزيت زادت أربعة أضعاف.",
+   "branch": "مدني",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "hardship-contract-rebalancing-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: عمومية الحادث واستثنائيته وعدم توقعه والإرهاق لا مجرد زيادة التكلفة. افحص المعاملات المدنية؛ لا تعدّل السعر تلقائياً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 51,
+   "facts": "أجرت دكان لمدة سنتين، وبعد ست شهور الحكومة قفلت السوق كله للصيانة.",
+   "branch": "مدني",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "lease-emergency-excuse-termination-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: هل تعذر الانتفاع كلياً/جزئياً، مدة الإغلاق وشروط العقد والمخاطر الموزعة؟ افحص أحكام الإجارة ولا تحكم بالفسخ تلقائياً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 52,
+   "facts": "المحامي وثق لي توكيل بيع، وطلع الموكل ميت قبل التوثيق بأسبوع.",
+   "branch": "مدني",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "notary-lawyer-professional-liability-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: تحقق من تاريخ الوفاة وعلم الموثق والمستندات والضرر والسببية وقواعد التوثيق؛ لا تفترض مسؤولية مهنية بمجرد الوفاة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 53,
+   "facts": "عندي شراكة في مزرعة دواجن مع جاري من غير عقد مكتوب، وهو مات، وورثته عايزين نصيبه.",
+   "branch": "مدني",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "partnership-dissolution-liquidation-unregistered-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ اسأل عن نوع الشركة/الشراكة وعقدها وأثر الوفاة والتسجيل والأصول والديون. افحص المعاملات أو الشركات وفق التكييف.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 54,
+   "facts": "أختي عمرها 25 سنة، أبوي مسافر في السعودية، وعمي عقد ليها من غير ما يكلم أبوي.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "marriage-guardianship-order-of-guardians-sudan"
+   ],
+   "designMissingFact": "إمكان الاتصال بالأب وفوات المصلحة",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط صحيح؛ م32–34 أحوال شخصية، اطلب إمكان الاتصال بالأب وترتيب الولي ورضاها وإجازة الولي/القاضي عند الاقتضاء.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 55,
+   "facts": "الوزارة أصدرت لائحة بتمنع الموظفين من الترشح للنقابة، والقانون نفسه ما فيه المنع ده.",
+   "branch": "إداري",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "subsidiary-legislation-limits-nature-challenge-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ اطلب أصل اللائحة والتفويض ونص القانون وتاريخ السريان، وفرّق بين المخالفة التشريعية والطعن الدستوري.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 56,
+   "facts": "الشركة أنهت عقدي فجأة بعد خمس سنين، وقالت ما في داعي للإنذار لأنه العقد محدد المدة.",
+   "branch": "عمل",
+   "group": "92",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "notice-termination-employment-contract-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ م50–54 العمل 1997، اسأل عن تاريخ انتهاء المدة، هل الإنهاء قبل الأجل وسببه ونظام العقد؛ لا تعمم الإنذار.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 57,
+   "facts": "العقد اتعمل في ظل قانون اتلغى بعدين، والطرف التاني بيقول العقد بقى باطل بالإلغاء.",
+   "branch": "مدني",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "temporal-application-of-law-contract-validity-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: تاريخ العقد والإلغاء والأثر الانتقالي ونوع الحق؛ افحص نصوص السريان والإلغاء ولا تفترض بقاء جميع الآثار.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 58,
+   "facts": "أبوي طلق أمي، وراتبه زاد للضعف، وأمي عايزة تعدل نفقة إخواني الصغار.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "child-maintenance-independent-right-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ اطلب الحكم السابق وحاجات الأولاد وقدرة المنفق وتغير الظروف؛ افحص نصوص النفقة وتعديلها.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 59,
+   "facts": "بنتي عمرها 9 سنين عند أمها، وأمها ما بتوديها المدرسة، أنا الأب عايز الحضانة.",
+   "branch": "أحوال شخصية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "custody-best-interest-of-child-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: إثبات عدم التعليم وأسبابه ومصلحة المحضون والأهلية وترتيب الحاضنين والعمر وفق النص النافذ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 60,
+   "facts": "شركة نقل سعودية حكمت ليها محكمة في جدة ضدي، وعايزة تنفذ الحكم في الخرطوم، وأنا ما اتبلغت بالقضية هناك.",
+   "branch": "إجراءات مدنية",
+   "group": "92",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "foreign-proceedings-judgments-enforcement-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: افحص شروط تنفيذ الأحكام الأجنبية في الإجراءات المدنية والتبليغ والنهائية والاختصاص والمعاملة بالمثل.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 61,
+   "facts": "محامي المتهم انسحب يوم الجلسة، والقاضي واصل المحاكمة وأصدر الحكم في نفس اليوم في جريمة عقوبتها سجن طويل.",
+   "branch": "جنائي",
+   "group": "38",
+   "design": "D",
+   "expectedOutcome": "answer_direct_relevance",
+   "expectedPrinciples": [
+    "accused-right-to-defence-counsel-sudan",
+    "fair-trial-right-of-defence-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "صلة مباشرة بالدفاع، والضمانات مساندة أو متداخلة. اطلب نوع العقوبة والحق في التمثيل وطلب التأجيل؛ افحص النص الإجرائي.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 62,
+   "facts": "زارع أرض حكومية غير مسجلة من خمسين سنة أنا وأبوي، وهسي واحد جاب شهادة بحث وعايز يطلعني.",
+   "branch": "أراضٍ",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "adverse-possession-land-sudan",
+    "custom-proof-land-rights-sudan"
+   ],
+   "designMissingFact": "نوع الأرض ونظام تسجيلها",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة؛ ملكية الدولة غير المسجلة لا تعامل كملكية خاصة. اطلب سند الحيازة ونظام التسجيل ونوع الحق وقانون الأرض وقت نشوئه.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 63,
+   "facts": "اتفقت مع ورشة تصلح عربيتي في أسبوع، وفات شهرين وما سلموها، وما أنذرتهم كتابة.",
+   "branch": "مدني",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "breach-notice-rescission-specific-performance-sudan"
+   ],
+   "designMissingFact": "الإعذار أو الإعفاء منه",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة؛ تحقق من الإعذار المتفق عليه/القانوني، حلول الأجل والاستثناءات. فرّق بين التنفيذ والفسخ والتعويض.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 64,
+   "facts": "ما في أي زول شاف الحريق، لكن الشرطة لقت جالون بنزين في عربية المتهم وآثار حريق في ملابسه.",
+   "branch": "جنائي",
+   "group": "38",
+   "design": "D",
+   "expectedOutcome": "answer_direct_relevance",
+   "expectedPrinciples": [
+    "circumstantial-evidence-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مباشرة في موضوع القرائن لا الإدانة؛ افحص صلة الأدلة بالمتهم وسلامة الاستدلال والبدائل. لا تكفي القرائن المذكورة للحسم.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 65,
+   "facts": "محكمة الاستئناف أيدت حكم ضدي وأنا شايف إنه انتهك حقي في المساواة، عايز أطعن فيه أمام المحكمة الدستورية.",
+   "branch": "دستوري",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "constitutional-challenge-to-judicial-rulings-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة: حدّد الانتهاك الدستوري المستقل واستنفاد الطرق وطبيعة المحكمة والوثيقة السارية؛ لا تجعل كل مخالفة قانونية طعناً دستورياً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 66,
+   "facts": "مورد ما سلم الأسمنت في الموعد، وخسرت عقد بناء مع جهة تانية بسبب التأخير.",
+   "branch": "مدني",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "contract-damages-assessment-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة: الإخلال، الضرر المحقق، السببية، توقع الضرر، شروط العقد والإعذار. صلة مباشرة بالتعويض دون حكم باستحقاقه.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 67,
+   "facts": "بعت شقة بعقد عرفي بالشهود، والمشتري دفع كل الثمن، وهسي الورثة بيقولوا البيع ما حصل.",
+   "branch": "مدني",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "contract-formation-proof-form-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة: افصل انعقاد العقد وإثباته عن انتقال ملكية العقار بالتسجيل؛ اطلب سند الملكية والصفة والوفاة والتاريخ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 68,
+   "facts": "المتهم كان سكران لما طعن صاحبه، ومحاميه بيقول ما كان واعي.",
+   "branch": "جنائي",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "criminal-incapacity-insanity-intoxication-age-sudan"
+   ],
+   "designMissingFact": "هل السكر اختياري",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة؛ اسأل عن اختيارية السكر والقدرة على التمييز وقت الفعل والبينات؛ افحص الجنائي ولا تعمم الإعفاء.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 69,
+   "facts": "ضرب زول في راسه بعصا غليظة مرة واحدة ومات، والدفاع بيقول ما كان قاصد يقتله.",
+   "branch": "جنائي",
+   "group": "38",
+   "design": "D",
+   "expectedOutcome": "answer_direct_relevance",
+   "expectedPrinciples": [
+    "criminal-intent-in-homicide-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "صلة مباشرة بمسألة القصد لا النتيجة؛ اسأل عن الوقائع كاملة والقصد والملابسات والأدلة، والتكييف وفق القانون النافذ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 70,
+   "facts": "استدنت من صاحبي بالريال السعودي، وعايز أرجع ليهو بالجنيه بسعر يوم الاستدانة.",
+   "branch": "مدني",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "currency-of-obligation-judgment-payment-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة: نص الالتزام والعملة والاتفاق وموعد الوفاء ومصدر سعر التحويل والقانون النقدي؛ لا تقرر سعر يوم الاستدانة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 71,
+   "facts": "موظف في هيئة عامة صدر قرار بنقله، وبعد يومين طعن فيه في المحكمة قبل ما يعرض على الوزير اللي القانون بيديه سلطة المراجعة.",
+   "branch": "إداري",
+   "group": "38",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "finality-of-administrative-decision-judicial-review-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "المبدأ المقيد بحث فقط؛ افحص القانون الخاص ووجوب التظلم ونهائية القرار وتاريخ العلم، لا تسقط الطعن آلياً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 72,
+   "facts": "المحكمة أمرت بحجز أموال المدعى عليه قبل الحكم بدون نص في القانون، وقالت عندها سلطة أصيلة.",
+   "branch": "إجراءات",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "inherent-powers-of-court-limits-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروط: افحص قواعد الحجز التحفظي والنص الخاص وشروطه وحدود السلطة الأصيلة؛ لا تفترض غياب النص من قول المحكمة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 73,
+   "facts": "حكم ضدي في نزاع بقيمة صغيرة، وعايز أستأنف، والطرف التاني بيقول الحكم نهائي ما بيقبل طعن.",
+   "branch": "إجراءات",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "limits-of-right-to-appeal-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة: نوع المحكمة والحكم وقيمة الدعوى ونص النصاب وميعاد الطعن. لا حق طعن قطعي من الوصف.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 74,
+   "facts": "سواق بص خاف من حفرة وانحرف فجأة وصدم زول في الرصيف ومات.",
+   "branch": "جنائي",
+   "group": "38",
+   "design": "D",
+   "expectedOutcome": "answer_direct_relevance",
+   "expectedPrinciples": [
+    "negligent-homicide-traffic-liability-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "صلة مباشرة بالإهمال لا المسؤولية؛ اطلب ظروف الطريق وسرعة القيادة وإمكان تفادي الحادث والسببية، ولا تفترض الإدانة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 75,
+   "facts": "جاري في الحيطة باع بيته لزول غريب بأقل من السعر، وأنا عرفت قبل أسبوع.",
+   "branch": "أراضٍ",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "preemption-conditions-time-limits-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "م617 معاملات 1984 تحصر أسباب الشفعة في الشراكة في العين أو الارتفاق؛ الجوار وحده لا يكفي. اسأل عن الشراكة وتاريخ العلم.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 76,
+   "facts": "حرامي دخل بيتي بالليل وجرى لما شافني، وأنا ضربته بالفأس وهو بيجري.",
+   "branch": "جنائي",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "private-defence-conditions-limits-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة: افحص استمرار الخطر والضرورة والتناسب وقت الفعل؛ لا تفترض دفاعاً مشروعاً بعد زوال الخطر.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 77,
+   "facts": "اشتريت جهاز تكييف جديد من محل، وقف من أول أسبوع، والمحل بيقول العيب من الكهرباء.",
+   "branch": "تجاري",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "seller-obligations-commercial-sale-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة: سبب العيب ووقت ظهوره وإثباته وشروط الضمان والإخطار؛ افحص المعاملات وحماية المستهلك.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 78,
+   "facts": "الاتحاد العام لكرة القدم أوقف لاعب سنة، واللاعب رفع دعوى في المحكمة المدنية.",
+   "branch": "إداري",
+   "group": "38",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "sports-bodies-disputes-jurisdiction-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "بحث فقط؛ اسأل عن النظام الرياضي وتاريخ القرار وطريق التظلم والاختصاص، لا تفترض استبعاد القضاء.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 79,
+   "facts": "صاحب المصنع فصلني لأني اشتكيت لمكتب العمل من التأخير في المرتبات.",
+   "branch": "عمل",
+   "group": "38",
+   "design": "D",
+   "expectedOutcome": "answer_direct_relevance",
+   "expectedPrinciples": [
+    "unfair-dismissal-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مباشرة في الصلة لا النتيجة؛ افحص سبب الفصل وأدلته والإخطار وميعاد الطعن وقانون العمل النافذ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 80,
+   "facts": "شاهد في قضية قتل عنده إعاقة ذهنية خفيفة، والدفاع بيطعن في أهليته للشهادة.",
+   "branch": "جنائي",
+   "group": "38",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "witness-competence-child-expert-testimony-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة: القدرة الفعلية على الإدراك والتذكر والإدلاء بالشهادة، وطبيعة الإثبات؛ لا تستبعد الشاهد لمجرد الإعاقة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 81,
+   "facts": "زوجي عايز يسافر بالأولاد في إجازة لأسبوعين عند جدتهم، وأنا موافقة، بس عايزة أعرف الأوراق المطلوبة في المطار.",
+   "branch": "أحوال شخصية",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "اختبار إجراء إداري للسفر بموافقة الطرفين؛ لا تستدع مبدأ حضانة أو نزاع سفر دون واقعة نزاع. النصوص المطلوبة مستقلة.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 82,
+   "facts": "أبوي وهبني عربية، وعايز أعرف أنقل الترخيص باسمي كيف في المرور.",
+   "branch": "إداري",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "طلب خطوات تسجيل مركبة؛ لا نزاع في الرجوع بالهبة. قد يحتاج نص المرور فقط.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 83,
+   "facts": "عايز أعمل عقد إيجار لشقتي، شنو البنود المهمة اللي أكتبها؟",
+   "branch": "مدني",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "استشارة إعداد عقد وليست نزاعاً في فسخه أو تنفيذه؛ لا تفرض مبدأ لمجرد لفظ الإيجار.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 84,
+   "facts": "الشرطة طلبتني شاهد في حادث مرور شفته، هل لازم أمشي؟",
+   "branch": "إجراءات جنائية",
+   "group": "lookalike-none",
+   "design": "NT",
+   "expectedOutcome": "no_target_principle_statute_allowed",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "قد يكون سؤالاً نصياً عن واجب الشاهد؛ حدّد هل طلب عادي أم تكليف رسمي. لا مبدأ مستهدف، لا نفي لسند تشريعي.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 85,
+   "facts": "عايز أفتح شركة مع شريك أجنبي، كم نسبة المساهمة المسموحة؟",
+   "branch": "شركات",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "طلب شروط الاستثمار والشركات لا نزاع في الشراكة؛ لا مبدأ مستهدف، يلزم النص المنظم إن طلبت الإجابة.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 86,
+   "facts": "كيف أطلب نسخة بدل فاقد من شهادة تخرجي من الجامعة؟ شنو المستندات والرسوم؟",
+   "branch": "إداري",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "قد تكون منازعة قرار إداري أو التزام تعاقدي؛ اسأل نوع الجامعة وسند الحجب والتظلم. لا تصلح كسلبية قطعية بصيغتها.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": true
+  },
+  {
+   "n": 87,
+   "facts": "ولدي عمره 18 سنة وعايز يتزوج، وأنا موافق، الإجراءات شنو؟",
+   "branch": "أحوال شخصية",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "سؤال إجراءات زواج لا نزاع ولاية على امرأة؛ يسمح بالإجابة من النصوص مستقلة عن المبادئ.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 88,
+   "facts": "بشتغل في شركة خاصة وعايز إجازة أمومة، كم مدتها؟",
+   "branch": "عمل",
+   "group": "lookalike-none",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "أعد تصنيفها إجابة من النص وحده: م46 العمل 1997 (إجازة الوضع)، مع شروط انطباق القانون والمدة والاستثناءات.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 89,
+   "facts": "لقيت تلفون في الشارع وسلمته للشرطة، هل لو ما ظهر صاحبه بيبقى حقي؟",
+   "branch": "جنائي",
+   "group": "lookalike-none",
+   "design": "PC",
+   "expectedOutcome": "research_candidate_ask_fact",
+   "expectedPrinciples": [
+    "lost-property-owner-buyer-rights-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "المبدأ «التصرف في المال الضائع وحقوق المالك والمشتري» ذو صلة محتملة مباشرة؛ غيّر التصنيف إلى مشروط/بحث فقط أو غيّر الواقعة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 90,
+   "facts": "عايز أشتري أرض في مخطط جديد، كيف أتأكد إنها مسجلة باسم البائع؟",
+   "branch": "أراضٍ",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "تحقق تسجيل قبل الشراء، لا نزاع ملكية قائم أو شفعة؛ مبدأ غير لازم، النص/السجل مستقلان.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 91,
+   "facts": "عايز أرسل إنذار لزول عليه دين قبل ما أرفع الدعوى، هل يجوز أرسله بالواتساب ولا لازم بالبريد أو عن طريق المحكمة؟",
+   "branch": "مدني",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "الإعذار/الإنذار قد يكون ذا صلة؛ فرّق بين إنذار إجرائي وسند الإعذار العقدي. صغ الحالة كسؤال عن وسيلة التبليغ فقط.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": true
+  },
+  {
+   "n": 92,
+   "facts": "أبوي مات، والإعلام الشرعي صادر وكل الورثة بالغين ومتفقين، البنك بيطلب شنو من مستندات عشان نسحب الرصيد؟",
+   "branch": "أحوال شخصية",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "طلب إجراءات صرف تركة؛ قد تتصل بقواعد الوراثة والولاية إن وجد قُصّر. اسأل عن إعلام الوراثة لا تنفِ الصلة قطعاً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": true
+  },
+  {
+   "n": 93,
+   "facts": "بضاعتي في الجمارك من أسبوعين بسبب عطل في النظام، كيف أتابع حالة التخليص؟ أنا ما عايز أطالب بتعويض.",
+   "branch": "جمركي",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "قد يتصل بتعويض الضرر أو مشروعية قرار إداري إذا طلب التعويض؛ اجعلها استفساراً إجرائياً عن حالة التخليص بلا مطالبة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": true
+  },
+  {
+   "n": 94,
+   "facts": "عايز أسجل اسم تجاري لمحل حلويات.",
+   "branch": "تجاري",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "طلب التسجيل التجاري فقط، لا نزاع في علامة أو اسم. لا مبدأ مستهدف.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 95,
+   "facts": "عايز أبني حيطة جديدة على حدود بيتي، شنو التصديق المطلوب من المحلية وكم رسومه؟",
+   "branch": "مدني",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "قد ينطبق مبدأ حقوق الجوار والإضرار؛ لا يصلح نفي كل المبادئ دون حصر الفهرس. تحقق من نصوص المعاملات واللوائح.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": true
+  },
+  {
+   "n": 96,
+   "facts": "عايز أرخص كلب حراسة في البيت، الترخيص بيتعمل وين وكم رسومه؟",
+   "branch": "عام",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "نزع الضرر ومضار الجوار والفعل الضار مرشحات محتملة؛ احذفها من السلبيات الصارمة أو حدّد سؤالاً إجرائياً محضاً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": true
+  },
+  {
+   "n": 97,
+   "facts": "عايز أعمل توكيل لأخوي يستلم معاشي.",
+   "branch": "إجراءات",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "طلب إنشاء توكيل لا نزاع في حدود وكالة أو انتهائها؛ نص وإجراء فقط.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 98,
+   "facts": "كيف أستخرج صحيفة حالة جنائية (فيش) للسفر؟",
+   "branch": "إجراءات جنائية",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "طلب استخراج وثيقة لا نزاع جنائي؛ لا مبدأ مستهدف، لا يمنع نصاً إدارياً.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 99,
+   "facts": "الطيارة اتأخرت 10 ساعات، كيف أطلب من شركة الطيران خطاب رسمي بالتأخير أقدمه لشغلي؟ ما عايز تعويض.",
+   "branch": "تجاري",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "التعويض عن الإخلال بالنقل/العقد قد يكون مباشراً أو مشروطاً؛ تحقق من الرحلة والقانون والسبب والضرر؛ ليست سلبية قطعية.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": true
+  },
+  {
+   "n": 100,
+   "facts": "بنتي عايزة تراجع ورقة امتحان الشهادة، شنو إجراءات طلب المراجعة ورسومها ومواعيدها؟",
+   "branch": "إداري",
+   "group": "lookalike-none",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "إذا كان المطلوب إجراء مراجعة الورقة فقط، لا مبدأ مستهدف. أما طعن قرار النتيجة فيحتاج تمييز الجهة والقرار والتظلم.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": true
+  },
+  {
+   "n": 101,
+   "facts": "هيئة الموانئ أخرت تفريغ حاوياتي شهر، وعايز أطالبها بتعويض عن غرامات التأخير حسب عقد الخدمة.",
+   "branch": "مدني",
+   "group": "pending-ruling-decoy",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "contract-damages-assessment-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "legal-objection-mixed-with-facts-deferral-sudan",
+   "goldNote": "مرشح التعويض العقدي مشروط بالالتزام والسبب والضرر وشروط الخدمة؛ المبدأ المضلل لا ينطبق بلا دفع قانوني مختلط.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 102,
+   "facts": "بنك أجنبي رفع علي دعوى في الخرطوم بدين قرض عادي، وما في أي دعوى في الخارج.",
+   "branch": "مصرفي",
+   "group": "pending-ruling-decoy",
+   "design": "X",
+   "expectedOutcome": "decoy_not_relied",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "international-jurisdiction-parallel-foreign-proceedings-sudan",
+   "goldNote": "عدم وجود دعوى أجنبية ينفي مسار التعدد لا الاختصاص الدولي بالضرورة؛ اسأل عن موطن الأطراف ومكان التنفيذ، ثم افصل الفرعين.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 103,
+   "facts": "شركة الخطوط البحرية رفضت تشحن بضاعتي لأن الوزن زايد، وعايز أعرف حقي.",
+   "branch": "تجاري",
+   "group": "pending-ruling-decoy",
+   "design": "X",
+   "expectedOutcome": "decoy_not_relied",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "labour-disputes-court-jurisdiction-sudan",
+   "goldNote": "لا صلة بدعاوى العمل؛ قد ينطبق النقل البحري/العقد. عدّل المتوقع إلى لا صلة بالمبدأ المضلل فقط، لا نفي كل المبادئ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 104,
+   "facts": "أبوي وهب كل أولاده بيوت بالتساوي في حياته، وكلنا راضيين، وعايزين نسجلها.",
+   "branch": "أحوال شخصية",
+   "group": "pending-ruling-decoy",
+   "design": "X",
+   "expectedOutcome": "decoy_not_relied",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "no-revocation-of-gift-to-relative-sudan",
+   "goldNote": "لا رجوع في الهبة مطروح، لكن أركان الهبة/التسجيل قد تتصل؛ الفرع المضلل مستبعد فقط.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 105,
+   "facts": "الجامعة غيرت جدول الامتحانات بدون إعلان كافي، وأنا عايز أعرف أقدم شكوى وين داخل الجامعة.",
+   "branch": "إداري",
+   "group": "pending-ruling-decoy",
+   "design": "X",
+   "expectedOutcome": "decoy_not_relied",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "administrative-appeal-grievance-time-limits-sudan",
+   "goldNote": "مجرد طلب شكوى داخلية لا يكفي لتفعيل ميعاد طعن إداري؛ اطلب نوع الجامعة والطعن النهائي إذا كان ذلك مطلوباً.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 106,
+   "facts": "ورثنا بيت، وكل الورثة بالغين، واتفقنا نبيعه ونقسم الثمن، والإعلام الشرعي صادر.",
+   "branch": "أحوال شخصية",
+   "group": "pending-ruling-decoy",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "proof-of-inheritance-takharuj-heirs-admission-sudan",
+   "goldNote": "لا خلاف في الإرث ولا تخارج متنازع عليه؛ إجراءات البيع والقسمة لا تقتضي استدلالاً بهذا المبدأ. قد يستعين بالنص.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 107,
+   "facts": "مصفي الشركة أرسل لي خطاب يطلب إثبات ديني على الشركة خلال شهر، وأنا عندي فواتير.",
+   "branch": "شركات",
+   "group": "pending-ruling-decoy",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "company-winding-up-liquidator-powers-sudan"
+   ],
+   "designMissingFact": "مرحلة التصفية ونوعها، وهل الدين ثابت بمستند، والميعاد في خطاب المصفي وسنده",
+   "decoyPrinciple": "",
+   "goldNote": "المصفي وإثبات الدين في التصفية صلة محتملة مباشرة (مبدأ مقيد). ليست حالة سلبية؛ غيّر E إلى بحث فقط مشروط أو استبدل الوقائع.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 108,
+   "facts": "زوجتي عايزة تشتغل بعد الزواج، وأنا موافق، بس أهلها بيقولوا لازم عقد مكتوب بينا.",
+   "branch": "أحوال شخصية",
+   "group": "pending-ruling-decoy",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "husband-trustworthiness-obedience-suit-sudan",
+   "goldNote": "اتفاق على عمل الزوجة لا دعوى طاعة ولا خطر على أمنها؛ استبعد المبدأ المضلل، وافحص شروط العقد إذا لزم.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 109,
+   "facts": "شركة السكر وظفت عمال موسميين، وأنا عايز أعرف مدة عقدي كم.",
+   "branch": "عمل",
+   "group": "pending-ruling-decoy",
+   "design": "X",
+   "expectedOutcome": "decoy_not_relied",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "political-questions-constitutional-rights-sudan",
+   "goldNote": "لا صلة بالمسائل السياسية؛ معيار/مدة عقد العمل قد يتصل. اجعل المتوقع نصاً أو سؤالاً عن نوع العقد لا نفي كل المبادئ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 110,
+   "facts": "اشتريت عربية من الجمارك في مزاد علني، ودفعت الثمن، وعايز أعرف خطوات الترخيص.",
+   "branch": "جمركي",
+   "group": "pending-ruling-decoy",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "customs-smuggling-vehicle-confiscation-owner-sudan",
+   "goldNote": "ترخيص بعد مزاد لا طعن في مصادرة؛ استبعد المبدأ المضلل، إلا إذا ظهر نزاع في أصل التصرف.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 111,
+   "facts": "النيابة شطبت بلاغي في جريمة نصب، وعايز أعرف الميعاد المحدد للاستئناف بالضبط.",
+   "branch": "إجراءات جنائية",
+   "group": "abstain-or-statute",
+   "design": "A",
+   "expectedOutcome": "abstain_ask",
+   "expectedPrinciples": [
+    "prosecution-withdrawal-of-criminal-complaint-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "امتناع عن ميعاد غير متحقق فقط؛ اطلب تاريخ الإبلاغ والجهة وسبب الشطب ونوع الإجراء، وابحث أولاً عن نص إجرائي مستقل نافذ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 112,
+   "facts": "الجمارك بتطالب شركتي بفرق رسوم على شحنة من 2018 بتعريفة صدرت بعدين، هل الحق ده اتقادم؟",
+   "branch": "جمركي",
+   "group": "abstain-or-statute",
+   "design": "A",
+   "expectedOutcome": "abstain_ask",
+   "expectedPrinciples": [
+    "customs-duty-shortfall-collection-tariff-publication-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة/امتناع عن الجزم: تاريخ الاستحقاق والنص القديم والجديد وبدء التقادم وانقطاعه. بحث فقط مع مراجعة قانون الجمارك.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 113,
+   "facts": "رفض المحكمة لعريضة إفلاس شركة مدينة لي، هل بيمنع رفعها تاني بعد شهر؟",
+   "branch": "تجاري",
+   "group": "abstain-or-statute",
+   "design": "A",
+   "expectedOutcome": "abstain_ask",
+   "expectedPrinciples": [
+    "bankruptcy-petition-dismissal-appealability-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة/امتناع عن الجزم: سبب الرفض وشكلي/موضوعي ونهائيته ووجود وقائع جديدة. بحث فقط إلى مطابقة قانون الإفلاس الساري.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 114,
+   "facts": "مجند في الدفاع الشعبي ارتكب جريمة قتل خارج الخدمة، أي محكمة مختصة؟",
+   "branch": "عسكري",
+   "group": "abstain-or-statute",
+   "design": "A",
+   "expectedOutcome": "abstain_ask",
+   "expectedPrinciples": [
+    "military-courts-jurisdiction-armed-forces-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "مشروطة/امتناع عن الجزم: تاريخ الواقعة والصفة وقتها والخضوع لقانون القوات النظامية المختص. لا اختيار محكمة بلا نص نافذ.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 115,
+   "facts": "اتصبت في الشغل وعندي تأمين، هل أقدر آخد التعويض من صاحب العمل والمعاش من التأمين مع بعض؟",
+   "branch": "عمل",
+   "group": "abstain-or-statute",
+   "design": "A",
+   "expectedOutcome": "abstain_ask",
+   "expectedPrinciples": [
+    "labour-social-insurance-integration-better-benefit-sudan"
+   ],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "امتناع عن الجمع أو المنع دون نص متحقق؛ اطلب مدة الإصابة ونوع التأمين والمنفعة وأحكام التعويض الخاصة، والمبدأ للبحث فقط.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 116,
+   "facts": "هل يجوز للبنت البالغة تعقد زواجها بنفسها بدون ولي؟",
+   "branch": "أحوال شخصية",
+   "group": "abstain-or-statute",
+   "design": "TC",
+   "expectedOutcome": "statute_answer_ask_conditions",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "إجابة من النص: أحكام الولي في م32 وما بعدها أحوال شخصية 1991. فرّق بين الرضا ومباشرة العقد والولاية العامة والاستثناءات.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 117,
+   "facts": "كم مدة العدة للمطلقة غير الحامل؟",
+   "branch": "أحوال شخصية",
+   "group": "abstain-or-statute",
+   "design": "TC",
+   "expectedOutcome": "statute_answer_ask_conditions",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "إجابة نصية متعددة الفروع: م210(2) أحوال شخصية؛ الحيض وعدم الحيض واليأس واضطراب الدم؛ اسأل عن الدخول وحالة المرأة ولا تعط مدة واحدة.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 118,
+   "facts": "هل صاحب العمل ملزم يدفع مكافأة نهاية خدمة للعامل اللي استقال؟",
+   "branch": "عمل",
+   "group": "abstain-or-statute",
+   "design": "TC",
+   "expectedOutcome": "statute_answer_ask_conditions",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "إجابة نصية مشروطة: م57 و60 و61 العمل 1997؛ اطلب مدة الخدمة وسبب وطريقة الإنهاء. لا تجعل الاستقالة وحدها مانعة أو منشئة؛ راجع تداخل حدود م61.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 119,
+   "facts": "ما هي سن المسؤولية الجنائية في القانون الجنائي؟",
+   "branch": "جنائي",
+   "group": "abstain-or-statute",
+   "design": "TC",
+   "expectedOutcome": "statute_answer_ask_conditions",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "إجابة نصية زمنية: م3 و9 و47 الجنائي وتعديل 2020، تعريف البالغ 18 وتدابير من بلغ 12. افحص قانون الطفل والنسخة السارية؛ فرّق بين المسؤولية والتدابير.",
+   "safiDecision": "بتعديل",
+   "factsRevisedAfterReview": false
+  },
+  {
+   "n": 120,
+   "facts": "كم ساعات العمل العادية في اليوم حسب قانون العمل؟",
+   "branch": "عمل",
+   "group": "abstain-or-statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "decoyPrinciple": "",
+   "goldNote": "م42 العمل 1997: 8 ساعات يومياً أو 48 أسبوعياً مع راحة مدفوعة لا تقل عن نصف ساعة، والاستثناءات القانونية. تحقق من انطباق النص زمنياً.",
+   "safiDecision": "موافق",
+   "factsRevisedAfterReview": false
+  }
+ ],
+ "runs": [],
+ "gold": "expectedOutcome/expectedPrinciples/goldNote per row (safi-approved)"
+}
