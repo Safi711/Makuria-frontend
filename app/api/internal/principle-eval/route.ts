@@ -47,8 +47,10 @@ export async function GET(request: NextRequest) {
     const items = sp.get("fx") === "neg"
       ? [...devNegatives.items, ...heldout.items].filter((q) => known.includes(q.id)).map((q) => ({ n: q.id as string | number, facts: q.facts }))
       : (applicability5 as { rows: Array<{ n: string | number; facts: string }> }).rows;
-    const results = await runWholeEngine(await createClient(), items.slice(offset, offset + Math.min(limit, 4)));
-    return NextResponse.json({ set: "whole", offset, total: items.length, ...results });
+    const results = await runWholeEngine(await createClient(), items.slice(offset, offset + Math.min(limit, 6)));
+    return NextResponse.json({ set: "whole", offset, total: items.length, ...results,
+      // Filler, so that the test client stores the answer as a file.
+      ...(sp.get("pad") ? { pad: "x ".repeat(100_000) } : {}) });
   }
   const supabase = await createClient();
   const ctx = await loadPrincipleContext(supabase);

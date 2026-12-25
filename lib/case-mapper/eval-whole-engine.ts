@@ -19,13 +19,14 @@ const summary = (r: CaseMapResult) => ({
   abstains: Boolean(r.citationOnlyBasis),
   statutes: r.laws.map((l) => ({ law: l.lawSlug, article: l.articleNumber, ok: isVerifiedStatute(l) })),
   rulings: r.cases.length,
+  // Which path answered: a silent fallback after a failed call shows here.
+  path: [...new Set(r.issues.map((i) => i.origin))],
   open: (r.discuss ?? []).map((d) => d.concept),
   noMatch: r.noConfidentMatch,
   asks: r.clarification?.reason ?? null,
 });
 
-// The switches are process-wide, so items run strictly one after the other,
-// across requests that share this instance too.
+// Requests that share this instance wait for each other.
 let queue: Promise<unknown> = Promise.resolve();
 
 export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: string | number; facts: string }>) {
@@ -47,15 +48,22 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
     }) as typeof fetch;
     const results = [];
     try {
-      for (const it of items) {
-        const one = async (candidate: boolean) => {
-          process.env.ABU_RANNAT_APPLICABILITY = candidate ? "1" : "0";
-          process.env.PRINCIPLES_CITATION_ONLY = candidate ? "1" : "0";
-          try { return summary(await analyzeCase(supabase, { facts: it.facts })); }
-          catch (e) { return { error: String((e as Error)?.message ?? e).slice(0, 200) }; }
-        };
-        results.push({ n: it.n, live: await one(false), candidate: await one(true) });
-      }
+      // Three at a time (the providers' and the database's limits), one version
+      // at a time (the switches are process-wide).
+      const pass = async (candidate: boolean) => {
+        process.env.ABU_RANNAT_APPLICABILITY = candidate ? "1" : "0";
+        process.env.PRINCIPLES_CITATION_ONLY = candidate ? "1" : "0";
+        const out = [];
+        for (let i = 0; i < items.length; i += 3)
+          out.push(...await Promise.all(items.slice(i, i + 3).map(async (it) => {
+            try { return summary(await analyzeCase(supabase, { facts: it.facts })); }
+            catch (e) { return { error: String((e as Error)?.message ?? e).slice(0, 200) }; }
+          })));
+        return out;
+      };
+      const live = await pass(false);
+      const candidate = await pass(true);
+      results.push(...items.map((it, i) => ({ n: it.n, live: live[i], candidate: candidate[i] })));
     } finally {
       globalThis.fetch = real;
       for (const [k, v] of [["ABU_RANNAT_APPLICABILITY", saved.a], ["PRINCIPLES_CITATION_ONLY", saved.c]] as const)
