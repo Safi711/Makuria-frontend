@@ -124,7 +124,6 @@ type DbArticle = {
   content_ar: string | null;
   legal_status: string | null;
   status_verified?: boolean | null;
-  status_source?: string | null;
   status_note_ar: string | null;
   updated_at: string | null;
 };
@@ -237,7 +236,7 @@ export async function reviewBrief(
   if (lawIds.length && numbers.length) {
     const { data, error } = await supabase
       .from("articles")
-      .select("id, law_id, article_number, title_ar, content_ar, legal_status, status_verified, status_source, status_note_ar, updated_at")
+      .select("id, law_id, article_number, title_ar, content_ar, legal_status, status_verified, status_note_ar, updated_at")
       .in("law_id", lawIds)
       .in("article_number", numbers);
     if (error) throw new Error("articles");
@@ -307,7 +306,7 @@ export async function reviewBrief(
       status: st.text,
       statusOk: st.ok,
       statusNote: a.status_note_ar ?? st.note,
-      forceNotice: law.status !== "repealed" && needsForceNotice(a),
+      forceNotice: law.status !== "repealed" && needsForceNotice(a, law.status),
       href: `/laws/${law.slug}`,
       sourceUrl: law.source_url,
       updatedAt: a.updated_at,

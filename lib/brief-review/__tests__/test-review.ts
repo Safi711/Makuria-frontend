@@ -56,11 +56,11 @@ assert.equal(q.sources[0].id, "a130");
 assert.equal(r.checks.find((c) => c.asWritten.startsWith("المادة 139"))!.verdict, "minor_diff", "amended article is ⚠️");
 assert.equal(r.checks.find((c) => c.asWritten.startsWith("المادة 999"))!.verdict, "article_not_in_db");
 // The «force not fully verified» notice is shown, and changes no verdict.
-DB.articles[0].status_source = "لم تُفحص — حالة مفترضة عند الإدخال";
-const flagged = await reviewBrief(fake() as never, { text: BRIEF, fromOcr: false, role: "الدفاع" });
-assert.deepEqual(flagged.checks.map((c) => c.verdict), r.checks.map((c) => c.verdict));
-assert.equal(flagged.checks.find((c) => c.kind === "quote")!.sources[0].forceNotice, true);
-assert.equal(q.sources[0].forceNotice, false);
+DB.articles[0].status_verified = true;
+const verified = await reviewBrief(fake() as never, { text: BRIEF, fromOcr: false, role: "الدفاع" });
+assert.deepEqual(verified.checks.map((c) => c.verdict), r.checks.map((c) => c.verdict));
+assert.equal(verified.checks.find((c) => c.kind === "quote")!.sources[0].forceNotice, false);
+assert.equal(q.sources[0].forceNotice, true);
 assert.equal(by("520")[0].verdict, "match");
 assert.equal(by("520")[0].sources[0].courtName, "المحكمة العليا");
 assert.equal(by("1/2001")[0].verdict, "case_not_in_db");
