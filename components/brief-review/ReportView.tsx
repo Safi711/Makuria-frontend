@@ -214,7 +214,7 @@ export function ReportView({ report, onHafiza }: { report: BriefReport; onHafiza
             <div className="mb-4">
               <div className="rounded-xl border p-3" style={{ borderColor: "var(--cm-line-2)" }}>
                 <p className="mb-1 text-xs" style={{ color: "var(--cm-faint)" }}>
-                  تغطية مكوريا للقوانين المذكورة في المذكرة
+                  المواد المذكورة الموجودة في مكوريا
                 </p>
                 {report.coverage.length === 0 ? (
                   <p className="text-xs" style={{ color: "var(--cm-muted)" }}>
