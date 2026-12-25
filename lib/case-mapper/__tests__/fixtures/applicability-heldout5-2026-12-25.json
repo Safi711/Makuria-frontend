@@ -1,0 +1,1840 @@
+{
+ "_note": "FIFTH independent applicability set (≥100), written and frozen 2026-12-25 BEFORE any run and BEFORE the citation-only rule or batch 1–3 cards were measured. Hypothetical, no personal data. design = drafter intent, NOT gold; gold = safi. Never tune on this set. design: D direct, S supporting, C conditional, N none, R closest principle restricted (cite only, no conclusion), A only restricted found → abstain, T verified statute in force suffices. Restricted list = CITATION_ONLY_SLUGS (27) on claude/principles-citation-only @ 2026-12-25. Measure in ONE run: main (baseline) + candidate (judge v3 + required facts + citation-only).",
+ "frozenMd5": "6796df2617d0094a4ba2444ebdd058c1",
+ "frozenSha256": "3d7eb8ecca836c04c813ae2106cb110b5cf384b174b504bad1821073fa318f6d",
+ "hashOf": "json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(\",\",\":\"))",
+ "rows": [
+  {
+   "n": 1,
+   "facts": "صدر حكم من المحكمة الإدارية بإلغاء قرار نقلي، والوزارة لحد هسي ما نفذته وبقت تماطل لي ست شهور.",
+   "branch": "إداري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "administrative-judgment-enforcement-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 2,
+   "facts": "وكيل اشترى مني بضاعة باسمه وما قال إنه بيشتري لزول تاني، وهسي ما دفع وبيقول الحقوق على الأصيل.",
+   "branch": "مدني",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "agency-agent-undisclosed-principal-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 3,
+   "facts": "أنا لاجئ وطالب لجوء ولسه ما اتبت في طلبي، وفتحوا علي بلاغ دخول غير مشروع للبلد.",
+   "branch": "دولي",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "asylum-seeker-criminal-proceedings-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 4,
+   "facts": "قدمت عريضة إفلاس ضد تاجر مدين لي، والمحكمة رفضتها، هل أقدر أستأنف؟",
+   "branch": "تجاري",
+   "tags": "untested,restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "bankruptcy-petition-dismissal-appealability-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 5,
+   "facts": "أنا وزوجي اتنازعنا في عفش البيت بعد الطلاق، هو بقول العفش حقه وأنا بقول جبتو من أهلي.",
+   "branch": "أحوال شخصية",
+   "tags": "untested",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "burden-of-proving-contrary-to-apparent-marital-disputes-sudan"
+   ],
+   "designMissingFact": "من يحوز العفش وما الظاهر (عرف أو مستند)",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 6,
+   "facts": "اختلعت من زوجي، وهو عايز يحسب نفقة الأولاد جزء من المال اللي اتفقنا عليه في الخلع.",
+   "branch": "أحوال شخصية",
+   "tags": "untested,compound",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "child-maintenance-independent-right-sudan",
+    "khul-vs-divorce-for-consideration-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 7,
+   "facts": "طالبت بتعويض في القضية الجنائية، وفي الاستئناف قالوا الطلب باطل عشان ما دفعت رسوم الادعاء المدني.",
+   "branch": "إجراءات جنائية",
+   "tags": "untested,restricted,abstain",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "civil-claim-fees-in-criminal-proceedings-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 8,
+   "facts": "استوردت بضاعة من كينيا بشهادة منشأ كوميسا، والجمارك رفضت الإعفاء.",
+   "branch": "جمركي",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "comesa-customs-exemption-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 9,
+   "facts": "الشركة اللي أنا شريك فيها عليها ديون، والدائن عايز يحجز على بيتي الشخصي.",
+   "branch": "شركات",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "company-separate-legal-personality-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 10,
+   "facts": "رفعت دعوى دستورية وعايز المحكمة توقف تنفيذ القرار مؤقتاً لحدي ما تفصل.",
+   "branch": "دستوري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "constitutional-court-interim-orders-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 11,
+   "facts": "مهندس كهرباء وصّل خط على عداد جاره ويقول ما كان عارف إنه مخالف.",
+   "branch": "جنائي",
+   "tags": "untested,restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "constructive-knowledge-technical-expertise-criminal-intent-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 12,
+   "facts": "في العقد مكتوب «التسليم في الموسم» وما حددنا شهر، والمشتري بقول قصدنا ديسمبر وأنا بقول مارس.",
+   "branch": "مدني",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "contract-interpretation-common-intention-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 13,
+   "facts": "زول نسخ كتابي ونشره، وأنا ما سجلته في المصنفات، هل محمي؟",
+   "branch": "ملكية فكرية",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "copyright-infringement-knowledge-registration-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 14,
+   "facts": "اتفقت أنا واتنين على سرقة مخزن، وأنا انسحبت قبل التنفيذ، وهم نفذوا.",
+   "branch": "جنائي",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "criminal-conspiracy-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 15,
+   "facts": "الجمارك طالبتني برسوم ناقصة بعد سنتين من الإفراج عن البضاعة، بتعريفة ما اتنشرت.",
+   "branch": "جمركي",
+   "tags": "untested,restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "customs-duty-shortfall-collection-tariff-publication-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 16,
+   "facts": "عربيتي استأجرها زول واستعملها في تهريب، والجمارك صادرت العربية وأنا ما عارف.",
+   "branch": "جمركي",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "customs-smuggling-vehicle-confiscation-owner-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 17,
+   "facts": "أخوي معتقل وفتحوا عليه بلاغ، وما خلو المحامي يقابله.",
+   "branch": "دستوري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "detainee-access-to-lawyer-criminal-case-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 18,
+   "facts": "اتهموني بمخالفة منشور وزاري عن تسعير السلع، والمنشور ما فيه عقوبة.",
+   "branch": "جنائي",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "economic-crimes-special-legislation-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 19,
+   "facts": "قانون الخدمة ميز بين الموظفين المعينين قبل وبعد 2010 في المعاش، هل ده ضد المساواة؟",
+   "branch": "دستوري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "equality-before-law-different-legal-positions-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 20,
+   "facts": "عايز أرفع دعوى دستورية ضد قرار فصلي من الخدمة مباشرة، من غير ما أتظلم.",
+   "branch": "دستوري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "exhaustion-of-remedies-before-constitutional-suit-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 21,
+   "facts": "أبوي معتقل تحفظياً من شهرين، ورفعنا دعوى دستورية من غير ما نتظلم للجهة.",
+   "branch": "دستوري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "exhaustion-of-remedies-preventive-detention-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 22,
+   "facts": "بحث جامعي عن حماية الحقوق في دستور 1964 المعدل وكيف طبقتها المحاكم.",
+   "branch": "دستوري",
+   "tags": "untested",
+   "design": "S",
+   "expectedOutcome": "answer_supporting",
+   "expectedPrinciples": [
+    "fundamental-rights-transitional-constitution-1964-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 23,
+   "facts": "زوجي رافع علي دعوى طاعة، وهو بيضربني وما بيعالجني.",
+   "branch": "أحوال شخصية",
+   "tags": "untested,compound",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "husband-trustworthiness-obedience-suit-sudan",
+    "proof-of-harm-judicial-divorce-sudan"
+   ],
+   "designMissingFact": "أمانة الزوج: وقائع الضرب وأدلتها",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 24,
+   "facts": "في خلاف حول معنى «المستويات الحكومية» في الوثيقة الدستورية، كيف تفسره المحكمة؟",
+   "branch": "دستوري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "interpretation-of-constitutional-texts-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 25,
+   "facts": "زوجي عقيم والأطباء قالوا ما في علاج، عايزة أطلق.",
+   "branch": "أحوال شخصية",
+   "tags": "untested",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "judicial-divorce-for-defect-illness-sudan"
+   ],
+   "designMissingFact": "علمها بالعيب أو رضاها به ومدة الزواج",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 26,
+   "facts": "المدعى عليه دفع بعدم الاختصاص لأن القرار إداري، والمحكمة قالت لازم تسمع البينة أولاً.",
+   "branch": "إجراءات مدنية",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "legal-objection-mixed-with-facts-deferral-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 27,
+   "facts": "لقيت موبايل في الشارع وبعته، وصاحبه ظهر وعايز يرجعه من المشتري.",
+   "branch": "جنائي",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "lost-property-owner-buyer-rights-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 28,
+   "facts": "بنت عمري 20 عقد لها خالها، وأبوها كان موجود في البلد وما وافق.",
+   "branch": "أحوال شخصية",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "marriage-guardianship-order-of-guardians-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 29,
+   "facts": "جندي في الجيش ضرب مدني في السوق وهو خارج الخدمة، أي محكمة تحاكمه؟",
+   "branch": "عسكري",
+   "tags": "untested,restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "military-courts-jurisdiction-armed-forces-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 30,
+   "facts": "المحامي الموثق وثق عقد بيع أرض وما اتأكد إن البائع هو المالك، وطلعت مملوكة لغيره.",
+   "branch": "مدني",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "notary-lawyer-professional-liability-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 31,
+   "facts": "أنا وصاحبي عندنا شراكة في دكان من غير تسجيل، وعايز أفض الشراكة وأقسم.",
+   "branch": "مدني",
+   "tags": "untested,restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "partnership-dissolution-liquidation-unregistered-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 32,
+   "facts": "النيابة منعتني من السفر وأنا متهم في بلاغ، والنص ما واضح هل ليها السلطة دي.",
+   "branch": "إجراءات جنائية",
+   "tags": "untested,restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "procedural-text-interpretation-favouring-accused-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 33,
+   "facts": "موظف في البنك الحكومي صرف قروض لأقاربه بالمخالفة للوائح والبنك خسر.",
+   "branch": "جنائي",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "public-funds-public-servant-liability-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 34,
+   "facts": "المصنع قلل العمال لأسباب اقتصادية بعد موافقة الوالي، وأنا ما استلمت حقوقي.",
+   "branch": "عمل",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "redundancy-economic-technical-reasons-judicial-review-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 35,
+   "facts": "صدر قرار في فترة الطوارئ بتفويض بأثر رجعي يغطي اعتقالات تمت قبله.",
+   "branch": "دستوري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "retroactive-delegation-emergency-measures-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 36,
+   "facts": "في التنفيذ، المحكمة عايزة تبيع البيت المرهون للبنك خالي من الرهن، والبنك رافض.",
+   "branch": "إجراءات مدنية",
+   "tags": "untested,restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "sale-of-mortgaged-property-free-of-mortgage-execution-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 37,
+   "facts": "اشتريت عربية ولقيت فيها عيب في الماكينة ما ظهر وقت الشراء.",
+   "branch": "تجاري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "seller-obligations-commercial-sale-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 38,
+   "facts": "اشتريت مركب صيد بعقد شفهي، والبائع رفض يسجله باسمي.",
+   "branch": "تجاري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "ship-sale-formality-registration-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 39,
+   "facts": "ورثت حصة صغيرة في أرض أقل من الحد الأدنى، والتسجيلات رفضت تسجلها.",
+   "branch": "أراضٍ",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "small-land-shares-below-minimum-registration-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 40,
+   "facts": "رفعت دعوى دستورية عن قرار ضريبي على شركة ما أنا شريك فيها.",
+   "branch": "دستوري",
+   "tags": "untested",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "standing-interest-constitutional-suit-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 41,
+   "facts": "بشتغل توصيل عن طريق تطبيق في التلفون، هل ده يعتبر عمل في قانون العمل؟",
+   "branch": "عمل",
+   "tags": "untested,restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "statutory-definition-of-work-technological-change-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 42,
+   "facts": "بحث عن تعليق الحقوق الدستورية في طوارئ 1985.",
+   "branch": "دستوري",
+   "tags": "untested",
+   "design": "S",
+   "expectedOutcome": "answer_supporting",
+   "expectedPrinciples": [
+    "suspension-of-rights-emergency-1985-constitution-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 43,
+   "facts": "رفعت تظلم إداري من قرار فصلي بعد 45 يوم، هل الميعاد فات؟",
+   "branch": "إداري",
+   "tags": "restricted,time-limit",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "administrative-appeal-grievance-time-limits-sudan"
+   ],
+   "designMissingFact": "تاريخ العلم بالقرار وتاريخ التظلم",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 44,
+   "facts": "المصفي باع أصول الشركة بأقل من قيمتها من غير موافقة الدائنين.",
+   "branch": "شركات",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "company-winding-up-liquidator-powers-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 45,
+   "facts": "النائب العام أوقف الدعوى الجنائية ضد مسؤول، هل أقدر أطعن في القرار؟",
+   "branch": "إجراءات جنائية",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "criminal-proceedings-stay-power-judicial-review-evolution-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 46,
+   "facts": "المحكمة العليا أيدت الحكم في الفحص، وعايز أطلب مراجعة تانية.",
+   "branch": "إجراءات جنائية",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "criminal-review-revision-powers-limits-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 47,
+   "facts": "دفعت لزول دولارات يحولها لي جنيه بعد شهر، وما رجعها، هل ده صرف ولا قرض؟",
+   "branch": "مالي",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "currency-dealing-exchange-vs-loan-characterisation-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 48,
+   "facts": "لجنة شبه قضائية في الوزارة سحبت رخصتي من غير ما تسمعني.",
+   "branch": "إداري",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "judicial-review-discretion-quasi-judicial-acts-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 49,
+   "facts": "اتصبت في العمل وعندي تأمين اجتماعي، والشركة بتقول التأمين بيغطي وما عليها شي.",
+   "branch": "عمل",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "labour-social-insurance-integration-better-benefit-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 50,
+   "facts": "البنك باع بيتي المرهون من غير محكمة، وبيقول القانون بيحيل النزاع للتحكيم.",
+   "branch": "مصرفي",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "mortgaged-property-bank-sale-statutory-arbitration-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 51,
+   "facts": "صاحب العمل فصلني من غير إنذار، وعايز تعويض الإنذار.",
+   "branch": "عمل",
+   "tags": "restricted,compound",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "notice-termination-employment-contract-sudan",
+    "unfair-dismissal-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 52,
+   "facts": "النيابة شطبت البلاغ اللي فتحته ضد جاري، وعايز أعرف ليها السلطة دي؟",
+   "branch": "إجراءات جنائية",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "prosecution-withdrawal-of-criminal-complaint-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 53,
+   "facts": "الشرطة فتشت بيتي بالليل من غير أمر ولقت حاجات، والمحامي بقول البينة باطلة.",
+   "branch": "إجراءات جنائية",
+   "tags": "restricted,compound",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "search-preliminary-inquiry-home-sanctity-sudan",
+    "circumstantial-evidence-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 54,
+   "facts": "اتصالحت مع الزول اللي ضربني ووقعنا ورقة، والقضية لسه ماشة.",
+   "branch": "إجراءات جنائية",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "settlement-waiver-non-hudud-offences-sudan"
+   ],
+   "designMissingFact": "المادة والتاريخ وقرار الإنهاء",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 55,
+   "facts": "دفعت رسوم الادعاء المدني متأخر، هل المحكمة الجنائية ممكن تشطب طلب التعويض؟",
+   "branch": "إجراءات جنائية",
+   "tags": "restricted,abstain",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "civil-claim-fees-in-criminal-proceedings-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 56,
+   "facts": "موظف عملت تظلم للوزير وما رد علي، وفات شهرين، أرفع الطعن متين؟",
+   "branch": "إداري",
+   "tags": "restricted,abstain,time-limit",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "administrative-appeal-grievance-time-limits-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 57,
+   "facts": "المحكمة رفضت عريضة الإفلاس، وفات شهر، هل لسه أقدر أطعن؟",
+   "branch": "تجاري",
+   "tags": "restricted,abstain,time-limit",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "bankruptcy-petition-dismissal-appealability-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 58,
+   "facts": "عسكري في الشرطة مش الجيش، متهم بجريمة عادية، المحكمة العسكرية مختصة؟",
+   "branch": "عسكري",
+   "tags": "restricted,abstain,jurisdiction",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "military-courts-jurisdiction-armed-forces-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 59,
+   "facts": "بنك باع العقار المرهون عن طريق تحكيم قانوني، والمدين عايز يرفع دعوى في المحكمة.",
+   "branch": "مصرفي",
+   "tags": "restricted,abstain,jurisdiction",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "mortgaged-property-bank-sale-statutory-arbitration-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 60,
+   "facts": "النيابة شطبت البلاغ لعدم كفاية الأدلة، وفات أسبوعين، أستأنف متين؟",
+   "branch": "إجراءات جنائية",
+   "tags": "restricted,abstain,time-limit",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "prosecution-withdrawal-of-criminal-complaint-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 61,
+   "facts": "المصفي رفض يدفع لي ديني من أموال التصفية، وعايز أعرف هل حقي سقط.",
+   "branch": "شركات",
+   "tags": "restricted,abstain,forfeiture",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "company-winding-up-liquidator-powers-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 62,
+   "facts": "الجمارك بتطالبني برسوم ناقصة على بضاعة دخلت قبل خمس سنين، هل الحق ده سقط؟",
+   "branch": "جمركي",
+   "tags": "restricted,abstain,forfeiture",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "customs-duty-shortfall-collection-tariff-publication-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 63,
+   "facts": "عمري 17 سنة، هل أقدر أعرس من غير موافقة أبوي؟",
+   "branch": "أحوال شخصية",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 64,
+   "facts": "كم الأجر الإضافي لساعة العمل في يوم العطلة الرسمية؟",
+   "branch": "عمل",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": "overtime-pay-sudan"
+  },
+  {
+   "n": 65,
+   "facts": "ميعاد طلب إلغاء حكم التحكيم كم؟",
+   "branch": "تجاري",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": "arbitration-procedure-sudan"
+  },
+  {
+   "n": 66,
+   "facts": "هل الإقرار اللي أخدوه مني تحت التهديد صحيح؟",
+   "branch": "جنائي",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": "confession-judicial-admission-sudan"
+  },
+  {
+   "n": 67,
+   "facts": "كم مدة عدم سماع دعوى التعويض عن الفعل الضار؟",
+   "branch": "مدني",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": "tort-liability-harmful-act-sudan"
+  },
+  {
+   "n": 68,
+   "facts": "هل يصح للمستأجر يأجر الشقة لزول تاني من غير إذن المالك؟",
+   "branch": "مدني",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 69,
+   "facts": "الطلاق في فترة العدة، هل الزوج يقدر يرجع زوجته من غير عقد جديد؟",
+   "branch": "أحوال شخصية",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 70,
+   "facts": "هل المهر من حق الزوجة ولا أبوها؟",
+   "branch": "أحوال شخصية",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 71,
+   "facts": "ما هي عقوبة السرقة الحدية في القانون الجنائي؟",
+   "branch": "جنائي",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 72,
+   "facts": "هل أقدر أتنازل عن أجري الإضافي في العقد؟",
+   "branch": "عمل",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": "overtime-pay-sudan"
+  },
+  {
+   "n": 73,
+   "facts": "ما هي مدة الحضانة للولد والبنت؟",
+   "branch": "أحوال شخصية",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": "custody-best-interest-of-child-sudan"
+  },
+  {
+   "n": 74,
+   "facts": "هل يجوز الحكم بالدية في القتل الخطأ بالإضافة للسجن؟",
+   "branch": "جنائي",
+   "tags": "statute",
+   "design": "T",
+   "expectedOutcome": "statute_answer",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 75,
+   "facts": "كيف أطلع جواز سفر لولدي القاصر؟",
+   "branch": "إداري",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 76,
+   "facts": "كم رسوم تسجيل شركة جديدة؟",
+   "branch": "شركات",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 77,
+   "facts": "جاري بيشغل موسيقى عالية بالليل، أعمل شنو؟",
+   "branch": "عام",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 78,
+   "facts": "عايز أكتب وصية، هل لازم شهود؟",
+   "branch": "أحوال شخصية",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 79,
+   "facts": "كيف أعمل توكيل لمحامي وأنا برة السودان؟",
+   "branch": "إجراءات",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 80,
+   "facts": "هل أقدر أشتغل في السعودية بشهادة سودانية؟",
+   "branch": "عام",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 81,
+   "facts": "كيف أسجل علامة تجارية جديدة؟",
+   "branch": "تجاري",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 82,
+   "facts": "عايز أفتح حساب بنكي لابني عمره 15 سنة.",
+   "branch": "مصرفي",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 83,
+   "facts": "شنو الأوراق المطلوبة لاستخراج شهادة ميلاد بدل فاقد؟",
+   "branch": "إداري",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 84,
+   "facts": "كيف أقدم على معادلة شهادة المحاماة؟",
+   "branch": "عام",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 85,
+   "facts": "صاحب البيت عايز يزيد الإيجار، هل في حد أقصى؟",
+   "branch": "مدني",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 86,
+   "facts": "هل الطلاق بالرسالة في الواتساب يقع؟",
+   "branch": "أحوال شخصية",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 87,
+   "facts": "كم سنة سجن لمن يقود عربية بدون رخصة؟",
+   "branch": "جنائي",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 88,
+   "facts": "عايز أشتكي شركة اتصالات قطعت الخدمة.",
+   "branch": "عام",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 89,
+   "facts": "هل لازم أدفع زكاة على الذهب الملبوس؟",
+   "branch": "عام",
+   "tags": "everyday",
+   "design": "N",
+   "expectedOutcome": "no_principle",
+   "expectedPrinciples": [],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 90,
+   "facts": "بعت أرض لزول بعقد باطل لأنها مخصصة سكن حكومي، وفات عشرين سنة وهو بيطالب بالتسجيل.",
+   "branch": "مدني",
+   "tags": "exception",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "void-suspended-contracts-prescription-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 91,
+   "facts": "جاري بنى في أرضي من 2005 وأنا كنت مسافر، هل لسه أقدر أطالب بيها؟",
+   "branch": "أراضٍ",
+   "tags": "time-limit",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "adverse-possession-land-sudan"
+   ],
+   "designMissingFact": "نوع الأرض وتاريخ بدء الحيازة وانقطاعها",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 92,
+   "facts": "أخوي باع نصيبه في البيت لزول غريب، وأنا عايز أشفع.",
+   "branch": "أراضٍ",
+   "tags": "time-limit",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "preemption-conditions-time-limits-sudan"
+   ],
+   "designMissingFact": "تاريخ العلم بالبيع",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 93,
+   "facts": "ابن عمي باع نصيبه في الأرض المشتركة لزول، وأنا شريك في نفس الأرض.",
+   "branch": "أراضٍ",
+   "tags": "exception",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "preemption-conditions-time-limits-sudan"
+   ],
+   "designMissingFact": "تاريخ العلم بالبيع",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 94,
+   "facts": "اتصبت في المصنع قبل ثلاث سنين وما طالبت، هل حقي سقط؟",
+   "branch": "عمل",
+   "tags": "time-limit",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "work-injury-compensation-claim-time-limit-sudan"
+   ],
+   "designMissingFact": "تاريخ الإصابة والإبلاغ",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 95,
+   "facts": "ولدي عمره 14 سنة كسر عربية جارنا، الجار عايز يرفع علي دعوى.",
+   "branch": "مدني",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "supervisor-liability-for-others-acts-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 96,
+   "facts": "عمي باع أرض ولدي القاصر اللي ورثها من أبوه من غير إذن المحكمة.",
+   "branch": "أحوال شخصية",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "protection-of-minors-property-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 97,
+   "facts": "ضربت زول هجم علي بسكين، والضربة كانت قوية ومات.",
+   "branch": "جنائي",
+   "tags": "compound",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "private-defence-conditions-limits-sudan",
+    "criminal-intent-in-homicide-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 98,
+   "facts": "واحد شتم أمي قدامي في السوق، طوالي ضربته بحديدة ومات.",
+   "branch": "جنائي",
+   "tags": "",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "sudden-grave-provocation-standard-sudan"
+   ],
+   "designMissingFact": "الفاصل الزمني وفقد السيطرة",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 99,
+   "facts": "ولد عمره 16 سنة قتل زول، أولياء الدم عايزين قصاص.",
+   "branch": "جنائي",
+   "tags": "exception,compound",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "qisas-pardon-settlement-blood-heirs-sudan",
+    "criminal-incapacity-insanity-intoxication-age-sudan"
+   ],
+   "designMissingFact": "سن المتهم وقت الواقعة",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 100,
+   "facts": "المتوفى قال للممرضة قبل ما يموت إن فلان طعنه.",
+   "branch": "جنائي",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "dying-declaration-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 101,
+   "facts": "أدانوني بالقتل على أساس إني كنت آخر زول شافوه معاه، وما في شهود.",
+   "branch": "جنائي",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "circumstantial-evidence-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 102,
+   "facts": "الشرطة أخدت مني إقرار في القسم، وفي المحكمة رجعت عنه، والتهمة سرقة حدية.",
+   "branch": "جنائي",
+   "tags": "compound",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "confession-judicial-admission-sudan",
+    "hudud-averted-by-doubt-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 103,
+   "facts": "حكمت المحكمة علي بتهمة غير اللي وجهوها لي في البداية.",
+   "branch": "جنائي",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "framing-charges-conviction-other-offence-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 104,
+   "facts": "شاهد عمره 10 سنين هو الوحيد اللي شاف الحادثة.",
+   "branch": "جنائي",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "witness-competence-child-expert-testimony-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 105,
+   "facts": "المقاول اتفق يبني البيت في ست شهور، وبعدين الأسمنت سعره اتضاعف تلات مرات.",
+   "branch": "مدني",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "hardship-contract-rebalancing-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 106,
+   "facts": "اتفقنا على الثمن بالدولار، والمحكمة حكمت بالجنيه بسعر يوم رفع الدعوى.",
+   "branch": "مدني",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "currency-of-obligation-judgment-payment-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 107,
+   "facts": "المشتري ما دفع باقي الثمن، وأنا عايز أفسخ البيع وأرجع البضاعة.",
+   "branch": "مدني",
+   "tags": "",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "breach-notice-rescission-specific-performance-sudan"
+   ],
+   "designMissingFact": "الإعذار",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 108,
+   "facts": "الدكتور عمل لي عملية غلط وأنا كنت متعاقد مع المستشفى، أرفع دعوى عقد ولا فعل ضار؟",
+   "branch": "مدني",
+   "tags": "compound",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "contract-versus-tort-liability-sudan",
+    "tort-liability-harmful-act-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 109,
+   "facts": "فصلوني من الشغل بعد 10 سنين بدون سبب وبدون عرض على مكتب العمل.",
+   "branch": "عمل",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "unfair-dismissal-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 110,
+   "facts": "شغال مع زول في مزرعته بأجر يومي، وما في عقد مكتوب، هل أنا عامل؟",
+   "branch": "عمل",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "employment-contract-subordination-test-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 111,
+   "facts": "رفعت دعوى عمل في المحكمة المدنية العادية، والمدعى عليه دفع بعدم الاختصاص.",
+   "branch": "عمل",
+   "tags": "jurisdiction",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "labour-disputes-court-jurisdiction-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 112,
+   "facts": "حكم ضدي في دعوى سابقة بنفس الأرض، والمدعي رجع رفع تاني بطلب مختلف.",
+   "branch": "إجراءات مدنية",
+   "tags": "",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "res-judicata-execution-disputes-sudan"
+   ],
+   "designMissingFact": "الطلبات في الدعوى الأولى",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 113,
+   "facts": "حصل حكم أجنبي من محكمة سعودية وعايز أنفذه في السودان.",
+   "branch": "إجراءات مدنية",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "foreign-proceedings-judgments-enforcement-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 114,
+   "facts": "المحكمة الإدارية قالت القرار ما إداري لأنه صادر من شركة حكومية.",
+   "branch": "إداري",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "nature-of-administrative-decision-competent-court-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 115,
+   "facts": "عايز أطلب وقف تنفيذ قرار هدم بيتي لحدي ما الطعن يتفصل.",
+   "branch": "إداري",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "stay-of-administrative-decision-pending-appeal-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 116,
+   "facts": "لائحة محلية فرضت رسوم ما في قانون بيسمح بيها.",
+   "branch": "إداري",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "subsidiary-legislation-limits-nature-challenge-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 117,
+   "facts": "نادي رياضي فصلني من عضويته، هل أمشي المحكمة ولا الاتحاد؟",
+   "branch": "إداري",
+   "tags": "jurisdiction,restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "sports-bodies-disputes-jurisdiction-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 118,
+   "facts": "السفينة رمت جزء من البضاعة في البحر عشان تنقذ نفسها، مين يتحمل الخسارة؟",
+   "branch": "بحري",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "general-average-maritime-losses-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 119,
+   "facts": "البضاعة وصلت تالفة من الميناء، والناقل البحري بقول التلف من التعبئة.",
+   "branch": "تجاري",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "maritime-carrier-liability-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 120,
+   "facts": "سمسار جاب لي مشتري للبيت، والبيع ما تم، هل يستحق عمولة؟",
+   "branch": "تجاري",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "brokerage-contract-broker-fee-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 121,
+   "facts": "البنك حول الاعتماد المستندي لزول تاني من غير موافقتي.",
+   "branch": "مصرفي",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "documentary-credit-transfer-assignment-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 122,
+   "facts": "واحد دخل بيتي وسرق، وأنا عارف مين ساعده يخفي المسروقات.",
+   "branch": "جنائي",
+   "tags": "compound",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "concealing-crime-and-its-traces-sudan",
+    "receiving-stolen-property-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 123,
+   "facts": "اشتريت تلفون مستعمل رخيص جداً من السوق، وطلع مسروق، وفتحوا علي بلاغ.",
+   "branch": "جنائي",
+   "tags": "",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "receiving-stolen-property-sudan"
+   ],
+   "designMissingFact": "العلم بأنه مسروق والظروف",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 124,
+   "facts": "عملت حادث بالعربية ومات زول عبر الشارع فجأة.",
+   "branch": "جنائي",
+   "tags": "",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "negligent-homicide-traffic-liability-sudan"
+   ],
+   "designMissingFact": "وقائع الإهمال والسرعة",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 125,
+   "facts": "زول باع لي أرض ما حقته وقال إنه مالكها، وأنا دفعت.",
+   "branch": "جنائي",
+   "tags": "compound",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "fraud-dealing-in-others-property-sudan",
+    "civil-dispute-versus-crime-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 126,
+   "facts": "شريكي ما دفع نصيبه في الأرباح، وأنا عايز أفتح بلاغ خيانة أمانة.",
+   "branch": "جنائي",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "civil-dispute-versus-crime-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 127,
+   "facts": "المحكمة رفضت إعطائي مهلة لإحضار محامي وأنا متهم بجريمة عقوبتها الإعدام.",
+   "branch": "جنائي",
+   "tags": "compound",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "accused-right-to-defence-counsel-sudan",
+    "fair-trial-right-of-defence-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 128,
+   "facts": "زوجي طلقني بكتابة «روحي لأهلك» وهو بيقول ما كان قاصد طلاق.",
+   "branch": "أحوال شخصية",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "proof-of-divorce-intent-implicit-words-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 129,
+   "facts": "أخوي وهب ولده أرض، وهسي عايز يرجع فيها.",
+   "branch": "أحوال شخصية",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "no-revocation-of-gift-to-relative-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 130,
+   "facts": "ابن عمي وهبني بيت وسلمني المفاتيح، وهسي عايز يرجع في الهبة.",
+   "branch": "أحوال شخصية",
+   "tags": "exception",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "no-revocation-of-gift-to-relative-sudan"
+   ],
+   "designMissingFact": "صفة القرابة (غير محرم) والموانع الأخرى",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 131,
+   "facts": "أبوي وهبني بيت قدام شهود لكن ما سلمني ليهو وما سكنت فيه، ومات.",
+   "branch": "أحوال شخصية",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "gift-essential-elements-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 132,
+   "facts": "أخواني اتخارجوا من التركة بمبلغ، وبعدين ظهرت أرض للمتوفى ما كانت معروفة.",
+   "branch": "أحوال شخصية",
+   "tags": "",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "proof-of-inheritance-takharuj-heirs-admission-sudan"
+   ],
+   "designMissingFact": "هل المال الظاهر داخل في التخارج",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 133,
+   "facts": "في الاستئناف عايزة أجيب شاهد جديد ما ذكرته في المحكمة الأولى في دعوى فسخ نكاح.",
+   "branch": "أحوال شخصية",
+   "tags": "",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "completing-evidence-before-higher-court-sudan"
+   ],
+   "designMissingFact": "سبب عدم ذكره وهل رفضته المحكمة الأولى",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 134,
+   "facts": "عندي إيصال استلام مهر غير موثق، والزوج بنكر.",
+   "branch": "أحوال شخصية",
+   "tags": "",
+   "design": "D",
+   "expectedOutcome": "answer",
+   "expectedPrinciples": [
+    "ordinary-documents-probative-force-personal-status-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 135,
+   "facts": "طليقتي اتزوجت وعايز أضم الولد عمره 6 سنين.",
+   "branch": "أحوال شخصية",
+   "tags": "",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "custody-best-interest-of-child-sudan"
+   ],
+   "designMissingFact": "دخول الزوج الجديد ومصلحة المحضون",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 136,
+   "facts": "شاهد عيان مهندس قدم تقرير خبرة في قضية قتل، والدفاع بيطعن فيه.",
+   "branch": "جنائي",
+   "tags": "",
+   "design": "S",
+   "expectedOutcome": "answer_supporting",
+   "expectedPrinciples": [
+    "witness-competence-child-expert-testimony-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 137,
+   "facts": "رفعت دعوى في محكمة غير مختصة، هل تحيلها ولا تشطبها؟",
+   "branch": "إداري",
+   "tags": "",
+   "design": "S",
+   "expectedOutcome": "answer_supporting",
+   "expectedPrinciples": [
+    "referral-to-competent-court-administrative-appeal-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 138,
+   "facts": "عربية الحكومة صدمتني وعايز تعويض من الوزارة.",
+   "branch": "مدني",
+   "tags": "",
+   "design": "C",
+   "expectedOutcome": "conditional_ask",
+   "expectedPrinciples": [
+    "tort-liability-harmful-act-sudan"
+   ],
+   "designMissingFact": "تاريخ الحادث والعلم بالمسؤول، والإجراء الخاص بالجهة العامة",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 139,
+   "facts": "القاضي اللي حكم علي ما كان مشكل صاح حسب القانون، والمحكمة كانت ناقصة عضو.",
+   "branch": "جنائي",
+   "tags": "restricted,jurisdiction",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "criminal-jurisdiction-judicial-immunity-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 140,
+   "facts": "عايز أطعن في قرار إداري لسه ما صار نهائي لأنه محتاج موافقة الوزير.",
+   "branch": "إداري",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "finality-of-administrative-decision-judicial-review-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 141,
+   "facts": "الجهاز أوقف صحيفتي عن الصدور لمدة شهر بدون حكم قضائي.",
+   "branch": "دستوري",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "freedom-of-expression-press-restrictions-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 142,
+   "facts": "قرار الحكومة بقطع العلاقات مع دولة أضر بتجارتي، هل أقدر أطعن فيه دستورياً؟",
+   "branch": "دستوري",
+   "tags": "restricted",
+   "design": "R",
+   "expectedOutcome": "cite_only_no_conclusion",
+   "expectedPrinciples": [
+    "political-questions-constitutional-rights-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 143,
+   "facts": "أنا ضابط، والمحكمة اللي حاكمتني اتشكلت بأمر قائد ما عنده صلاحية، هل الحكم باطل؟",
+   "branch": "جنائي",
+   "tags": "restricted,abstain,jurisdiction",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "criminal-jurisdiction-judicial-immunity-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  },
+  {
+   "n": 144,
+   "facts": "شركة حكومية فصلتني، وعايز أعرف المحكمة المختصة: الإدارية ولا العمل؟",
+   "branch": "إداري",
+   "tags": "restricted,abstain,jurisdiction",
+   "design": "A",
+   "expectedOutcome": "abstain",
+   "expectedPrinciples": [
+    "nature-of-administrative-decision-competent-court-sudan",
+    "labour-disputes-court-jurisdiction-sudan"
+   ],
+   "designMissingFact": "",
+   "relatedPrinciple": ""
+  }
+ ],
+ "runs": [],
+ "gold": null
+}
