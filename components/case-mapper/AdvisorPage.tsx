@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { METHOD_NOTE_AR, METHOD_NOTE_CLOSING_AR, METHOD_NOTE_TITLE_AR } from "@/lib/principle-text";
 import { ReportError } from "@/components/ReportError";
@@ -11,7 +12,10 @@ import { sourceNameAr } from "@/lib/site";
 import {
   CASES_NOT_SEARCHED_AR,
   CASES_SEE_PRINCIPLE_AR,
+  ERA_UNKNOWN_AR,
+  PENDING_RULING_AR,
   PRINCIPLE_RULINGS_INTRO_AR,
+  PRINCIPLE_RULINGS_TITLE_AR,
   RESERVED_RULING_AR,
 } from "@/lib/case-mapper/principle-rulings.mjs";
 import { AbuRannatSeal } from "@/components/case-mapper/AbuRannatSeal";
@@ -514,13 +518,31 @@ function PrincipleRulingRow({ locale, c }: { locale: Locale; c: PrincipleRuling 
     .join(" · ");
   return (
     <Row>
-      <div className="mb-1 flex items-start justify-between gap-3">
-        <p className="text-sm font-semibold leading-relaxed">{c.title}</p>
-        <AuthorityBadge level={c.authority} locale={locale} />
-      </div>
+      <p className="mb-1 text-sm font-semibold leading-relaxed">{c.title}</p>
       {meta && <MetaLine>{meta}</MetaLine>}
       <MetaLine>من سند المبدأ: {c.principleTitle}</MetaLine>
-      {[c.contrary, c.principleReserved ? RESERVED_RULING_AR : null, c.sourceCaution, c.authorityNote]
+      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
+        {[
+          ["توثيق الحكم", c.status.documented],
+          ["رسمية المصدر", c.status.source],
+          ["الانطباق على الواقعة", c.status.applicability],
+          // An international or foreign document has no place on this line.
+          ...(c.documentKind === "sudanese" ? [["النطاق الزمني", c.eraNotice ? "صدر في ظل قانون سابق" : ERA_UNKNOWN_AR]] : []),
+        ].map(([label, value]) => (
+          <Fragment key={label}>
+            <dt className="font-semibold" style={{ color: "var(--mk-gold-soft)" }}>{label}</dt>
+            <dd>{value}</dd>
+          </Fragment>
+        ))}
+      </dl>
+      {[
+        c.contrary,
+        c.eraNotice ? `تنبيه تاريخي: ${c.eraNotice}` : null,
+        c.pending ? PENDING_RULING_AR : null,
+        c.force,
+        c.principleReserved ? RESERVED_RULING_AR : null,
+        c.authorityNote,
+      ]
         .filter((x): x is string => Boolean(x))
         .map((x) => (
           <p key={x} className="mt-2 rounded-md border px-3 py-2 text-xs font-medium leading-relaxed" style={{ borderColor: "var(--mk-gold)", color: "var(--cm-text-2)" }}>
@@ -667,7 +689,7 @@ function MethodCard({ locale, result }: { locale: Locale; result: CaseMapResult 
                   </dt>
                   <dd style={{ color: "var(--cm-text-2)" }}>
                     {issue.topCase ? issue.topCase.title : result.principleRulings?.length
-                      ? "انظر أحكام سند المبدأ في قسم «الأحكام ذات الصلة»."
+                      ? `انظر قسم «${PRINCIPLE_RULINGS_TITLE_AR}».`
                       : noCasesText(locale, result)}
                   </dd>
                 </div>
@@ -1186,7 +1208,9 @@ export async function AdvisorPage({
             {/* 2 — precedents */}
             <Card>
               <CardTag>{t(locale, "cmTagCases")}</CardTag>
-              <CardTitle>{t(locale, "cmCardCasesTitle")}</CardTitle>
+              <CardTitle>
+                {result?.principleRulings?.length && !result.cases.length ? PRINCIPLE_RULINGS_TITLE_AR : t(locale, "cmCardCasesTitle")}
+              </CardTitle>
               {!result ? (
                 <Muted>{t(locale, "cmCardCasesBody")}</Muted>
               ) : result.cases.length === 0 ? (
@@ -1205,6 +1229,7 @@ export async function AdvisorPage({
               )}
               {result?.principleRulings && result.principleRulings.length > 0 && (
                 <div className="mt-4">
+                  {result.cases.length > 0 && <CardTitle>{PRINCIPLE_RULINGS_TITLE_AR}</CardTitle>}
                   <p className="mb-3 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>{PRINCIPLE_RULINGS_INTRO_AR}</p>
                   <ul className="space-y-3">
                     {result.principleRulings.map((c) => (

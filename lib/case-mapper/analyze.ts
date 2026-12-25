@@ -37,7 +37,11 @@ function digestOf(
 }
 import { classifyPrecedent, type PrecedentRelevance } from "./precedent-relevance";
 import conceptMapJson from "./precedent-concept-map.json";
-import { contraryLabel, principleRulingsEnabled, rulingSourceCaution, selectPrincipleRulings } from "./principle-rulings.mjs";
+import {
+  contraryLabel, isPendingRuling, principleRulingsEnabled, rulingForce, rulingStatus, selectPrincipleRulings,
+  type RulingStatus,
+} from "./principle-rulings.mjs";
+import { earlierLawNotice } from "./ruling-era.mjs";
 import { buildClarification, factsForAnalysis, isTruncatedShort, type Clarification } from "./clarification";
 import {
   stripTashkeel,
@@ -255,7 +259,13 @@ export type PrincipleRuling = RetrievedCase & {
   principleReserved: boolean;
   /** «رأي مخالف», «قيّد المبدأ»… when the ruling does not support the principle. */
   contrary: string | null;
-  sourceCaution: string | null;
+  /** Documentation, source and applicability: three separate answers. */
+  status: RulingStatus;
+  /** Its text or present force is not settled: cited with a reservation only. */
+  pending: boolean;
+  force: string | null;
+  /** Proven to be issued under an earlier law; null = nothing recorded. */
+  eraNotice: string | null;
 };
 
 export type RetrievedPrinciple = {
@@ -2651,7 +2661,8 @@ async function withPrincipleRulings(supabase: SupabaseClient, result: CaseMapRes
       .from("legal_principle_events")
       .select("id,principle_id,case_id,event_year,event_type,court_name,case_name,citation,holding_summary,display_order,"
         + "case:cases(id,case_title_ar,year,judgment_date,citation_ar,case_number,principle_ar,source_url,slug,status,verified,"
-        + "authority_status,authority_note_ar,metadata,courts(id,name_ar,slug,court_type))")
+        + "authority_status,authority_note_ar,legal_issue_ar,metadata,courts(id,name_ar,slug,court_type),"
+        + "case_law_references(reference_type,laws(title_ar,status)))")
       .in("principle_id", ids)
       // Said here too, not left to RLS: a signed-in editor sees drafts, and an
       // analysis can be shared.
@@ -2668,7 +2679,8 @@ async function withPrincipleRulings(supabase: SupabaseClient, result: CaseMapRes
     citation_ar: string | null; case_number: string | null; principle_ar: string | null;
     source_url: string | null; slug: string | null; verified: boolean | null;
     status: string | null; authority_status: string | null; authority_note_ar: string | null;
-    metadata: unknown; courts: CourtRow | null;
+    legal_issue_ar: string | null; metadata: unknown; courts: CourtRow | null;
+    case_law_references: Array<{ reference_type: string | null; laws: { title_ar: string | null; status: string | null } | null }> | null;
   };
   type Ev = {
     id: string; principle_id: string; case_id: string | null; event_year: number | null;
@@ -2718,7 +2730,18 @@ async function withPrincipleRulings(supabase: SupabaseClient, result: CaseMapRes
       principleTitle: p.title,
       principleReserved: p.reserved,
       contrary: contraryLabel(e.event_type),
-      sourceCaution: rulingSourceCaution(sourceUrl, Boolean(row?.verified)),
+      status: rulingStatus(sourceUrl, Boolean(row?.verified)),
+      pending: isPendingRuling(Boolean(row?.verified), row?.authority_status),
+      force: rulingForce(row?.authority_status),
+      eraNotice: earlierLawNotice({
+        judgmentDate: row?.judgment_date ?? null,
+        year: row?.year ?? e.event_year ?? null,
+        texts: [e.holding_summary, row?.principle_ar, row?.legal_issue_ar],
+        note: row?.authority_note_ar,
+        references: (row?.case_law_references ?? []).map((r) => ({
+          type: r.reference_type, title: r.laws?.title_ar ?? null, status: r.laws?.status ?? null,
+        })),
+      }),
     };
   });
   return { ...result, principleRulings };

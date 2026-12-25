@@ -1,6 +1,7 @@
 // Whole engine (analyzeCase), PRINCIPLE_RULINGS off vs on, over every published
 // principle (read only, anonymous key). Model calls are replaced by fixed local
 // answers: this checks what is shown, not how well principles are chosen.
+// One run at a time: it reads the live database.
 // Run: NEXT_PUBLIC_SUPABASE_ANON_KEY=… npx tsx lib/case-mapper/__tests__/run-principle-rulings.ts
 import { createClient } from "@supabase/supabase-js";
 import { analyzeCase } from "../analyze";
@@ -23,8 +24,11 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     if (failRulings && u.includes("legal_principle_events") && u.includes("cases")) return new Response('{"message":"test failure"}', { status: 400 });
     const key = `${u} ${String(init?.body ?? "")}`;
     for (let i = 0; !replay.has(key); i++) {
+      const began = Date.now();
       const r = await real(input, init);
       const body = await r.text();
+      // This is the live site's database: stop rather than add to a slowdown.
+      if (r.status >= 500 || Date.now() - began > 8000) { console.error(`stopped: slow or failing database (${r.status}, ${Date.now() - began} ms)`); process.exit(2); }
       if (r.ok || i === 3) { if (!r.ok) dbErrors++; replay.set(key, { status: r.status, body }); }
       else await new Promise((ok) => setTimeout(ok, 1000 * (i + 1)));
     }
@@ -59,7 +63,8 @@ async function main() {
     .filter((e) => !e.case_id || e.cases).map((e) => e.principle_id));
 
   const fails: string[] = [];
-  const t = { principles: ps.length, semantic: 0, contradictionBefore: 0, contradictionAfter: 0, rulings: 0, unofficialMarked: 0, reservedMarked: 0, contrary: 0, otherPath: 0, seePrinciple: 0 };
+  const notices = new Map<string, string>();
+  const t = { principles: ps.length, semantic: 0, contradictionBefore: 0, contradictionAfter: 0, rulings: 0, unofficialSource: 0, historical: 0, pending: 0, reservedMarked: 0, contrary: 0, otherPath: 0, seePrinciple: 0 };
   const run = (facts: string, on: boolean, keywords?: string) => {
     if (on) process.env.PRINCIPLE_RULINGS = "1"; else delete process.env.PRINCIPLE_RULINGS;
     return analyzeCase(supabase, { facts, keywords });
@@ -96,11 +101,13 @@ async function main() {
     check(!after, "still empty although the principle has rulings");
     t.rulings += r.length;
     for (const c of r) {
-      if (c.sourceCaution) t.unofficialMarked++;
+      if (c.status.source === "موقع غير رسمي") t.unofficialSource++;
+      if (c.pending) t.pending++;
+      if (c.eraNotice) { t.historical++; notices.set(c.caseNumber ?? c.id, c.eraNotice); }
       if (c.principleReserved) t.reservedMarked++;
       if (c.contrary) t.contrary++;
       check(Boolean(c.title && c.principle), `ruling ${c.caseNumber} has no title or holding`);
-      check(!/alyassir|sites\.google|lawsofsudan/.test(c.sourceUrl ?? "") || Boolean(c.sourceCaution), "secondary source not marked");
+      check(!/alyassir|sites\.google|lawsofsudan/.test(c.sourceUrl ?? "") || c.status.source === "موقع غير رسمي", "secondary source not marked");
     }
     check(new Set(r.map((c) => c.id)).size === r.length, "a ruling shown twice");
   }
@@ -109,6 +116,8 @@ async function main() {
   if (broken.principleRulings || broken.casesEmptyReason !== "not_searched") fails.push("database failure is not reported honestly");
 
   console.log(JSON.stringify(t), `database errors ${dbErrors}`);
+  // For the legal review: every ruling that gets the «earlier law» warning.
+  if (process.argv.includes("--notices")) for (const [n, x] of notices) console.log(`${n}\t${x}`);
   for (const f of fails) console.log(`FAIL ${f}`);
   if (fails.length) process.exit(1);
   console.log("all checks passed");
