@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { BriefReport, CitationCheck, SourceText, Verdict } from "@/lib/brief-review/review";
 import { sourceNameAr } from "@/lib/site";
+import { ForceNotice } from "@/components/ForceNotice";
 import { Card } from "./Card";
 
 export const VERDICT_UI: Record<Verdict, { icon: string; label: string; color: string }> = {
@@ -42,6 +43,7 @@ function SourceBlock({ s }: { s: SourceText }) {
           {s.status}
         </span>
       </div>
+      {s.forceNotice && <ForceNotice className="my-1" />}
       {s.courtName && (
         <p className="text-xs" style={{ color: "var(--cm-faint)" }}>
           {s.courtName}
