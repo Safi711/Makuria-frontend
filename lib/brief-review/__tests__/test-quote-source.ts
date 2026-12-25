@@ -145,7 +145,23 @@ assert.equal(v.coveragePct, 0);
 
 // Coverage and match are two numbers: full coverage never hides a misquote.
 const m = await review(cases.find(([n]) => n.startsWith("a misquoted 373"))![1]);
-assert.deepEqual([m.compared, m.coveragePct, m.matchPct, m.counts.mismatch], [3, 100, 66, 1]);
+assert.deepEqual([m.compared, m.coveragePct, m.matchPct, m.counts.mismatch], [3, 100, 66.7, 1]);
+
+// The in-force notice (#174) reaches every article text the report shows, whatever the verdict.
+for (const a of DB.articles) a.status_source = "لم تُفحص — حالة مفترضة عند الإدخال";
+const noticed = new Set<string>();
+for (const [name, text] of cases) {
+  for (const c of (await review(text)).checks) {
+    for (const s of c.sources) {
+      if (s.statusOk && s.status === "سارية") {
+        assert.equal(s.forceNotice, true, `${name}: notice missing on ${s.label} (${c.verdict})`);
+        noticed.add(c.verdict);
+      }
+    }
+  }
+}
+assert.deepEqual([...noticed].sort(), ["match", "minor_diff", "mismatch", "version_unverified"]);
+for (const a of DB.articles) delete a.status_source;
 
 // The brief is never rewritten: what is shown is the lawyer's own characters.
 const own = `تنصّ المادّة ١٣٠ من القانون الجنائي لسنة ١٩٩١ على أنْ «يُعدُّ القتلُ قتلاً عمــداً إذا قصدهُ الجاني أو إذا قصد الفعل وكان الموتُ نتيجةً راجحةً لفعلهِ».`;

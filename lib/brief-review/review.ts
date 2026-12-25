@@ -513,6 +513,11 @@ export async function reviewBrief(
   return buildReport(checks, { role: input.role, fromOcr: input.fromOcr, paragraphCount: paragraphs.length });
 }
 
+/** One decimal (2 of 3 = 66.7). Anything short of all stays below 100. */
+function percent(part: number, whole: number): number {
+  return part === whole ? 100 : Math.min(99.9, Math.round((part / whole) * 1000) / 10);
+}
+
 /** Counts, the summary lines and the coverage per law. Pure. */
 export function buildReport(
   checks: CitationCheck[],
@@ -528,9 +533,8 @@ export function buildReport(
   const counts = { match: 0, minor_diff: 0, mismatch: 0, ambiguous: 0, source_unknown: 0, version_unverified: 0, law_not_in_db: 0, article_not_in_db: 0, case_not_in_db: 0 } as Record<Verdict, number>;
   for (const c of safe) counts[c.verdict]++;
   const checkable = counts.match + counts.minor_diff + counts.mismatch;
-  // Rounded down: 199 of 200 must not read as 100٪.
-  const coveragePct = safe.length ? Math.floor((checkable / safe.length) * 100) : 0;
-  const matchPct = checkable ? Math.floor((counts.match / checkable) * 100) : null;
+  const coveragePct = safe.length ? percent(checkable, safe.length) : 0;
+  const matchPct = checkable ? percent(counts.match, checkable) : null;
 
   const byLaw = new Map<string, { found: number; total: number }>();
   for (const c of safe) {
@@ -543,7 +547,7 @@ export function buildReport(
     byLaw.set(name, e);
   }
   const coverage = [...byLaw.entries()]
-    .map(([law, e]) => ({ law, ...e, pct: Math.round((e.found / e.total) * 100) }))
+    .map(([law, e]) => ({ law, ...e, pct: percent(e.found, e.total) }))
     .sort((a, b) => b.total - a.total);
 
   const notFound = counts.law_not_in_db + counts.article_not_in_db + counts.case_not_in_db;
