@@ -12,6 +12,7 @@ import {
   pendingRulingsSearchOnly,
   basisView,
   hasOnlyPendingRulings,
+  splitPendingBasis,
   discoverLeads,
   settledFirst,
   settledCases,
@@ -280,9 +281,13 @@ export type PrincipleRuling = RetrievedCase & {
   eraNotice: string | null;
 };
 
-/** A principle pointed to by pending rulings: a direction for research, not
- * part of the answer (ruling-separation.mjs). */
-export type ResearchLead = { id: string; title: string; category: string | null; slug: string | null };
+/** A principle pointed to by pending rulings, or resting on nothing else: a
+ * direction for research, not part of the answer (ruling-separation.mjs). */
+export type ResearchLead = {
+  id: string; title: string; category: string | null; slug: string | null;
+  /** Found without reading a pending ruling, but rests on pending ones alone. */
+  fromAnswer?: boolean;
+};
 
 export type RetrievedPrinciple = {
   id: string;
@@ -297,9 +302,6 @@ export type RetrievedPrinciple = {
   slug: string | null;
   matchedTerms: string[];
   rank: number;
-  /** Every ruling behind it is «قيد التحقق». Set only while pending rulings are
-   * search only. */
-  pendingBasis?: boolean;
 };
 
 export type IssueLens = {
@@ -2689,25 +2691,18 @@ export async function analyzeCase(
     : temporal;
   const clarification = buildClarification(input.facts, result);
   const complete = clarification ? { ...result, clarification } : result;
-  const answer = pendingRulingsSearchOnly() ? await markPendingBasis(supabase, complete) : complete;
+  const answer = pendingRulingsSearchOnly() ? await researchOnlyPrinciples(supabase, complete) : complete;
   return principleRulingsEnabled() ? withPrincipleRulings(supabase, answer) : answer;
 }
 
-/** Control 3: a principle is not verified because a pending ruling supports it.
- * Says so on every path; changes no order and no lead. A later step may have
- * added a research lead's principle to the answer: it is then not a lead. */
-async function markPendingBasis(supabase: SupabaseClient, result: CaseMapResult): Promise<CaseMapResult> {
+/** Control 3: a principle whose rulings are all pending is a candidate for
+ * research, not part of the answer, on every path (safi's expected answers for
+ * the comparison set, 25 Dec 2026). Its place in the answer stays empty. */
+async function researchOnlyPrinciples(supabase: SupabaseClient, result: CaseMapResult): Promise<CaseMapResult> {
   if (!result.principles.length) return result;
   const ctx = await loadPrincipleContext(supabase);
-  const mark = (p: RetrievedPrinciple) => ({ ...p, pendingBasis: !ctx || hasOnlyPendingRulings(ctx, p.id) });
-  return {
-    ...result,
-    principles: result.principles.map(mark),
-    ...(result.researchLeads
-      ? { researchLeads: result.researchLeads.filter((l) => !result.principles.some((p) => p.id === l.id)) }
-      : {}),
-    issues: result.issues.map((i) => (i.topPrinciple ? { ...i, topPrinciple: mark(i.topPrinciple) } : i)),
-  };
+  const { principles, issues, leads } = splitPendingBasis(result, (id) => !ctx || hasOnlyPendingRulings(ctx, id));
+  return { ...result, principles, issues, ...(leads.length || result.researchLeads ? { researchLeads: leads } : {}) };
 }
 
 /** Last step: the rulings behind the shown principles (principle-rulings.mjs).
