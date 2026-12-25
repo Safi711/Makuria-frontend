@@ -2,6 +2,7 @@ import "@fontsource/amiri/arabic-400.css";
 import "@fontsource/amiri/arabic-700.css";
 import "@fontsource/amiri/400.css";
 import "@fontsource/amiri/700.css";
+import { FORCE_NOTICE_AR } from "@/lib/force-notice-text";
 import { sourceNameAr } from "@/lib/site";
 import type { CaseMapResult, RetrievedAuthority } from "@/lib/case-mapper/analyze";
 import { answeredQuestions } from "@/lib/case-mapper/clarification";
@@ -24,6 +25,8 @@ export type ReportArticle = {
   titleAr: string | null;
   content: string;
   legalStatus: string | null;
+  /** Force recorded but not fully verified: print the notice (lib/force-notice.mjs). */
+  forceNotice: boolean;
   statusNote: string | null;
   sourceUrl: string | null;
   role: string;
@@ -129,6 +132,7 @@ export function ReportDocument({
                 <span className={`pill ${st.ok ? "ok" : "warn"}`}>{st.text}</span>
                 <span className="pill role">{a.role}</span>
               </h3>
+              {a.forceNotice && <div className="snote">{FORCE_NOTICE_AR}</div>}
               <div className="text">{a.content}</div>
               {note && <div className="snote">{note}</div>}
               <div className="src">المصدر: {sourceNameAr(a.sourceUrl) ?? "قيد التوثيق"}</div>

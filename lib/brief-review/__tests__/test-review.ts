@@ -55,6 +55,12 @@ assert.equal(q.verdict, "mismatch", "«أو» → «و» is decisive");
 assert.equal(q.sources[0].id, "a130");
 assert.equal(r.checks.find((c) => c.asWritten.startsWith("المادة 139"))!.verdict, "minor_diff", "amended article is ⚠️");
 assert.equal(r.checks.find((c) => c.asWritten.startsWith("المادة 999"))!.verdict, "article_not_in_db");
+// The «force not fully verified» notice is shown, and changes no verdict.
+DB.articles[0].status_verified = true;
+const verified = await reviewBrief(fake() as never, { text: BRIEF, fromOcr: false, role: "الدفاع" });
+assert.deepEqual(verified.checks.map((c) => c.verdict), r.checks.map((c) => c.verdict));
+assert.equal(verified.checks.find((c) => c.kind === "quote")!.sources[0].forceNotice, false);
+assert.equal(q.sources[0].forceNotice, true);
 assert.equal(by("520")[0].verdict, "match");
 assert.equal(by("520")[0].sources[0].courtName, "المحكمة العليا");
 assert.equal(by("1/2001")[0].verdict, "case_not_in_db");
@@ -64,4 +70,4 @@ assert.ok(r.summary.some((l) => l.icon === "🔴"));
 assert.ok(r.coverage.find((c) => c.law === "القانون الجنائي لسنة 1991"));
 console.log(r.summary.map((l) => `${l.icon} ${l.text}`).join("\n"));
 console.log("coverage:", JSON.stringify(r.coverage));
-console.log(`verified ${r.verifiedPct}% — review end-to-end test passed`);
+console.log(`coverage ${r.coveragePct}%, match ${r.matchPct}% — review end-to-end test passed`);

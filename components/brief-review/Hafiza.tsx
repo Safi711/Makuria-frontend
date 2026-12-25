@@ -5,6 +5,7 @@ import "@fontsource/amiri/arabic-700.css";
 import { useEffect, useMemo, useState } from "react";
 import type { BriefReport, SourceText } from "@/lib/brief-review/review";
 import { sourceNameAr } from "@/lib/site";
+import { FORCE_NOTICE_AR } from "@/lib/force-notice-text";
 import { formatDateAr, VERDICT_UI } from "./ReportView";
 
 /**
@@ -254,6 +255,7 @@ function Entry({ n, it }: { n: number; it: Item }) {
       <div className="hz-text">{s.text}</div>
       <p className="hz-meta">
         الحالة: {s.status}
+        {s.forceNotice ? ` (${FORCE_NOTICE_AR})` : ""}
         {s.statusNote ? ` — ${s.statusNote}` : ""} · المصدر: {sourceNameAr(s.sourceUrl) ?? "قاعدة مكوريا"}
         {updated ? ` · آخر تحديث للسجل: ${updated}` : ""} · ورد في فقرات المذكرة: {it.paragraphs.join("، ")}
       </p>

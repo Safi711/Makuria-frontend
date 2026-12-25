@@ -5,6 +5,8 @@ import { lawAka, lawSearchTitle } from "@/lib/law-seo";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
+import { ForceNotice } from "@/components/ForceNotice";
+import { needsForceNotice } from "@/lib/force-notice.mjs";
 import { Pagination } from "@/components/Pagination";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ShareActions } from "@/components/ShareActions";
@@ -200,7 +202,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
     // `status_note_ar` carries the editorial record for an article whose force
     // or text is qualified — e.g. «هذا النص من قانون 2001». Without it in the
     // select, such notes existed in the corpus and reached no reader.
-    .select("id, article_number, title_ar, content_ar, status_note_ar, verified", {
+    .select("id, article_number, title_ar, content_ar, status_note_ar, verified, legal_status, status_verified", {
       count: "exact",
     })
     .eq("law_id", law.id)
@@ -431,6 +433,7 @@ export default async function LawDetailPage(props: PageProps<"/laws/[slug]">) {
                   <span className="text-sm text-neutral-600"> — {a.title_ar}</span>
                 )}
               </div>
+              {needsForceNotice(a, law.status) && <ForceNotice locale={locale} className="mb-2" />}
               <ArticleBody content={a.content_ar} />
               {a.status_note_ar && (
                 <p

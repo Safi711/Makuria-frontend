@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { createHash } from "node:crypto";
 import { createClient } from "@/lib/supabase/server";
 import { analyzeCase } from "@/lib/case-mapper/analyze";
+import { needsForceNotice } from "@/lib/force-notice.mjs";
 import { decodeInput } from "@/lib/case-mapper/advisor-input";
 import {
   ReportDocument,
@@ -66,13 +67,14 @@ export default async function AbuRannatReport() {
   const { data: rows } = ids.length
     ? await supabase
         .from("articles")
-        .select("id,article_number,title_ar,content_ar,legal_status,status_note_ar,laws(title_ar,source_url)")
+        .select("id,article_number,title_ar,content_ar,legal_status,status_verified,status_note_ar,laws(title_ar,source_url,status)")
         .in("id", ids)
     : { data: [] };
+  type LawRef = { title_ar: string | null; source_url: string | null; status: string | null };
   type Row = {
     id: string; article_number: string | null; title_ar: string | null; content_ar: string | null;
-    legal_status: string | null; status_note_ar: string | null;
-    laws: { title_ar: string | null; source_url: string | null } | { title_ar: string | null; source_url: string | null }[] | null;
+    legal_status: string | null; status_verified: boolean | null; status_note_ar: string | null;
+    laws: LawRef | LawRef[] | null;
   };
   const byId = new Map(((rows ?? []) as Row[]).map((r) => [r.id, r]));
   const articles: ReportArticle[] = refs.flatMap(({ a, role }) => {
@@ -86,6 +88,7 @@ export default async function AbuRannatReport() {
       titleAr: r.title_ar,
       content: r.content_ar,
       legalStatus: r.legal_status,
+      forceNotice: needsForceNotice(r, law?.status),
       // A card's "for research" override is a role, not a note; keep the
       // article's own note (e.g. «نسخة مرجعية غير رسمية…») when it has one.
       statusNote: r.status_note_ar ? westernDigits(r.status_note_ar) : a.statusNote,
