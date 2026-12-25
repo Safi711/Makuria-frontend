@@ -10,6 +10,7 @@ export const VERDICT_UI: Record<Verdict, { icon: string; label: string; color: s
   mismatch: { icon: "🔴", label: "لا يطابق النص المحفوظ في مكوريا", color: "#F3A79B" },
   minor_diff: { icon: "⚠️", label: "يحتاج إلى مراجعة", color: "#F0C48A" },
   ambiguous: { icon: "❔", label: "استشهاد غامض", color: "#C6D2E0" },
+  source_unknown: { icon: "❔", label: "تعذر تحديد المصدر", color: "#C6D2E0" },
   law_not_in_db: { icon: "⚪", label: "لم نتحقق: القانون غير موجود في مكوريا", color: "#AEB9C4" },
   article_not_in_db: { icon: "⚪", label: "لم نتحقق: المادة غير موجودة في مكوريا", color: "#AEB9C4" },
   case_not_in_db: { icon: "⚪", label: "لم نتحقق: السابقة غير موجودة في مكوريا", color: "#AEB9C4" },
@@ -17,7 +18,7 @@ export const VERDICT_UI: Record<Verdict, { icon: string; label: string; color: s
 };
 
 /** Problems first, then what could not be checked, then what matched. */
-const ORDER: Verdict[] = ["mismatch", "minor_diff", "ambiguous", "law_not_in_db", "article_not_in_db", "case_not_in_db", "match"];
+const ORDER: Verdict[] = ["mismatch", "minor_diff", "ambiguous", "source_unknown", "law_not_in_db", "article_not_in_db", "case_not_in_db", "match"];
 
 const KIND_LABEL = { article: "مادة", precedent: "سابقة", quote: "اقتباس" } as const;
 
@@ -215,7 +216,7 @@ export function ReportView({ report, onHafiza }: { report: BriefReport; onHafiza
               {report.summary.map((l) => {
                 const active = filter && l.verdicts.every((v) => filter.includes(v)) && filter.length === l.verdicts.length;
                 return (
-                  <li key={l.icon}>
+                  <li key={l.verdicts.join()}>
                     <button
                       type="button"
                       onClick={() => setFilter(active ? null : l.verdicts)}
