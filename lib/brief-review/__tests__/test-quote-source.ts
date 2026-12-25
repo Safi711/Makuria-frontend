@@ -94,6 +94,25 @@ const cases: [string, string, string[]][] = [
   // ── real mistakes are still caught
   ["plain misquote stays 🔴", `تنص المادة 130 من ${CLA} على أن «${C130.replace(" أو إذا", " وإذا")}».`, ["mismatch:cl-130"]],
   ["clause and title between them", `تنص المادة 373 (1) من ${CTA} (التصرف في العارية) في الفقرة الأولى منها على أنه «${WRONG373}».`, ["mismatch:ct-373"]],
+  // ── wordings lawyers use: a misquote must reach 🔴 through each of them
+  ...[
+    `المادة 373 من ${CTA} والتي جاء فيها أنه «Q»`,
+    `المادة 373 من ${CTA} وتقرأ كالآتي: «Q»`,
+    `المادة 373 من ${CTA} سالفة الذكر تنص على أنه «Q»`,
+    `بالرجوع إلى المادة 373 من ${CTA} نجد أنها تنص على أنه «Q»`,
+    `المادة 373 من ${CTA}، حيث نصت على أنه «Q»`,
+    `المادة 373 من ${CTA} واضحة وصريحة في أنه «Q»`,
+    `المادة 373 من ${CTA} تنص على الآتي:\n«Q»`,
+    `المادة 373 من ${CTA} تنص على الآتي:\n\n«Q»`,
+    `«Q» (م 373 معاملات)`,
+    `«Q»، كما نصت المادة 373 من ${CTA}`,
+    `«Q» طبقاً لما نصت عليه المادة 373 من ${CTA}`,
+    `«Q». انظر المادة 373 من ${CTA}`,
+  ].map((t): [string, string, string[]] => [t, `أولا\n\n${t.replace("Q", WRONG373)}\n\nوتطبق المادة 130 من ${CLA}.`, ["mismatch:ct-373"]]),
+  ["«كما نصت المادة 130 على» opens the next quotation", `تنص المادة 373 من ${CTA} على أنه «${WRONG373}»، كما نصت المادة 130 من ${CLA} على أن «${C130}».`, ["mismatch:ct-373", "match:cl-130"]],
+  ["«حيث أن» after an article is the writer's own reason", `خالف المتهم المادة 130 من ${CLA} حيث أن «المتهم ضرب المجني عليه بعصا غليظة».`, ["source_unknown:"]],
+  ["«جاء» without «فيها» may be another source", `المادة 130 من ${CLA} وجاء أن «المتهم ضرب المجني عليه بعصا غليظة».`, ["source_unknown:"]],
+  ["a paragraph on its own without «:» above it", `أولا\n\nخالف المتهم المادة 130 من ${CLA}\n\n«المتهم ضرب المجني عليه بعصا غليظة»`, ["source_unknown:"]],
 ];
 
 let failed = 0;
