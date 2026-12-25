@@ -18,6 +18,7 @@ import {
   PRINCIPLE_RULINGS_TITLE_AR,
   RESERVED_RULING_AR,
 } from "@/lib/case-mapper/principle-rulings.mjs";
+import { PENDING_BASIS_AR, RESEARCH_LEADS_INTRO_AR, RESEARCH_LEADS_TITLE_AR } from "@/lib/case-mapper/ruling-separation.mjs";
 import { AbuRannatSeal } from "@/components/case-mapper/AbuRannatSeal";
 import AbuRannatStamp from "@/components/AbuRannatStamp";
 import { analyzeCase } from "@/lib/case-mapper/analyze";
@@ -454,6 +455,9 @@ function CaseRow({ locale, c, criminal }: { locale: Locale; c: RetrievedCase; cr
           تنبيه: {eraNotice}
         </p>
       )}
+      {c.pending && (
+        <p className="mt-1 text-xs font-medium leading-relaxed" style={{ color: "var(--cm-text-2)" }}>تنبيه: {PENDING_RULING_AR}</p>
+      )}
       {c.authorityNote && (
         <p className="mt-2 rounded-md border px-3 py-2 text-xs leading-relaxed" style={{ borderColor: "var(--cm-line-2)", color: "var(--cm-text-2)" }}>
           <span className="font-semibold" style={{ color: "var(--mk-gold-soft)" }}>⚖ الحجية والنطاق القانوني: </span>
@@ -600,6 +604,9 @@ function PrincipleRow({ locale, p }: { locale: Locale; p: RetrievedPrinciple }) 
         <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
           {(() => { const t = p.summary; if (t.length <= 220) return t; const cut = t.lastIndexOf(" ", 220); return (cut > 0 ? t.slice(0, cut) : t.slice(0, 220)) + "…"; })()}
         </p>
+      )}
+      {p.pendingBasis && (
+        <p className="mt-2 text-xs font-medium leading-relaxed" style={{ color: "var(--cm-text-2)" }}>تنبيه: {PENDING_BASIS_AR}</p>
       )}
       <PrincipleCautions cautions={p.cautions} />
       {p.practiceLimit && (
@@ -1201,6 +1208,27 @@ export async function AdvisorPage({
                     ))}
                   </ul>
                   <MethodNote />
+                </div>
+              )}
+
+              {result?.researchLeads && result.researchLeads.length > 0 && (
+                <div className="mt-6 border-t pt-4" style={{ borderColor: "var(--cm-line)" }}>
+                  <p className="mb-1 text-sm font-semibold">{RESEARCH_LEADS_TITLE_AR}</p>
+                  <p className="mb-3 text-xs leading-relaxed" style={{ color: "var(--cm-text-2)" }}>{RESEARCH_LEADS_INTRO_AR}</p>
+                  <ul className="space-y-3">
+                    {result.researchLeads.map((l) => (
+                      <Row key={l.id}>
+                        <p className="text-sm font-semibold leading-relaxed">{l.title}</p>
+                        {l.category && <MetaLine>{l.category}</MetaLine>}
+                        {l.slug && (
+                          <FullTextLink
+                            href={`/principles/${l.slug}`}
+                            label={locale === "ar" ? "عرض المبدأ كاملاً ←" : "View full principle →"}
+                          />
+                        )}
+                      </Row>
+                    ))}
+                  </ul>
                 </div>
               )}
             </Card>

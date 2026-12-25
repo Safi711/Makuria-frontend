@@ -4,10 +4,19 @@ import { classifyWithLLM } from "./llm-classifier";
 import { semanticSearch } from "./semantic-search";
 import { matchPrinciples } from "./principle-match.mjs";
 import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
-import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "./principle-semantic";
+import { loadPrincipleContext, rerankPrinciples, rerankSeparated, judgePrinciples, type PrincipleContext } from "./principle-semantic";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
 import { caseAuthority as documentAuthority, authoritySummary, type DocumentKind } from "@/lib/case-authority.mjs";
+import {
+  pendingRulingsSearchOnly,
+  basisView,
+  hasOnlyPendingRulings,
+  discoverLeads,
+  settledFirst,
+  settledCases,
+  MAX_LEADS,
+} from "./ruling-separation.mjs";
 import {
   analyzeTemporal,
   TEMPORAL_CONCEPT,
@@ -250,6 +259,9 @@ export type RetrievedCase = {
   documentKind?: DocumentKind;
   /** «الحجية والنطاق القانوني» in one line, or null. */
   authorityNote?: string | null;
+  /** «قيد التحقق»: may be shown, never leads an issue. Set only while pending
+   * rulings are search only (ruling-separation.mjs). */
+  pending?: boolean;
 };
 
 /** A ruling a shown principle was drawn from. Not matched to the facts. */
@@ -268,6 +280,10 @@ export type PrincipleRuling = RetrievedCase & {
   eraNotice: string | null;
 };
 
+/** A principle pointed to by pending rulings: a direction for research, not
+ * part of the answer (ruling-separation.mjs). */
+export type ResearchLead = { id: string; title: string; category: string | null; slug: string | null };
+
 export type RetrievedPrinciple = {
   id: string;
   title: string;
@@ -281,6 +297,9 @@ export type RetrievedPrinciple = {
   slug: string | null;
   matchedTerms: string[];
   rank: number;
+  /** Every ruling behind it is «قيد التحقق». Set only while pending rulings are
+   * search only. */
+  pendingBasis?: boolean;
 };
 
 export type IssueLens = {
@@ -338,6 +357,8 @@ export type CaseMapResult = {
    * a "no confident match" message rather than the unrelated results. */
   noConfidentMatch: boolean;
   hasAnyResults: boolean;
+  /** Research only; nothing in the answer is derived from it. */
+  researchLeads?: ResearchLead[];
   /** Open points for the lawyer — fetched from DISCUSS_CONCEPT_TO_ARTICLES,
    *  never mixed into the ranked `laws` array. */
   discuss?: DiscussItem[];
@@ -1565,6 +1586,28 @@ function caseAuthority(row: { verified: boolean | null; authority_status: string
   return "unverified";
 }
 
+/** Pending rulings are search only: marks the ruling, and one whose text is not
+ * verified is never labelled verified, whatever its authority field says. */
+function markPending(c: RetrievedCase, row: { verified: boolean | null; authority_status: string | null } | undefined): void {
+  if (!pendingRulingsSearchOnly()) return;
+  c.pending = isPendingRuling(Boolean(row?.verified), row?.authority_status);
+  if (c.pending && c.authority === "verified") c.authority = "unverified";
+}
+
+/** Which of the rulings a text search found are pending. A ruling whose status
+ * could not be read counts as pending. */
+async function pendingCaseIds(supabase: SupabaseClient, rows: V4Row[]): Promise<Set<string>> {
+  const ids = [...new Set(rows.filter((r) => r.result_type === "case").map((r) => r.entity_id))];
+  const pending = new Set(ids);
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data } = await supabase.from("cases").select("id,verified,authority_status").in("id", ids.slice(i, i + 100));
+    for (const c of (data ?? []) as { id: string; verified: boolean | null; authority_status: string | null }[]) {
+      if (!isPendingRuling(Boolean(c.verified), c.authority_status)) pending.delete(c.id);
+    }
+  }
+  return pending;
+}
+
 type CourtRow = { id: string; name_ar: string | null; slug: string | null; court_type: string | null };
 
 /** Sudanese rulings first: an international or foreign document is never
@@ -2505,6 +2548,7 @@ async function analyzeCriminalConceptMap(
     c.principle = d.principle_ar ?? null;
     c.sourceUrl = d.source_url ?? null;
     c.authority = caseAuthority(d);
+    markPending(c, d);
     {
       const doc = documentAuthority({
         authority_note_ar: d.authority_note_ar,
@@ -2539,7 +2583,7 @@ async function analyzeCriminalConceptMap(
       classifiedCases.push(c);
     }
   }
-  const caseList = classifiedCases.sort((a, b) => {
+  const rankedCases = classifiedCases.sort((a, b) => {
     const aD = a.relevance!.outcome === "direct";
     const bD = b.relevance!.outcome === "direct";
     if (aD !== bD) return aD ? -1 : 1;
@@ -2549,6 +2593,8 @@ async function analyzeCriminalConceptMap(
     }
     return b.rank - a.rank;
   });
+  const caseList = pendingRulingsSearchOnly() ? settledFirst(rankedCases) : rankedCases;
+  const leadCases = pendingRulingsSearchOnly() ? settledCases(caseList) : caseList;
 
   // Principles: concept terms only, no laws (replaced by map above)
   const principleResults = await mapLimited(allConceptTerms, SEARCH_CONCURRENCY, async (term) => ({
@@ -2582,14 +2628,14 @@ async function analyzeCriminalConceptMap(
     .filter(
       (term) =>
         mappedLawList.some((l) => l.matchedTerms.includes(term)) ||
-        caseList.some((c) => c.matchedTerms.includes(term)) ||
+        leadCases.some((c) => c.matchedTerms.includes(term)) ||
         principleList.some((p) => p.matchedTerms.includes(term))
     )
     .map((term) => ({
       term,
       origin: "expanded" as const,
       topLaw: mappedLawList.find((l) => l.matchedTerms.includes(term)) ?? null,
-      topCase: caseList.find((c) => c.matchedTerms.includes(term)) ?? null,
+      topCase: leadCases.find((c) => c.matchedTerms.includes(term)) ?? null,
       topPrinciple: principleList.find((p) => p.matchedTerms.includes(term)) ?? null,
       searchedAndEmpty: false,
     }));
@@ -2642,8 +2688,26 @@ export async function analyzeCase(
     ? await withLawAsOf(supabase, input.incidentDate, temporal)
     : temporal;
   const clarification = buildClarification(input.facts, result);
-  const answer = clarification ? { ...result, clarification } : result;
+  const complete = clarification ? { ...result, clarification } : result;
+  const answer = pendingRulingsSearchOnly() ? await markPendingBasis(supabase, complete) : complete;
   return principleRulingsEnabled() ? withPrincipleRulings(supabase, answer) : answer;
+}
+
+/** Control 3: a principle is not verified because a pending ruling supports it.
+ * Says so on every path; changes no order and no lead. A later step may have
+ * added a research lead's principle to the answer: it is then not a lead. */
+async function markPendingBasis(supabase: SupabaseClient, result: CaseMapResult): Promise<CaseMapResult> {
+  if (!result.principles.length) return result;
+  const ctx = await loadPrincipleContext(supabase);
+  const mark = (p: RetrievedPrinciple) => ({ ...p, pendingBasis: !ctx || hasOnlyPendingRulings(ctx, p.id) });
+  return {
+    ...result,
+    principles: result.principles.map(mark),
+    ...(result.researchLeads
+      ? { researchLeads: result.researchLeads.filter((l) => !result.principles.some((p) => p.id === l.id)) }
+      : {}),
+    issues: result.issues.map((i) => (i.topPrinciple ? { ...i, topPrinciple: mark(i.topPrinciple) } : i)),
+  };
 }
 
 /** Last step: the rulings behind the shown principles (principle-rulings.mjs).
@@ -2897,7 +2961,7 @@ async function temporalPrecedents(
     if (seen.has(id)) continue;
     seen.add(id);
     const principle = row?.principle_ar ?? e.holding_summary ?? null;
-    added.push({
+    const shown: RetrievedCase = {
       id,
       title: row?.case_title_ar ?? e.case_name ?? "",
       courtName: e.court_name ?? null,
@@ -2916,9 +2980,30 @@ async function temporalPrecedents(
       rank: 100,
       keywords: Array.isArray(row?.keywords) ? (row!.keywords as string[]) : [],
       tags: Array.isArray(row?.tags) ? (row!.tags as string[]) : [],
-    });
+    };
+    markPending(shown, row);
+    added.push(shown);
   }
-  return [...added, ...existing.filter((c) => !added.some((a) => a.id === c.id))];
+  const all = [...added, ...existing.filter((c) => !added.some((a) => a.id === c.id))];
+  return pendingRulingsSearchOnly() ? settledFirst(all) : all;
+}
+
+/** Discovery, after the answer's principles are final. Its own legal check, so
+ * that these candidates never sit in the same model call as the answer's; a
+ * lead needs a plain «نعم», and a failed check shows none. */
+async function findResearchLeads(
+  query: string,
+  ctx: PrincipleContext,
+  scores: Map<string, number>,
+  opts: Parameters<typeof discoverLeads>[2],
+): Promise<ResearchLead[]> {
+  const byId = new Map(ctx.principles.map((p) => [p.id, p]));
+  const candidates = discoverLeads(ctx, scores, opts).map((id) => byId.get(id)!);
+  const verdicts = candidates.length ? await judgePrinciples(query, candidates) : null;
+  return candidates
+    .filter((p) => verdicts?.get(p.id) === "yes")
+    .slice(0, MAX_LEADS)
+    .map((p) => ({ id: p.id, title: p.title_ar ?? "", category: p.category, slug: p.slug }));
 }
 
 async function analyzeCaseCore(
@@ -3810,7 +3895,12 @@ async function analyzeCaseCore(
       ]);
       const principleRows = ctx?.principles ?? [];
       const lexical = matchPrinciples(sem.hits.slice(0, 3).map((h) => h.titleAr ?? ""), principleRows, 3, legalTerms);
-      const scores = ctx ? (await rerankPrinciples(sem.query, ctx))?.full ?? null : null;
+      // Pending rulings are search only: the answer is scored on a context that
+      // does not contain them; what they point to becomes a research lead below.
+      const separated = ctx && pendingRulingsSearchOnly() ? await rerankSeparated(sem.query, basisView(ctx), ctx) : null;
+      const scores = pendingRulingsSearchOnly()
+        ? separated?.basis ?? null
+        : ctx ? (await rerankPrinciples(sem.query, ctx))?.full ?? null : null;
       // Legal-relevance check on the 6 best: is the issue each principle governs
       // actually raised by the facts? «لا» is never shown (Safi, 15 Dec: legal
       // relevance, not linguistic similarity). On failure, scores alone decide.
@@ -3835,6 +3925,13 @@ async function analyzeCaseCore(
         ...digestOf(r.summary_ar, r.current_status, r.title_ar), slug: r.slug,
         matchedTerms: [SEM_PRINCIPLE_TERM], rank: 3 - i,
       }));
+      const researchLeads = ctx && separated?.discovery
+        ? await findResearchLeads(sem.query, ctx, separated.discovery, {
+            answerIds: chosen.map((x) => x.p.id),
+            refusedIds: [...(verdicts ?? [])].filter(([, v]) => v === "no").map(([id]) => id),
+            facts: input.facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms,
+          })
+        : [];
       const governing = chosen[0] && !chosen[0].reserved ? semPrinciples[0] : null;
       const laws: RetrievedAuthority[] = sem.hits.map((h, i) => {
         const m = metaById.get(h.articleId);
@@ -3862,6 +3959,7 @@ async function analyzeCaseCore(
         outOfScopeCount: 0, noConfidentMatch: false, hasAnyResults: true,
         // This path never searches rulings: `cases` is empty by design.
         ...(principleRulingsEnabled() ? { casesEmptyReason: "not_searched" as const } : {}),
+        ...(researchLeads.length > 0 ? { researchLeads } : {}),
         ...(civilDiscussItems.length > 0 ? { discuss: civilDiscussItems } : {}),
       };
     }
@@ -3934,22 +4032,31 @@ async function analyzeCaseCore(
     semantic: 1,
   };
 
-  const scored = probed.map((p) => ({ ...p, concentration: concentrationOf(p.rows) }));
+  // Which terms are kept decides which articles are found, so a pending ruling
+  // must not count there: terms are chosen on `basis`, the rows without them.
+  const pendingIds = pendingRulingsSearchOnly()
+    ? await pendingCaseIds(supabase, probed.flatMap((p) => p.rows))
+    : new Set<string>();
+  const scored = probed.map((p) => ({
+    ...p,
+    basis: p.rows.filter((r) => r.result_type !== "case" || !pendingIds.has(r.entity_id)),
+    concentration: concentrationOf(p.rows),
+  }));
 
   // A term the lawyer typed is always kept, even empty-handed: they are owed
   // the answer "this matched nothing". A term this module derived earns its
   // place only by finding something, and a single stray hit is not evidence.
   const kept = scored
-    .filter((p) => p.origin === "keyword" || p.rows.length >= 2)
+    .filter((p) => p.origin === "keyword" || p.basis.length >= 2)
     .sort((a, b) => {
-      const aEmpty = a.rows.length === 0;
-      const bEmpty = b.rows.length === 0;
+      const aEmpty = a.basis.length === 0;
+      const bEmpty = b.basis.length === 0;
       if (aEmpty !== bEmpty) return aEmpty ? 1 : -1;
       if (originRank[a.origin] !== originRank[b.origin]) {
         return originRank[a.origin] - originRank[b.origin];
       }
       if (a.concentration !== b.concentration) return b.concentration - a.concentration;
-      return b.rows.length - a.rows.length;
+      return b.basis.length - a.basis.length;
     })
     .slice(0, MAX_TERMS);
 
@@ -4185,6 +4292,7 @@ async function analyzeCaseCore(
     c.principle = d.principle_ar ?? null;
     c.sourceUrl = d.source_url ?? null;
     c.authority = caseAuthority(d);
+    markPending(c, d);
     {
       const doc = documentAuthority({
         authority_note_ar: d.authority_note_ar,
@@ -4294,6 +4402,8 @@ async function analyzeCaseCore(
     });
   }
 
+  if (pendingRulingsSearchOnly()) caseList = settledFirst(caseList);
+
   const principleList = [...principleMap.values()].sort((a, b) => b.rank - a.rank);
 
   // Suppress out-of-scope results only when there are enough in-scope ones to
@@ -4313,11 +4423,12 @@ async function analyzeCaseCore(
 
   // Per-term lens. A result belongs to every term that matched it, so an issue
   // no longer renders empty merely because another term outranked it.
+  const leadCases = pendingRulingsSearchOnly() ? settledCases(finalCaseList) : finalCaseList;
   const issues: IssueLens[] = terms.map(({ term, origin }) => ({
     term,
     origin,
     topLaw: finalLawList.find((l) => l.matchedTerms.includes(term)) ?? null,
-    topCase: finalCaseList.find((c) => c.matchedTerms.includes(term)) ?? null,
+    topCase: leadCases.find((c) => c.matchedTerms.includes(term)) ?? null,
     topPrinciple: principleList.find((p) => p.matchedTerms.includes(term)) ?? null,
     searchedAndEmpty: !termsWithHits.has(term),
   }));
@@ -4361,7 +4472,7 @@ async function analyzeCaseCore(
       const noConfidentMatch =
         caseTypeFull !== null &&
         confidentInScopeLaws.length === 0 &&
-        (lawList.length > 0 || caseList.length > 0);
+        (lawList.length > 0 || (pendingRulingsSearchOnly() ? settledCases(caseList) : caseList).length > 0);
       if (noConfidentMatch) {
         return {
           laws: [], cases: [], principles: [],
