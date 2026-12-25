@@ -1,0 +1,70 @@
+/**
+ * Benchmark only (principle-eval route, preview deployments): the whole engine
+ * on frozen items, first as it is live today, then with the citation-only rule
+ * and the four-grade relevance check. Counts the tokens each item used.
+ */
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { analyzeCase, type CaseMapResult } from "./analyze";
+import { isVerifiedStatute } from "./principle-citation-only.mjs";
+
+type Usage = { haikuIn: number; haikuOut: number; voyage: number };
+
+const summary = (r: CaseMapResult) => ({
+  principles: r.principles.map((p) => ({
+    slug: p.slug,
+    ...(p.citationOnly ? { cited: true } : {}),
+    ...(p.applicability ? { grade: p.applicability.grade, ask: p.applicability.ask } : {}),
+  })),
+  leads: [...new Set(r.issues.map((i) => i.topPrinciple?.slug).filter(Boolean))],
+  abstains: Boolean(r.citationOnlyBasis),
+  statutes: r.laws.map((l) => ({ law: l.lawSlug, article: l.articleNumber, ok: isVerifiedStatute(l) })),
+  rulings: r.cases.length,
+  open: (r.discuss ?? []).map((d) => d.concept),
+  noMatch: r.noConfidentMatch,
+  asks: r.clarification?.reason ?? null,
+});
+
+// The switches are process-wide, so items run strictly one after the other,
+// across requests that share this instance too.
+let queue: Promise<unknown> = Promise.resolve();
+
+export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: string | number; facts: string }>) {
+  const job = queue.then(async () => {
+    const usage: Usage = { haikuIn: 0, haikuOut: 0, voyage: 0 };
+    const real = globalThis.fetch;
+    const saved = { a: process.env.ABU_RANNAT_APPLICABILITY, c: process.env.PRINCIPLES_CITATION_ONLY };
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const res = await real(input, init);
+      const host = new URL(input instanceof Request ? input.url : String(input)).host;
+      if (res.ok && (host === "api.anthropic.com" || host === "api.voyageai.com")) {
+        const u = ((await res.clone().json()) as { usage?: Record<string, number> }).usage ?? {};
+        // Cache writes and reads are counted at the full input price or above.
+        usage.haikuIn += (u.input_tokens ?? 0) + 1.25 * (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
+        usage.haikuOut += u.output_tokens ?? 0;
+        usage.voyage += u.total_tokens ?? 0;
+      }
+      return res;
+    }) as typeof fetch;
+    const results = [];
+    try {
+      for (const it of items) {
+        const one = async (candidate: boolean) => {
+          process.env.ABU_RANNAT_APPLICABILITY = candidate ? "1" : "0";
+          process.env.PRINCIPLES_CITATION_ONLY = candidate ? "1" : "0";
+          try { return summary(await analyzeCase(supabase, { facts: it.facts })); }
+          catch (e) { return { error: String((e as Error)?.message ?? e).slice(0, 200) }; }
+        };
+        results.push({ n: it.n, live: await one(false), candidate: await one(true) });
+      }
+    } finally {
+      globalThis.fetch = real;
+      for (const [k, v] of [["ABU_RANNAT_APPLICABILITY", saved.a], ["PRINCIPLES_CITATION_ONLY", saved.c]] as const)
+        if (v === undefined) delete process.env[k]; else process.env[k] = v;
+    }
+    // Prices of 25 Dec 2026: Haiku 4.5 $1 in / $5 out, rerank-2.5 $0.05 (voyage-4 $0.06, counted at that).
+    const usd = (usage.haikuIn * 1 + usage.haikuOut * 5 + usage.voyage * 0.06) / 1e6;
+    return { results, usage, usd: Math.round(usd * 1e4) / 1e4 };
+  });
+  queue = job.catch(() => undefined);
+  return job;
+}

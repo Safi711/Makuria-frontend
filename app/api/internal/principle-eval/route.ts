@@ -6,6 +6,8 @@ import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-hel
 import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-dev-negatives-2026-12-15.json";
 import applicability from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout-2026-12-15.json";
 import applicability3 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout3-2026-12-16.json";
+import applicability5 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout5-2026-12-25.json";
+import { runWholeEngine } from "@/lib/case-mapper/eval-whole-engine";
 import applicability4 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout4-2026-12-16.json";
 import { missingRequiredFact } from "@/lib/case-mapper/principle-conditions.mjs";
 import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs";
@@ -27,6 +29,10 @@ import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs"
  *     hypothetical items): each item's principle judged alone by v1 and v3,
  *     plus the procedural gate and the missing required fact (rf). &fx=3 =
  *     third frozen set (32 items), &fx=4 = fourth frozen set (32 items).
+ *   ?set=whole&fx=5&offset=0&limit=2  the whole engine on the frozen fifth set
+ *     (144 items), twice per item: as live today, then the candidate. &fx=neg =
+ *     the five everyday questions that wrongly showed a principle on 15 Dec.
+ *     Returns token counts so the run can stop at the approved cost.
  */
 export const maxDuration = 300;
 
@@ -36,6 +42,14 @@ export async function GET(request: NextRequest) {
   const set = sp.get("set") === "heldout" ? "heldout" : sp.get("set") === "devneg" ? "devneg" : "cases";
   const offset = Math.max(0, Number(sp.get("offset") ?? 0) | 0);
   const limit = Math.min(60, Math.max(1, Number(sp.get("limit") ?? 6) | 0));
+  if (sp.get("set") === "whole") {
+    const known = ["d08", "d15", "n06", "n07", "n08"];
+    const items = sp.get("fx") === "neg"
+      ? [...devNegatives.items, ...heldout.items].filter((q) => known.includes(q.id)).map((q) => ({ n: q.id as string | number, facts: q.facts }))
+      : (applicability5 as { rows: Array<{ n: string | number; facts: string }> }).rows;
+    const results = await runWholeEngine(await createClient(), items.slice(offset, offset + Math.min(limit, 4)));
+    return NextResponse.json({ set: "whole", offset, total: items.length, ...results });
+  }
   const supabase = await createClient();
   const ctx = await loadPrincipleContext(supabase);
   if (!ctx) return NextResponse.json({ error: "context" }, { status: 500 });
