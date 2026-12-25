@@ -4,6 +4,8 @@ import { semanticSearch } from "@/lib/case-mapper/semantic-search";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "@/lib/case-mapper/principle-semantic";
 import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-heldout-2026-12-15.json";
 import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-dev-negatives-2026-12-15.json";
+import set6 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout6.json";
+import { compareRulingSeparation } from "@/lib/case-mapper/eval-ruling-separation";
 
 /**
  * Benchmark for principle matching by meaning — PREVIEW DEPLOYMENTS ONLY.
@@ -15,6 +17,10 @@ import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semanti
  *   ?set=heldout lay facts written before any run (fixtures/…heldout…json)
  *   ?set=devneg  everyday questions with no applicable principle (tuning only)
  *   &offset=0&limit=6
+ *   ?set=rulings&offset=0&limit=4  the frozen sixth set, one case after another:
+ *     as live today, then with pending rulings search only. Stops by itself at
+ *     the first failed or slow database read (it is the live database), and
+ *     returns the cost so that the caller can stop at the approved cap.
  */
 export const maxDuration = 300;
 
@@ -25,6 +31,20 @@ export async function GET(request: NextRequest) {
   const offset = Math.max(0, Number(sp.get("offset") ?? 0) | 0);
   const limit = Math.min(60, Math.max(1, Number(sp.get("limit") ?? 6) | 0));
   const supabase = await createClient();
+  if (sp.get("set") === "rulings") {
+    const rows = (set6 as { rows: Array<{ n: string | number; facts: string }> }).rows;
+    if (!rows[offset]) return NextResponse.json({ set: "rulings", total: rows.length, error: "no such case" }, { status: 404 });
+    const results = [];
+    let stopped = false;
+    for (const row of rows.slice(offset, offset + Math.min(limit, 6))) {
+      const one = await compareRulingSeparation(supabase, row);
+      results.push(one);
+      stopped = one.dbErrors > 0 || one.slowestDbMs > 5000;
+      if (stopped) break;
+    }
+    const usd = results.reduce((sum, x) => sum + x.usd, 0);
+    return NextResponse.json({ set: "rulings", offset, done: results.length, total: rows.length, stopped, usd, results });
+  }
   const ctx = await loadPrincipleContext(supabase);
   if (!ctx) return NextResponse.json({ error: "context" }, { status: 500 });
   const slugOf = new Map(ctx.principles.map((p) => [p.id, p.slug ?? p.id]));
