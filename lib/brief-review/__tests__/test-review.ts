@@ -70,4 +70,4 @@ assert.ok(r.summary.some((l) => l.icon === "🔴"));
 assert.ok(r.coverage.find((c) => c.law === "القانون الجنائي لسنة 1991"));
 console.log(r.summary.map((l) => `${l.icon} ${l.text}`).join("\n"));
 console.log("coverage:", JSON.stringify(r.coverage));
-console.log(`verified ${r.verifiedPct}% — review end-to-end test passed`);
+console.log(`coverage ${r.coveragePct}%, match ${r.matchPct}% — review end-to-end test passed`);

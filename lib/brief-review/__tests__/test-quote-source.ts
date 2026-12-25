@@ -87,10 +87,12 @@ const cases: [string, string, string[]][] = [
   ["criminal act of 1983 is not the 1991 act", `تنص المادة 130 من القانون الجنائي لسنة 1983 على أن «القتل العمد هو إزهاق روح إنسان بقصد».`, ["law_not_in_db:"]],
   ["ق.ج 1983", `تنص المادة 130 ق.ج 1983 على أن «القتل العمد هو إزهاق روح إنسان بقصد».`, ["law_not_in_db:"]],
   ["both issues named, then no year", `المادة 7 من القانون الجنائي لسنة 1983 ألغيت. وتنص المادة 130 من القانون الجنائي على أن «القتل العمد هو إزهاق روح إنسان بقصد».`, ["source_unknown:"]],
-  ["wording before an amendment", `كانت المادة 130 من ${CLA} قبل تعديل 2015 تنص على أن «القتل العمد هو إزهاق روح إنسان بقصد».`, ["source_unknown:"]],
-  ["wording before an amendment, source after", `«القتل العمد هو إزهاق روح إنسان بقصد» (المادة 130 من ${CLA} قبل تعديل 2015).`, ["source_unknown:"]],
+  ["wording before an amendment", `كانت المادة 130 من ${CLA} قبل تعديل 2015 تنص على أن «القتل العمد هو إزهاق روح إنسان بقصد».`, ["version_unverified:cl-130"]],
+  ["the wording asked for, quoted as stored: ⚠️, never ✅", `كانت المادة 130 من ${CLA} قبل تعديل 2015 تنص على أن «${C130}».`, ["minor_diff:cl-130"]],
+  ["a version of an article whose law is not settled", `تطبق المادة 373 من ${CTA} والمادة 5 من ${CLA}. وكانت المادة 130 قبل تعديل 2015 تنص على أن «القتل العمد هو إزهاق روح إنسان بقصد».`, ["source_unknown:"]],
+  ["wording before an amendment, source after", `«القتل العمد هو إزهاق روح إنسان بقصد» (المادة 130 من ${CLA} قبل تعديل 2015).`, ["version_unverified:cl-130"]],
   ["47أ is not 47", `تنص المادة 47أ من ${CLA} على أنه «يجوز للمحكمة أن تأمر بتدابير الرعاية والإصلاح المقررة للأحداث الجانحين».`, ["minor_diff:cl-47أ"]],
-  ["disputed stored wording gives no 🔴", `تنص المادة 47أ من ${CLA} على أنه «لا يجوز للمحكمة أن تسجن الصغير في أي حال من الأحوال».`, ["source_unknown:"]],
+  ["disputed stored wording gives no 🔴", `تنص المادة 47أ من ${CLA} على أنه «لا يجوز للمحكمة أن تسجن الصغير في أي حال من الأحوال».`, ["version_unverified:cl-47أ"]],
   // ── real mistakes are still caught
   ["plain misquote stays 🔴", `تنص المادة 130 من ${CLA} على أن «${C130.replace(" أو إذا", " وإذا")}».`, ["mismatch:cl-130"]],
   ["clause and title between them", `تنص المادة 373 (1) من ${CTA} (التصرف في العارية) في الفقرة الأولى منها على أنه «${WRONG373}».`, ["mismatch:ct-373"]],
@@ -132,6 +134,18 @@ const q = r.checks.find((c) => c.kind === "quote")!;
 assert.match(q.reason.note, /^تعذر تحديد المصدر/);
 assert.ok(r.summary.some((l) => l.text.includes("تعذر تحديد المصدر")));
 assert.equal(r.counts.mismatch, 0);
+
+// Law and article known, wording not held: its own phrase, for the article and for the quotation.
+const v = await review(cases.find(([n]) => n === "wording before an amendment")![1]);
+assert.deepEqual(v.checks.map((c) => c.verdict), ["version_unverified", "version_unverified"]);
+for (const c of v.checks) assert.match(c.reason.note, /^تعذر التحقق من النسخة التشريعية المطلوبة: .*«قبل تعديل 2015»/);
+assert.ok(v.summary.some((l) => l.text === "استشهادان: تعذر التحقق من النسخة التشريعية المطلوبة"));
+assert.equal(v.matchPct, null, "nothing compared: no match rate at all");
+assert.equal(v.coveragePct, 0);
+
+// Coverage and match are two numbers: full coverage never hides a misquote.
+const m = await review(cases.find(([n]) => n.startsWith("a misquoted 373"))![1]);
+assert.deepEqual([m.compared, m.coveragePct, m.matchPct, m.counts.mismatch], [3, 100, 66, 1]);
 
 // The brief is never rewritten: what is shown is the lawyer's own characters.
 const own = `تنصّ المادّة ١٣٠ من القانون الجنائي لسنة ١٩٩١ على أنْ «يُعدُّ القتلُ قتلاً عمــداً إذا قصدهُ الجاني أو إذا قصد الفعل وكان الموتُ نتيجةً راجحةً لفعلهِ».`;

@@ -4,7 +4,7 @@ export type LawMention =
   | { kind: "name"; text: string; year: number | null };
 
 export type ExtractedCitation =
-  | { paragraph: number; kind: "article"; asWritten: string; numbers: string[]; mention: LawMention | null; version: boolean; index: number }
+  | { paragraph: number; kind: "article"; asWritten: string; numbers: string[]; mention: LawMention | null; /** The wording the brief asks for, as written: «قبل تعديل 2015». */ version: string | null; index: number }
   | { paragraph: number; kind: "precedent"; asWritten: string; key: string; index: number }
   | { paragraph: number; kind: "quote"; asWritten: string; links: number[]; continued: boolean; attachedTo: number | null; index: number };
 

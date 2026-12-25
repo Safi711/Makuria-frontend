@@ -37,6 +37,7 @@ export type Verdict =
   | "mismatch" // 🔴 does not match the text stored in Makuria
   | "ambiguous" // ❔ could be more than one law
   | "source_unknown" // ❔ «تعذر تحديد المصدر»: a quotation whose source the brief does not settle; never counted as wrong
+  | "version_unverified" // ❔ law and article known, but the wording of them that is meant is not held or not confirmed
   | "law_not_in_db" // ⚪
   | "article_not_in_db" // ⚪
   | "case_not_in_db"; // ⚪
@@ -101,8 +102,12 @@ export type BriefReport = {
   paragraphCount: number;
   checks: CitationCheck[];
   counts: Record<Verdict, number>;
-  /** Share of citations Makuria could check at all (✅ ⚠️ 🔴). */
-  verifiedPct: number;
+  /** How many citations Makuria could check at all (✅ ⚠️ 🔴). Says nothing about their being right. */
+  compared: number;
+  /** compared ÷ all citations. */
+  coveragePct: number;
+  /** ✅ ÷ compared: null when nothing was compared. ⚠️ and 🔴 are not matches. */
+  matchPct: number | null;
   coverage: LawCoverage[];
   summary: { icon: string; text: string; verdicts: Verdict[] }[];
   generatedAt: string;
@@ -336,6 +341,11 @@ export async function reviewBrief(
     };
   };
 
+  /** Articles the brief cites in a wording of its own («قبل تعديل 2015»). */
+  const askedVersion = new Set<string>();
+  const versionNote = (why: string) =>
+    `تعذر التحقق من النسخة التشريعية المطلوبة: ${why}. والنص المعروض هو المحفوظ في مكوريا، ولم نتحقق أنه تلك النسخة`;
+
   // ── build the checks (one per article number)
   const checks: CitationCheck[] = [];
   const checksByCitation = new Map<number, CitationCheck[]>();
@@ -355,6 +365,14 @@ export async function reviewBrief(
           const a = articleByKey.get(`${plan.law.id}#${articleKey(num)}`);
           if (a) {
             const src = articleSource(a, plan.law);
+            if (c.version) {
+              askedVersion.add(a.id);
+              push(i, {
+                paragraph: c.paragraph, kind: "article", asWritten, verdict: "version_unverified", sources: [src], lawLabel: lawTitle(plan.law),
+                reason: { note: versionNote(`تشير المذكرة إلى نسخة معينة من المادة («${c.version}»)`), inferredLaw: plan.inferred },
+              });
+              continue;
+            }
             push(i, {
               paragraph: c.paragraph, kind: "article", asWritten, verdict: sourceVerdict([src]), sources: [src], lawLabel: lawTitle(plan.law),
               reason: {
@@ -414,7 +432,7 @@ export async function reviewBrief(
     const unsettled = (note: string) => {
       if (same.length === 1) {
         push(i, {
-          ...base, verdict: sourceVerdict(same), sources: same, similarity: 1,
+          ...base, verdict: askedVersion.has(same[0].id) ? "minor_diff" : sourceVerdict(same), sources: same, similarity: 1,
           reason: { note: `لم تحدد الجملة مصدر الاقتباس، ونصه مطابق حرفياً لنص ${same[0].label}، وهو مذكور في المذكرة` },
         });
       } else {
@@ -448,17 +466,20 @@ export async function reviewBrief(
     }
     const { src, j } = best!;
     const plan = plans.get(refIndex);
-    const namedVersion = plan?.c.version ?? false;
+    const namedVersion = plan?.c.version ?? null;
+    /** Law and article are known; the wording meant is not held or not confirmed. */
+    const otherVersion = (why: string) =>
+      push(i, { ...base, verdict: "version_unverified", sources: [src], reason: { note: `${versionNote(why)}. ولا يعني ذلك أن الاقتباس خاطئ` } });
 
-    if (j.verdict !== "match") {
-      if (namedVersion) return unsettled("تشير المذكرة إلى نسخة معينة من المادة، ومكوريا تحفظ نصاً واحداً لا نعلم أنه تلك النسخة");
-      if (plan?.inferred) return unsettled("لم تذكر المذكرة القانون الذي تتبعه المادة، ورقم المادة وحده لا يكفي");
+    if (j.verdict !== "match" && plan?.inferred) {
+      return unsettled("لم تذكر المذكرة القانون الذي تتبعه المادة، ورقم المادة وحده لا يكفي");
     }
     if (j.verdict === "mismatch" || j.reason.downgraded) {
       if (sources.length > 1) return unsettled("نُسب إلى أكثر من مادة معاً، ولم يطابق أياً منها");
       if (c.continued) return unsettled("جاء معطوفاً على اقتباس آخر، ولم تنسبه الجملة صراحة إلى المادة");
-      if (unsettledText.has(src.id)) return unsettled(`${src.label} مسجلة في مكوريا «${src.status}»، فلا نعلم أن المحفوظ هو النسخة المقصودة`);
+      if (unsettledText.has(src.id)) return otherVersion(`${src.label} مسجلة في مكوريا «${src.status}»`);
     }
+    if (j.verdict !== "match" && namedVersion) return otherVersion(`تشير المذكرة إلى نسخة معينة من المادة («${namedVersion}»)`);
 
     let verdict: Verdict = j.verdict;
     if (verdict === "match" && (!src.statusOk || namedVersion)) verdict = "minor_diff";
@@ -504,10 +525,12 @@ export function buildReport(
       : true,
   );
 
-  const counts = { match: 0, minor_diff: 0, mismatch: 0, ambiguous: 0, source_unknown: 0, law_not_in_db: 0, article_not_in_db: 0, case_not_in_db: 0 } as Record<Verdict, number>;
+  const counts = { match: 0, minor_diff: 0, mismatch: 0, ambiguous: 0, source_unknown: 0, version_unverified: 0, law_not_in_db: 0, article_not_in_db: 0, case_not_in_db: 0 } as Record<Verdict, number>;
   for (const c of safe) counts[c.verdict]++;
   const checkable = counts.match + counts.minor_diff + counts.mismatch;
-  const verifiedPct = safe.length ? Math.round((checkable / safe.length) * 100) : 0;
+  // Rounded down: 199 of 200 must not read as 100٪.
+  const coveragePct = safe.length ? Math.floor((checkable / safe.length) * 100) : 0;
+  const matchPct = checkable ? Math.floor((counts.match / checkable) * 100) : null;
 
   const byLaw = new Map<string, { found: number; total: number }>();
   for (const c of safe) {
@@ -533,6 +556,7 @@ export function buildReport(
   line("🔴", counts.mismatch, `${arabicCount(counts.mismatch, ["استشهاد واحد لا يطابق", "استشهادان لا يطابقان", "استشهادات لا تطابق"])} النص المحفوظ في مكوريا`, ["mismatch"]);
   line("❔", counts.ambiguous, `${arabicCount(counts.ambiguous, ["استشهاد واحد غامض", "استشهادان غامضان", "استشهادات غامضة"])} (يحتمل أكثر من مرجع أو لم يُذكر مرجعه)`, ["ambiguous"]);
   line("❔", counts.source_unknown, `${arabicCount(counts.source_unknown, ["اقتباس واحد", "اقتباسان", "اقتباسات"])}: تعذر تحديد المصدر`, ["source_unknown"]);
+  line("❔", counts.version_unverified, `${arabicCount(counts.version_unverified, ["استشهاد واحد", "استشهادان", "استشهادات"])}: تعذر التحقق من النسخة التشريعية المطلوبة`, ["version_unverified"]);
   line("⚪", notFound, `${arabicCount(notFound, ["استشهاد واحد لم نتحقق منه", "استشهادان لم نتحقق منهما", "استشهادات لم نتحقق منها"])} (غير موجود في مكوريا)`, ["law_not_in_db", "article_not_in_db", "case_not_in_db"]);
 
   return {
@@ -542,7 +566,9 @@ export function buildReport(
     paragraphCount: meta.paragraphCount,
     checks: safe,
     counts,
-    verifiedPct,
+    compared: checkable,
+    coveragePct,
+    matchPct,
     coverage,
     summary,
     generatedAt: new Date().toISOString(),

@@ -12,6 +12,7 @@ export const VERDICT_UI: Record<Verdict, { icon: string; label: string; color: s
   minor_diff: { icon: "⚠️", label: "يحتاج إلى مراجعة", color: "#F0C48A" },
   ambiguous: { icon: "❔", label: "استشهاد غامض", color: "#C6D2E0" },
   source_unknown: { icon: "❔", label: "تعذر تحديد المصدر", color: "#C6D2E0" },
+  version_unverified: { icon: "❔", label: "تعذر التحقق من النسخة التشريعية المطلوبة", color: "#C6D2E0" },
   law_not_in_db: { icon: "⚪", label: "لم نتحقق: القانون غير موجود في مكوريا", color: "#AEB9C4" },
   article_not_in_db: { icon: "⚪", label: "لم نتحقق: المادة غير موجودة في مكوريا", color: "#AEB9C4" },
   case_not_in_db: { icon: "⚪", label: "لم نتحقق: السابقة غير موجودة في مكوريا", color: "#AEB9C4" },
@@ -19,7 +20,7 @@ export const VERDICT_UI: Record<Verdict, { icon: string; label: string; color: s
 };
 
 /** Problems first, then what could not be checked, then what matched. */
-const ORDER: Verdict[] = ["mismatch", "minor_diff", "ambiguous", "source_unknown", "law_not_in_db", "article_not_in_db", "case_not_in_db", "match"];
+const ORDER: Verdict[] = ["mismatch", "minor_diff", "ambiguous", "source_unknown", "version_unverified", "law_not_in_db", "article_not_in_db", "case_not_in_db", "match"];
 
 const KIND_LABEL = { article: "مادة", precedent: "سابقة", quote: "اقتباس" } as const;
 
@@ -181,16 +182,36 @@ export function ReportView({ report, onHafiza }: { report: BriefReport; onHafiza
           </p>
         ) : (
           <>
-            <div className="mb-4 grid gap-3 sm:grid-cols-2">
+            <div className="mb-3 grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border p-3" style={{ borderColor: "var(--cm-line-2)" }}>
                 <p className="text-xs" style={{ color: "var(--cm-faint)" }}>
-                  نسبة التحقق
+                  نسبة المطابقة
                 </p>
-                <p className="text-2xl font-bold">{report.verifiedPct}٪</p>
+                <p
+                  className="text-2xl font-bold"
+                  style={{ color: report.matchPct === 100 ? "#9FD8AE" : report.counts.mismatch ? "#F3A79B" : report.matchPct === null ? undefined : "#F0C48A" }}
+                >
+                  {report.matchPct === null ? "—" : `${report.matchPct}٪`}
+                </p>
                 <p className="text-xs" style={{ color: "var(--cm-muted)" }}>
-                  من {report.checks.length} استشهاداً واقتباساً، أمكن مقارنة هذه النسبة بنص محفوظ في مكوريا.
+                  {report.matchPct === null
+                    ? "لم نتمكن من مقارنة أي استشهاد."
+                    : `المطابق ${report.counts.match} من ${report.compared} قارنّاها بمكوريا.`}
+                  {report.counts.mismatch > 0 && ` لا يطابق: ${report.counts.mismatch}.`}
+                  {report.counts.minor_diff > 0 && ` يحتاج إلى مراجعة: ${report.counts.minor_diff}.`}
                 </p>
               </div>
+              <div className="rounded-xl border p-3" style={{ borderColor: "var(--cm-line-2)" }}>
+                <p className="text-xs" style={{ color: "var(--cm-faint)" }}>
+                  نسبة التغطية
+                </p>
+                <p className="text-2xl font-bold">{report.coveragePct}٪</p>
+                <p className="text-xs" style={{ color: "var(--cm-muted)" }}>
+                  قارنّا {report.compared} من {report.checks.length} استشهاداً واقتباساً. التغطية تعني أننا قارنّا، لا أن المذكرة صحيحة.
+                </p>
+              </div>
+            </div>
+            <div className="mb-4">
               <div className="rounded-xl border p-3" style={{ borderColor: "var(--cm-line-2)" }}>
                 <p className="mb-1 text-xs" style={{ color: "var(--cm-faint)" }}>
                   تغطية مكوريا للقوانين المذكورة في المذكرة
