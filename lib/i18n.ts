@@ -231,7 +231,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     cmAuthorityVerified: "موثّق",
     cmAuthorityNeedsReview: "يحتاج مراجعة",
     cmAuthorityOverruled: "منقوض — لا يُستشهد به كسند قائم",
-    cmAuthorityUnverified: "غير متحقق",
+    cmAuthorityUnverified: "قيد التحقق",
     cmSourceLink: "مصدر الوثيقة",
     cmSourceUnavailable: "المصدر غير متاح في قاعدة مكوريا",
     cmAnalysisLabel: "تحليل — وليس سندًا قانونيًا",
