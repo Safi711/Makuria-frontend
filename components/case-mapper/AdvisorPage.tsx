@@ -34,6 +34,7 @@ import { createHash } from "node:crypto";
 import { TrackOnMount } from "@/components/analytics/TrackOnMount";
 import { excerptRepeatsPrinciple } from "@/lib/case-mapper/excerpt-repeats";
 import { TEMPORAL_CONCEPT } from "@/lib/case-mapper/temporal-law.mjs";
+import { CITATION_ONLY_ABSTAIN_AR, CITATION_ONLY_NOTE_AR } from "@/lib/case-mapper/principle-citation-only.mjs";
 
 /**
  * «المستشار القانوني الذكي» — /abu-rannat (was /case-mapper until 2026-10-12)
@@ -520,6 +521,11 @@ function PrincipleRow({ locale, p }: { locale: Locale; p: RetrievedPrinciple }) 
     <Row>
       <p className="text-sm font-semibold leading-relaxed">{p.title}</p>
       {p.category && <MetaLine>{p.category}</MetaLine>}
+      {p.citationOnly && (
+        <p className="mt-2 rounded-md border px-3 py-2 text-xs font-semibold leading-relaxed" style={{ borderColor: "var(--mk-gold)" }}>
+          {CITATION_ONLY_NOTE_AR}
+        </p>
+      )}
       {p.summary && (
         <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
           {(() => { const t = p.summary; if (t.length <= 220) return t; const cut = t.lastIndexOf(" ", 220); return (cut > 0 ? t.slice(0, cut) : t.slice(0, 220)) + "…"; })()}
@@ -620,7 +626,11 @@ function MethodCard({ locale, result }: { locale: Locale; result: CaseMapResult 
                     {t(locale, "cmMapPrinciple")}
                   </dt>
                   <dd style={{ color: "var(--cm-text-2)" }}>
-                    {issue.topPrinciple ? issue.topPrinciple.title : t(locale, "cmNoPrinciples")}
+                    {issue.topPrinciple
+                      ? issue.topPrinciple.title
+                      : result.principles.some((p) => p.citationOnly && p.matchedTerms.includes(issue.term))
+                        ? "لا يوجد مبدأ متحقق. المعروض «قيد التحقق» للاستشهاد فقط."
+                        : t(locale, "cmNoPrinciples")}
                   </dd>
                 </div>
               </dl>
@@ -1117,6 +1127,9 @@ export async function AdvisorPage({
               {result && result.principles.length > 0 && (
                 <div className="mt-6 border-t pt-4" style={{ borderColor: "var(--cm-line)" }}>
                   <p className="mb-3 text-sm font-semibold">{t(locale, "cmSectionPrinciples")}</p>
+                  {result.citationOnlyBasis && (
+                    <p className="mb-3 text-sm leading-relaxed">{CITATION_ONLY_ABSTAIN_AR}</p>
+                  )}
                   <ul className="space-y-3">
                     {result.principles.map((p) => (
                       <PrincipleRow key={p.id} locale={locale} p={p} />

@@ -13,6 +13,7 @@
  * Now: at most SEARCH_CONCURRENCY calls at a time, one retry for a timeout,
  * and a count of what still failed (logged without any of the user's text).
  */
+import { CITATION_ONLY_SLUGS, citationOnlyEnabled, isCitationOnly } from "./principle-citation-only.mjs";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const SEARCH_CONCURRENCY = 3;
@@ -76,6 +77,8 @@ export type PrincipleHit = {
   summary_ar: string | null;
   slug: string | null;
   current_status: string | null;
+  /** Added in place of a restricted principle; sorts after today's rows. */
+  fill?: true;
 };
 
 /** Legal principles matching a term, read directly from their search column.
@@ -87,8 +90,8 @@ export async function searchPrinciples(
   limit: number,
   stats?: SearchFailures,
 ): Promise<PrincipleHit[]> {
-  const run = () =>
-    supabase
+  const run = (verifiedOnly = false) => {
+    const q = supabase
       .from("legal_principles")
       .select("id,title_ar,category,summary_ar,slug,current_status")
       // safi, 12 Dec 2026 (batch 8, section 6): published-with-reservation
@@ -97,8 +100,9 @@ export async function searchPrinciples(
       .textSearch("search_vector", term.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي"), {
         type: "websearch",
         config: "simple",
-      })
-      .limit(limit);
+      });
+    return (verifiedOnly ? q.not("slug", "in", `(${[...CITATION_ONLY_SLUGS].join(",")})`) : q).limit(limit);
+  };
   let res = await run();
   if (res.error?.code === TIMEOUT_CODE) {
     if (stats) { stats.timeouts++; stats.retried++; }
@@ -108,5 +112,16 @@ export async function searchPrinciples(
     if (stats) stats.failed++;
     return [];
   }
-  return (res.data ?? []) as PrincipleHit[];
+  const rows = (res.data ?? []) as PrincipleHit[];
+  if (!citationOnlyEnabled() || !rows.some(isCitationOnly)) return rows;
+  // Citation-only rule on: a restricted row never uses up a verified one's
+  // place, so the places it took are filled from a second, verified-only read.
+  const more = await run(true);
+  if (more.error) return rows;
+  const have = new Set(rows.map((r) => r.id));
+  const fill = ((more.data ?? []) as PrincipleHit[])
+    .filter((r) => !have.has(r.id) && !isCitationOnly(r))
+    .slice(0, limit - rows.filter((r) => !isCitationOnly(r)).length)
+    .map((r) => ({ ...r, fill: true as const }));
+  return [...rows, ...fill];
 }

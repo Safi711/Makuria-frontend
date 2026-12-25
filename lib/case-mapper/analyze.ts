@@ -21,18 +21,29 @@ import {
 } from "./temporal-law.mjs";
 import { lawAsOf, type AsOfStatus, type AsOfBasis } from "./law-as-of.mjs";
 import { loadPublishedVersions, temporalEngineEnabled } from "./law-as-of-db";
+import {
+  citationOnlyEnabled,
+  isCitationOnly,
+  splitRanked,
+  rankCitationOnly,
+  decisivePrinciples,
+  capPrinciples,
+  enforceCitationOnly,
+} from "./principle-citation-only.mjs";
 
 /** First paragraph (≤ 300 chars), cautions and practice warning of a principle. */
 function digestOf(
   raw: string | null,
   status: string | null,
   title: string | null,
-): { summary: string | null; cautions: string[]; practiceLimit: string | null } {
+  slug: string | null,
+): { summary: string | null; cautions: string[]; practiceLimit: string | null; citationOnly?: true } {
   const d = principleDigest(raw, status);
   return {
     summary: d.summary?.slice(0, 300) ?? null,
     cautions: d.cautions,
     practiceLimit: practiceLimit(title, d.summary, raw, status),
+    ...(citationOnlyEnabled() && isCitationOnly({ slug, current_status: status }) ? { citationOnly: true as const } : {}),
   };
 }
 import { classifyPrecedent, type PrecedentRelevance } from "./precedent-relevance";
@@ -257,6 +268,9 @@ export type RetrievedPrinciple = {
   /** Safi's rule for time limits / jurisdiction / forfeiture / entitlements
    * (stronger wording when the principle is «قيد التحقق»), else null. */
   practiceLimit: string | null;
+  /** «قيد التحقق»: research citation only, never leads an issue (policy 3.2).
+   * Set only while the citation-only rule is on. */
+  citationOnly?: boolean;
   slug: string | null;
   matchedTerms: string[];
   rank: number;
@@ -317,6 +331,9 @@ export type CaseMapResult = {
    * a "no confident match" message rather than the unrelated results. */
   noConfidentMatch: boolean;
   hasAnyResults: boolean;
+  /** True when restricted («قيد التحقق») principles are all that was found: the
+   * page says no verified basis exists instead of presenting them as an answer. */
+  citationOnlyBasis?: boolean;
   /** Open points for the lawyer — fetched from DISCUSS_CONCEPT_TO_ARTICLES,
    *  never mixed into the ranked `laws` array. */
   discuss?: DiscussItem[];
@@ -2540,10 +2557,10 @@ async function analyzeCriminalConceptMap(
           id: row.id,
           title: row.title_ar ?? "",
           category: row.category,
-          ...digestOf(row.summary_ar, row.current_status, row.title_ar),
+          ...digestOf(row.summary_ar, row.current_status, row.title_ar, row.slug),
           slug: row.slug,
           matchedTerms: [term],
-          rank: 0,
+          rank: row.fill ? -1 : 0,
         });
       }
     }
@@ -2556,14 +2573,14 @@ async function analyzeCriminalConceptMap(
       (term) =>
         mappedLawList.some((l) => l.matchedTerms.includes(term)) ||
         caseList.some((c) => c.matchedTerms.includes(term)) ||
-        principleList.some((p) => p.matchedTerms.includes(term))
+        decisivePrinciples(principleList).some((p) => p.matchedTerms.includes(term))
     )
     .map((term) => ({
       term,
       origin: "expanded" as const,
       topLaw: mappedLawList.find((l) => l.matchedTerms.includes(term)) ?? null,
       topCase: caseList.find((c) => c.matchedTerms.includes(term)) ?? null,
-      topPrinciple: principleList.find((p) => p.matchedTerms.includes(term)) ?? null,
+      topPrinciple: decisivePrinciples(principleList).find((p) => p.matchedTerms.includes(term)) ?? null,
       searchedAndEmpty: false,
     }));
 
@@ -2572,7 +2589,7 @@ async function analyzeCriminalConceptMap(
     caseTypeLens, inferredCaseType, issues,
     laws: mappedLawList.slice(0, DISPLAY_CAP),
     cases: caseList.slice(0, DISPLAY_CAP),
-    principles: principleList.slice(0, DISPLAY_CAP),
+    principles: capPrinciples(principleList, DISPLAY_CAP),
     outOfScopeCount: 0,
     noConfidentMatch: false,
     hasAnyResults: mappedLawList.length > 0 || caseList.length > 0 || principleList.length > 0
@@ -2611,9 +2628,10 @@ export async function analyzeCase(
   }
   const core = await analyzeCaseCore(supabase, input);
   const temporal = await withTemporalPath(supabase, input.facts, core);
-  const result = temporalEngineEnabled()
+  const dated = temporalEngineEnabled()
     ? await withLawAsOf(supabase, input.incidentDate, temporal)
     : temporal;
+  const result = citationOnlyEnabled() ? enforceCitationOnly(dated) : dated;
   const clarification = buildClarification(input.facts, result);
   return clarification ? { ...result, clarification } : result;
 }
@@ -2696,16 +2714,21 @@ async function withTemporalPath(
       summary_ar: string | null; current_status: string | null;
     } | null;
     if (row) {
-      const d = digestOf(row.summary_ar, row.current_status, row.title_ar);
+      const d = digestOf(row.summary_ar, row.current_status, row.title_ar, row.slug);
       principles = [
         {
-          id: row.id, title: row.title_ar ?? "", category: row.category ?? null,
-          summary: d.summary, cautions: d.cautions, practiceLimit: d.practiceLimit,
+          id: row.id, title: row.title_ar ?? "", category: row.category ?? null, ...d,
           slug: row.slug, matchedTerms: [TEMPORAL_MATCH_TERM], rank: 100,
         },
         ...principles,
       ];
     }
+  }
+
+  // Were the governing principle itself restricted, the card would keep its
+  // steps and statutory texts but give no answer drawn from the principle.
+  if (principles.find((p) => p.slug === t.principleSlug)?.citationOnly) {
+    return { ...result, principles, discuss: [{ ...item, findings: undefined }, ...(result.discuss ?? [])], hasAnyResults: true };
   }
 
   const cases = await temporalPrecedents(supabase, t.principleSlug, result.cases);
@@ -3680,7 +3703,9 @@ async function analyzeCaseCore(
         loadLegalTerms(supabase),
       ]);
       const principleRows = ctx?.principles ?? [];
-      const lexical = matchPrinciples(sem.hits.slice(0, 3).map((h) => h.titleAr ?? ""), principleRows, 3, legalTerms);
+      type PrincipleRow = (typeof principleRows)[number];
+      const articleTitles = sem.hits.slice(0, 3).map((h) => h.titleAr ?? "");
+      const lexical = matchPrinciples(articleTitles, principleRows, 3, legalTerms);
       const scores = ctx ? (await rerankPrinciples(sem.query, ctx))?.full ?? null : null;
       // Legal-relevance check on the 6 best: is the issue each principle governs
       // actually raised by the facts? «لا» is never shown (Safi, 15 Dec: legal
@@ -3691,10 +3716,13 @@ async function analyzeCaseCore(
             .filter((p): p is (typeof principleRows)[number] => Boolean(p))
         : [];
       const verdicts = shortlist.length ? await judgePrinciples(sem.query, shortlist) : null;
+      const citationOnly = citationOnlyEnabled();
+      const rank = citationOnly ? rankCitationOnly<PrincipleRow> : rankPrinciples<PrincipleRow>;
       const chosen = scores
-        ? rankPrinciples(principleRows, scores, { facts: input.facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms, verdicts })
+        ? rank(principleRows, scores, { facts: input.facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms, verdicts })
             .map((x) => ({ p: x.p, reserved: x.reserved }))
-        : lexical.map((p) => ({ p, reserved: isReserved(p) }));
+        : (citationOnly ? splitRanked(matchPrinciples(articleTitles, principleRows, principleRows.length, legalTerms), 3) : lexical)
+            .map((p) => ({ p, reserved: isReserved(p) }));
       // A principle with a reservation («قيد التحقق») may be cited with its
       // note (Safi, 12 Dec) but is never the governing one: an unreserved
       // principle, when there is one, goes first.
@@ -3703,7 +3731,7 @@ async function analyzeCaseCore(
       const SEM_PRINCIPLE_TERM = scores ? "مطابقة بالمعنى على الوقائع" : SEM_TERM;
       const semPrinciples: RetrievedPrinciple[] = chosen.map(({ p: r }, i) => ({
         id: r.id, title: r.title_ar ?? "", category: r.category,
-        ...digestOf(r.summary_ar, r.current_status, r.title_ar), slug: r.slug,
+        ...digestOf(r.summary_ar, r.current_status, r.title_ar, r.slug), slug: r.slug,
         matchedTerms: [SEM_PRINCIPLE_TERM], rank: 3 - i,
       }));
       const governing = chosen[0] && !chosen[0].reserved ? semPrinciples[0] : null;
@@ -3961,10 +3989,10 @@ async function analyzeCaseCore(
           id: row.id,
           title: row.title_ar ?? "",
           category: row.category,
-          ...digestOf(row.summary_ar, row.current_status, row.title_ar),
+          ...digestOf(row.summary_ar, row.current_status, row.title_ar, row.slug),
           slug: row.slug,
           matchedTerms: [term],
-          rank: 0,
+          rank: row.fill ? -1 : 0,
         });
       }
       termsWithHits.add(term);
@@ -4187,7 +4215,7 @@ async function analyzeCaseCore(
     origin,
     topLaw: finalLawList.find((l) => l.matchedTerms.includes(term)) ?? null,
     topCase: finalCaseList.find((c) => c.matchedTerms.includes(term)) ?? null,
-    topPrinciple: principleList.find((p) => p.matchedTerms.includes(term)) ?? null,
+    topPrinciple: decisivePrinciples(principleList).find((p) => p.matchedTerms.includes(term)) ?? null,
     searchedAndEmpty: !termsWithHits.has(term),
   }));
 
@@ -4240,7 +4268,7 @@ async function analyzeCaseCore(
       return {
         laws: finalLawList.slice(0, DISPLAY_CAP),
         cases: finalCaseList.slice(0, DISPLAY_CAP),
-        principles: principleList.slice(0, DISPLAY_CAP),
+        principles: capPrinciples(principleList, DISPLAY_CAP),
         outOfScopeCount,
         noConfidentMatch: false,
         hasAnyResults: lawList.length > 0 || caseList.length > 0 || principleList.length > 0,
