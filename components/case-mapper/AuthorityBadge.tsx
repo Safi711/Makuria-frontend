@@ -2,7 +2,8 @@ import { Locale, t } from "@/lib/i18n";
 import type { AuthorityLevel } from "@/lib/case-mapper/analyze";
 
 /**
- * Case authority strength badge. Reads `cases.authority_status`
+ * Case authority strength badge. `verified` follows the ruling text (`cases.verified`),
+ * the other levels `cases.authority_status`
  * (good_law / limited / overruled / under_review / null) — a real,
  * existing field, not a new status invented for Case Mapper. `overruled`
  * gets its own visually distinct (red) treatment: a case must never look

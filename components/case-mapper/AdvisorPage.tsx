@@ -5,6 +5,8 @@ import { ReportError } from "@/components/ReportError";
 import { CRIMINAL_ACT_SLUG, precedentEraNotice } from "@/lib/case-mapper/precedent-era.mjs";
 import { t, type Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
+import { ForceNotice } from "@/components/ForceNotice";
+import { forceNoticeIds } from "@/lib/force-notice.mjs";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
 import { AuthorityBadge } from "@/components/case-mapper/AuthorityBadge";
 import { Highlight } from "@/components/case-mapper/Highlight";
@@ -300,10 +302,13 @@ function FullTextLink({ href, label }: { href: string; label: string }) {
 function LawRow({
   locale,
   law,
+  forceNotice,
   matchedTermsOverride,
 }: {
   locale: Locale;
   law: RetrievedAuthority;
+  /** Ids of the articles whose force is not fully verified (display only). */
+  forceNotice: ReadonlySet<string>;
   matchedTermsOverride?: string;
 }) {
   const href =
@@ -332,6 +337,7 @@ function LawRow({
             legal_status overrides the law-level force badge when present. */}
         <ArticleLegalStatusBadge legalStatus={law.legalStatus} force={law.force} locale={locale} />
       </div>
+      {law.type === "article" && forceNotice.has(law.id) && <ForceNotice locale={locale} className="mb-2" />}
 
       <p className="mb-2 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
         <Highlight html={law.excerptHtml} />
@@ -372,7 +378,17 @@ function LawRow({
 }
 
 /** One open point for the lawyer (discuss), never mixed into ranked laws. */
-function DiscussCard({ locale, item, className = "mt-5" }: { locale: Locale; item: DiscussItem; className?: string }) {
+function DiscussCard({
+  locale,
+  item,
+  forceNotice,
+  className = "mt-5",
+}: {
+  locale: Locale;
+  item: DiscussItem;
+  forceNotice: ReadonlySet<string>;
+  className?: string;
+}) {
   return (
     <section
       className={`${className} rounded-2xl border p-5 sm:p-6`}
@@ -427,6 +443,7 @@ function DiscussCard({ locale, item, className = "mt-5" }: { locale: Locale; ite
               key={law.id}
               locale={locale}
               law={law}
+              forceNotice={forceNotice}
             />
           ))}
         </ul>
@@ -879,6 +896,15 @@ export async function AdvisorPage({
     }
   }
 
+  // After the analysis is finished: which of the articles it shows carry the
+  // «force not fully verified» notice. The result itself is not touched.
+  const shownArticles = result
+    ? [...result.laws, ...(result.discuss ?? []).flatMap((d) => d.articles)].filter((a) => a.type === "article")
+    : [];
+  const forceNotice: ReadonlySet<string> = shownArticles.length
+    ? await forceNoticeIds(await createClient(), shownArticles)
+    : new Set<string>();
+
   const hasResult = Boolean(result);
   // Analytics (safi, 12 Dec 2026): a fresh analysis counts as a conversion when
   // it found something. Only the outcome is sent, never the facts; the hash
@@ -1164,7 +1190,7 @@ export async function AdvisorPage({
           {/* Temporal conflict of laws: shown first, above the result cards, so the
               reasoning steps are read before the provisions (safi, 2026-12-14). */}
           {result?.discuss?.filter((item) => item.concept === TEMPORAL_CONCEPT).map((item) => (
-            <DiscussCard key={item.concept} locale={locale} item={item} className="mt-2 mb-5" />
+            <DiscussCard forceNotice={forceNotice} key={item.concept} locale={locale} item={item} className="mt-2 mb-5" />
           ))}
 
           {/* `items-start`: without it the grid stretches every card to the
@@ -1187,7 +1213,7 @@ export async function AdvisorPage({
               ) : (
                 <ul className="mt-4 space-y-3">
                   {result.laws.map((law) => (
-                    <LawRow key={law.id} locale={locale} law={law} />
+                    <LawRow key={law.id} locale={locale} law={law} forceNotice={forceNotice} />
                   ))}
                 </ul>
               )}
@@ -1254,7 +1280,7 @@ export async function AdvisorPage({
 
           {/* 4 — open point for the lawyer (discuss), never mixed into ranked laws */}
           {result?.discuss?.filter((item) => item.concept !== TEMPORAL_CONCEPT).map((item) => (
-            <DiscussCard key={item.concept} locale={locale} item={item} />
+            <DiscussCard forceNotice={forceNotice} key={item.concept} locale={locale} item={item} />
           ))}
         </div>
 

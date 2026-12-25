@@ -6,6 +6,8 @@ import { synonymVariants, mergeVariantResults } from "@/lib/search-synonyms";
 import { preferCoreLaws } from "@/lib/search-priority";
 import { westernDigits } from "@/lib/site";
 import { sendSearchToAdvisor } from "@/app/abu-rannat/actions";
+import { ForceNotice } from "@/components/ForceNotice";
+import { forceNoticeIds } from "@/lib/force-notice.mjs";
 import { articlePath } from "@/lib/share";
 
 const RESULT_LIMIT = 100;
@@ -121,6 +123,13 @@ export default async function SearchPage(props: PageProps<"/search">) {
       RESULT_LIMIT
     )
   );
+  // Read after the results are ranked and used only to print the notice.
+  const forceNotice = await forceNoticeIds(
+    supabase,
+    results
+      .filter((r) => r.result_type === "article")
+      .map((r) => ({ id: r.entity_id, legalStatus: r.legal_status }))
+  );
   const underReview = results.filter(isUnderReview);
   const inForce = results.filter(
     (r) => !isUnderReview(r) && (r.status_rank ?? IN_FORCE) === IN_FORCE
@@ -196,6 +205,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
         </p>
 
         {row.subtitle && <p className="text-xs text-neutral-500">{row.subtitle}</p>}
+        {forceNotice.has(row.entity_id) && <ForceNotice locale={locale} className="mt-2" />}
 
         {row.snippet && (
           <p

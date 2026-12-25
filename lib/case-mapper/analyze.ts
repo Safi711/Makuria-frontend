@@ -7,6 +7,7 @@ import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "./principle-semantic";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
+import { authorityLevel } from "./authority-level.mjs";
 import { caseAuthority as documentAuthority, authoritySummary, type DocumentKind } from "@/lib/case-authority.mjs";
 import {
   analyzeTemporal,
@@ -177,10 +178,10 @@ export type CaseMapperInput = {
 };
 
 export type AuthorityLevel =
-  | "verified" // good_law / verified boolean true
+  | "verified" // the text itself is verified (cases.verified)
   | "needs_review" // under_review / limited
   | "overruled" // overruled — must never read as good authority
-  | "unverified"; // no status recorded
+  | "unverified"; // text not verified yet, whatever its authority status
 
 /** Legal force of the law an article belongs to. A provision of a repealed
  * law must never be shown as if it were live authority — this rides along
@@ -1556,15 +1557,6 @@ export function buildFactsExcerpt(
   return { excerpt: trimmed.slice(0, cut).trim(), truncated: true };
 }
 
-function caseAuthority(row: { verified: boolean | null; authority_status: string | null }): AuthorityLevel {
-  const status = row.authority_status;
-  if (status === "good_law") return "verified";
-  if (status === "overruled") return "overruled";
-  if (status === "limited" || status === "under_review") return "needs_review";
-  if (row.verified) return "verified";
-  return "unverified";
-}
-
 type CourtRow = { id: string; name_ar: string | null; slug: string | null; court_type: string | null };
 
 /** Sudanese rulings first: an international or foreign document is never
@@ -2504,7 +2496,7 @@ async function analyzeCriminalConceptMap(
     c.caseNumber = d.case_number ?? c.caseNumber;
     c.principle = d.principle_ar ?? null;
     c.sourceUrl = d.source_url ?? null;
-    c.authority = caseAuthority(d);
+    c.authority = authorityLevel(d);
     {
       const doc = documentAuthority({
         authority_note_ar: d.authority_note_ar,
@@ -2717,7 +2709,7 @@ async function withPrincipleRulings(supabase: SupabaseClient, result: CaseMapRes
       caseNumber: row?.case_number ?? e.citation ?? null,
       principle: holding,
       excerptHtml: "",
-      authority: row ? caseAuthority(row) : "unverified",
+      authority: row ? authorityLevel(row) : "unverified",
       slug: row?.slug ?? null,
       sourceUrl,
       matchedTerms: [],
@@ -2908,7 +2900,7 @@ async function temporalPrecedents(
       principle,
       // Same text as the principle, so the card does not print it twice.
       excerptHtml: principle ?? "",
-      authority: row ? caseAuthority(row) : "unverified",
+      authority: row ? authorityLevel(row) : "unverified",
       slug: row?.slug ?? null,
       sourceUrl: row?.source_url ?? (e.citation ? CITATION_ONLY_SOURCES[e.citation] ?? null : null),
       matchedTerms: [TEMPORAL_MATCH_TERM],
@@ -4184,7 +4176,7 @@ async function analyzeCaseCore(
     c.caseNumber = d.case_number ?? c.caseNumber;
     c.principle = d.principle_ar ?? null;
     c.sourceUrl = d.source_url ?? null;
-    c.authority = caseAuthority(d);
+    c.authority = authorityLevel(d);
     {
       const doc = documentAuthority({
         authority_note_ar: d.authority_note_ar,
