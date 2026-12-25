@@ -18,7 +18,7 @@ import {
   PRINCIPLE_RULINGS_TITLE_AR,
   RESERVED_RULING_AR,
 } from "@/lib/case-mapper/principle-rulings.mjs";
-import { PENDING_BASIS_AR, RESEARCH_LEADS_INTRO_AR, RESEARCH_LEADS_TITLE_AR } from "@/lib/case-mapper/ruling-separation.mjs";
+import { RESEARCH_LEADS_INTRO_AR, RESEARCH_LEADS_TITLE_AR } from "@/lib/case-mapper/ruling-separation.mjs";
 import { AbuRannatSeal } from "@/components/case-mapper/AbuRannatSeal";
 import AbuRannatStamp from "@/components/AbuRannatStamp";
 import { analyzeCase } from "@/lib/case-mapper/analyze";
@@ -604,9 +604,6 @@ function PrincipleRow({ locale, p }: { locale: Locale; p: RetrievedPrinciple }) 
         <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
           {(() => { const t = p.summary; if (t.length <= 220) return t; const cut = t.lastIndexOf(" ", 220); return (cut > 0 ? t.slice(0, cut) : t.slice(0, 220)) + "…"; })()}
         </p>
-      )}
-      {p.pendingBasis && (
-        <p className="mt-2 text-xs font-medium leading-relaxed" style={{ color: "var(--cm-text-2)" }}>تنبيه: {PENDING_BASIS_AR}</p>
       )}
       <PrincipleCautions cautions={p.cautions} />
       {p.practiceLimit && (

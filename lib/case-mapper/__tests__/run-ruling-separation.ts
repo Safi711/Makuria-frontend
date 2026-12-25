@@ -84,7 +84,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
  * research leads and the pending rulings themselves, which may be shown. */
 const answer = (r: CaseMapResult) => JSON.stringify({
   laws: r.laws.map((l) => l.id),
-  principles: r.principles.map((p) => [p.slug, p.pendingBasis ?? null]),
+  principles: r.principles.map((p) => p.slug),
   cases: r.cases.filter((c) => !pending.has(c.id) && c.pending !== true).map((c) => c.id),
   issues: r.issues.map((i) => [i.term, i.topLaw?.id ?? null, i.topPrinciple?.slug ?? null, i.topCase?.id ?? null]),
   open: (r.discuss ?? []).map((d) => [d.concept, d.articles.map((a) => a.id)]),
@@ -103,6 +103,10 @@ async function main() {
   if (!ps?.length || !all.length) throw new Error("published data not read");
   pending = new Set(all.filter((c) => isPendingRuling(Boolean(c.verified), c.authority_status)).map((c) => c.id));
 
+  const { data: links } = await supabase.from("legal_principle_events").select("principle_id,case_id").not("case_id", "is", null);
+  if (!links?.length) throw new Error("principle links not read");
+  const settledBasis = new Set(links.filter((l) => !pending.has(l.case_id)).map((l) => l.principle_id));
+
   type S = { path: string; facts: string; keywords?: string };
   const gist = (s: string | null) => (s ?? "").replace(/<[^>]+>/g, " ").split(/\s+/).slice(0, 18).join(" ");
   const scenarios: S[] = [
@@ -112,7 +116,7 @@ async function main() {
     { path: "temporal", facts: "أبرمنا عقد بيع سنة 1980 قبل إلغاء القانون القديم وصدور القانون الجديد، فأي قانون يسري على العقد؟" },
   ];
 
-  const t = { scenarios: scenarios.length, pendingRulings: pending.size, changedWithSwitchOff: 0, changedWithSwitchOffByRemovalAlone: 0, changedWithSwitchOn: 0, leadsShown: 0, pendingLeadsIssue: 0, pendingShownUnmarked: 0, pendingBasisMarked: 0, emptyAnswer: 0 };
+  const t = { scenarios: scenarios.length, pendingRulings: pending.size, changedWithSwitchOff: 0, changedWithSwitchOffByRemovalAlone: 0, changedWithSwitchOn: 0, leadsShown: 0, pendingLeadsIssue: 0, pendingShownUnmarked: 0, pendingBasisInAnswer: 0, emptyAnswer: 0 };
   const byPathOff: Record<string, number> = {};
   const fails: string[] = [];
   const run = async (s: S, on: boolean, m: Mode) => {
@@ -139,7 +143,9 @@ async function main() {
       if (r.issues.some((i) => i.topCase && pending.has(i.topCase.id))) { t.pendingLeadsIssue++; fails.push(`pending ruling leads: ${s.facts.slice(0, 60)}`); }
       if (r.cases.some((c) => pending.has(c.id) && (!c.pending || c.authority === "verified"))) { t.pendingShownUnmarked++; fails.push(`pending ruling not marked: ${s.facts.slice(0, 60)}`); }
     }
-    t.pendingBasisMarked += on[0].principles.filter((p) => p.pendingBasis).length;
+    if (on[0].principles.some((p) => !settledBasis.has(p.id)) || on[0].issues.some((i) => i.topPrinciple && !settledBasis.has(i.topPrinciple.id))) {
+      t.pendingBasisInAnswer++; fails.push(`principle with pending rulings only is in the answer: ${s.facts.slice(0, 60)}`);
+    }
     if (!on[0].principles.length) t.emptyAnswer++;
   }
   console.log(JSON.stringify({ ...t, byPathOff }, null, 1));

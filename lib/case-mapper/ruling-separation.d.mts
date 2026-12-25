@@ -8,10 +8,14 @@ export type BasisContext<T extends Row> = { principles: T[]; rulings: Map<string
 export const MAX_LEADS: number;
 export const RESEARCH_LEADS_TITLE_AR: string;
 export const RESEARCH_LEADS_INTRO_AR: string;
-export const PENDING_BASIS_AR: string;
 export function pendingRulingsSearchOnly(): boolean;
 export function basisView<T extends Row>(ctx: Ctx<T>): BasisContext<T>;
 export function hasOnlyPendingRulings<T extends Row>(ctx: Ctx<T>, principleId: string): boolean;
+type Lead = { id: string; title: string; category: string | null; slug: string | null; fromAnswer?: boolean };
+export function splitPendingBasis<P extends Lead, I extends { topPrinciple: P | null }>(
+  answer: { principles: P[]; issues: I[]; researchLeads?: Lead[] },
+  onlyPending: (principleId: string) => boolean,
+): { principles: P[]; issues: I[]; leads: Lead[] };
 export function discoverLeads<T extends Row>(
   ctx: Ctx<T>,
   fullScores: Map<string, number>,
