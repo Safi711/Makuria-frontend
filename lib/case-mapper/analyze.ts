@@ -206,6 +206,9 @@ export type RetrievedAuthority = {
   /** Temporal engine (test environment only, behind TEMPORAL_ENGINE): which version of this
    * article was in force at the incident date, and how sure that is. Absent in production. */
   asOf?: LawAsOfView;
+  /** Articles by legal issue (test environment only, behind ARTICLE_ISSUES): how the
+   * article relates to the facts, and the missing fact its result depends on. */
+  applicability?: { grade: "direct" | "conditional" | "supporting"; question: string | null };
 };
 
 export type LawAsOfView = {
@@ -3658,6 +3661,16 @@ async function analyzeCaseCore(
   // returns null and the text search below runs exactly as before.
   if (!input.keywords?.trim()) {
     const sem = await semanticSearch(supabase, input.facts, 7);
+    if (sem?.byIssue && sem.hits.length === 0) {
+      // Every candidate was graded unrelated: say so, never fill the gap with
+      // the nearest text (safi, 25 Dec 2026). Test environment only.
+      return {
+        factsExcerpt: excerpt, factsIsTruncated: truncated, caseTypeLens: null, inferredCaseType: null,
+        issues: [], laws: [], cases: [], principles: [], outOfScopeCount: 0,
+        noConfidentMatch: true, hasAnyResults: false,
+        ...(civilDiscussItems.length > 0 ? { discuss: civilDiscussItems } : {}),
+      };
+    }
     if (sem && sem.hits.length > 0) {
       const ids = sem.hits.map((h) => h.articleId);
       const { data: metaRows } = await supabase
@@ -3720,6 +3733,7 @@ async function analyzeCaseCore(
           legalStatus: h.legalStatus,
           statusNote: m?.status_note_ar ?? null,
           matchedTerms: [SEM_TERM], rank: 100 - i, inScope: true,
+          ...(h.applicability ? { applicability: h.applicability } : {}),
         };
       });
       return {

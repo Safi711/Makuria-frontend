@@ -326,6 +326,17 @@ function LawRow({
         <Highlight html={law.excerptHtml} />
       </p>
 
+      {/* Articles by legal issue — test environment only (ARTICLE_ISSUES). */}
+      {law.applicability && (
+        <p className="mb-2 text-xs leading-relaxed" style={{ color: "var(--cm-text)" }}>
+          <strong>
+            {law.applicability.grade === "direct" ? "صلة مباشرة بالوقائع"
+              : law.applicability.grade === "conditional" ? "صلة مشروطة بواقعة لم تُذكر" : "نص مساند"}
+          </strong>
+          {law.applicability.question && <> · تتوقف النتيجة على: {law.applicability.question}</>}
+        </p>
+      )}
+
       {/* The repeal / status note. Given a real background rather than a bare
           hairline border: on the first render it was all but invisible, and
           «أُلغي بموجب القانون رقم ٣ لسنة ٢٠١٥، المادة ٥٤» is the single most

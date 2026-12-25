@@ -1,0 +1,59 @@
+// Whole search path with the network and database stubbed. No model is called.
+// Run: npx -y tsx lib/case-mapper/__tests__/test-article-issues-wiring.ts
+import { semanticSearch, type IssueTrace } from "../semantic-search";
+
+let bad = 0, n = 0;
+const ok = (name: string, c: boolean) => { n++; if (!c) bad++; console.log(`${c ? "✓" : "✗"} ${name}`); };
+const row = (num: string) => ({ article_id: `id${num}`, law_slug: "civil-transactions-1984", law_title: "قانون المعاملات المدنية", article_number: num, title_ar: `ع${num}`, content_ar: `نص ${num}`, legal_status: "in_force", similarity: 0.5 });
+const POOL = ["315", "369", "695", "363", "648", "320", "312", "318", "373"].map(row);
+let db = 0, calls: string[] = [], gradeText: string | null = null, splitText = "هل يجوز للمستعير أن يؤجر الشيء المعار؟\nما حكم ضمان المستعير لتلف العارية؟";
+
+globalThis.fetch = (async (url: string, init: { body: string }) => {
+  const b = JSON.parse(init.body);
+  const json = (x: unknown) => new Response(JSON.stringify(x), { status: 200 });
+  if (url.includes("anthropic")) {
+    const sys: string = b.system;
+    const kind = sys.includes("حدد درجة") ? "grade" : sys.includes("استخرج المسائل") ? "split" : b.max_tokens === 5 ? "check" : "rewrite";
+    calls.push(kind);
+    if (kind === "grade") {
+      const nums = [...(b.messages[0].content as string).matchAll(/^(\d+)\. قانون.*المادة (\d+)/gm)];
+      return json({ content: [{ text: gradeText ?? nums.map((m) => `${m[1]} | ${({ "373": "مباشرة | هل أذنت لصديقك بتأجيرها؟", "315": "مباشرة | -", "363": "مشروطة | هل قصّر؟" } as Record<string, string>)[m[2]] ?? "لا صلة | -"}`).join("\n") }], usage: { input_tokens: 10, output_tokens: 5 } });
+    }
+    return json({ content: [{ text: kind === "check" ? "نعم" : kind === "split" ? splitText : "صياغة" }], usage: { input_tokens: 1, output_tokens: 1 } });
+  }
+  if (url.includes("embeddings")) { calls.push("embed"); return json({ data: b.input.map(() => ({ embedding: [0.1, 0.2] })), usage: { total_tokens: 3 } }); }
+  calls.push("rerank");
+  // The blended query ranks 373 last; an issue question ranks it first.
+  const docs: string[] = b.documents, single = docs.map((_, i) => i);
+  if ((b.query as string).startsWith("هل يجوز")) single.reverse();
+  return json({ data: single.slice(0, b.top_k).map((index, k) => ({ index, relevance_score: 0.9 - k / 20 })), usage: { total_tokens: 7 } });
+}) as unknown as typeof fetch;
+const supabase = { rpc: async () => { db++; return { data: POOL, error: null }; } } as never;
+process.env.ANTHROPIC_API_KEY = "x"; process.env.VOYAGE_API_KEY = `pa-${"x".repeat(30)}`;
+const run = async (env: Record<string, string | undefined>) => {
+  delete process.env.ARTICLE_ISSUES; delete process.env.VERCEL_ENV;
+  for (const [k, v] of Object.entries(env)) if (v) process.env[k] = v;
+  db = 0; calls = []; let trace: IssueTrace | null = null;
+  const r = await semanticSearch(supabase, "سلفت صديقي عربتي وأجرها وتلفت", 7, { onTrace: (t) => { trace = t; } });
+  return { nums: r!.hits.map((h) => h.articleNumber), r: r!, trace: trace as IssueTrace | null };
+};
+const today = "315,369,695,363,648,320,312";
+
+(async () => {
+  const off = await run({});
+  ok("switch off: today's seven, 373 missing", off.nums.join() === today && off.r.hits.every((h) => !h.applicability));
+  ok("switch off: one database search, no new model call", db === 1 && !calls.includes("split") && !calls.includes("grade"));
+  const prod = await run({ ARTICLE_ISSUES: "1", VERCEL_ENV: "production" });
+  ok("production with the switch set: unchanged", prod.nums.join() === today && db === 1 && !calls.includes("split"));
+  const on = await run({ ARTICLE_ISSUES: "1", VERCEL_ENV: "preview" });
+  ok("switch on: 373 shown as direct with its question", on.r.hits.some((h) => h.articleNumber === "373" && h.applicability?.grade === "direct" && !!h.applicability.question));
+  ok("switch on: unrelated articles are gone", !on.nums.includes("695") && !on.nums.includes("312"));
+  ok("switch on: one extra search per issue", db === 3);
+  ok("trace keeps today's result for comparison", on.trace?.baseHits.map((h) => h.articleNumber).join() === today);
+  gradeText = "لا أستطيع"; const f1 = await run({ ARTICLE_ISSUES: "1" });
+  ok("unusable grading: today's result", f1.nums.join() === today && !!f1.trace?.fallback);
+  gradeText = null; splitText = ""; const f2 = await run({ ARTICLE_ISSUES: "1" });
+  ok("no issues returned: today's result, no extra search", f2.nums.join() === today && db === 1);
+  console.log(`${n - bad}/${n} passed`);
+  process.exit(bad ? 1 : 0);
+})();

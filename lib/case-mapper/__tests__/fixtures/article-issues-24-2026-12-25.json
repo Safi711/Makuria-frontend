@@ -1,0 +1,464 @@
+{
+ "date": "2026-12-25",
+ "law": "civil-transactions-1984",
+ "facts_sha256": "0e423160ec222cb8c56481cbd9ff9927f799481ee05ce1b98da2e60126d1ea2c",
+ "status": "gold: safi's review 2026-12-25 20:17 UTC; articles coded from safi's notes by Claude, notes kept verbatim",
+ "items": [
+  {
+   "id": "mi01",
+   "split": "dev",
+   "facts": "أجّرت مولد الكهرباء بتاعي لزول شهرين، وهو قام أجّره لصاحب مطعم بقروش أكتر، والمولد احترق وهو عند صاحب المطعم.",
+   "gold": {
+    "direct": [
+     "320",
+     "315"
+    ],
+    "conditional": [],
+    "supporting": [],
+    "excluded": [
+     "373"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi02",
+   "split": "test",
+   "facts": "قبل ما أسافر خليت دهبي أمانة عند جارتي، وهي أدته لأختها تحفظه ليها، والدهب اتسرق من بيت الأخت.",
+   "gold": {
+    "direct": [
+     "449"
+    ],
+    "conditional": [],
+    "supporting": [],
+    "excluded": [
+     "363"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi03",
+   "split": "dev",
+   "facts": "خليت ركشتي وديعة عند ود عمي لحدي ما أرجع من السفر، لقيته شغّلها في المواصلات والمكنة خربت.",
+   "gold": {
+    "direct": [
+     "449"
+    ],
+    "conditional": [
+     "450"
+    ],
+    "supporting": [],
+    "excluded": [
+     "372",
+     "315"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi04",
+   "split": "test",
+   "facts": "وكّلت سمسار يبيع لي قطعة أرض، والسمسار كلّف زول تاني يبيعها بدله، والزول التاني قبض العربون واختفى.",
+   "gold": {
+    "direct": [
+     "424"
+    ],
+    "conditional": [
+     "426",
+     "437"
+    ],
+    "supporting": [],
+    "excluded": [
+     "392"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi05",
+   "split": "test",
+   "facts": "أديت ود خالي توكيل يبيع عربيتي، فباعها لزوجته بسعر أقل من السوق.",
+   "gold": {
+    "direct": [
+     "434",
+     "433"
+    ],
+    "conditional": [],
+    "supporting": [],
+    "excluded": [],
+    "notLeading": [
+     "227"
+    ]
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi06",
+   "split": "test",
+   "facts": "اتفقت مع مقاول يبني لي سور البيت، وهو سلّم الشغل لمقاول تاني من غير ما يكلمني، وبعد شهر السور وقع.",
+   "gold": {
+    "direct": [
+     "392",
+     "393",
+     "384"
+    ],
+    "conditional": [],
+    "supporting": [],
+    "excluded": [
+     "424"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi07",
+   "split": "dev",
+   "facts": "أنا مقاول كهرباء، اشتغلت في بيت بطلب من المقاول الرئيسي، وهو ما أداني حقي. عايز أطالب صاحب البيت طوالي.",
+   "gold": {
+    "direct": [
+     "394",
+     "389"
+    ],
+    "conditional": [],
+    "supporting": [],
+    "excluded": [],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi08",
+   "split": "test",
+   "facts": "أديت النجار خشب من عندي يعمل لي سرير، والصبي الشغال معاه نسى المكواة مولعة والخشب اتحرق.",
+   "gold": {
+    "direct": [
+     "381"
+    ],
+    "conditional": [
+     "146"
+    ],
+    "supporting": [
+     "384"
+    ],
+    "excluded": [
+     "369"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi09",
+   "split": "test",
+   "facts": "أنا صاحب شركة توزيع. السواق بتاعنا وهو ماشي يوصل بضاعة صدم كشك زول، والشركة دفعت التعويض. هل بقدر أرجع على السواق؟",
+   "gold": {
+    "direct": [
+     "147",
+     "146"
+    ],
+    "conditional": [],
+    "supporting": [],
+    "excluded": [
+     "482"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "معتمدة"
+  },
+  {
+   "id": "mi10",
+   "split": "test",
+   "facts": "أديت صاحبي قروش يتاجر بيها مضاربة والربح بيناتنا، وهو سلّف نص المبلغ لأخوه وأخوه ما رجّعه.",
+   "gold": {
+    "direct": [
+     "270"
+    ],
+    "conditional": [
+     "269"
+    ],
+    "supporting": [],
+    "excluded": [],
+    "notLeading": [
+     "284"
+    ]
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi11",
+   "split": "dev",
+   "facts": "دخلت مع زول مضاربة بقروشه وشغلي أنا، والتجارة خسرت من غير تقصير مني، وهسي عايزني أدفع نص الخسارة.",
+   "gold": {
+    "direct": [
+     "271"
+    ],
+    "conditional": [],
+    "supporting": [],
+    "excluded": [
+     "249"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "معتمدة"
+  },
+  {
+   "id": "mi12",
+   "split": "test",
+   "facts": "كنت مسافر وأخوي باع عربيتي لتاجر من غير ما يكلمني، والتاجر باعها لزول تالت.",
+   "gold": {
+    "direct": [
+     "227"
+    ],
+    "conditional": [
+     "198",
+     "613",
+     "189"
+    ],
+    "supporting": [],
+    "excluded": [
+     "434"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi13",
+   "split": "test",
+   "facts": "ورثنا بيت أنا وإخواني ولسه ما قسمناه، وواحد فينا باع الدكان القدامي لزول غريب.",
+   "gold": {
+    "direct": [
+     "533"
+    ],
+    "conditional": [
+     "664"
+    ],
+    "supporting": [],
+    "excluded": [],
+    "notLeading": [
+     "227"
+    ]
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi14",
+   "split": "dev",
+   "facts": "البيت ورثة بيني وبين أخواتي، والسقف كان حيقع فصلحته من جيبي، وهن رافضات يدفعن معاي.",
+   "gold": {
+    "direct": [
+     "534",
+     "536"
+    ],
+    "conditional": [],
+    "supporting": [],
+    "excluded": [
+     "309"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "معتمدة"
+  },
+  {
+   "id": "mi15",
+   "split": "test",
+   "facts": "ضمنت صاحبي في سلفية من تاجر، وصاحبي ما دفع، فدفعت أنا للتاجر كل المبلغ. عايز حقي من صاحبي.",
+   "gold": {
+    "direct": [
+     "501"
+    ],
+    "conditional": [],
+    "supporting": [
+     "493",
+     "502"
+    ],
+    "excluded": [],
+    "notLeading": [
+     "284"
+    ]
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi16",
+   "split": "test",
+   "facts": "أنا واتنين ضمنّا زول في دين، والدائن طالبني براي بكل المبلغ ودفعته.",
+   "gold": {
+    "direct": [
+     "498"
+    ],
+    "conditional": [
+     "501"
+    ],
+    "supporting": [],
+    "excluded": [
+     "151"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi17",
+   "split": "test",
+   "facts": "مأجّر حفّار من زول لسنة كاملة، وبعد تلاتة شهور باعه، والمشتري الجديد عايز يشيله مني هسي.",
+   "gold": {
+    "direct": [
+     "314"
+    ],
+    "conditional": [],
+    "supporting": [],
+    "excluded": [
+     "227"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "معتمدة"
+  },
+  {
+   "id": "mi18",
+   "split": "test",
+   "facts": "زوجتي أدت عربيتي لأخوها يمشي بيها مشوار وأنا مسافر، وعمل بيها حادث واتكسرت.",
+   "gold": {
+    "direct": [
+     "365"
+    ],
+    "conditional": [
+     "369",
+     "363"
+    ],
+    "supporting": [],
+    "excluded": [
+     "373"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi19",
+   "split": "dev",
+   "facts": "نزلت في فندق وسلّمت اللابتوب للاستقبال يحفظوه، ولما طلبته قالوا ضاع.",
+   "gold": {
+    "direct": [
+     "459"
+    ],
+    "conditional": [],
+    "supporting": [],
+    "excluded": [
+     "369"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi20",
+   "split": "test",
+   "facts": "جاري مسافر وماسورة بيته انفجرت والموية ماشة على الشارع، جبت سباك وصلحتها ودفعت من جيبي. جاري رافض يرجع لي القروش.",
+   "gold": {
+    "direct": [
+     "167",
+     "172",
+     "175",
+     "171"
+    ],
+    "conditional": [
+     "170"
+    ],
+    "supporting": [],
+    "excluded": [],
+    "notLeading": [
+     "309",
+     "439"
+    ]
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi21",
+   "split": "dev",
+   "facts": "سلفت صاحبي كاميرتي وقلت ليه أجّرها لو داير، فأجّرها لمصور والمصور وقعت منه وانكسرت.",
+   "gold": {
+    "direct": [
+     "373",
+     "315"
+    ],
+    "conditional": [
+     "363",
+     "369"
+    ],
+    "supporting": [],
+    "excluded": [],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi22",
+   "split": "test",
+   "facts": "سلفت جاري مولد، ولما سافر خلاه أمانة عند أخوه، والبيت كله احترق بالتماس كهربائي من الشارع والمولد راح.",
+   "gold": {
+    "direct": [
+     "373",
+     "363"
+    ],
+    "conditional": [
+     "449"
+    ],
+    "supporting": [],
+    "excluded": [],
+    "notLeading": []
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi23",
+   "split": "dev",
+   "facts": "أبوي وهب لي عربية واستلمتها، وبعد سنة بعتها، وهسي عايز يرجع في الهبة.",
+   "gold": {
+    "direct": [
+     "243"
+    ],
+    "conditional": [
+     "237"
+    ],
+    "supporting": [],
+    "excluded": [
+     "227"
+    ],
+    "notLeading": [
+     "240",
+     "241"
+    ]
+   },
+   "reviewed": "بتعديل"
+  },
+  {
+   "id": "mi24",
+   "split": "test",
+   "facts": "أخوي الساكن معاي في البيت صدم عربيتي بالغلط، وشركة التأمين دفعت لي وهسي عايزة ترفع قضية على أخوي.",
+   "gold": {
+    "direct": [
+     "482"
+    ],
+    "conditional": [
+     "483"
+    ],
+    "supporting": [],
+    "excluded": [
+     "147"
+    ],
+    "notLeading": []
+   },
+   "reviewed": "معتمدة"
+  }
+ ],
+ "gold_sha256": "7dc8128f0ded5e09bc2722815008fcb0e537a83fecf275c120fa6850886d00c6"
+}

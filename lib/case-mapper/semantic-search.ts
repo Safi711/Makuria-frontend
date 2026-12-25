@@ -12,6 +12,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { redactPII } from "./redact-pii.mjs";
 import { keepSemanticRow } from "./semantic-filters.mjs";
+import { articleIssuesEnabled, mergeCandidates, selectArticles, PER_ISSUE, type ArticleGrade } from "./article-issues-core.mjs";
+import { splitIssues, gradeArticles, type ModelUsage } from "./article-issues";
 
 export type SemanticHit = {
   articleId: string;
@@ -23,6 +25,21 @@ export type SemanticHit = {
   legalStatus: string | null;
   similarity: number;
   rerankScore: number;
+  /** Test environment only (ARTICLE_ISSUES): how the article relates to the
+   * facts, and the missing fact its result depends on. */
+  applicability?: { grade: ArticleGrade; question: string | null };
+};
+
+/** What the per-issue step saw — for the evaluation route only. */
+export type IssueTrace = {
+  baseHits: SemanticHit[];
+  issues: string[];
+  pool: string[];
+  addedByIssueSearch: string[];
+  graded: Array<{ article: string; issue: number | null; grade: string; question: string | null }>;
+  usage: { haiku: ModelUsage; embedTokens: number; rerankTokens: number };
+  dbMs: number[];
+  fallback: string | null;
 };
 
 const POOL = 40;
@@ -114,7 +131,8 @@ export async function semanticSearch(
   supabase: SupabaseClient,
   rawFacts: string,
   topN = 5,
-): Promise<{ hits: SemanticHit[]; rewrite: string; query: string } | null> {
+  opts: { onTrace?: (t: IssueTrace) => void } = {},
+): Promise<{ hits: SemanticHit[]; rewrite: string; query: string; byIssue?: boolean } | null> {
   const anthropicKey = process.env.ANTHROPIC_API_KEY ?? "";
   const voyageKey = process.env.VOYAGE_API_KEY ?? "";
   if (!anthropicKey || !voyageKey) {
@@ -126,9 +144,11 @@ export async function semanticSearch(
     const facts = redactPII(rawFacts);
     // Run in parallel: the check adds no waiting time. A failed check counts as
     // "yes" so a network hiccup never hides articles.
-    const [issue, rewrite] = await Promise.all([
+    const perIssue = articleIssuesEnabled(process.env);
+    const [issue, rewrite, split] = await Promise.all([
       raisesLegalIssue(facts, anthropicKey).catch(() => true),
       rewriteFacts(facts, anthropicKey),
+      perIssue ? splitIssues(facts, anthropicKey).catch(() => null) : null,
     ]);
     if (!issue) return { hits: [], rewrite: "", query: "" };
     const query = rewrite ? `${rewrite}\n${facts}` : facts;
@@ -143,6 +163,7 @@ export async function semanticSearch(
     });
     const vec: number[] = emb.data[0].embedding;
 
+    const dbStart = Date.now();
     const { data, error } = await supabase.rpc("match_articles_v2", {
       p_embedding: `[${vec.join(",")}]`,
       p_count: POOL,
@@ -151,6 +172,7 @@ export async function semanticSearch(
       console.error(`[semantic_search] match_articles_v2: ${error?.message ?? "no rows"}`);
       return null;
     }
+    const dbMs = [Date.now() - dbStart];
     type Row = {
       article_id: string; law_slug: string; law_title: string; article_number: string | null;
       title_ar: string | null; content_ar: string | null; legal_status: string | null; similarity: number;
@@ -158,20 +180,80 @@ export async function semanticSearch(
     const rows = (data as Row[]).filter((r) => keepSemanticRow(r.law_slug, facts));
     if (rows.length === 0) return null;
 
-    const docs = rows.map((r) =>
-      `${r.law_title} — المادة ${r.article_number ?? ""}${r.title_ar ? ` (${r.title_ar})` : ""}\n${r.content_ar ?? ""}`);
+    const docOf = (r: Row) =>
+      `${r.law_title} — المادة ${r.article_number ?? ""}${r.title_ar ? ` (${r.title_ar})` : ""}\n${r.content_ar ?? ""}`;
+    const docs = rows.map(docOf);
     const rr = await postJsonVoyage("https://api.voyageai.com/v1/rerank", voyageH, {
       query, documents: docs, model: "rerank-2.5", top_k: Math.min(topN, rows.length),
     });
 
-    const hits: SemanticHit[] = (rr.data as Array<{ index: number; relevance_score: number }>).map((d) => {
-      const r = rows[d.index];
-      return {
-        articleId: r.article_id, lawSlug: r.law_slug, lawTitle: r.law_title,
-        articleNumber: r.article_number, titleAr: r.title_ar, contentAr: r.content_ar ?? "",
-        legalStatus: r.legal_status, similarity: r.similarity, rerankScore: d.relevance_score,
-      };
+    const toHit = (r: Row, rerankScore: number): SemanticHit => ({
+      articleId: r.article_id, lawSlug: r.law_slug, lawTitle: r.law_title,
+      articleNumber: r.article_number, titleAr: r.title_ar, contentAr: r.content_ar ?? "",
+      legalStatus: r.legal_status, similarity: r.similarity, rerankScore,
     });
+    const hits: SemanticHit[] = (rr.data as Array<{ index: number; relevance_score: number }>)
+      .map((d) => toHit(rows[d.index], d.relevance_score));
+
+    // ── Test environment only: articles by legal issue (article-issues-core.mjs).
+    // Any failure here leaves today's result exactly as it is.
+    if (perIssue) {
+      const nameOf = (r: Row) => `${r.law_slug}:${r.article_number ?? ""}`;
+      const trace: IssueTrace = {
+        baseHits: hits, issues: split?.issues ?? [], pool: rows.map(nameOf), addedByIssueSearch: [], graded: [],
+        usage: { haiku: { ...(split?.usage ?? { input: 0, output: 0 }) }, embedTokens: emb.usage?.total_tokens ?? 0, rerankTokens: rr.usage?.total_tokens ?? 0 },
+        dbMs, fallback: null,
+      };
+      try {
+        const issues = trace.issues;
+        if (!issues.length) throw new Error("no issues");
+        // Each issue also searches the corpus: an article about a second
+        // relation may be missing from the blended query's 40. One search at a
+        // time, so a question never puts parallel load on the database.
+        const ie = await postJsonVoyage("https://api.voyageai.com/v1/embeddings", voyageH, {
+          input: issues, model: "voyage-4", input_type: "query", output_dimension: 1024,
+        });
+        trace.usage.embedTokens += ie.usage?.total_tokens ?? 0;
+        const all = [...rows];
+        const seen = new Set(rows.map((r) => r.article_id));
+        for (const d of ie.data as Array<{ embedding: number[] }>) {
+          const t = Date.now();
+          const res = await supabase.rpc("match_articles_v2", { p_embedding: `[${d.embedding.join(",")}]`, p_count: 15 });
+          dbMs.push(Date.now() - t);
+          if (res.error) throw new Error(`issue search: ${res.error.message}`);
+          for (const r of (res.data ?? []) as Row[]) {
+            if (seen.has(r.article_id) || !keepSemanticRow(r.law_slug, facts)) continue;
+            seen.add(r.article_id); all.push(r); trace.addedByIssueSearch.push(nameOf(r));
+          }
+        }
+        const allDocs = all.map(docOf);
+        const lists = await Promise.all(issues.map(async (s) => {
+          const x = await postJsonVoyage("https://api.voyageai.com/v1/rerank", voyageH, {
+            query: s, documents: allDocs, model: "rerank-2.5", top_k: Math.min(PER_ISSUE, all.length),
+          });
+          trace.usage.rerankTokens += x.usage?.total_tokens ?? 0;
+          return (x.data as Array<{ index: number; relevance_score: number }>).map((d) => ({ id: all[d.index].article_id, score: d.relevance_score }));
+        }));
+        const byId = new Map(all.map((r) => [r.article_id, r]));
+        const candidates = mergeCandidates(lists, hits.map((h) => h.articleId));
+        const g = await gradeArticles(facts, issues, candidates.map((c) => docOf(byId.get(c.id)!)), anthropicKey);
+        trace.usage.haiku.input += g.usage.input; trace.usage.haiku.output += g.usage.output;
+        if (!g.verdicts) throw new Error("grading unusable");
+        trace.graded = candidates.map((c, i) => ({
+          article: nameOf(byId.get(c.id)!), issue: c.issue,
+          grade: g.verdicts!.get(i)?.grade ?? "ungraded", question: g.verdicts!.get(i)?.question ?? null,
+        }));
+        const chosen = selectArticles(candidates, g.verdicts).map((c) => ({
+          ...toHit(byId.get(c.id)!, c.score), applicability: { grade: c.grade, question: c.question },
+        }));
+        opts.onTrace?.(trace);
+        return { hits: chosen, rewrite, query, byIssue: true };
+      } catch (e) {
+        trace.fallback = String((e as Error)?.message ?? e).slice(0, 200);
+        console.error(`[article_issues] failed, using the usual result: ${trace.fallback}`);
+        opts.onTrace?.(trace);
+      }
+    }
     // `query` = the redacted restatement + redacted facts: the only form of the
     // visitor's text that any external service sees (also used for principles).
     return { hits, rewrite, query };

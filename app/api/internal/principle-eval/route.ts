@@ -1,6 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { semanticSearch } from "@/lib/case-mapper/semantic-search";
+import { semanticSearch, type IssueTrace, type SemanticHit } from "@/lib/case-mapper/semantic-search";
+import { articleIssuesEnabled } from "@/lib/case-mapper/article-issues-core.mjs";
+import issueSet from "@/lib/case-mapper/__tests__/fixtures/article-issues-24-2026-12-25.json";
+import approved from "@/scripts/abu-rannat-30.json";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "@/lib/case-mapper/principle-semantic";
 import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-heldout-2026-12-15.json";
 import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-dev-negatives-2026-12-15.json";
@@ -18,9 +21,41 @@ import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semanti
  */
 export const maxDuration = 300;
 
+/**
+ * Articles by legal issue vs today's result, from ONE run per case.
+ *   ?set=articles&group=dev|test|approved&offset=0   (always one case per call)
+ * Reads the live database: call it one at a time and stop at the first slow
+ * read (dbMs is returned). Needs ARTICLE_ISSUES=1 on the preview.
+ */
+async function articleEval(sp: URLSearchParams) {
+  if (!articleIssuesEnabled(process.env)) return NextResponse.json({ error: "ARTICLE_ISSUES is off" }, { status: 409 });
+  const group = sp.get("group") === "test" ? "test" : sp.get("group") === "approved" ? "approved" : "dev";
+  const items: Array<{ id: string; facts: string; gold: unknown }> = group === "approved"
+    ? (approved as Array<{ n: number; facts: string; gold: Record<string, string[]> | null }>)
+        .filter((c) => c.gold && !("criminal-law-1991" in c.gold)).map((c) => ({ id: `a${c.n}`, facts: c.facts, gold: c.gold }))
+    : issueSet.items.filter((c) => c.split === group).map((c) => ({ id: c.id, facts: c.facts, gold: c.gold }));
+  const offset = Math.max(0, Number(sp.get("offset") ?? 0) | 0);
+  const q = items[offset];
+  if (!q) return NextResponse.json({ group, total: items.length, done: true });
+  let trace: IssueTrace | null = null;
+  const t0 = Date.now();
+  const sem = await semanticSearch(await createClient(), q.facts, 7, { onTrace: (t) => { trace = t; } });
+  const tr = trace as IssueTrace | null;
+  const name = (h: SemanticHit) => `${h.lawSlug}:${h.articleNumber ?? ""}`;
+  const u = tr?.usage;
+  return NextResponse.json({
+    group, offset, total: items.length, id: q.id, gold: q.gold, ms: Date.now() - t0,
+    before: tr?.baseHits.map(name) ?? null,
+    after: sem?.hits.map((h) => ({ article: name(h), ...h.applicability })) ?? null,
+    rewrite: sem?.rewrite ?? null, issues: tr?.issues, pool: tr?.pool, added: tr?.addedByIssueSearch,
+    graded: tr?.graded, fallback: tr?.fallback ?? null, dbMs: tr?.dbMs, usage: u,
+  });
+}
+
 export async function GET(request: NextRequest) {
   if (process.env.VERCEL_ENV !== "preview") return new NextResponse(null, { status: 404 });
   const sp = request.nextUrl.searchParams;
+  if (sp.get("set") === "articles") return articleEval(sp);
   const set = sp.get("set") === "heldout" ? "heldout" : sp.get("set") === "devneg" ? "devneg" : "cases";
   const offset = Math.max(0, Number(sp.get("offset") ?? 0) | 0);
   const limit = Math.min(60, Math.max(1, Number(sp.get("limit") ?? 6) | 0));
