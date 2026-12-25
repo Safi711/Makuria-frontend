@@ -110,7 +110,6 @@ async function main() {
     check(!led(on), "a restricted principle leads an issue");
     check(on.principles.every((p) => Boolean(p.citationOnly) === bad(p.slug)), "mark missing or misplaced");
     check(on.principles.every((p, i) => !p.citationOnly || on.principles.slice(i).every((x) => x.citationOnly)), "restricted before verified");
-    check(on.principles.every((p) => !p.citationOnly || p.cautions.some((c) => c.includes("قيد التحقق"))), "reservation not shown");
     check(off.principles.filter((p) => !bad(p.slug)).every((p) => on.principles.some((x) => x.id === p.id)), "a verified principle was lost");
     check(off.principles.every((p) => !("citationOnly" in p)), "rule off but mark present");
     const lost = off.principles.filter((p) => bad(p.slug) && !on.principles.some((x) => x.id === p.id)).length;

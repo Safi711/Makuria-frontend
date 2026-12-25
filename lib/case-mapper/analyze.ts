@@ -43,7 +43,7 @@ function digestOf(
     summary: d.summary?.slice(0, 300) ?? null,
     cautions: d.cautions,
     practiceLimit: practiceLimit(title, d.summary, raw, status),
-    ...(citationOnlyEnabled() && isCitationOnly({ slug, current_status: status }) ? { citationOnly: true as const } : {}),
+    ...(citationOnlyEnabled() && isCitationOnly({ slug, current_status: status, summary_ar: raw }) ? { citationOnly: true as const } : {}),
   };
 }
 import { classifyPrecedent, type PrecedentRelevance } from "./precedent-relevance";
@@ -331,7 +331,8 @@ export type CaseMapResult = {
    * a "no confident match" message rather than the unrelated results. */
   noConfidentMatch: boolean;
   hasAnyResults: boolean;
-  /** True when restricted («قيد التحقق») principles are all that was found: the
+  /** True when restricted principles come with no verified principle, ruling or
+   * statute in force: the
    * page says no verified basis exists instead of presenting them as an answer. */
   citationOnlyBasis?: boolean;
   /** Open points for the lawyer — fetched from DISCUSS_CONCEPT_TO_ARTICLES,
