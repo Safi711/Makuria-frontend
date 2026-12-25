@@ -1,7 +1,7 @@
 {
-  "_note": "مسودات للمراجعة العلمية — غير موصولة بأبو رنات، لا تفعيل قبل الاعتماد والاختبار | v3 2026-12-25: safi 2nd review (risk file cols O/P) applied; approvals = design only; nothing activated. | v3.1 2026-12-25: safi 3rd review applied (review3 per branch); approvals = design only.",
+  "_note": "مسودات للمراجعة العلمية — غير موصولة بأبو رنات، لا تفعيل قبل الاعتماد والاختبار | v3 2026-12-25: safi 2nd review (risk file cols O/P) applied; approvals = design only; nothing activated. | v3.1 2026-12-25: safi 3rd review applied (review3 per branch); approvals = design only. | v3.2 2026-12-25: safi review 4 in project chat (13 branches one by one): all design-approved; 12ب stays suspended+excluded.",
   "batch": 2,
-  "version": "3.1",
+  "version": "3.2",
   "status": "revised",
   "date": "2026-12-25",
   "cards": [
@@ -404,7 +404,7 @@
       "verify": "«الحكم بأكثر من الطلب» لا يُعمم خارج الواقعة القضائية.",
       "branches": [
         {
-          "status": "revised",
+          "status": "approved_design",
           "issue": "استحقاق أجر العمل الإضافي",
           "note": "النسبة 1.5 للعادية و2 للعطلات الرسمية على الأساسي لا الإجمالي (م43(3)–(4)); التنازل باطل (م41). لا يُعمم الحكم بأكثر من الطلب. لا تعميم لسابقة 347/2012.",
           "elements": [
@@ -418,13 +418,13 @@
               "element": "أساس التكليف وحدوده (م43(1)): في الضرورة الطارئة 4 ساعات بعد العمل؛ وفي الاتفاق 4 ساعات يومياً أو 12 أسبوعياً وفق النص؛ مع قرار السلطة المختصة وم21(7) عند انطباقهما. تجاوز السقف لا يُسقط أجر العمل المؤدى آلياً",
               "enough": "—",
               "notEnough": "—",
-              "question": "—"
+              "question": "هل كان العمل الإضافي لضرورة طارئة أم باتفاق بينكما؟"
             },
             {
               "element": "اختيارية العمل الإضافي للنساء (م43(2))",
               "enough": "—",
               "notEnough": "—",
-              "question": "—"
+              "question": "(للعاملات فقط) هل كان العمل الإضافي باختيارك؟"
             },
             {
               "element": "نظام الأجر: عمولة أو غيرها؛ لا تسقط الحق ولا تصح الموافقة على التنازل (م41)",
@@ -462,6 +462,11 @@
             "sources": [
               "https://moj.gov.sd/sudanlaws/epub/EPUB/xhtml/s8zkcj.html"
             ]
+          },
+          "review4": {
+            "decision": "معتمدة",
+            "edits": "safi 25/12 15:27 UTC «Ok»: اعتماد تصميمي مع سؤالي أساس التكليف (العنصر 2) واختيارية الإضافي للعاملات (العنصر 3).",
+            "sources": []
           }
         }
       ]
