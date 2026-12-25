@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { caseAuthority as documentAuthority, authoritySummary } from "../case-authority.mjs";
+import { needsForceNotice } from "../force-notice.mjs";
 import {
   arabicCount,
   extractCitations,
@@ -53,6 +54,8 @@ export type SourceText = {
   status: string;
   statusOk: boolean;
   statusNote: string | null;
+  /** Force recorded but not fully verified. Shown to the reader; never changes a verdict. */
+  forceNotice?: boolean;
   href: string | null;
   sourceUrl: string | null;
   /** When the record was last updated in Makuria (ISO date). */
@@ -110,6 +113,8 @@ type DbArticle = {
   title_ar: string | null;
   content_ar: string | null;
   legal_status: string | null;
+  status_verified?: boolean | null;
+  status_source?: string | null;
   status_note_ar: string | null;
   updated_at: string | null;
 };
@@ -218,7 +223,7 @@ export async function reviewBrief(
   if (lawIds.length && numbers.length) {
     const { data, error } = await supabase
       .from("articles")
-      .select("id, law_id, article_number, title_ar, content_ar, legal_status, status_note_ar, updated_at")
+      .select("id, law_id, article_number, title_ar, content_ar, legal_status, status_verified, status_source, status_note_ar, updated_at")
       .in("law_id", lawIds)
       .in("article_number", numbers);
     if (error) throw new Error("articles");
@@ -285,6 +290,7 @@ export async function reviewBrief(
       status: st.text,
       statusOk: st.ok,
       statusNote: a.status_note_ar ?? st.note,
+      forceNotice: law.status !== "repealed" && needsForceNotice(a),
       href: `/laws/${law.slug}`,
       sourceUrl: law.source_url,
       updatedAt: a.updated_at,

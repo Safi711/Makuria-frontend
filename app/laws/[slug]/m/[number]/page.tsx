@@ -6,6 +6,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
+import { ForceNotice } from "@/components/ForceNotice";
+import { needsForceNotice } from "@/lib/force-notice.mjs";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ShareActions } from "@/components/ShareActions";
 import { lawAka } from "@/lib/law-seo";
@@ -91,6 +93,9 @@ type ArticleRow = {
   title_ar: string | null;
   content_ar: string | null;
   status_note_ar: string | null;
+  legal_status: string | null;
+  status_verified: boolean | null;
+  status_source: string | null;
   law: LawRow;
   chapter: { title_ar: string | null } | null;
   links: CaseLink[];
@@ -108,7 +113,7 @@ const load = cache(async (slug: string, wanted: string) => {
   const { data, error } = await supabase
     .from("articles")
     .select(
-      `id, article_number, title_ar, content_ar, status_note_ar, law:laws!articles_law_id_fkey!inner(${LAW_FIELDS}), chapter:chapters!articles_chapter_id_fkey(title_ar), links:case_law_references!case_law_references_article_id_fkey(${CASE_LINK_SELECT})`
+      `id, article_number, title_ar, content_ar, status_note_ar, legal_status, status_verified, status_source, law:laws!articles_law_id_fkey!inner(${LAW_FIELDS}), chapter:chapters!articles_chapter_id_fkey(title_ar), links:case_law_references!case_law_references_article_id_fkey(${CASE_LINK_SELECT})`
     )
     .eq("law.slug", slug)
     .eq("article_number", wanted)
@@ -246,6 +251,8 @@ export default async function ArticlePage(props: PageProps<"/laws/[slug]/m/[numb
         </h1>
         <LawStatusBadge status={law.status} locale={locale} />
       </div>
+      {/* The badge is the law's status; it does not vouch for this article. */}
+      {needsForceNotice(article) && <ForceNotice locale={locale} className="mb-3" />}
       <p className="mb-6 text-sm text-neutral-500">
         {ar ? "من " : "From "}
         <a href={`/laws/${slug}`} className="underline underline-offset-2">
