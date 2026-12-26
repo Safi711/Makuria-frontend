@@ -67,13 +67,13 @@ export default async function AbuRannatReport() {
   const { data: rows } = ids.length
     ? await supabase
         .from("articles")
-        .select("id,article_number,title_ar,content_ar,legal_status,status_verified,status_note_ar,laws(title_ar,source_url,status)")
+        .select("id,law_id,article_number,title_ar,content_ar,legal_status,status_verified,status_source,status_note_ar,laws(title_ar,source_url,status)")
         .in("id", ids)
     : { data: [] };
   type LawRef = { title_ar: string | null; source_url: string | null; status: string | null };
   type Row = {
-    id: string; article_number: string | null; title_ar: string | null; content_ar: string | null;
-    legal_status: string | null; status_verified: boolean | null; status_note_ar: string | null;
+    id: string; law_id: string | null; article_number: string | null; title_ar: string | null; content_ar: string | null;
+    legal_status: string | null; status_verified: boolean | null; status_source: string | null; status_note_ar: string | null;
     laws: LawRef | LawRef[] | null;
   };
   const byId = new Map(((rows ?? []) as Row[]).map((r) => [r.id, r]));
