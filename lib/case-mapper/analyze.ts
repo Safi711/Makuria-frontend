@@ -42,7 +42,7 @@ import {
   contraryLabel, isPendingRuling, principleRulingsEnabled, rulingForce, rulingStatus, selectPrincipleRulings,
   type RulingStatus,
 } from "./principle-rulings.mjs";
-import { earlierLawNotice } from "./ruling-era.mjs";
+import { earlierLawMention, earlierLawNotice } from "./ruling-era.mjs";
 import { buildClarification, factsForAnalysis, isTruncatedShort, type Clarification } from "./clarification";
 import {
   stripTashkeel,
@@ -267,6 +267,8 @@ export type PrincipleRuling = RetrievedCase & {
   force: string | null;
   /** Proven to be issued under an earlier law; null = nothing recorded. */
   eraNotice: string | null;
+  /** An earlier act is named in its text, not shown to be its basis. Only when `eraNotice` is null. */
+  eraMention: string | null;
 };
 
 export type RetrievedPrinciple = {
@@ -2653,7 +2655,7 @@ async function withPrincipleRulings(supabase: SupabaseClient, result: CaseMapRes
       .from("legal_principle_events")
       .select("id,principle_id,case_id,event_year,event_type,court_name,case_name,citation,holding_summary,display_order,"
         + "case:cases(id,case_title_ar,year,judgment_date,citation_ar,case_number,principle_ar,source_url,slug,status,verified,"
-        + "authority_status,authority_note_ar,legal_issue_ar,metadata,courts(id,name_ar,slug,court_type),"
+        + "authority_status,authority_note_ar,legal_issue_ar,facts_ar,ruling_ar,reasoning_ar,metadata,courts(id,name_ar,slug,court_type),"
         + "case_law_references(reference_type,laws(title_ar,status)))")
       .in("principle_id", ids)
       // Said here too, not left to RLS: a signed-in editor sees drafts, and an
@@ -2671,7 +2673,7 @@ async function withPrincipleRulings(supabase: SupabaseClient, result: CaseMapRes
     citation_ar: string | null; case_number: string | null; principle_ar: string | null;
     source_url: string | null; slug: string | null; verified: boolean | null;
     status: string | null; authority_status: string | null; authority_note_ar: string | null;
-    legal_issue_ar: string | null; metadata: unknown; courts: CourtRow | null;
+    legal_issue_ar: string | null; facts_ar: string | null; ruling_ar: string | null; reasoning_ar: string | null; metadata: unknown; courts: CourtRow | null;
     case_law_references: Array<{ reference_type: string | null; laws: { title_ar: string | null; status: string | null } | null }> | null;
   };
   type Ev = {
@@ -2699,6 +2701,16 @@ async function withPrincipleRulings(supabase: SupabaseClient, result: CaseMapRes
     });
     const holding = e.holding_summary ?? row?.principle_ar ?? null;
     const sourceUrl = row?.source_url ?? (e.citation ? CITATION_ONLY_SOURCES[e.citation] ?? null : null);
+    const decided = { judgmentDate: row?.judgment_date ?? null, year: row?.year ?? e.event_year ?? null };
+    const eraNotice = earlierLawNotice({
+      ...decided,
+      slug: row?.slug,
+      texts: [e.holding_summary, row?.principle_ar, row?.legal_issue_ar],
+      note: row?.authority_note_ar,
+      references: (row?.case_law_references ?? []).map((r) => ({
+        type: r.reference_type, title: r.laws?.title_ar ?? null, status: r.laws?.status ?? null,
+      })),
+    });
     return {
       id: row?.id ?? e.id,
       title: row?.case_title_ar ?? e.case_name ?? e.citation ?? "",
@@ -2725,15 +2737,8 @@ async function withPrincipleRulings(supabase: SupabaseClient, result: CaseMapRes
       status: rulingStatus(sourceUrl, Boolean(row?.verified)),
       pending: isPendingRuling(Boolean(row?.verified), row?.authority_status),
       force: rulingForce(row?.authority_status),
-      eraNotice: earlierLawNotice({
-        judgmentDate: row?.judgment_date ?? null,
-        year: row?.year ?? e.event_year ?? null,
-        texts: [e.holding_summary, row?.principle_ar, row?.legal_issue_ar],
-        note: row?.authority_note_ar,
-        references: (row?.case_law_references ?? []).map((r) => ({
-          type: r.reference_type, title: r.laws?.title_ar ?? null, status: r.laws?.status ?? null,
-        })),
-      }),
+      eraNotice,
+      eraMention: eraNotice ? null : earlierLawMention({ ...decided, body: [row?.facts_ar, row?.ruling_ar, row?.reasoning_ar] }),
     };
   });
   return { ...result, principleRulings };

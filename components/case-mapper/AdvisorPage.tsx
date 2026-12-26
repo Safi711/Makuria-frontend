@@ -544,7 +544,7 @@ function PrincipleRulingRow({ locale, c }: { locale: Locale; c: PrincipleRuling 
           ["رسمية المصدر", c.status.source],
           ["الانطباق على الواقعة", c.status.applicability],
           // An international or foreign document has no place on this line.
-          ...(c.documentKind === "sudanese" ? [["النطاق الزمني", c.eraNotice ? "صدر في ظل قانون سابق" : ERA_UNKNOWN_AR]] : []),
+          ...(c.documentKind === "sudanese" ? [["النطاق الزمني", c.eraNotice ? "صدر في ظل قانون سابق" : c.eraMention ? "يرد فيه ذكر قانون سابق" : ERA_UNKNOWN_AR]] : []),
         ].map(([label, value]) => (
           <Fragment key={label}>
             <dt className="font-semibold" style={{ color: "var(--mk-gold-soft)" }}>{label}</dt>
@@ -555,6 +555,7 @@ function PrincipleRulingRow({ locale, c }: { locale: Locale; c: PrincipleRuling 
       {[
         c.contrary,
         c.eraNotice ? `تنبيه تاريخي: ${c.eraNotice}` : null,
+        c.eraMention ? `تنبيه تاريخي: ${c.eraMention}` : null,
         c.pending ? PENDING_RULING_AR : null,
         c.force,
         c.principleReserved ? RESERVED_RULING_AR : null,

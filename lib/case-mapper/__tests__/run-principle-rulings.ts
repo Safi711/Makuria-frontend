@@ -64,7 +64,7 @@ async function main() {
 
   const fails: string[] = [];
   const notices = new Map<string, string>();
-  const t = { principles: ps.length, semantic: 0, contradictionBefore: 0, contradictionAfter: 0, rulings: 0, unofficialSource: 0, historical: 0, pending: 0, reservedMarked: 0, contrary: 0, otherPath: 0, seePrinciple: 0 };
+  const t = { principles: ps.length, semantic: 0, contradictionBefore: 0, contradictionAfter: 0, rulings: 0, unofficialSource: 0, historical: 0, mentioned: 0, pending: 0, reservedMarked: 0, contrary: 0, otherPath: 0, seePrinciple: 0 };
   const run = (facts: string, on: boolean, keywords?: string) => {
     if (on) process.env.PRINCIPLE_RULINGS = "1"; else delete process.env.PRINCIPLE_RULINGS;
     return analyzeCase(supabase, { facts, keywords });
@@ -104,6 +104,8 @@ async function main() {
       if (c.status.source === "موقع غير رسمي") t.unofficialSource++;
       if (c.pending) t.pending++;
       if (c.eraNotice) { t.historical++; notices.set(c.caseNumber ?? c.id, c.eraNotice); }
+      if (c.eraMention) { t.mentioned++; notices.set(c.caseNumber ?? c.id, c.eraMention); }
+      if (c.eraNotice && c.eraMention) fails.push(`two era notices: ${c.caseNumber}`);
       if (c.principleReserved) t.reservedMarked++;
       if (c.contrary) t.contrary++;
       check(Boolean(c.title && c.principle), `ruling ${c.caseNumber} has no title or holding`);
