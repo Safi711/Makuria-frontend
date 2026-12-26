@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ForceNotice } from "@/components/ForceNotice";
 import { forceNoticeIds } from "@/lib/force-notice.mjs";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
-import { AuthorityBadge } from "@/components/case-mapper/AuthorityBadge";
+import { RulingBadges } from "@/components/case-mapper/RulingBadges";
 import { Highlight } from "@/components/case-mapper/Highlight";
 import { sourceNameAr } from "@/lib/site";
 import { AbuRannatSeal } from "@/components/case-mapper/AbuRannatSeal";
@@ -449,10 +449,8 @@ function CaseRow({ locale, c, criminal }: { locale: Locale; c: RetrievedCase; cr
 
   return (
     <Row>
-      <div className="mb-1 flex items-start justify-between gap-3">
-        <p className="text-sm font-semibold leading-relaxed">{c.title}</p>
-        <AuthorityBadge level={c.authority} locale={locale} />
-      </div>
+      <p className="mb-1 text-sm font-semibold leading-relaxed">{c.title}</p>
+      {c.badges && <RulingBadges badges={c.badges} locale={locale} />}
 
       {meta && <MetaLine>{meta}</MetaLine>}
       {eraNotice && (
