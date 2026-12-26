@@ -7,7 +7,7 @@ import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "./principle-semantic";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
-import { authorityLevel } from "./authority-level.mjs";
+import { authorityLevel, rulingBadges, type RulingBadges } from "./authority-level.mjs";
 import { caseAuthority as documentAuthority, authoritySummary, type DocumentKind } from "@/lib/case-authority.mjs";
 import {
   analyzeTemporal,
@@ -236,7 +236,10 @@ export type RetrievedCase = {
   caseNumber: string | null;
   principle: string | null;
   excerptHtml: string;
+  /** Orders the rulings. What the card says is in `badges`. */
   authority: AuthorityLevel;
+  /** Text verification and continuing authority, never merged into one label. */
+  badges?: RulingBadges;
   slug: string | null;
   sourceUrl: string | null;
   matchedTerms: string[];
@@ -2448,6 +2451,7 @@ async function analyzeCriminalConceptMap(
           principle: null,
           excerptHtml: row.snippet ?? "",
           authority: "unverified",
+          badges: rulingBadges(null),
           slug: row.slug,
           sourceUrl: null,
           matchedTerms: [term],
@@ -2499,6 +2503,7 @@ async function analyzeCriminalConceptMap(
     c.principle = d.principle_ar ?? null;
     c.sourceUrl = d.source_url ?? null;
     c.authority = authorityLevel(d);
+    c.badges = rulingBadges(d);
     {
       const doc = documentAuthority({
         authority_note_ar: d.authority_note_ar,
@@ -2906,6 +2911,7 @@ async function temporalPrecedents(
       // Same text as the principle, so the card does not print it twice.
       excerptHtml: principle ?? "",
       authority: row ? authorityLevel(row) : "unverified",
+      badges: rulingBadges(row),
       slug: row?.slug ?? null,
       sourceUrl: row?.source_url ?? (e.citation ? CITATION_ONLY_SOURCES[e.citation] ?? null : null),
       matchedTerms: [TEMPORAL_MATCH_TERM],
@@ -4067,6 +4073,7 @@ async function analyzeCaseCore(
             principle: null,
             excerptHtml: row.snippet ?? "",
             authority: "unverified",
+            badges: rulingBadges(null),
             slug: row.slug,
             sourceUrl: null,
             matchedTerms: [term],
@@ -4182,6 +4189,7 @@ async function analyzeCaseCore(
     c.principle = d.principle_ar ?? null;
     c.sourceUrl = d.source_url ?? null;
     c.authority = authorityLevel(d);
+    c.badges = rulingBadges(d);
     {
       const doc = documentAuthority({
         authority_note_ar: d.authority_note_ar,
