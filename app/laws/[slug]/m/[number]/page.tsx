@@ -94,7 +94,9 @@ type ArticleRow = {
   content_ar: string | null;
   status_note_ar: string | null;
   legal_status: string | null;
+  law_id: string | null;
   status_verified: boolean | null;
+  status_source: string | null;
   law: LawRow;
   chapter: { title_ar: string | null } | null;
   links: CaseLink[];
@@ -112,7 +114,7 @@ const load = cache(async (slug: string, wanted: string) => {
   const { data, error } = await supabase
     .from("articles")
     .select(
-      `id, article_number, title_ar, content_ar, status_note_ar, legal_status, status_verified, law:laws!articles_law_id_fkey!inner(${LAW_FIELDS}), chapter:chapters!articles_chapter_id_fkey(title_ar), links:case_law_references!case_law_references_article_id_fkey(${CASE_LINK_SELECT})`
+      `id, law_id, article_number, title_ar, content_ar, status_note_ar, legal_status, status_verified, status_source, law:laws!articles_law_id_fkey!inner(${LAW_FIELDS}), chapter:chapters!articles_chapter_id_fkey(title_ar), links:case_law_references!case_law_references_article_id_fkey(${CASE_LINK_SELECT})`
     )
     .eq("law.slug", slug)
     .eq("article_number", wanted)
