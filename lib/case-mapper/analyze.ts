@@ -38,6 +38,11 @@ function digestOf(
 }
 import { classifyPrecedent, type PrecedentRelevance } from "./precedent-relevance";
 import conceptMapJson from "./precedent-concept-map.json";
+import {
+  contraryLabel, isPendingRuling, principleRulingsEnabled, rulingForce, rulingStatus, selectPrincipleRulings,
+  type RulingStatus,
+} from "./principle-rulings.mjs";
+import { earlierLawMention, earlierLawNotice } from "./ruling-era.mjs";
 import { buildClarification, factsForAnalysis, isTruncatedShort, type Clarification } from "./clarification";
 import {
   stripTashkeel,
@@ -251,6 +256,24 @@ export type RetrievedCase = {
   authorityNote?: string | null;
 };
 
+/** A ruling a shown principle was drawn from. Not matched to the facts. */
+export type PrincipleRuling = RetrievedCase & {
+  principleTitle: string;
+  /** The principle carries «قيد التحقق»: cited for research only. */
+  principleReserved: boolean;
+  /** «رأي مخالف», «قيّد المبدأ»… when the ruling does not support the principle. */
+  contrary: string | null;
+  /** Documentation, source and applicability: three separate answers. */
+  status: RulingStatus;
+  /** Its text or present force is not settled: cited with a reservation only. */
+  pending: boolean;
+  force: string | null;
+  /** Proven to be issued under an earlier law; null = nothing recorded. */
+  eraNotice: string | null;
+  /** An earlier act is named in its text, not shown to be its basis. Only when `eraNotice` is null. */
+  eraMention: string | null;
+};
+
 export type RetrievedPrinciple = {
   id: string;
   title: string;
@@ -330,6 +353,12 @@ export type CaseMapResult = {
   /** Related legislation slugs — law slugs attached by deterministic rules, not
    *  retrieved by text search. e.g. traffic-law-2010 for vehicle cases. */
   relatedLaws?: string[];
+  /** Rulings behind the shown principles, apart from `cases` (which are search
+   * results). Set only while PRINCIPLE_RULINGS is on. */
+  principleRulings?: PrincipleRuling[];
+  /** Why `cases` is empty: this path never searches rulings, or it searched and
+   * only the principle has rulings. Set only while PRINCIPLE_RULINGS is on. */
+  casesEmptyReason?: "not_searched" | "see_principle";
   /** Breakdown of precedent relevance classification for cases returned. */
   precedentStats?: { direct: number; conditional: number; hidden: number; unindexed: number };
   /** Clarifying questions for missing facts (spec-clarification-questions).
@@ -2612,7 +2641,112 @@ export async function analyzeCase(
     ? await withLawAsOf(supabase, input.incidentDate, temporal)
     : temporal;
   const clarification = buildClarification(input.facts, result);
-  return clarification ? { ...result, clarification } : result;
+  const answer = clarification ? { ...result, clarification } : result;
+  return principleRulingsEnabled() ? withPrincipleRulings(supabase, answer) : answer;
+}
+
+/** Last step: the rulings behind the shown principles (principle-rulings.mjs).
+ * Search-by-meaning results only: the criminal and text paths do search
+ * rulings, and what they may show is fixed by the approved concept map, so
+ * there an empty section only points to the principle's page. */
+async function withPrincipleRulings(supabase: SupabaseClient, result: CaseMapResult): Promise<CaseMapResult> {
+  if (!result.principles.length) return result;
+  if (result.casesEmptyReason !== "not_searched") {
+    return result.cases.length ? result : { ...result, casesEmptyReason: "see_principle" };
+  }
+  const ids = result.principles.map((p) => p.id);
+  const [{ data: evRows, error: e1 }, { data: pRows, error: e2 }] = await Promise.all([
+    supabase
+      .from("legal_principle_events")
+      .select("id,principle_id,case_id,event_year,event_type,court_name,case_name,citation,holding_summary,display_order,"
+        + "case:cases(id,case_title_ar,year,judgment_date,citation_ar,case_number,principle_ar,source_url,slug,status,verified,"
+        + "authority_status,authority_note_ar,legal_issue_ar,facts_ar,ruling_ar,reasoning_ar,metadata,courts(id,name_ar,slug,court_type),"
+        + "case_law_references(reference_type,laws(title_ar,status)))")
+      .in("principle_id", ids)
+      // Said here too, not left to RLS: a signed-in editor sees drafts, and an
+      // analysis can be shared.
+      .eq("review_status", "published")
+      .order("display_order", { ascending: true }),
+    supabase.from("legal_principles").select("id,current_status,summary_ar").in("id", ids),
+  ]);
+  if (e1 || e2) {
+    console.error(`[principle_rulings] not read: ${(e1 ?? e2)?.message}`);
+    return result; // the page then says rulings were not searched
+  }
+  type CaseRow = {
+    id: string; case_title_ar: string | null; year: number | null; judgment_date: string | null;
+    citation_ar: string | null; case_number: string | null; principle_ar: string | null;
+    source_url: string | null; slug: string | null; verified: boolean | null;
+    status: string | null; authority_status: string | null; authority_note_ar: string | null;
+    legal_issue_ar: string | null; facts_ar: string | null; ruling_ar: string | null; reasoning_ar: string | null; metadata: unknown; courts: CourtRow | null;
+    case_law_references: Array<{ reference_type: string | null; laws: { title_ar: string | null; status: string | null } | null }> | null;
+  };
+  type Ev = {
+    id: string; principle_id: string; case_id: string | null; event_year: number | null;
+    event_type: string | null; court_name: string | null; case_name: string | null;
+    citation: string | null; holding_summary: string | null; display_order: number | null;
+    case: CaseRow | null;
+  };
+  const statusById = new Map(
+    ((pRows ?? []) as Array<{ id: string; current_status: string | null; summary_ar: string | null }>).map((p) => [p.id, p]));
+  const shown = result.principles.map((p) => ({
+    id: p.id,
+    title: p.title,
+    // A principle whose status cannot be read is treated as reserved.
+    reserved: !statusById.has(p.id) || isReserved(statusById.get(p.id)!),
+  }));
+  const picked = selectPrincipleRulings(shown, (evRows ?? []) as unknown as Ev[], {
+    exclude: new Set(result.cases.map((c) => c.id)),
+  });
+  if (!picked.length) return result;
+  const principleRulings = picked.map(({ principle: p, event: e }): PrincipleRuling => {
+    const row = e.case;
+    const doc = documentAuthority({
+      authority_note_ar: row?.authority_note_ar ?? null, metadata: row?.metadata, court: row?.courts ?? null,
+    });
+    const holding = e.holding_summary ?? row?.principle_ar ?? null;
+    const sourceUrl = row?.source_url ?? (e.citation ? CITATION_ONLY_SOURCES[e.citation] ?? null : null);
+    const decided = { judgmentDate: row?.judgment_date ?? null, year: row?.year ?? e.event_year ?? null };
+    const eraNotice = earlierLawNotice({
+      ...decided,
+      slug: row?.slug,
+      texts: [e.holding_summary, row?.principle_ar, row?.legal_issue_ar],
+      note: row?.authority_note_ar,
+      references: (row?.case_law_references ?? []).map((r) => ({
+        type: r.reference_type, title: r.laws?.title_ar ?? null, status: r.laws?.status ?? null,
+      })),
+    });
+    return {
+      id: row?.id ?? e.id,
+      title: row?.case_title_ar ?? e.case_name ?? e.citation ?? "",
+      courtName: row?.courts?.name_ar ?? e.court_name ?? null,
+      year: row?.year ?? e.event_year ?? null,
+      judgmentDate: row?.judgment_date ?? null,
+      citation: row?.citation_ar ?? e.citation ?? null,
+      caseNumber: row?.case_number ?? e.citation ?? null,
+      principle: holding,
+      excerptHtml: "",
+      authority: row ? authorityLevel(row) : "unverified",
+      slug: row?.slug ?? null,
+      sourceUrl,
+      matchedTerms: [],
+      inScope: true,
+      rank: 0,
+      keywords: [],
+      tags: [],
+      documentKind: doc.kind,
+      authorityNote: authoritySummary(doc),
+      principleTitle: p.title,
+      principleReserved: p.reserved,
+      contrary: contraryLabel(e.event_type),
+      status: rulingStatus(sourceUrl, Boolean(row?.verified)),
+      pending: isPendingRuling(Boolean(row?.verified), row?.authority_status),
+      force: rulingForce(row?.authority_status),
+      eraNotice,
+      eraMention: eraNotice ? null : earlierLawMention({ ...decided, body: [row?.facts_ar, row?.ruling_ar, row?.reasoning_ar] }),
+    };
+  });
+  return { ...result, principleRulings };
 }
 
 /** Temporal engine, test environment only (safi, 2026-12-20): for each article in the results,
@@ -3729,6 +3863,8 @@ async function analyzeCaseCore(
           topCase: null, topPrinciple: governing, searchedAndEmpty: false }],
         laws, cases: [], principles: semPrinciples,
         outOfScopeCount: 0, noConfidentMatch: false, hasAnyResults: true,
+        // This path never searches rulings: `cases` is empty by design.
+        ...(principleRulingsEnabled() ? { casesEmptyReason: "not_searched" as const } : {}),
         ...(civilDiscussItems.length > 0 ? { discuss: civilDiscussItems } : {}),
       };
     }
