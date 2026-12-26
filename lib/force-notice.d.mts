@@ -12,3 +12,7 @@ export function forceNoticeIds(
   supabase: SupabaseClient,
   shown: { id: string; legalStatus?: string | null }[],
 ): Promise<Set<string>>;
+export function countInForce(
+  rows: { entity_id: string }[],
+  noticeIds: ReadonlySet<string>,
+): { inForce: number; notVerified: number };

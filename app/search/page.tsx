@@ -7,7 +7,7 @@ import { preferCoreLaws } from "@/lib/search-priority";
 import { westernDigits } from "@/lib/site";
 import { sendSearchToAdvisor } from "@/app/abu-rannat/actions";
 import { ForceNotice } from "@/components/ForceNotice";
-import { forceNoticeIds } from "@/lib/force-notice.mjs";
+import { countInForce, forceNoticeIds } from "@/lib/force-notice.mjs";
 import { articlePath } from "@/lib/share";
 
 const RESULT_LIMIT = 100;
@@ -123,7 +123,8 @@ export default async function SearchPage(props: PageProps<"/search">) {
       RESULT_LIMIT
     )
   );
-  // Read after the results are ranked and used only to print the notice.
+  // Read after the results are ranked and used only to print the notice and the
+  // counts above the list; it never moves or hides a result.
   const forceNotice = await forceNoticeIds(
     supabase,
     results
@@ -134,6 +135,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
   const inForce = results.filter(
     (r) => !isUnderReview(r) && (r.status_rank ?? IN_FORCE) === IN_FORCE
   );
+  const counts = countInForce(inForce, forceNotice);
   const notInForce = results.filter(
     (r) => !isUnderReview(r) && (r.status_rank ?? IN_FORCE) > IN_FORCE
   );
@@ -292,7 +294,13 @@ export default async function SearchPage(props: PageProps<"/search">) {
           {results.length > 0 ? (
             <>
               <p className="mb-4 text-xs text-neutral-500">
-                <strong>{inForce.length}</strong> {t(locale, "resultsInForce")}
+                <strong>{counts.inForce}</strong> {t(locale, "resultsInForce")}
+                {counts.notVerified > 0 && (
+                  <>
+                    {" · "}
+                    <strong>{counts.notVerified}</strong> {t(locale, "resultsForceNotVerified")}
+                  </>
+                )}
                 {underReview.length > 0 && (
                   <>
                     {" · "}

@@ -58,6 +58,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     statusUnknown: "تحت المراجعة",
     articleLabel: "مادة",
     resultsInForce: "نتيجة نافذة",
+    resultsForceNotVerified: "لم يكتمل التحقق من سريانها",
     underReviewHeading: "نصوص تحت المراجعة",
     underReviewNote:
       "لم يُتحقق بعد من نفاذها الحالي، أو لا مصدر رسمياً مسجلاً لها. راجع المصدر الرسمي قبل الاعتماد عليها.",
@@ -331,6 +332,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     statusUnknown: "Under review",
     articleLabel: "Art.",
     resultsInForce: "in force",
+    resultsForceNotVerified: "not yet verified as in force",
     underReviewHeading: "Texts under review",
     underReviewNote:
       "Current force not yet verified, or no official source recorded. Check the official source before relying on them.",
