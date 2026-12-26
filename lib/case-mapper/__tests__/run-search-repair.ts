@@ -1,0 +1,150 @@
+// Whole engine (analyzeCase) with the repairs off and on, fully offline: a small
+// fixed database and fixed model replies, so it checks the paths, not the quality
+// of the answers. Set BASE=<path to another copy of analyze.ts> to also check
+// that this copy answers exactly as that one while the switches are off.
+// Run: npx tsx lib/case-mapper/__tests__/run-search-repair.ts
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { analyzeCase, type CaseMapResult } from "../analyze";
+import { CITATION_ONLY_SLUGS } from "../principle-citation-only.mjs";
+
+process.env.ANTHROPIC_API_KEY = "test";
+process.env.VOYAGE_API_KEY = "pa-" + "x".repeat(24);
+delete process.env.VERCEL_ENV;
+
+type Row = Record<string, unknown>;
+const principles = (JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/published-principles-2026-12-15.json"), "utf8")) as Row[]);
+const restricted = principles.find((p) => CITATION_ONLY_SLUGS.has(String(p.slug)))!;
+const verified = principles.find((p) => p.slug === "defence-counsel-criminal-cases-sudan")
+  ?? principles.find((p) => !CITATION_ONLY_SLUGS.has(String(p.slug)) && !/قيد/.test(`${p.current_status} ${p.summary_ar}`))!;
+const LAWS: Row[] = ["criminal-law-1991", "evidence-act-1994"].map((slug) => ({
+  id: `law-${slug}`, slug, title_ar: slug, status: "in_force", verified: true, source_url: null, category_id: "cat" }));
+const article = (slug: string, n: string): Row => ({ id: `${slug}:${n}`, law_id: `law-${slug}`, law_slug: slug, article_number: n, title_ar: `مادة ${n}`,
+  content_ar: "نص المادة", verified: true, legal_status: "in_force", status_note_ar: null, laws: LAWS.find((l) => l.slug === slug) });
+const ARTICLES = [article("evidence-act-1994", "33"), article("criminal-law-1991", "9"), article("criminal-law-1991", "174"), article("criminal-law-1991", "129"), article("criminal-law-1991", "168")];
+const TABLES: Record<string, Row[]> = {
+  legal_principles: principles, laws: LAWS, articles: ARTICLES, categories: [{ id: "cat", slug: "criminal", name_ar: "جنائي" }],
+};
+function table(rows: Row[]) {
+  const state = { rows, one: false };
+  const q: unknown = new Proxy({}, { get: (_, k) => {
+    if (k === "then") return (ok: (v: unknown) => unknown) => Promise.resolve({ data: state.one ? state.rows[0] ?? null : state.rows, error: null }).then(ok);
+    return (f: string, v: unknown, w?: unknown) => {
+      if (k === "eq") state.rows = state.rows.filter((r) => !(f in r) || r[f] === v);
+      if (k === "in") state.rows = state.rows.filter((r) => !(f in r) || (v as unknown[]).includes(r[f]));
+      if (k === "limit") state.rows = state.rows.slice(0, Number(f));
+      // The search by the offence's name finds one fixed, unrelated principle.
+      if (k === "textSearch") state.rows = state.rows.slice(0, 1);
+      if (k === "maybeSingle" || k === "single") state.one = true;
+      void w; return q;
+    };
+  } });
+  return q;
+}
+const supabase = {
+  from: (t: string) => table(TABLES[t] ?? []),
+  rpc: async (fn: string) => ({ error: null, data: fn === "match_articles_v2"
+    ? ARTICLES.map((a) => ({ article_id: a.id, law_slug: a.law_slug, law_title: a.law_slug, article_number: a.article_number, title_ar: a.title_ar, content_ar: a.content_ar, legal_status: "in_force", similarity: 0.5 }))
+    : [] }),
+} as unknown as SupabaseClient;
+
+// ── Fixed replies ──
+let plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true };
+let calls: string[] = [];
+globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+  const u = String(input), b = JSON.parse(String(init?.body ?? "{}"));
+  const reply = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
+  const say = (text: string) => reply({ content: [{ type: "text", text }] });
+  if (u.includes("/embeddings")) return reply({ data: [{ embedding: [0] }] });
+  if (u.includes("/rerank")) {
+    if (!plan.rerank) return new Response("", { status: 500 });
+    const title = String(plan.best.title_ar);
+    return reply({ data: (b.documents as string[]).map((d, index) => ({ index, relevance_score: d.includes("— المادة") ? 0.7 : d.includes(title) ? 0.8 : 0.1 }))
+      .sort((x, y) => y.relevance_score - x.relevance_score) });
+  }
+  if (Array.isArray(b.system)) { calls.push("classify"); return say(JSON.stringify(plan.type.startsWith("c:") ? { type: "criminal", concept: plan.type.slice(2) } : { type: plan.type })); }
+  const text = String(b.messages[0].content);
+  if (text.includes("المبادئ:")) { calls.push("judge"); return say([...text.matchAll(/^(\d+)\. (.*)/gm)].map((m) => `${m[1]}: ${m[2].includes(String(plan.best.title_ar)) ? "نعم" : "لا"}`).join("\n")); }
+  if (text.includes("المواد:")) { calls.push("weigh"); return say([...text.matchAll(/^(\d+)\. /gm)].map((m) => `${m[1]}: ${plan.sufficient}`).join("\n")); }
+  if (String(b.system).includes("أجب بكلمة واحدة")) { calls.push("issue"); return say(plan.issue); }
+  calls.push("restate"); return say("إعادة صياغة");
+}) as typeof fetch;
+
+const NAMES = ["ABU_RANNAT_SEARCH_REPAIR", "STATUTE_SUFFICIENCY", "PRINCIPLES_CITATION_ONLY"];
+type Engine = typeof analyzeCase;
+async function run(facts: string, p: Partial<typeof plan>, on: string[], engine: Engine = analyzeCase) {
+  plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true, ...p };
+  calls = [];
+  process.env.ABU_RANNAT_APPLICABILITY = "0";
+  for (const k of NAMES) if (on.includes(k)) process.env[k] = "1"; else delete process.env[k];
+  return engine(supabase, { facts });
+}
+const [SEARCH, WEIGH, RULE] = NAMES;
+let failed = 0;
+const check = (ok: boolean, what: string) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if (!ok) failed++; };
+const slugs = (r: CaseMapResult) => r.principles.map((p) => p.slug);
+const arts = (r: CaseMapResult) => r.laws.map((l) => `${l.lawSlug}:${l.articleNumber}`);
+const lead = (r: CaseMapResult) => r.issues.map((i) => i.topPrinciple?.slug).find(Boolean) ?? null;
+
+async function main() {
+  const CHILD = "المتهم اتقبض والشاهد الوحيد طفل صغير، هل تكفي شهادته وحدها؟";
+  let r = await run(CHILD, {}, []);
+  check(r.noConfidentMatch && !r.hasAnyResults, "off: an abstaining classifier still ends in an empty answer");
+  r = await run(CHILD, {}, [SEARCH]);
+  check(slugs(r).join() === verified.slug && lead(r) === verified.slug, "on: the principle is found by meaning");
+  check(arts(r).includes("evidence-act-1994:33") && arts(r).includes("criminal-law-1991:9"), "on: evidence and general-part articles are shown");
+  check(!arts(r).some((a) => /criminal-law-1991:(129|168|174)/.test(a)), "on: no article naming an offence");
+  r = await run(CHILD, { issue: "لا" }, [SEARCH]);
+  check(r.noConfidentMatch && !r.hasAnyResults, "on: a text that raises no legal question stays empty");
+  process.env.VERCEL_ENV = "production";
+  r = await run(CHILD, {}, [SEARCH, WEIGH, RULE]);
+  check(r.noConfidentMatch, "production ignores the switches");
+  delete process.env.VERCEL_ENV;
+  r = await run("واحد سر…", {}, [SEARCH]);
+  check(r.noConfidentMatch && calls.length === 0, "a cut-off text is still not analysed");
+
+  const THEFT = "اتهموه بسرقة هاتف وما عنده محامي في المحكمة";
+  const before = await run(THEFT, { type: "c:سرقة" }, []);
+  r = await run(THEFT, { type: "c:سرقة" }, [SEARCH]);
+  check(before.laws.length > 0 && JSON.stringify(before.laws) === JSON.stringify(r.laws) && JSON.stringify(before.discuss) === JSON.stringify(r.discuss), "criminal: articles and open points unchanged");
+  check(slugs(r).join() === verified.slug && lead(r) === verified.slug && !slugs(before).includes(String(verified.slug)), "criminal: the principle that fits the facts replaces the one found by name");
+  r = await run(THEFT, { type: "c:سرقة", rerank: false }, [SEARCH]);
+  check(JSON.stringify(slugs(r)) === JSON.stringify(slugs(before)), "criminal: if the search by meaning fails, today's list stays");
+  r = await run(THEFT, { type: "c:سرقة", best: restricted }, [SEARCH, RULE]);
+  check(r.principles.every((p) => p.citationOnly) && lead(r) === null, "criminal: a restricted principle is cited, never leads");
+
+  // «انتحال» with no office, uniform or proceeding in the facts has no article.
+  const NO_ARTICLE = "قال إنه شخص آخر في مكالمة";
+  r = await run(NO_ARTICLE, { type: "c:انتحال" }, []);
+  check(r.noConfidentMatch, "off: an offence without mapped articles ends in an empty answer");
+  r = await run(NO_ARTICLE, { type: "c:انتحال" }, [SEARCH]);
+  check(!r.noConfidentMatch && lead(r) === verified.slug, "on: that question is searched by meaning too");
+
+  const CIVIL = "عندي نزاع مع الجهة حول الطلب المقدم مني";
+  r = await run(CIVIL, { type: "civil", best: restricted }, [RULE]);
+  check(!r.citationOnlyBasis && !calls.includes("weigh"), "sufficiency off: any verified statute lifts the abstention, as before");
+  r = await run(CIVIL, { type: "civil", best: restricted }, [RULE, WEIGH]);
+  check(r.citationOnlyBasis === true && r.laws.length > 0, "sufficiency on: insufficient statutes stay visible and the engine abstains");
+  r = await run(CIVIL, { type: "civil", best: restricted, sufficient: "كافٍ" }, [RULE, WEIGH]);
+  check(!r.citationOnlyBasis, "sufficiency on: a sufficient statute lifts the abstention");
+  r = await run(CIVIL, { type: "civil" }, [RULE, WEIGH]);
+  check(!r.citationOnlyBasis && !calls.includes("weigh"), "sufficiency on: no check where a verified principle answers");
+
+  if (process.env.BASE) {
+    const base = (await import(pathToFileURL(process.env.BASE).href)) as { analyzeCase: Engine };
+    const rows = (JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/applicability-heldout5-2026-12-25.json"), "utf8")) as { rows: { facts: string }[] }).rows;
+    let n = 0, diff = 0;
+    for (const { facts } of rows) for (const type of ["abstain", "civil", "c:سرقة", "c:قتل عمد", "c:انتحال"]) for (const on of [[], [RULE]]) {
+      const p = { type, best: n % 2 ? restricted : verified };
+      const mine = JSON.stringify(await run(facts, p, on)), calledMine = calls.join();
+      const theirs = JSON.stringify(await run(facts, p, on, base.analyzeCase));
+      n++; if (mine !== theirs || calledMine !== calls.join()) diff++;
+    }
+    check(diff === 0, `repairs off: identical to the earlier engine in ${n - diff} of ${n} runs`);
+  }
+  if (failed) process.exit(1);
+  console.log("\nall checks passed");
+}
+main().catch((e) => { console.error(e); process.exit(1); });

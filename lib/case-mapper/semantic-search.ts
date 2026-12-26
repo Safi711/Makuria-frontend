@@ -110,6 +110,21 @@ async function rewriteFacts(facts: string, anthropicKey: string): Promise<string
   return (j.content ?? []).map((c: { text?: string }) => c.text ?? "").join("").trim();
 }
 
+/** The redacted facts with their formal restatement, as semanticSearch builds
+ * its query, without searching the articles. Null on failure. */
+export async function restateFacts(rawFacts: string): Promise<string | null> {
+  const key = process.env.ANTHROPIC_API_KEY ?? "";
+  if (!key) return null;
+  try {
+    const facts = redactPII(rawFacts);
+    const rewrite = await rewriteFacts(facts, key);
+    return rewrite ? `${rewrite}\n${facts}` : facts;
+  } catch (e) {
+    console.error(`[semantic_search] restatement failed: ${String((e as Error)?.message ?? e).slice(0, 200)}`);
+    return null;
+  }
+}
+
 export async function semanticSearch(
   supabase: SupabaseClient,
   rawFacts: string,

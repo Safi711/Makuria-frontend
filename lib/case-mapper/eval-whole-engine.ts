@@ -2,6 +2,9 @@
  * Benchmark only (principle-eval route, preview deployments): the whole engine
  * on frozen items, first as it is live today, then with the citation-only rule
  * and the four-grade relevance check. Counts the tokens each item used.
+ * `repair`: only the candidate with the search and abstention repairs on (the
+ * other two versions are already on record for set 5), with the first step's
+ * reply per item.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { analyzeCase, type CaseMapResult } from "./analyze";
@@ -29,16 +32,22 @@ const summary = (r: CaseMapResult) => ({
 // Requests that share this instance wait for each other.
 let queue: Promise<unknown> = Promise.resolve();
 
-export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: string | number; facts: string }>) {
+export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: string | number; facts: string }>, repair = false) {
   const job = queue.then(async () => {
     const usage: Usage = { haikuIn: 0, haikuOut: 0, voyage: 0 };
     const real = globalThis.fetch;
-    const saved = { a: process.env.ABU_RANNAT_APPLICABILITY, c: process.env.PRINCIPLES_CITATION_ONLY };
+    const SWITCHES = ["ABU_RANNAT_APPLICABILITY", "PRINCIPLES_CITATION_ONLY", "ABU_RANNAT_SEARCH_REPAIR", "STATUTE_SUFFICIENCY"] as const;
+    const saved = SWITCHES.map((k) => process.env[k]);
+    let firstStep: string | null = null;
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       const res = await real(input, init);
       const host = new URL(input instanceof Request ? input.url : String(input)).host;
       if (res.ok && (host === "api.anthropic.com" || host === "api.voyageai.com")) {
-        const u = ((await res.clone().json()) as { usage?: Record<string, number> }).usage ?? {};
+        const j = (await res.clone().json()) as { usage?: Record<string, number>; content?: Array<{ text?: string }> };
+        const u = j.usage ?? {};
+        // Only the offence classifier sends its instructions as a list.
+        if (repair && host === "api.anthropic.com" && Array.isArray(JSON.parse(String(init?.body ?? "{}")).system))
+          firstStep = (j.content?.[0]?.text ?? "").slice(0, 200);
         // Cache writes and reads are counted at the full input price or above.
         usage.haikuIn += (u.input_tokens ?? 0) + 1.25 * (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
         usage.haikuOut += u.output_tokens ?? 0;
@@ -46,13 +55,24 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
       }
       return res;
     }) as typeof fetch;
-    const results = [];
+    const results: unknown[] = [];
     try {
+      if (repair) {
+        for (const k of SWITCHES) process.env[k] = "1";
+        for (const it of items) {
+          firstStep = null;
+          let out;
+          try { out = summary(await analyzeCase(supabase, { facts: it.facts })); }
+          catch (e) { out = { error: String((e as Error)?.message ?? e).slice(0, 200) }; }
+          results.push({ n: it.n, firstStep, repaired: out });
+        }
+      } else {
       // Three at a time (the providers' and the database's limits), one version
       // at a time (the switches are process-wide).
       const pass = async (candidate: boolean) => {
         process.env.ABU_RANNAT_APPLICABILITY = candidate ? "1" : "0";
         process.env.PRINCIPLES_CITATION_ONLY = candidate ? "1" : "0";
+        process.env.ABU_RANNAT_SEARCH_REPAIR = process.env.STATUTE_SUFFICIENCY = "0";
         const out = [];
         for (let i = 0; i < items.length; i += 3)
           out.push(...await Promise.all(items.slice(i, i + 3).map(async (it) => {
@@ -64,10 +84,12 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
       const live = await pass(false);
       const candidate = await pass(true);
       results.push(...items.map((it, i) => ({ n: it.n, live: live[i], candidate: candidate[i] })));
+      }
     } finally {
       globalThis.fetch = real;
-      for (const [k, v] of [["ABU_RANNAT_APPLICABILITY", saved.a], ["PRINCIPLES_CITATION_ONLY", saved.c]] as const)
-        if (v === undefined) delete process.env[k]; else process.env[k] = v;
+      SWITCHES.forEach((k, i) => {
+        if (saved[i] === undefined) delete process.env[k]; else process.env[k] = saved[i];
+      });
     }
     // Prices of 25 Dec 2026: Haiku 4.5 $1 in / $5 out, rerank-2.5 $0.05 (voyage-4 $0.06, counted at that).
     const usd = (usage.haikuIn * 1 + usage.haikuOut * 5 + usage.voyage * 0.06) / 1e6;

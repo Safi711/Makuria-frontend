@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test:authority": "node lib/__tests__/test-case-authority.mjs",
     "test:citation-only": "node lib/case-mapper/__tests__/test-principle-citation-only.mjs",
+    "test:search-repair": "node lib/case-mapper/__tests__/test-search-repair.mjs",
     "test:law-as-of": "node lib/case-mapper/__tests__/test-law-as-of.mjs",
     "test:expansions": "node lib/case-mapper/__tests__/expansions.test.mjs",
     "test:brief": "node lib/brief-review/__tests__/test-engine.mjs && node --experimental-strip-types lib/brief-review/__tests__/test-review.ts",

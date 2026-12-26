@@ -1,11 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { mapLimited, rpcWithRetry, searchPrinciples, newSearchFailures, logSearchFailures, SEARCH_CONCURRENCY } from "./search-pool";
 import { classifyWithLLM } from "./llm-classifier";
-import { semanticSearch } from "./semantic-search";
+import { semanticSearch, restateFacts } from "./semantic-search";
 import { matchPrinciples } from "./principle-match.mjs";
 import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples, type Grade } from "./principle-semantic";
 import { applicabilityDisplayEnabled, applyApplicability, orderByApplicability, type Applicability } from "./principle-applicability.mjs";
+import { searchRepairEnabled, statuteSufficiencyEnabled, mayShowAfterAbstain, applySufficiency } from "./search-repair.mjs";
+import { weighProvisions } from "./statute-sufficiency";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
 import { caseAuthority as documentAuthority, authoritySummary, type DocumentKind } from "@/lib/case-authority.mjs";
@@ -2214,13 +2216,27 @@ async function analyzeCriminalConceptMap(
   // Exception: when discuss concepts are present (discuss-only path, e.g. إتلاف:بيّنة),
   // fall through so the discuss-item fetch can run and return the card.
   if (mappedEntries.length === 0 && !(discussConcepts?.length)) {
-    return {
+    const answer = searchRepairEnabled()
+      ? await answerByMeaning(supabase, input, excerpt, truncated, [], true)
+      : null;
+    return answer ?? {
       factsExcerpt: excerpt, factsIsTruncated: truncated,
       caseTypeLens, inferredCaseType,
       issues: [], laws: [], cases: [], principles: [],
       outOfScopeCount: 0, noConfidentMatch: true, hasAnyResults: false,
     };
   }
+
+  // The offence's name says little about the question (a coerced confession in a
+  // theft case is not about theft): match principles to the facts as well.
+  const meaning = searchRepairEnabled()
+    ? restateFacts(input.facts)
+        .then((query) => (query ? principlesByMeaning(supabase, query, [], input.facts) : null))
+        .catch((e) => {
+          console.error(`[search_repair] criminal path: ${String((e as Error)?.message ?? e).slice(0, 200)}`);
+          return null;
+        })
+    : null;
 
   // Query 1: resolve law slugs → law rows
   const uniqueSlugs = [...new Set(mappedEntries.map((e) => e.lawSlug))];
@@ -2570,7 +2586,10 @@ async function analyzeCriminalConceptMap(
       }
     }
   }
-  const principleList = [...principleMap.values()].sort((a, b) => b.rank - a.rank);
+  // By meaning, checked for relevance; the list by name only if that step failed.
+  const matched = (await meaning) ?? null;
+  const byMeaning = matched?.byMeaning ? matched : null;
+  const principleList = byMeaning?.principles ?? [...principleMap.values()].sort((a, b) => b.rank - a.rank);
 
   // Issues: one per concept term that produced at least a law or case result
   const issues: IssueLens[] = allConceptTerms
@@ -2588,6 +2607,11 @@ async function analyzeCriminalConceptMap(
       topPrinciple: decisivePrinciples(principleList).find((p) => p.matchedTerms.includes(term)) ?? null,
       searchedAndEmpty: false,
     }));
+  if (byMeaning?.governing) {
+    if (issues[0]) issues[0].topPrinciple = byMeaning.governing;
+    else issues.push({ term: SEM_TERM, origin: "semantic", topLaw: null, topCase: null,
+      topPrinciple: byMeaning.governing, searchedAndEmpty: false });
+  }
 
   return {
     factsExcerpt: excerpt, factsIsTruncated: truncated,
@@ -2636,7 +2660,10 @@ export async function analyzeCase(
   const dated = temporalEngineEnabled()
     ? await withLawAsOf(supabase, input.incidentDate, temporal)
     : temporal;
-  const result = citationOnlyEnabled() ? enforceCitationOnly(dated) : dated;
+  const limited = citationOnlyEnabled() ? enforceCitationOnly(dated) : dated;
+  const result = statuteSufficiencyEnabled()
+    ? await applySufficiency(limited, (provisions) => weighProvisions(input.facts, provisions))
+    : limited;
   const clarification = buildClarification(input.facts, result);
   return clarification ? { ...result, clarification } : result;
 }
@@ -2820,6 +2847,133 @@ async function temporalPrecedents(
   return [...added, ...existing.filter((c) => !added.some((a) => a.id === c.id))];
 }
 
+const SEM_TERM = "بحث بالمعنى في متن مكوريا";
+
+/** The principles that answer the facts, matched by meaning, and the one that
+ * may lead (or null). `byMeaning` is false when only the lexical match worked.
+ *
+ * Principles (Safi, 15 Dec 2026): matched to the FACTS by meaning — Voyage
+ * rerank-2.5 over each principle's text, the legal issues and holdings of
+ * its rulings — plus the lexical match on the top article titles and
+ * قاموس مكوريا (legal_terms) as a bonus (principle-semantic-core.mjs).
+ * Nothing is shown when relevance is weak. Read under the caller's RLS,
+ * so drafts never appear. If the semantic step fails, the lexical match
+ * (إ5, Safi 6 Nov) is used exactly as before.
+ */
+async function principlesByMeaning(
+  supabase: SupabaseClient,
+  query: string,
+  articleTitles: string[],
+  facts: string,
+): Promise<{ principles: RetrievedPrinciple[]; governing: RetrievedPrinciple | null; byMeaning: boolean }> {
+  const [ctx, legalTerms] = await Promise.all([
+    loadPrincipleContext(supabase),
+    loadLegalTerms(supabase),
+  ]);
+  const principleRows = ctx?.principles ?? [];
+  type PrincipleRow = (typeof principleRows)[number];
+  const lexical = matchPrinciples(articleTitles, principleRows, 3, legalTerms);
+  const scores = ctx ? (await rerankPrinciples(query, ctx))?.full ?? null : null;
+  // Legal-relevance check on the 6 best: is the issue each principle governs
+  // actually raised by the facts? «لا» is never shown (Safi, 15 Dec: legal
+  // relevance, not linguistic similarity). On failure, scores alone decide.
+  const shortlist = scores
+    ? [...scores].sort((a, b) => b[1] - a[1]).slice(0, 6)
+        .map(([id]) => principleRows.find((p) => p.id === id))
+        .filter((p): p is (typeof principleRows)[number] => Boolean(p))
+    : [];
+  // Test environment only (safi, 16 Dec): the four-grade judge (v3) plus
+  // «الوقائع اللازمة»; a conditional principle is shown with its question
+  // instead of being dropped, and is never the governing one. Production
+  // keeps the current check unchanged.
+  const withApplicability = applicabilityDisplayEnabled();
+  const grades = new Map<string, Grade>();
+  const judged = shortlist.length
+    ? await judgePrinciples(query, shortlist, withApplicability ? { version: 3, grades } : {})
+    : null;
+  const applied = withApplicability && judged && grades.size ? applyApplicability(grades, shortlist, facts) : null;
+  const verdicts = applied ? applied.verdicts : judged;
+  const applicabilityOf = (id: string) => applied?.applicability.get(id);
+  const citationOnly = citationOnlyEnabled();
+  const rank = citationOnly ? rankCitationOnly<PrincipleRow> : rankPrinciples<PrincipleRow>;
+  let chosen = scores
+    ? rank(principleRows, scores, { facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms, verdicts })
+        .map((x) => ({ p: x.p, reserved: x.reserved }))
+    : (citationOnly ? splitRanked(matchPrinciples(articleTitles, principleRows, principleRows.length, legalTerms), 3) : lexical)
+        .map((p) => ({ p, reserved: isReserved(p) }));
+  if (applied) chosen = orderByApplicability(chosen, (x) => applicabilityOf(x.p.id));
+  // A principle with a reservation («قيد التحقق») may be cited with its
+  // note (Safi, 12 Dec) but is never the governing one: an unreserved
+  // principle, when there is one, goes first. A conditional one is never
+  // governing either.
+  const canGovern = (x: (typeof chosen)[number]) => !x.reserved && applicabilityOf(x.p.id)?.grade !== "conditional";
+  const firstClean = chosen.findIndex(canGovern);
+  if (firstClean > 0) chosen.unshift(...chosen.splice(firstClean, 1));
+  const SEM_PRINCIPLE_TERM = scores ? "مطابقة بالمعنى على الوقائع" : SEM_TERM;
+  const semPrinciples: RetrievedPrinciple[] = chosen.map(({ p: r }, i) => ({
+    id: r.id, title: r.title_ar ?? "", category: r.category,
+    ...digestOf(r.summary_ar, r.current_status, r.title_ar, r.slug), slug: r.slug,
+    matchedTerms: [SEM_PRINCIPLE_TERM], rank: 3 - i,
+    // A restricted principle carries its citation-only note, never «ينطبق».
+    ...(applicabilityOf(r.id) && !(citationOnly && isCitationOnly(r)) ? { applicability: applicabilityOf(r.id) } : {}),
+  }));
+  const governing = chosen[0] && canGovern(chosen[0]) ? semPrinciples[0] : null;
+  return { principles: semPrinciples, governing, byMeaning: Boolean(scores) };
+}
+
+/** Articles and principles matched to the facts by meaning; null when nothing
+ * was found or a step failed. `afterAbstain`: the classifier found no offence
+ * it could name, so none is suggested (mayShowAfterAbstain). */
+async function answerByMeaning(
+  supabase: SupabaseClient,
+  input: CaseMapperInput,
+  excerpt: string,
+  truncated: boolean,
+  discuss: DiscussItem[] = [],
+  afterAbstain = false,
+): Promise<CaseMapResult | null> {
+  const sem = await semanticSearch(supabase, input.facts, 7);
+  if (!sem || sem.hits.length === 0) return null;
+  const hits = afterAbstain ? sem.hits.filter(mayShowAfterAbstain) : sem.hits;
+  const ids = hits.map((h) => h.articleId);
+  const { data: metaRows } = await supabase
+    .from("articles")
+    .select("id,verified,status_note_ar,laws(source_url,status)")
+    .in("id", ids);
+  type Meta = { id: string; verified: boolean | null; status_note_ar: string | null;
+    laws: { source_url: string | null; status: string | null } | { source_url: string | null; status: string | null }[] | null };
+  const metaById = new Map<string, Meta>(((metaRows ?? []) as Meta[]).map((m) => [m.id, m]));
+  const { principles: semPrinciples, governing } = await principlesByMeaning(
+    supabase, sem.query, hits.slice(0, 3).map((h) => h.titleAr ?? ""), input.facts);
+  const laws: RetrievedAuthority[] = hits.map((h, i) => {
+    const m = metaById.get(h.articleId);
+    const law = Array.isArray(m?.laws) ? m?.laws[0] : m?.laws;
+    return {
+      id: h.articleId, type: "article", title: h.titleAr ?? "",
+      lawTitle: h.lawTitle, articleNumber: h.articleNumber,
+      excerptHtml: wordTrunc(h.contentAr, 2000),
+      verified: Boolean(m?.verified), slug: null, lawSlug: h.lawSlug,
+      sourceUrl: law?.source_url ?? null,
+      force: forceFromLawStatus(law?.status),
+      legalStatus: h.legalStatus,
+      statusNote: m?.status_note_ar ?? null,
+      matchedTerms: [SEM_TERM], rank: 100 - i, inScope: true,
+    };
+  });
+  if (afterAbstain && laws.length === 0 && semPrinciples.length === 0) return null;
+  return {
+    factsExcerpt: excerpt,
+    factsIsTruncated: truncated,
+    caseTypeLens: null,
+    inferredCaseType: null,
+    issues: [{ term: SEM_TERM, origin: "semantic", topLaw: laws[0] ?? null,
+      topCase: null, topPrinciple: governing, searchedAndEmpty: false }],
+    laws, cases: [], principles: semPrinciples,
+    outOfScopeCount: 0, noConfidentMatch: false, hasAnyResults: true,
+    ...(discuss.length > 0 ? { discuss } : {}),
+  };
+}
+
 async function analyzeCaseCore(
   supabase: SupabaseClient,
   input: CaseMapperInput
@@ -2866,7 +3020,12 @@ async function analyzeCaseCore(
     const fire        = factsMatchFireDamage(input.facts);
     const entrust     = factsMatchEntrustment(input.facts);
     if (!assaultDeath && !propRescue && !propAccident && !fire && !entrust && chq === null && !alt) {
-      return {
+      // No listed offence is not «no legal question»: evidence, procedure and
+      // constitutional questions end here too, so search by meaning first.
+      const answer = searchRepairEnabled()
+        ? await answerByMeaning(supabase, input, excerpt, truncated, [], true)
+        : null;
+      return answer ?? {
         factsExcerpt: excerpt, factsIsTruncated: truncated,
         caseTypeLens: null, inferredCaseType: null,
         issues: [], laws: [], cases: [], principles: [],
@@ -3685,104 +3844,8 @@ async function analyzeCaseCore(
   // articles sit at ranks 6–7). The criminal path above is untouched. On any failure it
   // returns null and the text search below runs exactly as before.
   if (!input.keywords?.trim()) {
-    const sem = await semanticSearch(supabase, input.facts, 7);
-    if (sem && sem.hits.length > 0) {
-      const ids = sem.hits.map((h) => h.articleId);
-      const { data: metaRows } = await supabase
-        .from("articles")
-        .select("id,verified,status_note_ar,laws(source_url,status)")
-        .in("id", ids);
-      type Meta = { id: string; verified: boolean | null; status_note_ar: string | null;
-        laws: { source_url: string | null; status: string | null } | { source_url: string | null; status: string | null }[] | null };
-      const metaById = new Map<string, Meta>(((metaRows ?? []) as Meta[]).map((m) => [m.id, m]));
-      const SEM_TERM = "بحث بالمعنى في متن مكوريا";
-      // Principles (Safi, 15 Dec 2026): matched to the FACTS by meaning — Voyage
-      // rerank-2.5 over each principle's text, the legal issues and holdings of
-      // its rulings — plus the lexical match on the top article titles and
-      // قاموس مكوريا (legal_terms) as a bonus (principle-semantic-core.mjs).
-      // Nothing is shown when relevance is weak. Read under the caller's RLS,
-      // so drafts never appear. If the semantic step fails, the lexical match
-      // (إ5, Safi 6 Nov) is used exactly as before.
-      const [ctx, legalTerms] = await Promise.all([
-        loadPrincipleContext(supabase),
-        loadLegalTerms(supabase),
-      ]);
-      const principleRows = ctx?.principles ?? [];
-      type PrincipleRow = (typeof principleRows)[number];
-      const articleTitles = sem.hits.slice(0, 3).map((h) => h.titleAr ?? "");
-      const lexical = matchPrinciples(articleTitles, principleRows, 3, legalTerms);
-      const scores = ctx ? (await rerankPrinciples(sem.query, ctx))?.full ?? null : null;
-      // Legal-relevance check on the 6 best: is the issue each principle governs
-      // actually raised by the facts? «لا» is never shown (Safi, 15 Dec: legal
-      // relevance, not linguistic similarity). On failure, scores alone decide.
-      const shortlist = scores
-        ? [...scores].sort((a, b) => b[1] - a[1]).slice(0, 6)
-            .map(([id]) => principleRows.find((p) => p.id === id))
-            .filter((p): p is (typeof principleRows)[number] => Boolean(p))
-        : [];
-      // Test environment only (safi, 16 Dec): the four-grade judge (v3) plus
-      // «الوقائع اللازمة»; a conditional principle is shown with its question
-      // instead of being dropped, and is never the governing one. Production
-      // keeps the current check unchanged.
-      const withApplicability = applicabilityDisplayEnabled();
-      const grades = new Map<string, Grade>();
-      const judged = shortlist.length
-        ? await judgePrinciples(sem.query, shortlist, withApplicability ? { version: 3, grades } : {})
-        : null;
-      const applied = withApplicability && judged && grades.size ? applyApplicability(grades, shortlist, input.facts) : null;
-      const verdicts = applied ? applied.verdicts : judged;
-      const applicabilityOf = (id: string) => applied?.applicability.get(id);
-      const citationOnly = citationOnlyEnabled();
-      const rank = citationOnly ? rankCitationOnly<PrincipleRow> : rankPrinciples<PrincipleRow>;
-      let chosen = scores
-        ? rank(principleRows, scores, { facts: input.facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms, verdicts })
-            .map((x) => ({ p: x.p, reserved: x.reserved }))
-        : (citationOnly ? splitRanked(matchPrinciples(articleTitles, principleRows, principleRows.length, legalTerms), 3) : lexical)
-            .map((p) => ({ p, reserved: isReserved(p) }));
-      if (applied) chosen = orderByApplicability(chosen, (x) => applicabilityOf(x.p.id));
-      // A principle with a reservation («قيد التحقق») may be cited with its
-      // note (Safi, 12 Dec) but is never the governing one: an unreserved
-      // principle, when there is one, goes first. A conditional one is never
-      // governing either.
-      const canGovern = (x: (typeof chosen)[number]) => !x.reserved && applicabilityOf(x.p.id)?.grade !== "conditional";
-      const firstClean = chosen.findIndex(canGovern);
-      if (firstClean > 0) chosen.unshift(...chosen.splice(firstClean, 1));
-      const SEM_PRINCIPLE_TERM = scores ? "مطابقة بالمعنى على الوقائع" : SEM_TERM;
-      const semPrinciples: RetrievedPrinciple[] = chosen.map(({ p: r }, i) => ({
-        id: r.id, title: r.title_ar ?? "", category: r.category,
-        ...digestOf(r.summary_ar, r.current_status, r.title_ar, r.slug), slug: r.slug,
-        matchedTerms: [SEM_PRINCIPLE_TERM], rank: 3 - i,
-        // A restricted principle carries its citation-only note, never «ينطبق».
-        ...(applicabilityOf(r.id) && !(citationOnly && isCitationOnly(r)) ? { applicability: applicabilityOf(r.id) } : {}),
-      }));
-      const governing = chosen[0] && canGovern(chosen[0]) ? semPrinciples[0] : null;
-      const laws: RetrievedAuthority[] = sem.hits.map((h, i) => {
-        const m = metaById.get(h.articleId);
-        const law = Array.isArray(m?.laws) ? m?.laws[0] : m?.laws;
-        return {
-          id: h.articleId, type: "article", title: h.titleAr ?? "",
-          lawTitle: h.lawTitle, articleNumber: h.articleNumber,
-          excerptHtml: wordTrunc(h.contentAr, 2000),
-          verified: Boolean(m?.verified), slug: null, lawSlug: h.lawSlug,
-          sourceUrl: law?.source_url ?? null,
-          force: forceFromLawStatus(law?.status),
-          legalStatus: h.legalStatus,
-          statusNote: m?.status_note_ar ?? null,
-          matchedTerms: [SEM_TERM], rank: 100 - i, inScope: true,
-        };
-      });
-      return {
-        factsExcerpt: excerpt,
-        factsIsTruncated: truncated,
-        caseTypeLens: null,
-        inferredCaseType: null,
-        issues: [{ term: SEM_TERM, origin: "semantic", topLaw: laws[0] ?? null,
-          topCase: null, topPrinciple: governing, searchedAndEmpty: false }],
-        laws, cases: [], principles: semPrinciples,
-        outOfScopeCount: 0, noConfidentMatch: false, hasAnyResults: true,
-        ...(civilDiscussItems.length > 0 ? { discuss: civilDiscussItems } : {}),
-      };
-    }
+    const answer = await answerByMeaning(supabase, input, excerpt, truncated, civilDiscussItems);
+    if (answer) return answer;
   }
 
   // ── Phase 1: candidates ────────────────────────────────────────────────

@@ -33,6 +33,7 @@ import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs"
  *     (144 items), twice per item: as live today, then the candidate. &fx=neg =
  *     the five everyday questions that wrongly showed a principle on 15 Dec.
  *     Returns token counts so the run can stop at the approved cost.
+ *     &arm=repair runs only the candidate with the 26 Dec repairs on.
  */
 export const maxDuration = 300;
 
@@ -47,7 +48,7 @@ export async function GET(request: NextRequest) {
     const items = sp.get("fx") === "neg"
       ? [...devNegatives.items, ...heldout.items].filter((q) => known.includes(q.id)).map((q) => ({ n: q.id as string | number, facts: q.facts }))
       : (applicability5 as { rows: Array<{ n: string | number; facts: string }> }).rows;
-    const results = await runWholeEngine(await createClient(), items.slice(offset, offset + Math.min(limit, 6)));
+    const results = await runWholeEngine(await createClient(), items.slice(offset, offset + Math.min(limit, 6)), sp.get("arm") === "repair");
     return NextResponse.json({ set: "whole", offset, total: items.length, ...results,
       // Filler, so that the test client stores the answer as a file.
       ...(sp.get("pad") ? { pad: "x ".repeat(100_000) } : {}) });
