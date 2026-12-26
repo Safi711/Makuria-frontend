@@ -26,44 +26,40 @@ const GRADE_SYSTEM = `أنت مساعد بحث قانوني في القانون 
 انظر اسم القانون قبل نص المادة: مادة من قانون خاص بموضوع معين (إيجار مبانٍ، عمل، أراضٍ...) لا صلة لها بوقائع خارج هذا الموضوع.
 سجّل كل المواد، كل مادة برقمها. السؤال عن أهم واقعة ناقصة تتوقف عليها نتيجة المادة، بصيغة قصيرة، أو - إذا لا يوجد. لا تسأل عن واقعة مذكورة.`;
 
-/** A forced tool call, so the shape of the answer can't drift. */
-const GRADE_TOOL = {
-  name: "record_grades",
-  description: "تسجيل درجة كل مادة في القائمة",
-  input_schema: {
-    type: "object",
-    properties: {
-      grades: {
-        type: "array",
-        items: {
-          type: "object",
-          properties: {
-            number: { type: "integer" },
-            grade: { type: "string", enum: ["مباشرة", "مشروطة", "مساندة", "لا صلة"] },
-            question: { type: "string" },
-          },
-          required: ["number", "grade", "question"],
+/** The API holds the answer to this shape, so it can't drift. */
+const GRADE_SCHEMA = {
+  type: "object",
+  properties: {
+    grades: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          number: { type: "integer" },
+          grade: { type: "string", enum: ["مباشرة", "مشروطة", "مساندة", "لا صلة"] },
+          question: { type: "string" },
         },
+        required: ["number", "grade", "question"],
+        additionalProperties: false,
       },
     },
-    required: ["grades"],
   },
+  required: ["grades"],
+  additionalProperties: false,
 };
-type GradeRow = { number?: number; grade?: string; question?: string };
+type GradeRow = { number: number; grade: string; question: string };
 
-async function ask(system: string, content: string, maxTokens: number, key: string, timeoutMs: number, tool?: typeof GRADE_TOOL): Promise<{ text: string; usage: ModelUsage }> {
+async function ask(system: string, content: string, maxTokens: number, key: string, timeoutMs: number, schema?: typeof GRADE_SCHEMA): Promise<{ text: string; usage: ModelUsage }> {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 0, system, messages: [{ role: "user", content }], ...(tool ? { tools: [tool], tool_choice: { type: "tool", name: tool.name } } : {}) }),
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 0, system, messages: [{ role: "user", content }], ...(schema ? { output_config: { format: { type: "json_schema", schema } } } : {}) }),
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!r.ok) throw new Error(`anthropic ${r.status}`);
-  const j = (await r.json()) as { content?: Array<{ text?: string; input?: { grades?: GradeRow[] } }>; usage?: { input_tokens?: number; output_tokens?: number } };
+  const j = (await r.json()) as { content?: Array<{ text?: string }>; usage?: { input_tokens?: number; output_tokens?: number } };
   return {
-    text: (j.content ?? []).map((c) => Array.isArray(c.input?.grades)
-      ? c.input.grades.map((g) => `${g.number} | ${g.grade} | ${String(g.question ?? "-").replace(/\s+/g, " ")}`).join("\n")
-      : c.text ?? "").join(""),
+    text: (j.content ?? []).map((c) => c.text ?? "").join(""),
     usage: { input: j.usage?.input_tokens ?? 0, output: j.usage?.output_tokens ?? 0 },
   };
 }
@@ -78,6 +74,9 @@ export async function gradeArticles(
   facts: string, issues: string[], docs: string[], key: string,
 ): Promise<{ verdicts: Map<number, Verdict> | null; usage: ModelUsage }> {
   const content = `الوقائع:\n${facts}\n\nالمسائل:\n${issues.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nالمواد:\n${docs.map((d, i) => `${i + 1}. ${d.slice(0, 1400)}`).join("\n\n")}`;
-  const { text, usage } = await ask(GRADE_SYSTEM, content, 1500, key, 20000, GRADE_TOOL);
-  return { verdicts: parseVerdicts(text, docs.length), usage };
+  const { text, usage } = await ask(GRADE_SYSTEM, content, 1500, key, 20000, GRADE_SCHEMA);
+  let grades: GradeRow[] = [];
+  try { grades = (JSON.parse(text) as { grades: GradeRow[] }).grades; } catch { /* cut answer: unusable */ }
+  const lines = grades.map((g) => `${g.number} | ${g.grade} | ${g.question.replace(/\s+/g, " ")}`);
+  return { verdicts: parseVerdicts(lines.join("\n"), docs.length), usage };
 }

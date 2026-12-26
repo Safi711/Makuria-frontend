@@ -17,7 +17,10 @@ globalThis.fetch = (async (url: string, init: { body: string }) => {
     calls.push(kind);
     if (kind === "grade") {
       const nums = [...(b.messages[0].content as string).matchAll(/^(\d+)\. قانون.*المادة (\d+)/gm)];
-      return json({ content: [{ text: gradeText ?? nums.map((m) => `${m[1]} | ${({ "373": "مباشرة | هل أذنت لصديقك بتأجيرها؟", "315": "مباشرة | -", "363": "مشروطة | هل قصّر؟" } as Record<string, string>)[m[2]] ?? "لا صلة | -"}`).join("\n") }], usage: { input_tokens: 10, output_tokens: 5 } });
+      return json({ content: [{ text: gradeText ?? JSON.stringify({ grades: nums.map((m) => {
+        const [grade, question] = (({ "373": "مباشرة | هل أذنت لصديقك بتأجيرها؟", "315": "مباشرة | -", "363": "مشروطة | هل قصّر؟" } as Record<string, string>)[m[2]] ?? "لا صلة | -").split(" | ");
+        return { number: Number(m[1]), grade, question };
+      }) }) }], usage: { input_tokens: 10, output_tokens: 5 } });
     }
     return json({ content: [{ text: kind === "check" ? "نعم" : kind === "split" ? splitText : "صياغة" }], usage: { input_tokens: 1, output_tokens: 1 } });
   }
