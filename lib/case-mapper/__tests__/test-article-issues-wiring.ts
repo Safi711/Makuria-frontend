@@ -6,12 +6,18 @@ let bad = 0, n = 0;
 const ok = (name: string, c: boolean) => { n++; if (!c) bad++; console.log(`${c ? "✓" : "✗"} ${name}`); };
 const row = (num: string) => ({ article_id: `id${num}`, law_slug: "civil-transactions-1984", law_title: "قانون المعاملات المدنية", article_number: num, title_ar: `ع${num}`, content_ar: `نص ${num}`, legal_status: "in_force", similarity: 0.5 });
 const POOL = ["315", "369", "695", "363", "648", "320", "312", "318", "373"].map(row);
+let judgeBody: Record<string, unknown> | null = null, judgeStop = "end_turn";
 let db = 0, calls: string[] = [], gradeText: string | null = null, splitText = "هل يجوز للمستعير أن يؤجر الشيء المعار؟\nما حكم ضمان المستعير لتلف العارية؟";
 
 globalThis.fetch = (async (url: string, init: { body: string }) => {
   const b = JSON.parse(init.body);
   const json = (x: unknown) => new Response(JSON.stringify(x), { status: 200 });
   if (url.includes("anthropic")) {
+    if (b.model === "claude-opus-5-6") {
+      calls.push("judge"); judgeBody = b;
+      const at = [...(b.messages[0].content as string).matchAll(/^(\d+)\. قانون.*المادة 373/gm)][0]?.[1];
+      return json({ stop_reason: judgeStop, content: [{ type: "thinking", thinking: "" }, { type: "text", text: JSON.stringify({ grades: [{ number: Number(at), grade: "مباشرة", question: "هل أذنت؟" }] }) }], usage: { input_tokens: 100, output_tokens: 50 } });
+    }
     const sys: string = b.system;
     const kind = sys.includes("حدد درجة") ? "grade" : sys.includes("استخرج المسائل") ? "split" : b.max_tokens === 5 ? "check" : "rewrite";
     calls.push(kind);
@@ -34,7 +40,7 @@ globalThis.fetch = (async (url: string, init: { body: string }) => {
 const supabase = { rpc: async () => { db++; return { data: POOL, error: null }; } } as never;
 process.env.ANTHROPIC_API_KEY = "x"; process.env.VOYAGE_API_KEY = `pa-${"x".repeat(30)}`;
 const run = async (env: Record<string, string | undefined>) => {
-  delete process.env.ARTICLE_ISSUES; delete process.env.VERCEL_ENV;
+  delete process.env.ARTICLE_ISSUES; delete process.env.ARTICLE_ISSUES_JUDGE; delete process.env.VERCEL_ENV;
   for (const [k, v] of Object.entries(env)) if (v) process.env[k] = v;
   db = 0; calls = []; let trace: IssueTrace | null = null;
   const r = await semanticSearch(supabase, "سلفت صديقي عربتي وأجرها وتلفت", 7, { onTrace: (t) => { trace = t; } });
@@ -54,6 +60,15 @@ const today = "315,369,695,363,648,320,312";
     on.r!.hits.filter((h) => ["695", "312"].includes(h.articleNumber!)).every((h) => h.applicability?.grade === "near") && on.r!.hits.at(-1)?.applicability?.grade === "near");
   ok("switch on: one extra search per issue", db === 3);
   ok("trace keeps today's result for comparison", on.trace?.baseHits.map((h) => h.articleNumber).join() === today);
+  ok("no judge named: the stronger model is never called", !calls.includes("judge"));
+  const j = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" });
+  ok("round 2: every article found reaches the check", j.trace?.graded.length === POOL.length && !calls.includes("grade"));
+  ok("round 2: 373 leads, today's articles stay", j.nums[0] === "373" && off.nums.every((x) => j.nums.includes(x)));
+  ok("round 2: no temperature, effort set, usage counted apart", !!judgeBody && !("temperature" in judgeBody) && (judgeBody.output_config as { effort: string }).effort === "medium" && j.trace?.usage.judge.output === 50);
+  judgeStop = "refusal"; const jr = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" });
+  ok("round 2: refusal = today's result", jr.nums.join() === today && !!jr.trace?.fallback);
+  await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus", VERCEL_ENV: "production" });
+  ok("round 2: ignored in production", !calls.includes("judge"));
   gradeText = "لا أستطيع"; const f1 = await run({ ARTICLE_ISSUES: "1" });
   ok("unusable grading: today's result", f1.nums.join() === today && !!f1.trace?.fallback);
   gradeText = null; splitText = ""; const f2 = await run({ ARTICLE_ISSUES: "1" });

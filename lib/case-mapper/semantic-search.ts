@@ -12,8 +12,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { redactPII } from "./redact-pii.mjs";
 import { keepSemanticRow } from "./semantic-filters.mjs";
-import { articleIssuesEnabled, mergeCandidates, keepToday, selectArticles, PER_ISSUE, type ShownGrade } from "./article-issues-core.mjs";
-import { splitIssues, gradeArticles, type ModelUsage } from "./article-issues";
+import { articleIssuesEnabled, mergeCandidates, keepToday, selectArticles, strongJudge, PER_ISSUE, type ShownGrade } from "./article-issues-core.mjs";
+import { splitIssues, gradeArticles, gradePool, type ModelUsage } from "./article-issues";
 
 export type SemanticHit = {
   articleId: string;
@@ -37,7 +37,7 @@ export type IssueTrace = {
   pool: string[];
   addedByIssueSearch: string[];
   graded: Array<{ article: string; issue: number | null; grade: string; question: string | null }>;
-  usage: { haiku: ModelUsage; embedTokens: number; rerankTokens: number };
+  usage: { haiku: ModelUsage; judge: ModelUsage; judgeModel: string | null; embedTokens: number; rerankTokens: number };
   dbMs: number[];
   fallback: string | null;
 };
@@ -201,7 +201,7 @@ export async function semanticSearch(
       const nameOf = (r: Row) => `${r.law_slug}:${r.article_number ?? ""}`;
       const trace: IssueTrace = {
         baseHits: hits, issues: split?.issues ?? [], pool: rows.map(nameOf), addedByIssueSearch: [], graded: [],
-        usage: { haiku: { ...(split?.usage ?? { input: 0, output: 0 }) }, embedTokens: emb.usage?.total_tokens ?? 0, rerankTokens: rr.usage?.total_tokens ?? 0 },
+        usage: { haiku: { ...(split?.usage ?? { input: 0, output: 0 }) }, judge: { input: 0, output: 0 }, judgeModel: strongJudge(process.env), embedTokens: emb.usage?.total_tokens ?? 0, rerankTokens: rr.usage?.total_tokens ?? 0 },
         dbMs, fallback: null,
       };
       try {
@@ -227,21 +227,26 @@ export async function semanticSearch(
           }
         }
         const allDocs = all.map(docOf);
+        // The stronger check reads the whole pool, so every article needs a score.
+        const judge = trace.usage.judgeModel;
+        const depth = judge ? all.length : Math.min(PER_ISSUE, all.length);
         const lists = await Promise.all(issues.map(async (s) => {
           const x = await postJsonVoyage("https://api.voyageai.com/v1/rerank", voyageH, {
-            query: s, documents: allDocs, model: "rerank-2.5", top_k: Math.min(PER_ISSUE, all.length),
+            query: s, documents: allDocs, model: "rerank-2.5", top_k: depth,
           });
           trace.usage.rerankTokens += x.usage?.total_tokens ?? 0;
           return (x.data as Array<{ index: number; relevance_score: number }>).map((d) => ({ id: all[d.index].article_id, score: d.relevance_score }));
         }));
         const byId = new Map(all.map((r) => [r.article_id, r]));
-        const candidates = mergeCandidates(lists, hits.map((h) => h.articleId));
-        const g = await gradeArticles(facts, issues, candidates.map((c) => docOf(byId.get(c.id)!)), anthropicKey);
-        trace.usage.haiku.input += g.usage.input; trace.usage.haiku.output += g.usage.output;
+        const candidates = mergeCandidates(lists, hits.map((h) => h.articleId), ...(judge ? [all.length, depth] : []));
+        const docsToGrade = candidates.map((c) => docOf(byId.get(c.id)!));
+        const g = judge ? await gradePool(facts, issues, docsToGrade, anthropicKey, judge) : await gradeArticles(facts, issues, docsToGrade, anthropicKey);
+        const spent = judge ? trace.usage.judge : trace.usage.haiku;
+        spent.input += g.usage.input; spent.output += g.usage.output;
         if (!g.verdicts) throw new Error("grading unusable");
         trace.graded = candidates.map((c, i) => ({
           article: nameOf(byId.get(c.id)!), issue: c.issue,
-          grade: g.verdicts!.get(i)?.grade ?? "ungraded", question: g.verdicts!.get(i)?.question ?? null,
+          grade: g.verdicts!.get(i)?.grade ?? (judge ? "none" : "ungraded"), question: g.verdicts!.get(i)?.question ?? null,
         }));
         const chosen = keepToday(selectArticles(candidates, g.verdicts), hits.map((h) => h.articleId)).map((c) => ({
           ...toHit(byId.get(c.id)!, c.score), applicability: { grade: c.grade, question: c.question },

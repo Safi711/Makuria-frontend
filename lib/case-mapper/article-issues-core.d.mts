@@ -10,9 +10,10 @@ export const MAX_CANDIDATES: number;
 export const MAX_SHOWN: number;
 export const MAX_SUPPORTING: number;
 export function articleIssuesEnabled(env: Record<string, string | undefined>): boolean;
+export function strongJudge(env: Record<string, string | undefined>): string | null;
 export function parseIssues(text: string): string[];
-export function mergeCandidates(lists: Array<Array<{ id: string; score: number }>>, baseIds: string[]): Candidate[];
-export function parseVerdicts(text: string, count: number): Map<number, Verdict> | null;
+export function mergeCandidates(lists: Array<Array<{ id: string; score: number }>>, baseIds: string[], max?: number, perIssue?: number): Candidate[];
+export function parseVerdicts(text: string, count: number, need?: number): Map<number, Verdict> | null;
 export function selectArticles(candidates: Candidate[], verdicts: Map<number, Verdict>): Selected[];
 export function keepToday(chosen: Selected[], baseIds: string[]): Selected[];
 export function scoreCase(shown: Array<{ number: string; grade?: string }>, gold: ArticleGold): {

@@ -17,7 +17,7 @@ const SPLIT_SYSTEM = `أنت مساعد بحث قانوني في التشريع 
 - إذا كانت الوقائع عن علاقة واحدة ومسألة واحدة فاكتب سؤالاً واحداً.
 لا تذكر أرقام مواد، ولا تضف وقائع، ولا تجب عن الأسئلة. أخرج الأسئلة فقط، كل سؤال في سطر.`;
 
-const GRADE_SYSTEM = `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع ومسائلها وقائمة مواد مرقمة. حدد درجة كل مادة بالنسبة إلى هذه الوقائع:
+const gradeSystem = (record: string) => `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع ومسائلها وقائمة مواد مرقمة. حدد درجة كل مادة بالنسبة إلى هذه الوقائع:
 - مباشرة: المادة تحكم علاقة أو تصرفاً مذكوراً في الوقائع نفسها. تبقى مباشرة ولو توقفت نتيجتها على واقعة لم تُذكر، أو كانت الوقائع تستوفي الاستثناء الوارد فيها (كالإذن).
 - مشروطة: لا تنطبق المادة أصلاً إلا إذا ثبتت علاقة أو واقعة لم تُذكر.
 - مساندة: قاعدة عامة أو تكميلية تعين على الفهم ولا تحكم المسألة بذاتها.
@@ -25,7 +25,11 @@ const GRADE_SYSTEM = `أنت مساعد بحث قانوني في القانون 
 القرب من الموضوع لا يكفي. ولا ترفع مادة مساندة إلى مباشرة لأنك لم تجد أفضل منها. النص الخاص بالعلاقة مقدم على النص العام.
 انظر اسم القانون قبل نص المادة: مادة من قانون خاص بموضوع معين (إيجار مبانٍ، عمل، أراضٍ...) لا صلة لها بوقائع خارج هذا الموضوع، فقانون إيجار المباني مثلاً لا يحكم إيجار المنقولات.
 لا تكون المادة مباشرة إلا إذا كان أطراف العقد أو العلاقة التي تتحدث عنها هم أنفسهم أطراف الوقائع: مادة عن المستأجر لا تحكم المستعير، ومادة عن حائز مال غيره لا تحكم مالكاً في ماله. والقاعدة العامة في تقدير التعويض أو الإثبات مساندة.
-سجّل كل المواد، كل مادة برقمها. السؤال عن أهم واقعة ناقصة تتوقف عليها نتيجة المادة، بصيغة قصيرة، أو - إذا لا يوجد. لا تسأل عن واقعة مذكورة.`;
+${record} السؤال عن أهم واقعة ناقصة تتوقف عليها نتيجة المادة، بصيغة قصيرة، أو - إذا لا يوجد. لا تسأل عن واقعة مذكورة.`;
+
+const GRADE_SYSTEM = gradeSystem("سجّل كل المواد، كل مادة برقمها.");
+/** The whole pool is long: list what has a link, the rest counts as unrelated. */
+const GRADE_POOL_SYSTEM = gradeSystem("اقرأ كل المواد، وسجّل برقمها كل مادة مباشرة أو مشروطة أو مساندة فقط. كل مادة لا تسجلها تعد بلا صلة.");
 
 /** The API holds the answer to this shape, so it can't drift. */
 const GRADE_SCHEMA = {
@@ -50,6 +54,15 @@ const GRADE_SCHEMA = {
 };
 type GradeRow = { number: number; grade: string; question: string };
 
+const gradeContent = (facts: string, issues: string[], docs: string[], cut: number) =>
+  `الوقائع:\n${facts}\n\nالمسائل:\n${issues.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nالمواد:\n${docs.map((d, i) => `${i + 1}. ${d.slice(0, cut)}`).join("\n\n")}`;
+
+function gradeLines(text: string): string {
+  let grades: GradeRow[] = [];
+  try { grades = (JSON.parse(text) as { grades: GradeRow[] }).grades; } catch { /* cut answer: unusable */ }
+  return grades.map((g) => `${g.number} | ${g.grade} | ${g.question.replace(/\s+/g, " ")}`).join("\n");
+}
+
 async function ask(system: string, content: string, maxTokens: number, key: string, timeoutMs: number, schema?: typeof GRADE_SCHEMA): Promise<{ text: string; usage: ModelUsage }> {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -70,14 +83,36 @@ export async function splitIssues(facts: string, key: string): Promise<{ issues:
   return { issues: parseIssues(text), usage };
 }
 
+/**
+ * Round 2: the stronger model over the whole pool. Null (= today's result) on a
+ * refusal, a cut or malformed answer, or an answer that links no article.
+ */
+export async function gradePool(
+  facts: string, issues: string[], docs: string[], key: string, model: string,
+): Promise<{ verdicts: Map<number, Verdict> | null; usage: ModelUsage }> {
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({
+      model, max_tokens: 16000, system: GRADE_POOL_SYSTEM,
+      output_config: { effort: "medium", format: { type: "json_schema", schema: GRADE_SCHEMA } },
+      messages: [{ role: "user", content: gradeContent(facts, issues, docs, 4000) }],
+    }),
+    signal: AbortSignal.timeout(180000),
+  });
+  if (!r.ok) throw new Error(`anthropic ${r.status}`);
+  const j = (await r.json()) as { stop_reason?: string; content?: Array<{ type?: string; text?: string }>; usage?: { input_tokens?: number; output_tokens?: number } };
+  const usage = { input: j.usage?.input_tokens ?? 0, output: j.usage?.output_tokens ?? 0 };
+  if (j.stop_reason !== "end_turn") return { verdicts: null, usage };
+  const listed = parseVerdicts(gradeLines((j.content ?? []).map((c) => (c.type === "text" ? c.text ?? "" : "")).join("")), docs.length, 1);
+  return { verdicts: listed, usage };
+}
+
 /** Grades the candidates, or verdicts = null when the answer is unusable. */
 export async function gradeArticles(
   facts: string, issues: string[], docs: string[], key: string,
 ): Promise<{ verdicts: Map<number, Verdict> | null; usage: ModelUsage }> {
-  const content = `الوقائع:\n${facts}\n\nالمسائل:\n${issues.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nالمواد:\n${docs.map((d, i) => `${i + 1}. ${d.slice(0, 1400)}`).join("\n\n")}`;
+  const content = gradeContent(facts, issues, docs, 1400);
   const { text, usage } = await ask(GRADE_SYSTEM, content, 1500, key, 20000, GRADE_SCHEMA);
-  let grades: GradeRow[] = [];
-  try { grades = (JSON.parse(text) as { grades: GradeRow[] }).grades; } catch { /* cut answer: unusable */ }
-  const lines = grades.map((g) => `${g.number} | ${g.grade} | ${g.question.replace(/\s+/g, " ")}`);
-  return { verdicts: parseVerdicts(lines.join("\n"), docs.length), usage };
+  return { verdicts: parseVerdicts(gradeLines(text), docs.length), usage };
 }
