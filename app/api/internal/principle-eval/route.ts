@@ -23,9 +23,9 @@ export const maxDuration = 300;
 
 /**
  * Articles by legal issue vs today's result, from ONE run per case.
- *   ?set=articles&group=dev|test|approved&offset=0   (always one case per call)
- * Reads the live database: call it one at a time and stop at the first slow
- * read (dbMs is returned). Needs ARTICLE_ISSUES=1 on the preview.
+ *   ?set=articles&group=dev|test|approved&offset=0&limit=1..4
+ * Reads the live database: cases run one after another, and the call stops by
+ * itself at the first slow read or fallback. Needs ARTICLE_ISSUES=1.
  */
 async function articleEval(sp: URLSearchParams) {
   if (!articleIssuesEnabled(process.env)) return NextResponse.json({ error: "ARTICLE_ISSUES is off" }, { status: 409 });
@@ -35,21 +35,40 @@ async function articleEval(sp: URLSearchParams) {
         .filter((c) => c.gold && !("criminal-law-1991" in c.gold)).map((c) => ({ id: `a${c.n}`, facts: c.facts, gold: c.gold }))
     : issueSet.items.filter((c) => c.split === group).map((c) => ({ id: c.id, facts: c.facts, gold: c.gold }));
   const offset = Math.max(0, Number(sp.get("offset") ?? 0) | 0);
-  const q = items[offset];
-  if (!q) return NextResponse.json({ group, total: items.length, done: true });
-  let trace: IssueTrace | null = null;
-  const t0 = Date.now();
-  const sem = await semanticSearch(await createClient(), q.facts, 7, { onTrace: (t) => { trace = t; } });
-  const tr = trace as IssueTrace | null;
+  const limit = Math.min(4, Math.max(1, Number(sp.get("limit") ?? 1) | 0));
+  const supabase = await createClient();
   const name = (h: SemanticHit) => `${h.lawSlug}:${h.articleNumber ?? ""}`;
-  const u = tr?.usage;
-  return NextResponse.json({
-    group, offset, total: items.length, id: q.id, gold: q.gold, ms: Date.now() - t0,
-    before: tr?.baseHits.map(name) ?? null,
-    after: sem?.hits.map((h) => ({ article: name(h), ...h.applicability })) ?? null,
-    rewrite: sem?.rewrite ?? null, issues: tr?.issues, pool: tr?.pool, added: tr?.addedByIssueSearch,
-    graded: tr?.graded, fallback: tr?.fallback ?? null, dbMs: tr?.dbMs, usage: u,
-  });
+  const results = [];
+  let stopped: string | null = null;
+  for (const q of items.slice(offset, offset + limit)) {
+    let trace: IssueTrace | null = null;
+    const t0 = Date.now();
+    const sem = await semanticSearch(supabase, q.facts, 7, { onTrace: (t) => { trace = t; } });
+    const tr = trace as IssueTrace | null;
+    const gold = q.gold as Record<string, string[]>;
+    // Where each expected article was found: "b3" = third in the blended
+    // search, "i5" = fifth among those added by the issue searches, "-" = no.
+    const wanted = group === "approved"
+      ? Object.entries(gold).flatMap(([law, ns]) => ns.map((n) => `${law}:${n}`))
+      : [...gold.direct, ...gold.conditional].map((n) => `${issueSet.law}:${n}`);
+    const at = (a: string) => {
+      const b = tr?.pool.indexOf(a) ?? -1, i = tr?.addedByIssueSearch.indexOf(a) ?? -1;
+      return b >= 0 ? `b${b + 1}` : i >= 0 ? `i${i + 1}` : "-";
+    };
+    results.push({
+      id: q.id, gold, ms: Date.now() - t0,
+      before: tr?.baseHits.map(name) ?? null,
+      after: sem?.hits.map((h) => [name(h), h.applicability?.grade ?? null, h.applicability?.question ?? null]) ?? null,
+      issues: tr?.issues ?? null, found: Object.fromEntries(wanted.map((a) => [a, at(a)])),
+      graded: tr?.graded.map((g) => `${g.article}|${g.issue ?? "-"}|${g.grade}`) ?? null,
+      fallback: tr?.fallback ?? null, dbMs: tr?.dbMs ?? null, usage: tr?.usage ?? null,
+    });
+    if (!tr) stopped = "no trace";
+    else if (tr.fallback) stopped = `fallback: ${tr.fallback}`;
+    else if (Math.max(...tr.dbMs) > 2000) stopped = "slow read";
+    if (stopped) break;
+  }
+  return NextResponse.json({ group, offset, total: items.length, stopped, results });
 }
 
 export async function GET(request: NextRequest) {
