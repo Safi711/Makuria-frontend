@@ -23,20 +23,47 @@ const GRADE_SYSTEM = `أنت مساعد بحث قانوني في القانون 
 - مساندة: قاعدة عامة أو تكميلية تعين على الفهم ولا تحكم المسألة بذاتها.
 - لا صلة: المادة تخص عقداً أو علاقة أخرى، ولو تشابهت الألفاظ أو الموضوع.
 القرب من الموضوع لا يكفي. ولا ترفع مادة مساندة إلى مباشرة لأنك لم تجد أفضل منها. النص الخاص بالعلاقة مقدم على النص العام.
-لكل مادة سطر واحد بالصيغة: الرقم | الدرجة | السؤال
-السؤال عن أهم واقعة ناقصة تتوقف عليها نتيجة المادة، بصيغة قصيرة، أو - إذا لا يوجد. لا تسأل عن واقعة مذكورة. لا تكتب شيئاً آخر.`;
+انظر اسم القانون قبل نص المادة: مادة من قانون خاص بموضوع معين (إيجار مبانٍ، عمل، أراضٍ...) لا صلة لها بوقائع خارج هذا الموضوع.
+سجّل كل المواد، كل مادة برقمها. السؤال عن أهم واقعة ناقصة تتوقف عليها نتيجة المادة، بصيغة قصيرة، أو - إذا لا يوجد. لا تسأل عن واقعة مذكورة.`;
 
-async function ask(system: string, content: string, maxTokens: number, key: string, timeoutMs: number): Promise<{ text: string; usage: ModelUsage }> {
+/** A forced tool call, so the shape of the answer can't drift. */
+const GRADE_TOOL = {
+  name: "record_grades",
+  description: "تسجيل درجة كل مادة في القائمة",
+  input_schema: {
+    type: "object",
+    properties: {
+      grades: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            number: { type: "integer" },
+            grade: { type: "string", enum: ["مباشرة", "مشروطة", "مساندة", "لا صلة"] },
+            question: { type: "string" },
+          },
+          required: ["number", "grade", "question"],
+        },
+      },
+    },
+    required: ["grades"],
+  },
+};
+type GradeRow = { number?: number; grade?: string; question?: string };
+
+async function ask(system: string, content: string, maxTokens: number, key: string, timeoutMs: number, tool?: typeof GRADE_TOOL): Promise<{ text: string; usage: ModelUsage }> {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 0, system, messages: [{ role: "user", content }] }),
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 0, system, messages: [{ role: "user", content }], ...(tool ? { tools: [tool], tool_choice: { type: "tool", name: tool.name } } : {}) }),
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!r.ok) throw new Error(`anthropic ${r.status}`);
-  const j = (await r.json()) as { content?: Array<{ text?: string }>; usage?: { input_tokens?: number; output_tokens?: number } };
+  const j = (await r.json()) as { content?: Array<{ text?: string; input?: { grades?: GradeRow[] } }>; usage?: { input_tokens?: number; output_tokens?: number } };
   return {
-    text: (j.content ?? []).map((c) => c.text ?? "").join(""),
+    text: (j.content ?? []).map((c) => Array.isArray(c.input?.grades)
+      ? c.input.grades.map((g) => `${g.number} | ${g.grade} | ${String(g.question ?? "-").replace(/\s+/g, " ")}`).join("\n")
+      : c.text ?? "").join(""),
     usage: { input: j.usage?.input_tokens ?? 0, output: j.usage?.output_tokens ?? 0 },
   };
 }
@@ -51,6 +78,6 @@ export async function gradeArticles(
   facts: string, issues: string[], docs: string[], key: string,
 ): Promise<{ verdicts: Map<number, Verdict> | null; usage: ModelUsage }> {
   const content = `الوقائع:\n${facts}\n\nالمسائل:\n${issues.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nالمواد:\n${docs.map((d, i) => `${i + 1}. ${d.slice(0, 1400)}`).join("\n\n")}`;
-  const { text, usage } = await ask(GRADE_SYSTEM, content, 900, key, 20000);
+  const { text, usage } = await ask(GRADE_SYSTEM, content, 1500, key, 20000, GRADE_TOOL);
   return { verdicts: parseVerdicts(text, docs.length), usage };
 }

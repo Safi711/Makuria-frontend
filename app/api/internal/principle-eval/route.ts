@@ -64,7 +64,7 @@ async function articleEval(sp: URLSearchParams) {
       fallback: tr?.fallback ?? null, dbMs: tr?.dbMs ?? null, usage: tr?.usage ?? null,
     });
     if (!tr) stopped = "no trace";
-    else if (tr.fallback) stopped = `fallback: ${tr.fallback}`;
+    else if (tr.fallback && tr.fallback !== "grading unusable") stopped = `fallback: ${tr.fallback}`;
     else if (Math.max(...tr.dbMs) > 2000) stopped = "slow read";
     if (stopped) break;
   }
