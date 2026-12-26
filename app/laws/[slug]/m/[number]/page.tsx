@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cache } from "react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
@@ -159,7 +159,9 @@ export default async function ArticlePage(props: PageProps<"/laws/[slug]/m/[numb
   const { slug, number } = (await props.params) as Params;
   const wanted = decodeNumber(number);
   const { law, article } = await load(slug, wanted);
-  if (!law) redirect("/laws");
+  // A law we don't have is a 404, as on /laws/[slug]. Redirecting to the list told
+  // crawlers guessing addresses (…-2011, …-2012) that each guess was a real page.
+  if (!law) notFound();
   if (!article) redirect(`/laws/${encodeURIComponent(slug)}`);
 
   const locale = await getLocale();
