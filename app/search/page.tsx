@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
@@ -7,7 +8,8 @@ import { preferCoreLaws } from "@/lib/search-priority";
 import { westernDigits } from "@/lib/site";
 import { sendSearchToAdvisor } from "@/app/abu-rannat/actions";
 import { ForceNotice } from "@/components/ForceNotice";
-import { countInForce, forceNoticeIds } from "@/lib/force-notice.mjs";
+import { forceNoticeIds } from "@/lib/force-notice.mjs";
+import { countLabels, countResults } from "@/lib/search-count.mjs";
 import { articlePath } from "@/lib/share";
 
 const RESULT_LIMIT = 100;
@@ -135,12 +137,17 @@ export default async function SearchPage(props: PageProps<"/search">) {
   const inForce = results.filter(
     (r) => !isUnderReview(r) && (r.status_rank ?? IN_FORCE) === IN_FORCE
   );
-  const counts = countInForce(inForce, forceNotice);
   const notInForce = results.filter(
     (r) => !isUnderReview(r) && (r.status_rank ?? IN_FORCE) > IN_FORCE
   );
   const disputedCount = notInForce.filter((r) => r.status_rank === DISPUTED).length;
   const repealedCount = notInForce.filter((r) => r.status_rank === REPEALED).length;
+  const summary: { key: string; n: number | null; text: string }[] = [
+    ...countLabels(countResults(inForce, forceNotice), locale),
+    { key: "review", n: underReview.length, text: t(locale, "statusUnknown") },
+    { key: "disputed", n: disputedCount, text: t(locale, "statusDisputed") },
+    { key: "repealed", n: repealedCount, text: t(locale, "statusRepealed") },
+  ].filter((part) => part.n !== 0);
   // The question named a law that is not in the corpus (e.g. «قانون العقوبات
   // 1983»): v4 falls back to every article carrying that number.
   const articleNumberOnly = results.some((r) => r.match_source === "article_no_only");
@@ -294,31 +301,17 @@ export default async function SearchPage(props: PageProps<"/search">) {
           {results.length > 0 ? (
             <>
               <p className="mb-4 text-xs text-neutral-500">
-                <strong>{counts.inForce}</strong> {t(locale, "resultsInForce")}
-                {counts.notVerified > 0 && (
-                  <>
-                    {" · "}
-                    <strong>{counts.notVerified}</strong> {t(locale, "resultsForceNotVerified")}
-                  </>
-                )}
-                {underReview.length > 0 && (
-                  <>
-                    {" · "}
-                    <strong>{underReview.length}</strong> {t(locale, "statusUnknown")}
-                  </>
-                )}
-                {disputedCount > 0 && (
-                  <>
-                    {" · "}
-                    <strong>{disputedCount}</strong> {t(locale, "statusDisputed")}
-                  </>
-                )}
-                {repealedCount > 0 && (
-                  <>
-                    {" · "}
-                    <strong>{repealedCount}</strong> {t(locale, "statusRepealed")}
-                  </>
-                )}
+                {summary.map((part, i) => (
+                  <Fragment key={part.key}>
+                    {i > 0 && " · "}
+                    {part.n !== null && (
+                      <>
+                        <strong>{part.n}</strong>{" "}
+                      </>
+                    )}
+                    {part.text}
+                  </Fragment>
+                ))}
               </p>
 
               {articleNumberOnly && (
