@@ -12,7 +12,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { redactPII } from "./redact-pii.mjs";
 import { keepSemanticRow } from "./semantic-filters.mjs";
-import { articleIssuesEnabled, mergeCandidates, selectArticles, PER_ISSUE, type ArticleGrade } from "./article-issues-core.mjs";
+import { articleIssuesEnabled, mergeCandidates, keepToday, selectArticles, PER_ISSUE, type ShownGrade } from "./article-issues-core.mjs";
 import { splitIssues, gradeArticles, type ModelUsage } from "./article-issues";
 
 export type SemanticHit = {
@@ -27,7 +27,7 @@ export type SemanticHit = {
   rerankScore: number;
   /** Test environment only (ARTICLE_ISSUES): how the article relates to the
    * facts, and the missing fact its result depends on. */
-  applicability?: { grade: ArticleGrade; question: string | null };
+  applicability?: { grade: ShownGrade; question: string | null };
 };
 
 /** What the per-issue step saw — for the evaluation route only. */
@@ -243,7 +243,7 @@ export async function semanticSearch(
           article: nameOf(byId.get(c.id)!), issue: c.issue,
           grade: g.verdicts!.get(i)?.grade ?? "ungraded", question: g.verdicts!.get(i)?.question ?? null,
         }));
-        const chosen = selectArticles(candidates, g.verdicts).map((c) => ({
+        const chosen = keepToday(selectArticles(candidates, g.verdicts), hits.map((h) => h.articleId)).map((c) => ({
           ...toHit(byId.get(c.id)!, c.score), applicability: { grade: c.grade, question: c.question },
         }));
         opts.onTrace?.(trace);

@@ -50,7 +50,8 @@ const today = "315,369,695,363,648,320,312";
   ok("production with the switch set: unchanged", prod.nums.join() === today && db === 1 && !calls.includes("split"));
   const on = await run({ ARTICLE_ISSUES: "1", VERCEL_ENV: "preview" });
   ok("switch on: 373 shown as direct with its question", on.r.hits.some((h) => h.articleNumber === "373" && h.applicability?.grade === "direct" && !!h.applicability.question));
-  ok("switch on: unrelated articles are gone", !on.nums.includes("695") && !on.nums.includes("312"));
+  ok("switch on: today's articles stay, the unrelated ones last and labelled so", off.nums.every((n) => on.nums.includes(n)) &&
+    on.r!.hits.filter((h) => ["695", "312"].includes(h.articleNumber!)).every((h) => h.applicability?.grade === "near") && on.r!.hits.at(-1)?.applicability?.grade === "near");
   ok("switch on: one extra search per issue", db === 3);
   ok("trace keeps today's result for comparison", on.trace?.baseHits.map((h) => h.articleNumber).join() === today);
   gradeText = "لا أستطيع"; const f1 = await run({ ARTICLE_ISSUES: "1" });

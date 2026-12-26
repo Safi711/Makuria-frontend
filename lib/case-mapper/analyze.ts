@@ -208,7 +208,7 @@ export type RetrievedAuthority = {
   asOf?: LawAsOfView;
   /** Articles by legal issue (test environment only, behind ARTICLE_ISSUES): how the
    * article relates to the facts, and the missing fact its result depends on. */
-  applicability?: { grade: "direct" | "conditional" | "supporting"; question: string | null };
+  applicability?: { grade: "direct" | "conditional" | "supporting" | "near"; question: string | null };
 };
 
 export type LawAsOfView = {

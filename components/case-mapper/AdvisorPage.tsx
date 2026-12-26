@@ -331,7 +331,8 @@ function LawRow({
         <p className="mb-2 text-xs leading-relaxed" style={{ color: "var(--cm-text)" }}>
           <strong>
             {law.applicability.grade === "direct" ? "صلة مباشرة بالوقائع"
-              : law.applicability.grade === "conditional" ? "صلة مشروطة بواقعة لم تُذكر" : "نص مساند"}
+              : law.applicability.grade === "conditional" ? "صلة مشروطة بواقعة لم تُذكر"
+              : law.applicability.grade === "supporting" ? "نص مساند" : "قريب من الموضوع، ولم تثبت صلته بالوقائع"}
           </strong>
           {law.applicability.question && <> · تتوقف النتيجة على: {law.applicability.question}</>}
         </p>
