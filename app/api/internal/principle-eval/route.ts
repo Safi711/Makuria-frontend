@@ -4,6 +4,7 @@ import { semanticSearch, type IssueTrace, type SemanticHit } from "@/lib/case-ma
 import { articleIssuesEnabled } from "@/lib/case-mapper/article-issues-core.mjs";
 import issueSet from "@/lib/case-mapper/__tests__/fixtures/article-issues-24-2026-12-25.json";
 import issueRound2 from "@/lib/case-mapper/__tests__/fixtures/article-issues-round2-24-2026-12-26.json";
+import issueRound3 from "@/lib/case-mapper/__tests__/fixtures/article-issues-round3-24-2026-12-27.json";
 import approved from "@/scripts/abu-rannat-30.json";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "@/lib/case-mapper/principle-semantic";
 import heldout from "@/lib/case-mapper/__tests__/fixtures/principle-semantic-heldout-2026-12-15.json";
@@ -24,17 +25,17 @@ export const maxDuration = 300;
 
 /**
  * Articles by legal issue vs today's result, from ONE run per case.
- *   ?set=articles&group=dev|test|approved|round2&offset=0&limit=1..4
+ *   ?set=articles&group=dev|test|approved|round2|round3&offset=0&limit=1..4
  * Reads the live database: cases run one after another, and the call stops by
  * itself at the first slow read or fallback. Needs ARTICLE_ISSUES=1.
  */
 async function articleEval(sp: URLSearchParams) {
   if (!articleIssuesEnabled(process.env)) return NextResponse.json({ error: "ARTICLE_ISSUES is off" }, { status: 409 });
-  const group = (["test", "approved", "round2"] as const).find((g) => g === sp.get("group")) ?? "dev";
+  const group = (["test", "approved", "round2", "round3"] as const).find((g) => g === sp.get("group")) ?? "dev";
   const items: Array<{ id: string; facts: string; gold: unknown }> = group === "approved"
     ? (approved as Array<{ n: number; facts: string; gold: Record<string, string[]> | null }>)
         .filter((c) => c.gold && !("criminal-law-1991" in c.gold)).map((c) => ({ id: `a${c.n}`, facts: c.facts, gold: c.gold }))
-    : (group === "round2" ? issueRound2 : issueSet).items.filter((c) => c.split === group).map((c) => ({ id: c.id, facts: c.facts, gold: c.gold }));
+    : (group === "round3" ? issueRound3 : group === "round2" ? issueRound2 : issueSet).items.filter((c) => c.split === group).map((c) => ({ id: c.id, facts: c.facts, gold: c.gold }));
   const offset = Math.max(0, Number(sp.get("offset") ?? 0) | 0);
   const limit = Math.min(4, Math.max(1, Number(sp.get("limit") ?? 1) | 0));
   const supabase = await createClient();
@@ -51,7 +52,7 @@ async function articleEval(sp: URLSearchParams) {
     // search, "i5" = fifth among those added by the issue searches, "-" = no.
     const wanted = group === "approved"
       ? Object.entries(gold).flatMap(([law, ns]) => ns.map((n) => `${law}:${n}`))
-      : [...gold.direct, ...gold.conditional].map((n) => `${issueSet.law}:${n}`);
+      : [...gold.direct, ...gold.conditional].map((n) => n.includes(":") ? n : `${issueSet.law}:${n}`);
     const at = (a: string) => {
       const b = tr?.pool.indexOf(a) ?? -1, i = tr?.addedByIssueSearch.indexOf(a) ?? -1;
       return b >= 0 ? `b${b + 1}` : i >= 0 ? `i${i + 1}` : "-";
