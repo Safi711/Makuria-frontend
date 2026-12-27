@@ -4,7 +4,8 @@
  * and the four-grade relevance check. Counts the tokens each item used.
  * `repair`: only the candidate with the search and abstention repairs on (the
  * other two versions are already on record for set 5), with the first step's
- * reply per item.
+ * reply per item. One item at a time, a timed read of the live database before
+ * each, and a full stop at the first slow or failed read or item error.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { analyzeCase, type CaseMapResult } from "./analyze";
@@ -61,10 +62,18 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
         for (const k of SWITCHES) process.env[k] = "1";
         for (const it of items) {
           firstStep = null;
+          const at = Math.floor(Math.random() * 7000);
+          const t0 = Date.now();
+          const { error } = await supabase.from("articles").select("id,content_ar").order("id").range(at, at);
+          const dbMs = Date.now() - t0;
+          if (error || dbMs > 1500) { results.push({ n: it.n, stopped: `read ${dbMs} ms ${error?.message ?? ""}` }); break; }
           let out;
+          const t1 = Date.now();
           try { out = summary(await analyzeCase(supabase, { facts: it.facts })); }
           catch (e) { out = { error: String((e as Error)?.message ?? e).slice(0, 200) }; }
-          results.push({ n: it.n, firstStep, repaired: out });
+          const ms = Date.now() - t1;
+          results.push({ n: it.n, dbMs, ms, firstStep, repaired: out });
+          if ("error" in out) break;
         }
       } else {
       // Three at a time (the providers' and the database's limits), one version
