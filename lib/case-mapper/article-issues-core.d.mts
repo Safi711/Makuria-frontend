@@ -14,6 +14,7 @@ export function strongJudge(env: Record<string, string | undefined>): string | n
 export function parseIssues(text: string): string[];
 export function mergeCandidates(lists: Array<Array<{ id: string; score: number }>>, baseIds: string[], max?: number, perIssue?: number): Candidate[];
 export function parseVerdicts(text: string, count: number, need?: number): Map<number, Verdict> | null;
+export function groundDirect<T extends { grade: string; trigger?: string }>(grades: T[], facts: string): T[];
 export function selectArticles(candidates: Candidate[], verdicts: Map<number, Verdict>): Selected[];
 export function keepToday(chosen: Selected[], baseIds: string[]): Selected[];
 export function scoreCase(shown: Array<{ number: string; grade?: string }>, gold: ArticleGold): {

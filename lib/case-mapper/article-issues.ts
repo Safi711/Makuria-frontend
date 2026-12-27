@@ -3,7 +3,7 @@
  * article-issues-core.mjs. Test environment only (ARTICLE_ISSUES=1).
  * Input is always the redacted facts; the restatement prompt is untouched.
  */
-import { parseIssues, parseVerdicts, type Verdict } from "./article-issues-core.mjs";
+import { groundDirect, parseIssues, parseVerdicts, type Verdict } from "./article-issues-core.mjs";
 
 export type ModelUsage = { input: number; output: number };
 
@@ -28,8 +28,29 @@ const gradeSystem = (record: string) => `أنت مساعد بحث قانوني �
 ${record} السؤال عن أهم واقعة ناقصة تتوقف عليها نتيجة المادة، بصيغة قصيرة، أو - إذا لا يوجد. لا تسأل عن واقعة مذكورة.`;
 
 const GRADE_SYSTEM = gradeSystem("سجّل كل المواد، كل مادة برقمها.");
-/** The whole pool is long: list what has a link, the rest counts as unrelated. */
-const GRADE_POOL_SYSTEM = gradeSystem("اقرأ كل المواد، وسجّل برقمها كل مادة مباشرة أو مشروطة أو مساندة فقط. كل مادة لا تسجلها تعد بلا صلة.");
+/**
+ * The whole pool (round 3). Round 2 called 94 articles direct on 24 facts and
+ * safi agreed on 48: the wording above lets any article about a relation in the
+ * facts be direct. safi's review of 27 Dec 2026 gives the narrower rules here.
+ * Only listed articles have a link, the rest count as unrelated.
+ */
+const GRADE_POOL_SYSTEM = `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع ومسائلها وقائمة مواد مرقمة. حدد درجة كل مادة بالنسبة إلى هذه الوقائع، ولا تفترض واقعة لم تُذكر.
+
+لكل مادة اسأل بالترتيب:
+1. ما الحدث الذي وُضعت المادة له (تصرف، تلف، وفاة، انتهاء مدة، رجوع...)؟ إن لم يُذكر هذا الحدث في الوقائع ولا يثيره النزاع فالمادة لا صلة لها، ولو كانت من العقد نفسه. مثال: مادة عن هلاك الشيء لا صلة لها بنزاع لا هلاك فيه.
+2. هل أطراف المادة هم أطراف النزاع المطروح؟ مادة عن علاقة أحدهم بشخص خارج النزاع لا صلة لها.
+3. هل ثبت من الوقائع أن قانون المادة نفسه ينطبق؟ إن كان له نطاق أو استثناء لا تحسمه الوقائع (ديانة المتوفى، مبنى مفروش، صفة العامل...) فالمادة مشروطة. وإن أخرجت الوقائع الحالة من نطاقه فلا صلة.
+4. هل توجد في القائمة مادة أخص منها بهذا الحدث؟ الأخص هي المباشرة، والعامة مساندة.
+
+الدرجات:
+- مباشرة: حدث المادة مذكور صراحة في الوقائع، بين أطرافها، وهي أخص نص في القائمة يحكمه. تبقى مباشرة ولو توقف مقدار الحق أو نتيجته على واقعة لم تُذكر، أو كانت الوقائع تستوفي استثناءها (كالإذن).
+- مشروطة: لا تعمل المادة إلا إذا ثبت حدث أو علاقة أو نطاق لم يُذكر.
+- مساندة: قاعدة عامة أو تعريف أو شرط صحة غير متنازع فيه، تعين على الفهم والمسألة يحكمها نص أخص.
+القرب من الموضوع لا يكفي. لا ترفع مادة لأنك لم تجد أفضل منها. عند التردد بين مباشرة ومشروطة اختر مشروطة، وبين مباشرة ومساندة اختر مساندة.
+
+اقرأ كل المواد، وسجّل برقمها كل مادة مباشرة أو مشروطة أو مساندة فقط. كل مادة لا تسجلها تعد بلا صلة.
+في «trigger» انسخ حرفياً من الوقائع أقصر عبارة تذكر حدث المادة، أو اكتب - إن لم يُذكر. لا تكون المادة مباشرة بلا هذه العبارة.
+في «question» السؤال عن أهم واقعة ناقصة تتوقف عليها نتيجة المادة، بصيغة قصيرة، أو - إذا لا يوجد. لا تسأل عن واقعة مذكورة.`;
 
 /** The API holds the answer to this shape, so it can't drift. */
 const GRADE_SCHEMA = {
@@ -52,14 +73,29 @@ const GRADE_SCHEMA = {
   required: ["grades"],
   additionalProperties: false,
 };
-type GradeRow = { number: number; grade: string; question: string };
+type GradeRow = { number: number; grade: string; question: string; trigger?: string };
+
+/** The pool answer also quotes the words of the facts that call for the article. */
+const POOL_SCHEMA = (() => {
+  const item = GRADE_SCHEMA.properties.grades.items;
+  return {
+    ...GRADE_SCHEMA,
+    properties: { grades: { type: "array", items: {
+      ...item,
+      properties: { number: item.properties.number, trigger: { type: "string" }, grade: item.properties.grade, question: item.properties.question },
+      required: ["number", "trigger", "grade", "question"],
+    } } },
+  };
+})();
 
 const gradeContent = (facts: string, issues: string[], docs: string[], cut: number) =>
   `الوقائع:\n${facts}\n\nالمسائل:\n${issues.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nالمواد:\n${docs.map((d, i) => `${i + 1}. ${d.slice(0, cut)}`).join("\n\n")}`;
 
-function gradeLines(text: string): string {
+/** With `facts`, a direct grade must quote them: see groundDirect. */
+function gradeLines(text: string, facts?: string): string {
   let grades: GradeRow[] = [];
   try { grades = (JSON.parse(text) as { grades: GradeRow[] }).grades; } catch { /* cut answer: unusable */ }
+  if (facts !== undefined) grades = groundDirect(grades, facts);
   return grades.map((g) => `${g.number} | ${g.grade} | ${g.question.replace(/\s+/g, " ")}`).join("\n");
 }
 
@@ -95,7 +131,7 @@ export async function gradePool(
     headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({
       model, max_tokens: 16000, system: GRADE_POOL_SYSTEM,
-      output_config: { effort: "medium", format: { type: "json_schema", schema: GRADE_SCHEMA } },
+      output_config: { effort: "medium", format: { type: "json_schema", schema: POOL_SCHEMA } },
       messages: [{ role: "user", content: gradeContent(facts, issues, docs, 4000) }],
     }),
     signal: AbortSignal.timeout(180000),
@@ -104,7 +140,7 @@ export async function gradePool(
   const j = (await r.json()) as { stop_reason?: string; content?: Array<{ type?: string; text?: string }>; usage?: { input_tokens?: number; output_tokens?: number } };
   const usage = { input: j.usage?.input_tokens ?? 0, output: j.usage?.output_tokens ?? 0 };
   if (j.stop_reason !== "end_turn") return { verdicts: null, usage };
-  const listed = parseVerdicts(gradeLines((j.content ?? []).map((c) => (c.type === "text" ? c.text ?? "" : "")).join("")), docs.length, 1);
+  const listed = parseVerdicts(gradeLines((j.content ?? []).map((c) => (c.type === "text" ? c.text ?? "" : "")).join(""), facts), docs.length, 1);
   return { verdicts: listed, usage };
 }
 
