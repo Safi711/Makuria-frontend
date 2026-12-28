@@ -10,6 +10,7 @@ export const MAX_CANDIDATES: number;
 export const MAX_SHOWN: number;
 export const MAX_SUPPORTING: number;
 export const MAX_QUESTIONS: number;
+export const MAX_QUESTIONS_PER_ARTICLE: number;
 export function articleIssuesEnabled(env: Record<string, string | undefined>): boolean;
 export function strongJudge(env: Record<string, string | undefined>): string | null;
 export function parseIssues(text: string): string[];

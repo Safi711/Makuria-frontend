@@ -14,9 +14,9 @@ globalThis.fetch = (async (url: string, init: { body: string }) => {
   const json = (x: unknown) => new Response(JSON.stringify(x), { status: 200 });
   if (url.includes("anthropic")) {
     if (b.model === "claude-opus-5-6") {
-      if (JSON.stringify(b.output_config).includes("cases")) {
+      if (JSON.stringify(b.output_config).includes("reading")) {
         calls.push("ask");
-        return json({ stop_reason: askStop, content: [{ type: "text", text: JSON.stringify({ articles: [{ number: 1, cases: "-", questions: ["هل كان التسليم للحفظ؟", "إذا كان للاستعمال، فهل أذن المعير؟"] }] }) }], usage: { input_tokens: 30, output_tokens: 20 } });
+        return json({ stop_reason: askStop, content: [{ type: "text", text: JSON.stringify({ reading: "-", questions: [{ number: 1, question: "هل كان التسليم للحفظ؟" }, { number: 1, question: "إذا كان للاستعمال، فهل أذن المعير؟" }] }) }], usage: { input_tokens: 30, output_tokens: 20 } });
       }
       calls.push("judge"); judgeBody = b;
       const at = [...(b.messages[0].content as string).matchAll(/^(\d+)\. قانون.*المادة 373/gm)][0]?.[1];
