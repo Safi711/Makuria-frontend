@@ -76,7 +76,7 @@ async function articleEval(sp: URLSearchParams) {
       issues: tr?.issues ?? null, found: Object.fromEntries(wanted.map((a) => [a, at(a)])),
       graded: tr?.graded.map((g) => `${g.article}|${g.issue ?? "-"}|${g.grade}`) ?? null,
       lowered: lowered(tr),
-      fallback: tr?.fallback ?? null, dbMs: tr?.dbMs ?? null, usage: tr?.usage ?? null,
+      fallback: tr?.fallback ?? null, questionsFailed: tr?.questionsFailed ?? null, dbMs: tr?.dbMs ?? null, usage: tr?.usage ?? null,
     });
     if (!tr) stopped = "no trace";
     else if (tr.fallback && tr.fallback !== "grading unusable") stopped = `fallback: ${tr.fallback}`;
