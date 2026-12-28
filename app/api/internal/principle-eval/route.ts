@@ -23,6 +23,16 @@ import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semanti
  */
 export const maxDuration = 300;
 
+/** Direct in the checker's answer, lowered by the code, with its quote. */
+function lowered(tr: IssueTrace | null) {
+  if (!tr?.judgeRaw) return null;
+  try {
+    const { grades } = JSON.parse(tr.judgeRaw) as { grades: Array<{ number: number; grade: string; trigger?: string }> };
+    return grades.filter((g) => g.grade === "مباشرة" && tr.graded[g.number - 1]?.grade !== "direct")
+      .map((g) => `${tr.graded[g.number - 1]?.article}|${g.trigger ?? ""}`);
+  } catch { return null; }
+}
+
 /**
  * Articles by legal issue vs today's result, from ONE run per case.
  *   ?set=articles&group=dev|test|approved|round2|round3&offset=0&limit=1..4
@@ -63,6 +73,7 @@ async function articleEval(sp: URLSearchParams) {
       after: sem?.hits.map((h) => [name(h), h.applicability?.grade ?? null, h.applicability?.question ?? null]) ?? null,
       issues: tr?.issues ?? null, found: Object.fromEntries(wanted.map((a) => [a, at(a)])),
       graded: tr?.graded.map((g) => `${g.article}|${g.issue ?? "-"}|${g.grade}`) ?? null,
+      lowered: lowered(tr),
       fallback: tr?.fallback ?? null, dbMs: tr?.dbMs ?? null, usage: tr?.usage ?? null,
     });
     if (!tr) stopped = "no trace";

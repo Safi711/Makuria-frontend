@@ -37,6 +37,8 @@ export type IssueTrace = {
   pool: string[];
   addedByIssueSearch: string[];
   graded: Array<{ article: string; issue: number | null; grade: string; question: string | null }>;
+  /** The checker's own words, before the code lowers any grade. */
+  judgeRaw?: string;
   usage: { haiku: ModelUsage; judge: ModelUsage; judgeModel: string | null; embedTokens: number; rerankTokens: number };
   dbMs: number[];
   fallback: string | null;
@@ -243,6 +245,7 @@ export async function semanticSearch(
         const g = judge ? await gradePool(facts, issues, docsToGrade, anthropicKey, judge) : await gradeArticles(facts, issues, docsToGrade, anthropicKey);
         const spent = judge ? trace.usage.judge : trace.usage.haiku;
         spent.input += g.usage.input; spent.output += g.usage.output;
+        if ("raw" in g) trace.judgeRaw = g.raw as string | undefined;
         if (!g.verdicts) throw new Error("grading unusable");
         trace.graded = candidates.map((c, i) => ({
           article: nameOf(byId.get(c.id)!), issue: c.issue,
