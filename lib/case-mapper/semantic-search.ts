@@ -12,6 +12,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { redactPII } from "./redact-pii.mjs";
 import { keepSemanticRow } from "./semantic-filters.mjs";
+import { asksOrNamesLaw, reachesFloor, searchRepairEnabled } from "./search-repair.mjs";
 
 export type SemanticHit = {
   articleId: string;
@@ -145,7 +146,8 @@ export async function semanticSearch(
       raisesLegalIssue(facts, anthropicKey).catch(() => true),
       rewriteFacts(facts, anthropicKey),
     ]);
-    if (!issue) return { hits: [], rewrite: "", query: "" };
+    const overruled = !issue && searchRepairEnabled() && asksOrNamesLaw(facts);
+    if (!issue && !overruled) return { hits: [], rewrite: "", query: "" };
     const query = rewrite ? `${rewrite}\n${facts}` : facts;
 
     const voyageH = { Authorization: `Bearer ${voyageKey}` };
@@ -189,7 +191,7 @@ export async function semanticSearch(
     });
     // `query` = the redacted restatement + redacted facts: the only form of the
     // visitor's text that any external service sees (also used for principles).
-    return { hits, rewrite, query };
+    return { hits: overruled ? hits.filter(reachesFloor) : hits, rewrite, query };
   } catch (e) {
     // Error text only — never the facts.
     console.error(`[semantic_search] failed: ${String((e as Error)?.message ?? e).slice(0, 200)}`);

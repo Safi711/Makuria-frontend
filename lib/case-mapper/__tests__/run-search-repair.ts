@@ -51,7 +51,7 @@ const supabase = {
 } as unknown as SupabaseClient;
 
 // ── Fixed replies ──
-let plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true };
+let plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true, judge: true, stated: "مكتمل", applicability: "0" };
 let calls: string[] = [];
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const u = String(input), b = JSON.parse(String(init?.body ?? "{}"));
@@ -66,22 +66,23 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   }
   if (Array.isArray(b.system)) { calls.push("classify"); return say(JSON.stringify(plan.type.startsWith("c:") ? { type: "criminal", concept: plan.type.slice(2) } : { type: plan.type })); }
   const text = String(b.messages[0].content);
-  if (text.includes("المبادئ:")) { calls.push("judge"); return say([...text.matchAll(/^(\d+)\. (.*)/gm)].map((m) => `${m[1]}: ${m[2].includes(String(plan.best.title_ar)) ? "نعم" : "لا"}`).join("\n")); }
+  if (text.includes("المبادئ المعروضة:")) { calls.push("facts"); return say([...text.matchAll(/^(\d+)\. /gm)].map((m) => `${m[1]}: ${plan.stated}`).join("\n")); }
+  if (text.includes("المبادئ:")) { calls.push("judge"); if (!plan.judge) return say("لا أستطيع الإجابة"); const yes = plan.applicability === "1" ? "مباشرة" : "نعم"; return say([...text.matchAll(/^(\d+)\. (.*)/gm)].map((m) => `${m[1]}: ${m[2].includes(String(plan.best.title_ar)) ? yes : "لا"}`).join("\n")); }
   if (text.includes("المواد:")) { calls.push("weigh"); return say([...text.matchAll(/^(\d+)\. /gm)].map((m) => `${m[1]}: ${plan.sufficient}`).join("\n")); }
   if (String(b.system).includes("أجب بكلمة واحدة")) { calls.push("issue"); return say(plan.issue); }
   calls.push("restate"); return say("إعادة صياغة");
 }) as typeof fetch;
 
-const NAMES = ["ABU_RANNAT_SEARCH_REPAIR", "STATUTE_SUFFICIENCY", "PRINCIPLES_CITATION_ONLY"];
+const NAMES = ["ABU_RANNAT_SEARCH_REPAIR", "STATUTE_SUFFICIENCY", "PRINCIPLES_CITATION_ONLY", "DECIDING_FACT_CHECK"];
 type Engine = typeof analyzeCase;
 async function run(facts: string, p: Partial<typeof plan>, on: string[], engine: Engine = analyzeCase) {
-  plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true, ...p };
+  plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true, judge: true, stated: "مكتمل", applicability: "0", ...p };
   calls = [];
-  process.env.ABU_RANNAT_APPLICABILITY = "0";
+  process.env.ABU_RANNAT_APPLICABILITY = plan.applicability;
   for (const k of NAMES) if (on.includes(k)) process.env[k] = "1"; else delete process.env[k];
   return engine(supabase, { facts });
 }
-const [SEARCH, WEIGH, RULE] = NAMES;
+const [SEARCH, WEIGH, RULE, FACTS] = NAMES;
 let failed = 0;
 const check = (ok: boolean, what: string) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if (!ok) failed++; };
 const slugs = (r: CaseMapResult) => r.principles.map((p) => p.slug);
@@ -96,7 +97,8 @@ async function main() {
   check(slugs(r).join() === verified.slug && lead(r) === verified.slug, "on: the principle is found by meaning");
   check(arts(r).includes("evidence-act-1994:33") && arts(r).includes("criminal-law-1991:9"), "on: evidence and general-part articles are shown");
   check(!arts(r).some((a) => /criminal-law-1991:(129|168|174)/.test(a)), "on: no article naming an offence");
-  r = await run(CHILD, { issue: "لا" }, [SEARCH]);
+  const SHOPPING = "اشتريت قميصًا جديد من السوق امبارح";
+  r = await run(SHOPPING, { issue: "لا" }, [SEARCH]);
   check(r.noConfidentMatch && !r.hasAnyResults, "on: a text that raises no legal question stays empty");
   process.env.VERCEL_ENV = "production";
   r = await run(CHILD, {}, [SEARCH, WEIGH, RULE]);
@@ -111,9 +113,29 @@ async function main() {
   check(before.laws.length > 0 && JSON.stringify(before.laws) === JSON.stringify(r.laws) && JSON.stringify(before.discuss) === JSON.stringify(r.discuss), "criminal: articles and open points unchanged");
   check(slugs(r).join() === verified.slug && lead(r) === verified.slug && !slugs(before).includes(String(verified.slug)), "criminal: the principle that fits the facts replaces the one found by name");
   r = await run(THEFT, { type: "c:سرقة", rerank: false }, [SEARCH]);
-  check(JSON.stringify(slugs(r)) === JSON.stringify(slugs(before)), "criminal: if the search by meaning fails, today's list stays");
+  check(slugs(r).length === 0 && r.laws.length === before.laws.length, "criminal: if the search by meaning fails, no unchecked principle is shown and the articles stay");
+  r = await run(THEFT, { type: "c:سرقة", judge: false }, [SEARCH]);
+  check(slugs(r).length === 0 && calls.filter((c) => c === "judge").length === 2, "criminal: an unreadable relevance check is retried once, then nothing is shown");
   r = await run(THEFT, { type: "c:سرقة", best: restricted }, [SEARCH, RULE]);
   check(r.principles.every((p) => p.citationOnly) && lead(r) === null, "criminal: a restricted principle is cited, never leads");
+
+  r = await run("هل يصح للمستأجر يأجر الشقة لزول تاني؟", { type: "civil", issue: "لا" }, []);
+  check(r.noConfidentMatch, "off: the yes/no check turns a real question away");
+  r = await run("هل يصح للمستأجر يأجر الشقة لزول تاني؟", { type: "civil", issue: "لا" }, [SEARCH]);
+  check(!r.noConfidentMatch && r.laws.length > 0 && lead(r) === verified.slug, "on: a real question is searched whatever that check says");
+  r = await run(CHILD, { judge: false }, [SEARCH]);
+  check(slugs(r).length === 0 && r.laws.length > 0, "on: an unreadable relevance check shows the articles and no principle");
+
+  const shown = { type: "civil", applicability: "1" };
+  r = await run(CHILD, shown, [SEARCH]);
+  check(lead(r) === verified.slug && !calls.includes("facts"), "deciding facts off: the principle leads as before");
+  r = await run(CHILD, { ...shown, stated: "مكتمل" }, [SEARCH, FACTS]);
+  check(lead(r) === verified.slug && calls.includes("facts"), "deciding facts on, condition stated: it still leads");
+  r = await run(CHILD, { ...shown, stated: "ناقص" }, [SEARCH, FACTS]);
+  check(slugs(r).join() === verified.slug && lead(r) === null && r.principles[0].applicability?.grade === "conditional" && Boolean(r.principles[0].applicability.ask),
+    "deciding facts on, condition missing: conditional with its question, never leading");
+  r = await run(CHILD, { ...shown, best: restricted, stated: "ناقص" }, [SEARCH, FACTS, RULE]);
+  check(!calls.includes("facts") && r.principles.every((p) => p.citationOnly && !p.applicability), "a restricted principle keeps its citation note only");
 
   // «انتحال» with no office, uniform or proceeding in the facts has no article.
   const NO_ARTICLE = "قال إنه شخص آخر في مكالمة";

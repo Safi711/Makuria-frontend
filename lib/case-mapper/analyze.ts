@@ -6,8 +6,10 @@ import { matchPrinciples } from "./principle-match.mjs";
 import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples, type Grade } from "./principle-semantic";
 import { applicabilityDisplayEnabled, applyApplicability, orderByApplicability, type Applicability } from "./principle-applicability.mjs";
-import { searchRepairEnabled, statuteSufficiencyEnabled, mayShowAfterAbstain, applySufficiency } from "./search-repair.mjs";
+import { searchRepairEnabled, statuteSufficiencyEnabled, decidingFactsEnabled, mayShowAfterAbstain, applySufficiency, withDecidingFacts } from "./search-repair.mjs";
 import { weighProvisions } from "./statute-sufficiency";
+import { statedConditions } from "./deciding-facts";
+import { conditionFor } from "./principle-conditions.mjs";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
 import { caseAuthority as documentAuthority, authoritySummary, type DocumentKind } from "@/lib/case-authority.mjs";
@@ -2586,9 +2588,9 @@ async function analyzeCriminalConceptMap(
       }
     }
   }
-  // By meaning, checked for relevance; the list by name only if that step failed.
-  const matched = (await meaning) ?? null;
-  const byMeaning = matched?.byMeaning ? matched : null;
+  // With the repair on, only principles checked against the facts are shown: a
+  // failed step shows none, never the unchecked list by name.
+  const byMeaning = meaning ? (await meaning) ?? { principles: [], governing: null } : null;
   const principleList = byMeaning?.principles ?? [...principleMap.values()].sort((a, b) => b.rank - a.rank);
 
   // Issues: one per concept term that produced at least a law or case result
@@ -2850,7 +2852,7 @@ async function temporalPrecedents(
 const SEM_TERM = "بحث بالمعنى في متن مكوريا";
 
 /** The principles that answer the facts, matched by meaning, and the one that
- * may lead (or null). `byMeaning` is false when only the lexical match worked.
+ * may lead (or null).
  *
  * Principles (Safi, 15 Dec 2026): matched to the FACTS by meaning — Voyage
  * rerank-2.5 over each principle's text, the legal issues and holdings of
@@ -2865,7 +2867,7 @@ async function principlesByMeaning(
   query: string,
   articleTitles: string[],
   facts: string,
-): Promise<{ principles: RetrievedPrinciple[]; governing: RetrievedPrinciple | null; byMeaning: boolean }> {
+): Promise<{ principles: RetrievedPrinciple[]; governing: RetrievedPrinciple | null }> {
   const [ctx, legalTerms] = await Promise.all([
     loadPrincipleContext(supabase),
     loadLegalTerms(supabase),
@@ -2888,12 +2890,17 @@ async function principlesByMeaning(
   // keeps the current check unchanged.
   const withApplicability = applicabilityDisplayEnabled();
   const grades = new Map<string, Grade>();
-  const judged = shortlist.length
-    ? await judgePrinciples(query, shortlist, withApplicability ? { version: 3, grades } : {})
-    : null;
+  const judge = () => judgePrinciples(query, shortlist, withApplicability ? { version: 3, grades } : {});
+  let judged = shortlist.length ? await judge() : null;
+  if (searchRepairEnabled() && !judged) {
+    // No principle is shown unchecked: one more try, then none.
+    judged = shortlist.length ? await judge() : null;
+    if (!judged) return { principles: [], governing: null };
+  }
   const applied = withApplicability && judged && grades.size ? applyApplicability(grades, shortlist, facts) : null;
   const verdicts = applied ? applied.verdicts : judged;
-  const applicabilityOf = (id: string) => applied?.applicability.get(id);
+  let shownAs = applied?.applicability;
+  const applicabilityOf = (id: string) => shownAs?.get(id);
   const citationOnly = citationOnlyEnabled();
   const rank = citationOnly ? rankCitationOnly<PrincipleRow> : rankPrinciples<PrincipleRow>;
   let chosen = scores
@@ -2901,6 +2908,11 @@ async function principlesByMeaning(
         .map((x) => ({ p: x.p, reserved: x.reserved }))
     : (citationOnly ? splitRanked(matchPrinciples(articleTitles, principleRows, principleRows.length, legalTerms), 3) : lexical)
         .map((p) => ({ p, reserved: isReserved(p) }));
+  if (shownAs && decidingFactsEnabled()) {
+    const open = chosen.map((x) => x.p).filter((p) =>
+      !isCitationOnly(p) && applicabilityOf(p.id) && applicabilityOf(p.id)?.grade !== "conditional");
+    if (open.length) shownAs = withDecidingFacts(shownAs, open, await statedConditions(query, open), conditionFor);
+  }
   if (applied) chosen = orderByApplicability(chosen, (x) => applicabilityOf(x.p.id));
   // A principle with a reservation («قيد التحقق») may be cited with its
   // note (Safi, 12 Dec) but is never the governing one: an unreserved
@@ -2918,7 +2930,7 @@ async function principlesByMeaning(
     ...(applicabilityOf(r.id) && !(citationOnly && isCitationOnly(r)) ? { applicability: applicabilityOf(r.id) } : {}),
   }));
   const governing = chosen[0] && canGovern(chosen[0]) ? semPrinciples[0] : null;
-  return { principles: semPrinciples, governing, byMeaning: Boolean(scores) };
+  return { principles: semPrinciples, governing };
 }
 
 /** Articles and principles matched to the facts by meaning; null when nothing

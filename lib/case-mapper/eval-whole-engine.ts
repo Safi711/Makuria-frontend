@@ -37,7 +37,7 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
   const job = queue.then(async () => {
     const usage: Usage = { haikuIn: 0, haikuOut: 0, voyage: 0 };
     const real = globalThis.fetch;
-    const SWITCHES = ["ABU_RANNAT_APPLICABILITY", "PRINCIPLES_CITATION_ONLY", "ABU_RANNAT_SEARCH_REPAIR", "STATUTE_SUFFICIENCY"] as const;
+    const SWITCHES = ["ABU_RANNAT_APPLICABILITY", "PRINCIPLES_CITATION_ONLY", "ABU_RANNAT_SEARCH_REPAIR", "STATUTE_SUFFICIENCY", "DECIDING_FACT_CHECK"] as const;
     const saved = SWITCHES.map((k) => process.env[k]);
     let firstStep: string | null = null;
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -81,7 +81,7 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
       const pass = async (candidate: boolean) => {
         process.env.ABU_RANNAT_APPLICABILITY = candidate ? "1" : "0";
         process.env.PRINCIPLES_CITATION_ONLY = candidate ? "1" : "0";
-        process.env.ABU_RANNAT_SEARCH_REPAIR = process.env.STATUTE_SUFFICIENCY = "0";
+        process.env.ABU_RANNAT_SEARCH_REPAIR = process.env.STATUTE_SUFFICIENCY = process.env.DECIDING_FACT_CHECK = "0";
         const out = [];
         for (let i = 0; i < items.length; i += 3)
           out.push(...await Promise.all(items.slice(i, i + 3).map(async (it) => {
