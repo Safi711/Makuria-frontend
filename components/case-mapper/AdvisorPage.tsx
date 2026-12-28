@@ -1,13 +1,25 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { METHOD_NOTE_AR, METHOD_NOTE_CLOSING_AR, METHOD_NOTE_TITLE_AR } from "@/lib/principle-text";
 import { ReportError } from "@/components/ReportError";
 import { CRIMINAL_ACT_SLUG, precedentEraNotice } from "@/lib/case-mapper/precedent-era.mjs";
 import { t, type Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
+import { ForceNotice } from "@/components/ForceNotice";
+import { forceNoticeIds } from "@/lib/force-notice.mjs";
 import { LawStatusBadge } from "@/components/LawStatusBadge";
-import { AuthorityBadge } from "@/components/case-mapper/AuthorityBadge";
+import { RulingBadges } from "@/components/case-mapper/RulingBadges";
 import { Highlight } from "@/components/case-mapper/Highlight";
 import { sourceNameAr } from "@/lib/site";
+import {
+  CASES_NOT_SEARCHED_AR,
+  CASES_SEE_PRINCIPLE_AR,
+  ERA_UNKNOWN_AR,
+  PENDING_RULING_AR,
+  PRINCIPLE_RULINGS_INTRO_AR,
+  PRINCIPLE_RULINGS_TITLE_AR,
+  RESERVED_RULING_AR,
+} from "@/lib/case-mapper/principle-rulings.mjs";
 import { AbuRannatSeal } from "@/components/case-mapper/AbuRannatSeal";
 import AbuRannatStamp from "@/components/AbuRannatStamp";
 import { analyzeCase } from "@/lib/case-mapper/analyze";
@@ -25,6 +37,7 @@ import type {
   DiscussItem,
   ForceStatus,
   IssueLens,
+  PrincipleRuling,
   RetrievedAuthority,
   RetrievedCase,
   RetrievedPrinciple,
@@ -289,10 +302,13 @@ function FullTextLink({ href, label }: { href: string; label: string }) {
 function LawRow({
   locale,
   law,
+  forceNotice,
   matchedTermsOverride,
 }: {
   locale: Locale;
   law: RetrievedAuthority;
+  /** Ids of the articles whose force is not fully verified (display only). */
+  forceNotice: ReadonlySet<string>;
   matchedTermsOverride?: string;
 }) {
   const href =
@@ -321,16 +337,20 @@ function LawRow({
             legal_status overrides the law-level force badge when present. */}
         <ArticleLegalStatusBadge legalStatus={law.legalStatus} force={law.force} locale={locale} />
       </div>
+      {law.type === "article" && forceNotice.has(law.id) && <ForceNotice locale={locale} className="mb-2" />}
 
       <p className="mb-2 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
         <Highlight html={law.excerptHtml} />
       </p>
 
       {/* Articles by legal issue, test environment only (ARTICLE_ISSUES). */}
-      {law.issueSearch?.question && (
-        <p className="mb-2 text-xs leading-relaxed" style={{ color: "var(--cm-text)" }}>
-          <strong>واقعة تحتاج إلى تحقق:</strong> {law.issueSearch.question}
-        </p>
+      {law.issueSearch && law.issueSearch.questions.length > 0 && (
+        <div className="mb-2 text-xs leading-relaxed" style={{ color: "var(--cm-text)" }}>
+          <strong>وقائع تحتاج إلى تحقق:</strong>
+          <ul className="mt-1 list-disc space-y-1 ps-4">
+            {law.issueSearch.questions.map((q) => <li key={q}>{q}</li>)}
+          </ul>
+        </div>
       )}
 
       {/* The repeal / status note. Given a real background rather than a bare
@@ -357,7 +377,7 @@ function LawRow({
         {t(locale, "sourceLabel")}: {sourceNameAr(law.sourceUrl) ?? t(locale, "noSourceShort")}
       </MetaLine>
       <MetaLine>
-        {matchedTermsOverride ?? `${t(locale, "cmMatchedOn")}: ${law.matchedTerms.map(termDisplayAr).join("، ")}`}
+        {matchedTermsOverride ?? (law.foundBy === "semantic" ? t(locale, "cmFoundBySemantic") : `${t(locale, "cmMatchedOn")}: ${law.matchedTerms.map(termDisplayAr).join("، ")}`)}
       </MetaLine>
 
       {href && (
@@ -369,10 +389,10 @@ function LawRow({
 
 /** The laws card. In the articles-by-issue test the list says plainly that its
  * order is not a finding, and the usual search's other articles come after it. */
-function LawList({ locale, laws }: { locale: Locale; laws: RetrievedAuthority[] }) {
+function LawList({ locale, laws, forceNotice }: { locale: Locale; laws: RetrievedAuthority[]; forceNotice: ReadonlySet<string> }) {
   const rows = (list: RetrievedAuthority[]) => (
     <ul className="mt-4 space-y-3">
-      {list.map((law) => <LawRow key={law.id} locale={locale} law={law} />)}
+      {list.map((law) => <LawRow key={law.id} locale={locale} law={law} forceNotice={forceNotice} />)}
     </ul>
   );
   if (!laws.some((l) => l.issueSearch)) return rows(laws);
@@ -395,7 +415,17 @@ function LawList({ locale, laws }: { locale: Locale; laws: RetrievedAuthority[] 
 }
 
 /** One open point for the lawyer (discuss), never mixed into ranked laws. */
-function DiscussCard({ locale, item, className = "mt-5" }: { locale: Locale; item: DiscussItem; className?: string }) {
+function DiscussCard({
+  locale,
+  item,
+  forceNotice,
+  className = "mt-5",
+}: {
+  locale: Locale;
+  item: DiscussItem;
+  forceNotice: ReadonlySet<string>;
+  className?: string;
+}) {
   return (
     <section
       className={`${className} rounded-2xl border p-5 sm:p-6`}
@@ -450,6 +480,7 @@ function DiscussCard({ locale, item, className = "mt-5" }: { locale: Locale; ite
               key={law.id}
               locale={locale}
               law={law}
+              forceNotice={forceNotice}
             />
           ))}
         </ul>
@@ -466,10 +497,8 @@ function CaseRow({ locale, c, criminal }: { locale: Locale; c: RetrievedCase; cr
 
   return (
     <Row>
-      <div className="mb-1 flex items-start justify-between gap-3">
-        <p className="text-sm font-semibold leading-relaxed">{c.title}</p>
-        <AuthorityBadge level={c.authority} locale={locale} />
-      </div>
+      <p className="mb-1 text-sm font-semibold leading-relaxed">{c.title}</p>
+      {c.badges && <RulingBadges badges={c.badges} locale={locale} />}
 
       {meta && <MetaLine>{meta}</MetaLine>}
       {eraNotice && (
@@ -516,6 +545,72 @@ function CaseRow({ locale, c, criminal }: { locale: Locale; c: RetrievedCase; cr
         </MetaLine>
       )}
 
+      {c.slug && (
+        <FullTextLink
+          href={`/cases/${c.slug}`}
+          label={locale === "ar" ? "عرض السابقة كاملة ←" : "View full precedent →"}
+        />
+      )}
+    </Row>
+  );
+}
+
+/** Why the rulings section is empty, in words that match what was searched. */
+function noCasesText(locale: Locale, result: CaseMapResult): string {
+  if (result.casesEmptyReason === "not_searched") return CASES_NOT_SEARCHED_AR;
+  if (result.casesEmptyReason === "see_principle") return CASES_SEE_PRINCIPLE_AR;
+  return t(locale, "cmNoCases");
+}
+
+/** A ruling the shown principle was drawn from, with its verification status. */
+function PrincipleRulingRow({ locale, c }: { locale: Locale; c: PrincipleRuling }) {
+  const number = c.caseNumber ?? c.citation;
+  const meta = [c.courtName, c.year ?? undefined, number ?? undefined, c.citation !== number ? c.citation ?? undefined : undefined]
+    .filter(Boolean)
+    .join(" · ");
+  return (
+    <Row>
+      <p className="mb-1 text-sm font-semibold leading-relaxed">{c.title}</p>
+      {meta && <MetaLine>{meta}</MetaLine>}
+      <MetaLine>من سند المبدأ: {c.principleTitle}</MetaLine>
+      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
+        {[
+          ["توثيق الحكم", c.status.documented],
+          ["رسمية المصدر", c.status.source],
+          ["الانطباق على الواقعة", c.status.applicability],
+          // An international or foreign document has no place on this line.
+          ...(c.documentKind === "sudanese" ? [["النطاق الزمني", c.eraNotice ? "صدر في ظل قانون سابق" : c.eraMention ? "يرد فيه ذكر قانون سابق" : ERA_UNKNOWN_AR]] : []),
+        ].map(([label, value]) => (
+          <Fragment key={label}>
+            <dt className="font-semibold" style={{ color: "var(--mk-gold-soft)" }}>{label}</dt>
+            <dd>{value}</dd>
+          </Fragment>
+        ))}
+      </dl>
+      {[
+        c.contrary,
+        c.eraNotice ? `تنبيه تاريخي: ${c.eraNotice}` : null,
+        c.eraMention ? `تنبيه تاريخي: ${c.eraMention}` : null,
+        c.pending ? PENDING_RULING_AR : null,
+        c.force,
+        c.principleReserved ? RESERVED_RULING_AR : null,
+        c.authorityNote,
+      ]
+        .filter((x): x is string => Boolean(x))
+        .map((x) => (
+          <p key={x} className="mt-2 rounded-md border px-3 py-2 text-xs font-medium leading-relaxed" style={{ borderColor: "var(--mk-gold)", color: "var(--cm-text-2)" }}>
+            ⚠ {x}
+          </p>
+        ))}
+      {c.principle && (
+        <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>
+          <span className="font-semibold">خلاصة الحكم: </span>
+          {c.principle}
+        </p>
+      )}
+      <MetaLine>
+        {t(locale, "sourceLabel")}: {sourceNameAr(c.sourceUrl) ?? t(locale, "noSourceShort")}
+      </MetaLine>
       {c.slug && (
         <FullTextLink
           href={`/cases/${c.slug}`}
@@ -646,7 +741,9 @@ function MethodCard({ locale, result }: { locale: Locale; result: CaseMapResult 
                     {t(locale, "cmMapCase")}
                   </dt>
                   <dd style={{ color: "var(--cm-text-2)" }}>
-                    {issue.topCase ? issue.topCase.title : t(locale, "cmNoCases")}
+                    {issue.topCase ? issue.topCase.title : result.principleRulings?.length
+                      ? `انظر قسم «${PRINCIPLE_RULINGS_TITLE_AR}».`
+                      : noCasesText(locale, result)}
                   </dd>
                 </div>
                 <div>
@@ -834,6 +931,15 @@ export async function AdvisorPage({
       errored = true;
     }
   }
+
+  // After the analysis is finished: which of the articles it shows carry the
+  // «force not fully verified» notice. The result itself is not touched.
+  const shownArticles = result
+    ? [...result.laws, ...(result.discuss ?? []).flatMap((d) => d.articles)].filter((a) => a.type === "article")
+    : [];
+  const forceNotice: ReadonlySet<string> = shownArticles.length
+    ? await forceNoticeIds(await createClient(), shownArticles)
+    : new Set<string>();
 
   const hasResult = Boolean(result);
   // Analytics (safi, 12 Dec 2026): a fresh analysis counts as a conversion when
@@ -1120,7 +1226,7 @@ export async function AdvisorPage({
           {/* Temporal conflict of laws: shown first, above the result cards, so the
               reasoning steps are read before the provisions (safi, 2026-12-14). */}
           {result?.discuss?.filter((item) => item.concept === TEMPORAL_CONCEPT).map((item) => (
-            <DiscussCard key={item.concept} locale={locale} item={item} className="mt-2 mb-5" />
+            <DiscussCard forceNotice={forceNotice} key={item.concept} locale={locale} item={item} className="mt-2 mb-5" />
           ))}
 
           {/* `items-start`: without it the grid stretches every card to the
@@ -1141,7 +1247,7 @@ export async function AdvisorPage({
               ) : result.laws.length === 0 ? (
                 <Muted>{t(locale, "cmNoLaws")}</Muted>
               ) : (
-                <LawList locale={locale} laws={result.laws} />
+                <LawList locale={locale} laws={result.laws} forceNotice={forceNotice} />
               )}
 
               {result && result.principles.length > 0 && (
@@ -1160,11 +1266,13 @@ export async function AdvisorPage({
             {/* 2 — precedents */}
             <Card>
               <CardTag>{t(locale, "cmTagCases")}</CardTag>
-              <CardTitle>{t(locale, "cmCardCasesTitle")}</CardTitle>
+              <CardTitle>
+                {result?.principleRulings?.length && !result.cases.length ? PRINCIPLE_RULINGS_TITLE_AR : t(locale, "cmCardCasesTitle")}
+              </CardTitle>
               {!result ? (
                 <Muted>{t(locale, "cmCardCasesBody")}</Muted>
               ) : result.cases.length === 0 ? (
-                <Muted>{t(locale, "cmNoCases")}</Muted>
+                !result.principleRulings?.length && <Muted>{noCasesText(locale, result)}</Muted>
               ) : (
                 <ul className="mt-4 space-y-3">
                   {result.cases.map((c) => (
@@ -1176,6 +1284,17 @@ export async function AdvisorPage({
                     />
                   ))}
                 </ul>
+              )}
+              {result?.principleRulings && result.principleRulings.length > 0 && (
+                <div className="mt-4">
+                  {result.cases.length > 0 && <CardTitle>{PRINCIPLE_RULINGS_TITLE_AR}</CardTitle>}
+                  <p className="mb-3 text-sm leading-relaxed" style={{ color: "var(--cm-text-2)" }}>{PRINCIPLE_RULINGS_INTRO_AR}</p>
+                  <ul className="space-y-3">
+                    {result.principleRulings.map((c) => (
+                      <PrincipleRulingRow key={c.id} locale={locale} c={c} />
+                    ))}
+                  </ul>
+                </div>
               )}
             </Card>
 
@@ -1193,7 +1312,7 @@ export async function AdvisorPage({
 
           {/* 4 — open point for the lawyer (discuss), never mixed into ranked laws */}
           {result?.discuss?.filter((item) => item.concept !== TEMPORAL_CONCEPT).map((item) => (
-            <DiscussCard key={item.concept} locale={locale} item={item} />
+            <DiscussCard forceNotice={forceNotice} key={item.concept} locale={locale} item={item} />
           ))}
         </div>
 

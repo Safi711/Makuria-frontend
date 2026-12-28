@@ -1,7 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { semanticSearch, type IssueTrace, type SemanticHit } from "@/lib/case-mapper/semantic-search";
-import { articleIssuesEnabled } from "@/lib/case-mapper/article-issues-core.mjs";
+import { askQuestions } from "@/lib/case-mapper/article-questions";
+import questionSet from "@/lib/case-mapper/__tests__/fixtures/article-questions-round2-2026-12-28.json";
+import { articleIssuesEnabled, strongJudge } from "@/lib/case-mapper/article-issues-core.mjs";
 import issueSet from "@/lib/case-mapper/__tests__/fixtures/article-issues-24-2026-12-25.json";
 import issueRound2 from "@/lib/case-mapper/__tests__/fixtures/article-issues-round2-24-2026-12-26.json";
 import issueRound3 from "@/lib/case-mapper/__tests__/fixtures/article-issues-round3-24-2026-12-27.json";
@@ -70,7 +72,7 @@ async function articleEval(sp: URLSearchParams) {
     results.push({
       id: q.id, gold, ms: Date.now() - t0,
       before: tr?.baseHits.map(name) ?? null,
-      after: sem?.hits.map((h) => [name(h), h.applicability?.grade ?? null, h.applicability?.question ?? null]) ?? null,
+      after: sem?.hits.map((h) => [name(h), h.applicability?.grade ?? null, h.applicability?.questions ?? []]) ?? null,
       issues: tr?.issues ?? null, found: Object.fromEntries(wanted.map((a) => [a, at(a)])),
       graded: tr?.graded.map((g) => `${g.article}|${g.issue ?? "-"}|${g.grade}`) ?? null,
       lowered: lowered(tr),
@@ -84,10 +86,44 @@ async function articleEval(sp: URLSearchParams) {
   return NextResponse.json({ group, offset, total: items.length, stopped, results });
 }
 
+/**
+ * Only the questions under each article, on spent facts and the articles the
+ * last run chose: one light read and one model call per case, no search.
+ *   ?set=questions&ids=r2-24,r2-02 (1 to 4)
+ */
+async function questionEval(sp: URLSearchParams) {
+  const model = strongJudge(process.env), key = process.env.ANTHROPIC_API_KEY;
+  if (!model || !key) return NextResponse.json({ error: "judge is off" }, { status: 409 });
+  const cases = questionSet.cases as Record<string, string[]>;
+  const ids = (sp.get("ids") ?? "").split(",").filter((id) => Object.hasOwn(cases, id)).slice(0, 4);
+  const supabase = await createClient();
+  const results = [];
+  for (const id of ids) {
+    const wanted = cases[id].map((a) => ({ law: a.split(":")[0], n: a.split(":")[1] }));
+    const t0 = Date.now();
+    const { data, error } = await supabase.from("articles").select("article_number,title_ar,content_ar,laws!inner(slug,title_ar)")
+      .in("laws.slug", [...new Set(wanted.map((w) => w.law))]).in("article_number", wanted.map((w) => w.n));
+    const dbMs = Date.now() - t0;
+    if (error || dbMs > 2000) { results.push({ id, dbMs, stopped: error?.message ?? "slow read" }); break; }
+    type Row = { article_number: string; title_ar: string | null; content_ar: string | null; laws: { slug: string; title_ar: string } };
+    const rows = wanted.map((w) => (data as unknown as Row[]).find((r) => r.laws.slug === w.law && r.article_number === w.n));
+    const found = rows.filter((r): r is Row => Boolean(r));
+    const facts = issueRound2.items.find((c) => c.id === id)!.facts;
+    const t1 = Date.now();
+    const a = await askQuestions(facts, found.map((r) => `${r.laws.title_ar} — المادة ${r.article_number}${r.title_ar ? ` (${r.title_ar})` : ""}\n${r.content_ar ?? ""}`), key, model);
+    results.push({
+      id, dbMs, ms: Date.now() - t1, missing: cases[id].filter((_, i) => !rows[i]), failed: a.failed, usage: a.usage,
+      questions: found.map((r, i) => [`${r.laws.slug}:${r.article_number}`, a.questions.get(i) ?? []]),
+    });
+  }
+  return NextResponse.json({ model, results });
+}
+
 export async function GET(request: NextRequest) {
   if (process.env.VERCEL_ENV !== "preview") return new NextResponse(null, { status: 404 });
   const sp = request.nextUrl.searchParams;
   if (sp.get("set") === "articles") return articleEval(sp);
+  if (sp.get("set") === "questions") return questionEval(sp);
   const set = sp.get("set") === "heldout" ? "heldout" : sp.get("set") === "devneg" ? "devneg" : "cases";
   const offset = Math.max(0, Number(sp.get("offset") ?? 0) | 0);
   const limit = Math.min(60, Math.max(1, Number(sp.get("limit") ?? 6) | 0));

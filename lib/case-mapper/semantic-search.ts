@@ -13,6 +13,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { redactPII } from "./redact-pii.mjs";
 import { keepSemanticRow } from "./semantic-filters.mjs";
 import { articleIssuesEnabled, mergeCandidates, keepToday, selectArticles, strongJudge, PER_ISSUE, type ShownGrade } from "./article-issues-core.mjs";
+import { askQuestions } from "./article-questions";
 import { splitIssues, gradeArticles, gradePool, type ModelUsage } from "./article-issues";
 
 export type SemanticHit = {
@@ -27,7 +28,7 @@ export type SemanticHit = {
   rerankScore: number;
   /** Test environment only (ARTICLE_ISSUES): how the article relates to the
    * facts, and the missing fact its result depends on. */
-  applicability?: { grade: ShownGrade; question: string | null };
+  applicability?: { grade: ShownGrade; questions: string[] };
 };
 
 /** What the per-issue step saw — for the evaluation route only. */
@@ -37,6 +38,8 @@ export type IssueTrace = {
   pool: string[];
   addedByIssueSearch: string[];
   graded: Array<{ article: string; issue: number | null; grade: string; question: string | null }>;
+  /** Why the questions call gave nothing; null when it worked. */
+  questionsFailed?: string | null;
   /** The checker's own words, before the code lowers any grade. */
   judgeRaw?: string;
   usage: { haiku: ModelUsage; judge: ModelUsage; judgeModel: string | null; embedTokens: number; rerankTokens: number };
@@ -251,8 +254,15 @@ export async function semanticSearch(
           article: nameOf(byId.get(c.id)!), issue: c.issue,
           grade: g.verdicts!.get(i)?.grade ?? (judge ? "none" : "ungraded"), question: g.verdicts!.get(i)?.question ?? null,
         }));
-        const chosen = keepToday(selectArticles(candidates, g.verdicts), hits.map((h) => h.articleId)).map((c) => ({
-          ...toHit(byId.get(c.id)!, c.score), applicability: { grade: c.grade, question: c.question },
+        const selected = selectArticles(candidates, g.verdicts);
+        // The one-line question written with the grade is not shown (safi, 28 Dec 2026).
+        const asked = judge ? await askQuestions(facts, selected.map((c) => docOf(byId.get(c.id)!)), anthropicKey, judge) : null;
+        if (asked) {
+          spent.input += asked.usage.input; spent.output += asked.usage.output;
+          trace.questionsFailed = asked.failed;
+        }
+        const chosen = keepToday(selected, hits.map((h) => h.articleId)).map((c, i) => ({
+          ...toHit(byId.get(c.id)!, c.score), applicability: { grade: c.grade, questions: asked?.questions.get(i) ?? [] },
         }));
         opts.onTrace?.(trace);
         return { hits: chosen, rewrite, query, byIssue: true };

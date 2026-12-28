@@ -1,0 +1,184 @@
+{
+ "note": "Articles chosen on 27 Dec 2026 (4d35240) for the spent round 2 facts; input of the questions check only.",
+ "cases": {
+  "r2-01": [
+   "civil-transactions-1984:776",
+   "civil-transactions-1984:373",
+   "civil-transactions-1984:730",
+   "civil-transactions-1984:781",
+   "civil-transactions-1984:779",
+   "civil-transactions-1984:785"
+  ],
+  "r2-02": [
+   "civil-transactions-1984:373",
+   "civil-transactions-1984:363",
+   "civil-transactions-1984:376",
+   "civil-transactions-1984:372",
+   "civil-transactions-1984:369",
+   "civil-transactions-1984:371",
+   "civil-transactions-1984:648"
+  ],
+  "r2-03": [
+   "civil-transactions-1984:368",
+   "civil-transactions-1984:376",
+   "civil-transactions-1984:362",
+   "civil-transactions-1984:374",
+   "civil-transactions-1984:375",
+   "civil-transactions-1984:377"
+  ],
+  "r2-04": [
+   "civil-transactions-1984:374",
+   "civil-transactions-1984:376",
+   "civil-transactions-1984:377",
+   "civil-transactions-1984:369",
+   "civil-transactions-1984:363",
+   "personal-status-muslims-1991:344"
+  ],
+  "r2-05": [
+   "civil-transactions-1984:385",
+   "civil-transactions-1984:381",
+   "civil-transactions-1984:405",
+   "civil-transactions-1984:654",
+   "civil-transactions-1984:404",
+   "civil-transactions-1984:389",
+   "civil-transactions-1984:809"
+  ],
+  "r2-06": [
+   "civil-transactions-1984:455",
+   "civil-transactions-1984:454"
+  ],
+  "r2-07": [
+   "civil-transactions-1984:456",
+   "civil-transactions-1984:450",
+   "civil-transactions-1984:449",
+   "civil-transactions-1984:445"
+  ],
+  "r2-08": [
+   "civil-transactions-1984:429",
+   "civil-transactions-1984:425",
+   "civil-transactions-1984:431",
+   "civil-transactions-1984:432",
+   "civil-transactions-1984:428",
+   "land-settlement-1925:54",
+   "civil-transactions-1984:417"
+  ],
+  "r2-09": [
+   "civil-transactions-1984:442",
+   "civil-transactions-1984:443",
+   "civil-transactions-1984:438",
+   "civil-transactions-1984:439",
+   "civil-transactions-1984:441",
+   "civil-transactions-1984:422"
+  ],
+  "r2-10": [
+   "civil-transactions-1984:137",
+   "civil-transactions-1984:557",
+   "civil-transactions-1984:82"
+  ],
+  "r2-11": [
+   "civil-transactions-1984:195",
+   "civil-transactions-1984:189",
+   "civil-transactions-1984:190"
+  ],
+  "r2-12": [
+   "civil-transactions-1984:198",
+   "civil-transactions-1984:647",
+   "civil-transactions-1984:199",
+   "civil-transactions-1984:654",
+   "civil-transactions-1984:612",
+   "civil-transactions-1984:227",
+   "civil-transactions-1984:190"
+  ],
+  "r2-13": [
+   "civil-transactions-1984:284",
+   "civil-transactions-1984:285",
+   "civil-transactions-1984:281",
+   "civil-transactions-1984:277",
+   "civil-transactions-1984:278"
+  ],
+  "r2-14": [
+   "civil-transactions-1984:309",
+   "civil-transactions-1984:312",
+   "rent-of-premises-act-1991:17",
+   "civil-transactions-1984:315",
+   "rent-of-premises-act-1991:4"
+  ],
+  "r2-15": [
+   "civil-transactions-1984:326",
+   "civil-transactions-1984:328",
+   "civil-transactions-1984:334",
+   "civil-transactions-1984:304",
+   "civil-transactions-1984:321"
+  ],
+  "r2-16": [
+   "civil-transactions-1984:225",
+   "civil-transactions-1984:685",
+   "civil-transactions-1984:224",
+   "personal-status-muslims-1991:288",
+   "civil-transactions-1984:93",
+   "civil-transactions-1984:62",
+   "civil-transactions-1984:686"
+  ],
+  "r2-17": [
+   "civil-transactions-1984:510",
+   "bankruptcy-1929:94",
+   "civil-transactions-1984:507",
+   "civil-transactions-1984:512",
+   "civil-transactions-1984:513",
+   "wills-estates-administration-1928:44",
+   "wills-estates-administration-1928:54"
+  ],
+  "r2-18": [
+   "civil-transactions-1984:531",
+   "civil-transactions-1984:152",
+   "civil-transactions-1984:522",
+   "civil-transactions-1984:568"
+  ],
+  "r2-19": [
+   "civil-transactions-1984:548",
+   "civil-transactions-1984:547",
+   "civil-transactions-1984:586",
+   "civil-transactions-1984:543",
+   "civil-transactions-1984:150"
+  ],
+  "r2-20": [
+   "civil-transactions-1984:230",
+   "civil-transactions-1984:237",
+   "civil-transactions-1984:235",
+   "personal-status-muslims-1991:269",
+   "personal-status-muslims-1991:268",
+   "personal-status-muslims-1991:270",
+   "personal-status-muslims-1991:273"
+  ],
+  "r2-21": [
+   "civil-transactions-1984:779",
+   "civil-transactions-1984:778",
+   "civil-transactions-1984:654",
+   "civil-transactions-1984:781",
+   "civil-transactions-1984:798"
+  ],
+  "r2-22": [
+   "civil-transactions-1984:181",
+   "civil-transactions-1984:182",
+   "civil-transactions-1984:212",
+   "civil-transactions-1984:103"
+  ],
+  "r2-23": [
+   "civil-transactions-1984:251",
+   "civil-transactions-1984:252",
+   "civil-transactions-1984:250",
+   "companies-2015:159",
+   "civil-transactions-1984:270",
+   "partnerships-registration-1933:9",
+   "companies-2015:56"
+  ],
+  "r2-24": [
+   "civil-transactions-1984:373",
+   "civil-transactions-1984:363",
+   "civil-transactions-1984:369",
+   "civil-transactions-1984:449",
+   "civil-transactions-1984:648",
+   "civil-transactions-1984:359"
+  ]
+ }
+}
