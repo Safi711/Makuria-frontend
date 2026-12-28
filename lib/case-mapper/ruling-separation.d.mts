@@ -21,5 +21,12 @@ export function discoverLeads<T extends Row>(
   fullScores: Map<string, number>,
   opts?: { answerIds?: string[]; refusedIds?: string[]; facts?: string; lexicalIds?: string[]; terms?: LegalTermRow[] | null; params?: SemanticParams },
 ): string[];
+export const JUDGED: number;
+export function judgedFirst(scores: Map<string, number>): string[];
+export function leaderIsPending<T extends Row>(
+  ctx: Ctx<T>,
+  fullScores: Map<string, number> | null,
+  opts?: { verdicts?: Map<string, "yes" | "maybe" | "no"> | null; facts?: string; lexicalIds?: string[]; terms?: LegalTermRow[] | null; params?: SemanticParams },
+): boolean;
 export function settledFirst<T extends { pending?: boolean }>(cases: T[]): T[];
 export function settledCases<T extends { pending?: boolean }>(cases: T[]): T[];

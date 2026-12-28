@@ -2,8 +2,9 @@
 // Each scenario runs on the published data, then with the text of every pending
 // ruling replaced by the visitor's own facts (the strongest possible pull), then
 // with every pending ruling removed. With PENDING_RULINGS_SEARCH_ONLY the answer
-// must be identical in all three. The same is run with the switch off, to show
-// that the test does catch the influence it looks for.
+// must be identical in all three, except that a leading principle may be withheld.
+// The same is run with the switch off, to show that the test does catch the
+// influence it looks for.
 // Read only, anonymous key; model calls are local stand-ins (no cost).
 // One run at a time: it reads the live database.
 // Run: NEXT_PUBLIC_SUPABASE_ANON_KEY=… npx tsx lib/case-mapper/__tests__/run-ruling-separation.ts
@@ -81,16 +82,19 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 }) as typeof fetch;
 
 /** The answer: everything a conclusion can rest on. Left out on purpose: the
- * research leads and the pending rulings themselves, which may be shown. */
+ * research leads and the pending rulings themselves, which may be shown, and the
+ * leading principle, checked on its own below. */
 const answer = (r: CaseMapResult) => JSON.stringify({
   laws: r.laws.map((l) => l.id),
   principles: r.principles.map((p) => p.slug),
   cases: r.cases.filter((c) => !pending.has(c.id) && c.pending !== true).map((c) => c.id),
-  issues: r.issues.map((i) => [i.term, i.topLaw?.id ?? null, i.topPrinciple?.slug ?? null, i.topCase?.id ?? null]),
+  issues: r.issues.map((i) => [i.term, i.topLaw?.id ?? null, i.topCase?.id ?? null]),
   open: (r.discuss ?? []).map((d) => [d.concept, d.articles.map((a) => a.id)]),
   noMatch: r.noConfidentMatch,
   asks: r.clarification ?? null,
 });
+
+const leader = (r: CaseMapResult) => r.issues.map((i) => i.topPrinciple?.slug ?? "").join("|");
 
 async function main() {
   const { data: ps } = await supabase.from("legal_principles").select("id,slug,title_ar,summary_ar").order("slug");
@@ -116,7 +120,7 @@ async function main() {
     { path: "temporal", facts: "أبرمنا عقد بيع سنة 1980 قبل إلغاء القانون القديم وصدور القانون الجديد، فأي قانون يسري على العقد؟" },
   ];
 
-  const t = { scenarios: scenarios.length, pendingRulings: pending.size, changedWithSwitchOff: 0, changedWithSwitchOffByRemovalAlone: 0, changedWithSwitchOn: 0, leadsShown: 0, pendingLeadsIssue: 0, pendingShownUnmarked: 0, pendingBasisInAnswer: 0, emptyAnswer: 0 };
+  const t = { scenarios: scenarios.length, pendingRulings: pending.size, changedWithSwitchOff: 0, changedWithSwitchOffByRemovalAlone: 0, changedWithSwitchOn: 0, leadWithheld: 0, pendingChoseLeader: 0, leadsShown: 0, pendingLeadsIssue: 0, pendingShownUnmarked: 0, pendingBasisInAnswer: 0, emptyAnswer: 0 };
   const byPathOff: Record<string, number> = {};
   const fails: string[] = [];
   const run = async (s: S, on: boolean, m: Mode) => {
@@ -131,12 +135,16 @@ async function main() {
   Date.now = () => now() + clock;
 
   for (const s of scenarios) {
-    const off = [await run(s, false, "real"), await run(s, false, "poison"), await run(s, false, "removed")].map(answer);
+    const off = [await run(s, false, "real"), await run(s, false, "poison"), await run(s, false, "removed")].map((r) => answer(r) + leader(r));
     if (off.some((x) => x !== off[0])) { t.changedWithSwitchOff++; byPathOff[s.path] = (byPathOff[s.path] ?? 0) + 1; }
     if (off[2] !== off[0]) t.changedWithSwitchOffByRemovalAlone++;
     const on = [await run(s, true, "real"), await run(s, true, "poison"), await run(s, true, "removed")];
     const a = on.map(answer);
     if (a.some((x) => x !== a[0])) { t.changedWithSwitchOn++; fails.push(`${s.path}: ${s.facts.slice(0, 60)}\n   ${a.join("\n   ").slice(0, 1500)}`); }
+    // A pending ruling may only take the lead away, never give it to a principle.
+    const leaders = new Set(on.map(leader).filter((l) => l.replaceAll("|", "")));
+    if (leaders.size > 1) { t.pendingChoseLeader++; fails.push(`a pending ruling chose the leader: ${s.facts.slice(0, 60)} (${[...leaders].join(" / ")})`); }
+    if (new Set(on.map(leader)).size > 1) t.leadWithheld++;
     for (const r of on) {
       t.leadsShown += r.researchLeads?.length ?? 0;
       if (r.researchLeads?.some((l) => r.principles.some((p) => p.id === l.id))) fails.push(`lead also in the answer: ${s.facts.slice(0, 60)}`);

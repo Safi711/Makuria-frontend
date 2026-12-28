@@ -4,7 +4,7 @@ import { classifyWithLLM } from "./llm-classifier";
 import { semanticSearch } from "./semantic-search";
 import { matchPrinciples } from "./principle-match.mjs";
 import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
-import { loadPrincipleContext, rerankPrinciples, rerankSeparated, judgePrinciples, type PrincipleContext } from "./principle-semantic";
+import { loadPrincipleContext, rerankPrinciples, rerankSeparated, judgePrinciples, type PrincipleContext, type Verdict } from "./principle-semantic";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
 import { caseAuthority as documentAuthority, authoritySummary, type DocumentKind } from "@/lib/case-authority.mjs";
@@ -13,6 +13,8 @@ import {
   basisView,
   hasOnlyPendingRulings,
   splitPendingBasis,
+  leaderIsPending,
+  judgedFirst,
   discoverLeads,
   settledFirst,
   settledCases,
@@ -2990,15 +2992,25 @@ async function findResearchLeads(
   query: string,
   ctx: PrincipleContext,
   scores: Map<string, number>,
-  opts: Parameters<typeof discoverLeads>[2],
-): Promise<ResearchLead[]> {
+  opts: NonNullable<Parameters<typeof discoverLeads>[2]>,
+  /** Verdicts already given, when the answer has a leading principle to check. */
+  answer: { verdicts: Map<string, Verdict> | null } | null,
+): Promise<{ leads: ResearchLead[]; leaderPending: boolean }> {
   const byId = new Map(ctx.principles.map((p) => [p.id, p]));
-  const candidates = discoverLeads(ctx, scores, opts).map((id) => byId.get(id)!);
+  const found = discoverLeads(ctx, scores, opts);
+  const unread = answer ? judgedFirst(scores).filter((id) => !answer.verdicts?.has(id)) : [];
+  const candidates = [...new Set([...found, ...unread])].flatMap((id) => byId.get(id) ?? []);
   const verdicts = candidates.length ? await judgePrinciples(query, candidates) : null;
-  return candidates
-    .filter((p) => verdicts?.get(p.id) === "yes")
-    .slice(0, MAX_LEADS)
-    .map((p) => ({ id: p.id, title: p.title_ar ?? "", category: p.category, slug: p.slug }));
+  return {
+    leads: found.map((id) => byId.get(id)!)
+      .filter((p) => verdicts?.get(p.id) === "yes")
+      .slice(0, MAX_LEADS)
+      .map((p) => ({ id: p.id, title: p.title_ar ?? "", category: p.category, slug: p.slug })),
+    leaderPending: answer !== null && leaderIsPending(ctx, scores, {
+      facts: opts.facts, lexicalIds: opts.lexicalIds, terms: opts.terms,
+      verdicts: new Map([...(verdicts ?? []), ...(answer.verdicts ?? [])]),
+    }),
+  };
 }
 
 async function analyzeCaseCore(
@@ -3920,14 +3932,19 @@ async function analyzeCaseCore(
         ...digestOf(r.summary_ar, r.current_status, r.title_ar), slug: r.slug,
         matchedTerms: [SEM_PRINCIPLE_TERM], rank: 3 - i,
       }));
-      const researchLeads = ctx && separated?.discovery
+      const candidate = chosen[0] && !chosen[0].reserved ? semPrinciples[0] : null;
+      const research = ctx && separated?.discovery
         ? await findResearchLeads(sem.query, ctx, separated.discovery, {
             answerIds: chosen.map((x) => x.p.id),
             refusedIds: [...(verdicts ?? [])].filter(([, v]) => v === "no").map(([id]) => id),
             facts: input.facts, lexicalIds: lexical.map((p) => p.id), terms: legalTerms,
-          })
-        : [];
-      const governing = chosen[0] && !chosen[0].reserved ? semPrinciples[0] : null;
+          }, candidate ? { verdicts } : null)
+        : null;
+      const researchLeads = research?.leads ?? [];
+      // Nothing takes the place of a leading principle that rests on pending
+      // rulings alone (Safi, 28 Dec 2026).
+      const withheld = pendingRulingsSearchOnly() && (research?.leaderPending ?? true);
+      const governing = withheld ? null : candidate;
       const laws: RetrievedAuthority[] = sem.hits.map((h, i) => {
         const m = metaById.get(h.articleId);
         const law = Array.isArray(m?.laws) ? m?.laws[0] : m?.laws;
