@@ -10,7 +10,6 @@ export const MAX_CANDIDATES: number;
 export const MAX_SHOWN: number;
 export const MAX_SUPPORTING: number;
 export const MAX_QUESTIONS: number;
-export const MAX_QUESTIONS_PER_ARTICLE: number;
 export function articleIssuesEnabled(env: Record<string, string | undefined>): boolean;
 export function strongJudge(env: Record<string, string | undefined>): string | null;
 export function parseIssues(text: string): string[];
@@ -19,7 +18,7 @@ export function parseVerdicts(text: string, count: number, need?: number): Map<n
 export function groundDirect<T extends { grade: string; trigger?: string }>(grades: T[], facts: string): T[];
 export function selectArticles(candidates: Candidate[], verdicts: Map<number, Verdict>): Selected[];
 export function keepToday(chosen: Selected[], baseIds: string[]): Selected[];
-export function parseQuestions(text: string, count: number): Map<number, string[]> | null;
+export function pickQuestions(text: string, list: Array<{ q: string; article: number }>): Map<number, string[]> | null;
 export function withoutGrade(v: { grade: ShownGrade; questions?: string[] }): { other: boolean; questions: string[] };
 export function scoreCase(shown: Array<{ number: string; grade?: string }>, gold: ArticleGold): {
   directFound: number; directTotal: number; excludedShown: string[]; promoted: string[]; leads: boolean; outsideGold: string[];

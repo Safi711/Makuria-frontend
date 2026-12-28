@@ -256,7 +256,7 @@ export async function semanticSearch(
         }));
         const selected = selectArticles(candidates, g.verdicts);
         // The one-line question written with the grade is not shown (safi, 28 Dec 2026).
-        const asked = judge ? await askQuestions(facts, selected.map((c) => docOf(byId.get(c.id)!)), anthropicKey, judge) : null;
+        const asked = judge ? await askQuestions(facts, selected.map((c) => ({ key: nameOf(byId.get(c.id)!), doc: docOf(byId.get(c.id)!) })), anthropicKey, judge) : null;
         if (asked) {
           spent.input += asked.usage.input; spent.output += asked.usage.output;
           trace.questionsFailed = asked.failed;

@@ -1,13 +1,15 @@
 // Whole search path with the network and database stubbed. No model is called.
 // Run: npx -y tsx lib/case-mapper/__tests__/test-article-issues-wiring.ts
 import { semanticSearch, type IssueTrace } from "../semantic-search";
+import bankFile from "../article-question-bank.json";
+import type { QuestionBank } from "../article-questions";
 
 let bad = 0, n = 0;
 const ok = (name: string, c: boolean) => { n++; if (!c) bad++; console.log(`${c ? "✓" : "✗"} ${name}`); };
 const row = (num: string) => ({ article_id: `id${num}`, law_slug: "civil-transactions-1984", law_title: "قانون المعاملات المدنية", article_number: num, title_ar: `ع${num}`, content_ar: `نص ${num}`, legal_status: "in_force", similarity: 0.5 });
 const POOL = ["315", "369", "695", "363", "648", "320", "312", "318", "373"].map(row);
 let judgeBody: Record<string, unknown> | null = null, askStop = "end_turn", judgeStop = "end_turn", judgeTrigger = "سلفت صديقي عربتي وأجرها";
-let db = 0, calls: string[] = [], gradeText: string | null = null, splitText = "هل يجوز للمستعير أن يؤجر الشيء المعار؟\nما حكم ضمان المستعير لتلف العارية؟";
+let askBody = "", db = 0, calls: string[] = [], gradeText: string | null = null, splitText = "هل يجوز للمستعير أن يؤجر الشيء المعار؟\nما حكم ضمان المستعير لتلف العارية؟";
 
 globalThis.fetch = (async (url: string, init: { body: string }) => {
   const b = JSON.parse(init.body);
@@ -15,8 +17,8 @@ globalThis.fetch = (async (url: string, init: { body: string }) => {
   if (url.includes("anthropic")) {
     if (b.model === "claude-opus-5-6") {
       if (JSON.stringify(b.output_config).includes("reading")) {
-        calls.push("ask");
-        return json({ stop_reason: askStop, content: [{ type: "text", text: JSON.stringify({ reading: "-", questions: [{ number: 1, question: "هل كان التسليم للحفظ؟" }, { number: 1, question: "إذا كان للاستعمال، فهل أذن المعير؟" }] }) }], usage: { input_tokens: 30, output_tokens: 20 } });
+        calls.push("ask"); askBody = b.messages[0].content;
+        return json({ stop_reason: askStop, content: [{ type: "text", text: JSON.stringify({ reading: "-", numbers: [2, 1, 7], question: "هل كتب النموذج هذا؟" }) }], usage: { input_tokens: 30, output_tokens: 20 } });
       }
       calls.push("judge"); judgeBody = b;
       const at = [...(b.messages[0].content as string).matchAll(/^(\d+)\. قانون.*المادة 373/gm)][0]?.[1];
@@ -68,10 +70,19 @@ const today = "315,369,695,363,648,320,312";
   const j = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" });
   ok("round 2: every article found reaches the check", j.trace?.graded.length === POOL.length && !calls.includes("grade"));
   ok("round 2: 373 leads, today's articles stay", j.nums[0] === "373" && off.nums.every((x) => j.nums.includes(x)));
-  ok("round 2: no temperature, effort set, usage counted apart", !!judgeBody && !("temperature" in judgeBody) && (judgeBody.output_config as { effort: string }).effort === "medium" && j.trace?.usage.judge.output === 70);
-  ok("questions: asked once, under the chosen article only, never the one written with the grade", calls.filter((c) => c === "ask").length === 1 && j.r.hits[0].applicability?.questions.length === 2 && j.r.hits.slice(1).every((h) => !h.applicability?.questions.length));
+  ok("round 2: no temperature, effort set, usage counted apart", !!judgeBody && !("temperature" in judgeBody) && (judgeBody.output_config as { effort: string }).effort === "medium" && j.trace?.usage.judge.output === 50);
+  const bank = bankFile as QuestionBank, real = { ...bank };
+  for (const k of Object.keys(bank)) delete bank[k];
+  const j0 = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" });
+  ok("questions: nothing approved = no call and no question, same articles", !calls.includes("ask") && j0.nums[0] === "373" && !j0.trace?.questionsFailed && j0.r.hits.every((h) => !h.applicability?.questions.length));
+  bank["civil-transactions-1984:373"] = [{ q: "هل كان التسليم للحفظ؟", when: null }, { q: "هل أذن المعير بالاستعمال؟", when: "إذا كان التسليم للاستعمال" }];
+  bank["other-law:315"] = [{ q: "هل هذا من قانون آخر؟", when: null }];
+  const jq = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" });
+  ok("questions: one call, the approved text only, under its article", calls.filter((c) => c === "ask").length === 1 && jq.r.hits[0].applicability?.questions.join() === "هل أذن المعير بالاستعمال؟,هل كان التسليم للحفظ؟" && jq.r.hits.slice(1).every((h) => !h.applicability?.questions.length));
+  ok("questions: the call sees only articles with approved questions of the same law", askBody.includes("نص 373") && !askBody.includes("نص 315") && !askBody.includes("قانون آخر"));
   askStop = "refusal"; const ja = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" }); askStop = "end_turn";
   ok("questions: a failed call changes no article and shows no question", ja.nums.join() === j.nums.join() && ja.r.hits.every((h) => !h.applicability?.questions.length) && !!ja.trace?.questionsFailed && !ja.trace?.fallback);
+  delete bank["civil-transactions-1984:373"]; delete bank["other-law:315"]; Object.assign(bank, real);
   judgeTrigger = "احترقت العربة"; const jt = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" }); judgeTrigger = "وأجرها";
   ok("round 3: direct on an event that is not in the facts is shown as conditional", jt.r.hits.find((h) => h.articleNumber === "373")?.applicability?.grade === "conditional" && j.r.hits[0].applicability?.grade === "direct");
   judgeStop = "refusal"; const jr = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" });

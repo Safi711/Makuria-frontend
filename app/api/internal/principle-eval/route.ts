@@ -110,7 +110,7 @@ async function questionEval(sp: URLSearchParams) {
     const found = rows.filter((r): r is Row => Boolean(r));
     const facts = issueRound2.items.find((c) => c.id === id)!.facts;
     const t1 = Date.now();
-    const a = await askQuestions(facts, found.map((r) => `${r.laws.title_ar} — المادة ${r.article_number}${r.title_ar ? ` (${r.title_ar})` : ""}\n${r.content_ar ?? ""}`), key, model);
+    const a = await askQuestions(facts, found.map((r) => ({ key: `${r.laws.slug}:${r.article_number}`, doc: `${r.laws.title_ar} — المادة ${r.article_number}${r.title_ar ? ` (${r.title_ar})` : ""}\n${r.content_ar ?? ""}` })), key, model);
     results.push({
       id, dbMs, ms: Date.now() - t1, missing: cases[id].filter((_, i) => !rows[i]), failed: a.failed, usage: a.usage,
       questions: found.map((r, i) => [`${r.laws.slug}:${r.article_number}`, a.questions.get(i) ?? []]),
