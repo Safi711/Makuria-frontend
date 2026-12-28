@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { mapLimited, rpcWithRetry, searchPrinciples, newSearchFailures, logSearchFailures, SEARCH_CONCURRENCY } from "./search-pool";
 import { classifyWithLLM } from "./llm-classifier";
 import { semanticSearch } from "./semantic-search";
+import { withoutGrade } from "./article-issues-core.mjs";
 import { matchPrinciples } from "./principle-match.mjs";
 import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples } from "./principle-semantic";
@@ -206,9 +207,10 @@ export type RetrievedAuthority = {
   /** Temporal engine (test environment only, behind TEMPORAL_ENGINE): which version of this
    * article was in force at the incident date, and how sure that is. Absent in production. */
   asOf?: LawAsOfView;
-  /** Articles by legal issue (test environment only, behind ARTICLE_ISSUES): how the
-   * article relates to the facts, and the missing fact its result depends on. */
-  applicability?: { grade: "direct" | "conditional" | "supporting" | "near"; question: string | null };
+  /** Articles by legal issue (test environment only, behind ARTICLE_ISSUES). The check's
+   * grade («مباشرة»…) stays on the server: safi, 28 Dec 2026, after it was right for only
+   * 73% of the articles it called direct. `other` = found by the usual search alone. */
+  issueSearch?: { other: boolean; question: string | null };
 };
 
 export type LawAsOfView = {
@@ -3733,7 +3735,7 @@ async function analyzeCaseCore(
           legalStatus: h.legalStatus,
           statusNote: m?.status_note_ar ?? null,
           matchedTerms: [SEM_TERM], rank: 100 - i, inScope: true,
-          ...(h.applicability ? { applicability: h.applicability } : {}),
+          ...(h.applicability ? { issueSearch: withoutGrade(h.applicability) } : {}),
         };
       });
       return {

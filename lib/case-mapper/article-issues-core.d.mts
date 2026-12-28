@@ -17,6 +17,7 @@ export function parseVerdicts(text: string, count: number, need?: number): Map<n
 export function groundDirect<T extends { grade: string; trigger?: string }>(grades: T[], facts: string): T[];
 export function selectArticles(candidates: Candidate[], verdicts: Map<number, Verdict>): Selected[];
 export function keepToday(chosen: Selected[], baseIds: string[]): Selected[];
+export function withoutGrade(v: { grade: ShownGrade; question: string | null }): { other: boolean; question: string | null };
 export function scoreCase(shown: Array<{ number: string; grade?: string }>, gold: ArticleGold): {
   directFound: number; directTotal: number; excludedShown: string[]; promoted: string[]; leads: boolean; outsideGold: string[];
 };

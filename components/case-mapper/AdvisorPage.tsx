@@ -326,15 +326,10 @@ function LawRow({
         <Highlight html={law.excerptHtml} />
       </p>
 
-      {/* Articles by legal issue — test environment only (ARTICLE_ISSUES). */}
-      {law.applicability && (
+      {/* Articles by legal issue, test environment only (ARTICLE_ISSUES). */}
+      {law.issueSearch?.question && (
         <p className="mb-2 text-xs leading-relaxed" style={{ color: "var(--cm-text)" }}>
-          <strong>
-            {law.applicability.grade === "direct" ? "صلة مباشرة بالوقائع"
-              : law.applicability.grade === "conditional" ? "صلة مشروطة بواقعة لم تُذكر"
-              : law.applicability.grade === "supporting" ? "نص مساند" : "قريب من الموضوع، ولم تثبت صلته بالوقائع"}
-          </strong>
-          {law.applicability.question && <> · تتوقف النتيجة على: {law.applicability.question}</>}
+          <strong>واقعة تحتاج إلى تحقق:</strong> {law.issueSearch.question}
         </p>
       )}
 
@@ -369,6 +364,33 @@ function LawRow({
         <FullTextLink href={href} label={locale === "ar" ? "عرض القانون كاملاً ←" : "View full law →"} />
       )}
     </Row>
+  );
+}
+
+/** The laws card. In the articles-by-issue test the list says plainly that its
+ * order is not a finding, and the usual search's other articles come after it. */
+function LawList({ locale, laws }: { locale: Locale; laws: RetrievedAuthority[] }) {
+  const rows = (list: RetrievedAuthority[]) => (
+    <ul className="mt-4 space-y-3">
+      {list.map((law) => <LawRow key={law.id} locale={locale} law={law} />)}
+    </ul>
+  );
+  if (!laws.some((l) => l.issueSearch)) return rows(laws);
+  const others = laws.filter((l) => l.issueSearch?.other);
+  const found = laws.filter((l) => !l.issueSearch?.other);
+  return (
+    <>
+      <Muted className="mt-2">
+        مواد قد تتصل بالوقائع، وجدها بحث آلي في كل مسألة. ترتيبها ليس حكماً بانطباقها. اقرأ نص المادة وشروطها، وتحقق من سريانها.
+      </Muted>
+      {found.length > 0 && rows(found)}
+      {others.length > 0 && (
+        <>
+          <p className="mt-6 text-sm font-semibold">مواد أخرى من البحث في الموضوع</p>
+          {rows(others)}
+        </>
+      )}
+    </>
   );
 }
 
@@ -1119,11 +1141,7 @@ export async function AdvisorPage({
               ) : result.laws.length === 0 ? (
                 <Muted>{t(locale, "cmNoLaws")}</Muted>
               ) : (
-                <ul className="mt-4 space-y-3">
-                  {result.laws.map((law) => (
-                    <LawRow key={law.id} locale={locale} law={law} />
-                  ))}
-                </ul>
+                <LawList locale={locale} laws={result.laws} />
               )}
 
               {result && result.principles.length > 0 && (
