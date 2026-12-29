@@ -1,4 +1,5 @@
-import type { Locale } from "@/lib/i18n";
+import type { ReactNode } from "react";
+import { t, type Locale } from "@/lib/i18n";
 import { lawStatusWordAr } from "@/lib/site";
 
 /**
@@ -41,14 +42,28 @@ export function LawStatusBadge({
   status?: string | null;
   locale: Locale;
 }) {
-  const s = STYLE[toneFor(status)];
+  const tone = toneFor(status);
+  return <Pill tone={tone}>{locale === "ar" ? lawStatusWordAr(status) : STYLE[tone].en}</Pill>;
+}
 
+/**
+ * One ARTICLE is repealed — «ملغاة», the word the search results use. The law
+ * around it may well be in force, so this says nothing about the law. Show it
+ * only for `articles.legal_status === "repealed"`: `unknown`, `disputed` and
+ * `amended` are not repeal.
+ */
+export function ArticleRepealedBadge({ locale }: { locale: Locale }) {
+  return <Pill tone="repealed">{t(locale, "statusRepealed")}</Pill>;
+}
+
+function Pill({ tone, children }: { tone: keyof typeof STYLE; children: ReactNode }) {
+  const s = STYLE[tone];
   return (
     <span
       className="inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-xs font-medium"
       style={{ color: s.fg, background: s.bg, borderColor: s.border }}
     >
-      {locale === "ar" ? lawStatusWordAr(status) : s.en}
+      {children}
     </span>
   );
 }

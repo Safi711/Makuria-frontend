@@ -5,7 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
-import { LawStatusBadge } from "@/components/LawStatusBadge";
+import { ArticleRepealedBadge, LawStatusBadge } from "@/components/LawStatusBadge";
 import { ForceNotice } from "@/components/ForceNotice";
 import { needsForceNotice } from "@/lib/force-notice.mjs";
 import { ArticleBody } from "@/components/ArticleBody";
@@ -201,6 +201,7 @@ export default async function ArticlePage(props: PageProps<"/laws/[slug]/m/[numb
     larger: t(locale, "fontSizeLarger"),
   };
   const ar = locale === "ar";
+  const isRepealed = article.legal_status === "repealed";
   const url = articlePermalink(slug, article.article_number);
 
   const jsonLd = [
@@ -252,15 +253,24 @@ export default async function ArticlePage(props: PageProps<"/laws/[slug]/m/[numb
           {name}
           {article.title_ar && <span className="font-semibold text-neutral-600"> — {article.title_ar}</span>}
         </h1>
-        <LawStatusBadge status={law.status} locale={locale} />
+        {/* Beside a repealed article the law's «ساري» would read as the article's
+            own status, so «ملغاة» takes this place and the law's badge moves
+            down beside the law's name. */}
+        {isRepealed ? <ArticleRepealedBadge locale={locale} /> : <LawStatusBadge status={law.status} locale={locale} />}
       </div>
-      {/* The badge is the law's status; it does not vouch for this article. */}
+      {/* The law's badge does not vouch for this article. */}
       {needsForceNotice(article, law.status) && <ForceNotice locale={locale} className="mb-3" />}
       <p className="mb-6 text-sm text-neutral-500">
         {ar ? "من " : "From "}
         <a href={`/laws/${slug}`} className="underline underline-offset-2">
           {lawTitle}
         </a>
+        {isRepealed && (
+          <>
+            {" "}
+            <LawStatusBadge status={law.status} locale={locale} />
+          </>
+        )}
         {article.chapter?.title_ar ? ` · ${article.chapter.title_ar}` : ""}
       </p>
 
