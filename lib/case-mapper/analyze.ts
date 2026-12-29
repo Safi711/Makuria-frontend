@@ -6,10 +6,10 @@ import { matchPrinciples } from "./principle-match.mjs";
 import { rankPrinciples, isReserved } from "./principle-semantic-core.mjs";
 import { loadPrincipleContext, rerankPrinciples, judgePrinciples, type Grade } from "./principle-semantic";
 import { applicabilityDisplayEnabled, applyApplicability, orderByApplicability, type Applicability } from "./principle-applicability.mjs";
-import { searchRepairEnabled, statuteSufficiencyEnabled, decidingFactsEnabled, mayShowAfterAbstain, applySufficiency, withDecidingFacts } from "./search-repair.mjs";
+import { searchRepairEnabled, statuteSufficiencyEnabled, decidingFactsEnabled, mayShowAfterAbstain, applySufficiency } from "./search-repair.mjs";
 import { weighProvisions } from "./statute-sufficiency";
-import { statedConditions } from "./deciding-facts";
-import { conditionFor } from "./principle-conditions.mjs";
+import { factStates } from "./deciding-facts";
+import { factsToCheck, withCardFacts } from "./deciding-facts-cards.mjs";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
 import { caseAuthority as documentAuthority, authoritySummary, type DocumentKind } from "@/lib/case-authority.mjs";
@@ -2911,7 +2911,8 @@ async function principlesByMeaning(
   if (shownAs && decidingFactsEnabled()) {
     const open = chosen.map((x) => x.p).filter((p) =>
       !isCitationOnly(p) && applicabilityOf(p.id) && applicabilityOf(p.id)?.grade !== "conditional");
-    if (open.length) shownAs = withDecidingFacts(shownAs, open, await statedConditions(query, open), conditionFor);
+    const deciding = factsToCheck(open);
+    if (deciding.length) shownAs = withCardFacts(shownAs, deciding, await factStates(query, deciding));
   }
   if (applied) chosen = orderByApplicability(chosen, (x) => applicabilityOf(x.p.id));
   // A principle with a reservation («قيد التحقق») may be cited with its

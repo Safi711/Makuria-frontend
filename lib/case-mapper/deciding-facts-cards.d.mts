@@ -1,0 +1,8 @@
+export type CardFact = { slug: string; branch: string; fact: string; enough: string; notEnough: string; ask: string };
+export type FactState = "stated" | "absent" | "other" | null;
+type Shown = { grade: "direct" | "supporting" | "conditional"; condition?: string; ask?: string };
+export const CARD_FACTS: CardFact[];
+export function factsToCheck(principles: Array<{ id: string; slug: string | null }>): Array<CardFact & { id: string }>;
+export function factLines(facts: CardFact[]): string;
+export function readFacts(text: string, count: number): FactState[];
+export function withCardFacts(applicability: Map<string, Shown>, facts: Array<CardFact & { id: string }>, states: FactState[]): Map<string, Shown>;

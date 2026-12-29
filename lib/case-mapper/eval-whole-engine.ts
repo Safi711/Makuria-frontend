@@ -40,6 +40,8 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
     const SWITCHES = ["ABU_RANNAT_APPLICABILITY", "PRINCIPLES_CITATION_ONLY", "ABU_RANNAT_SEARCH_REPAIR", "STATUTE_SUFFICIENCY", "DECIDING_FACT_CHECK"] as const;
     const saved = SWITCHES.map((k) => process.env[k]);
     let firstStep: string | null = null;
+    // Raw replies of the deciding-facts check, so a wrong grade can be told from an unread reply.
+    let factReplies: string[] = [];
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       const res = await real(input, init);
       const host = new URL(input instanceof Request ? input.url : String(input)).host;
@@ -49,6 +51,8 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
         // Only the offence classifier sends its instructions as a list.
         if (repair && host === "api.anthropic.com" && Array.isArray(JSON.parse(String(init?.body ?? "{}")).system))
           firstStep = (j.content?.[0]?.text ?? "").slice(0, 200);
+        if (repair && host === "api.anthropic.com" && String(init?.body ?? "").includes("البنود:"))
+          factReplies.push((j.content?.[0]?.text ?? "").slice(0, 300));
         // Cache writes and reads are counted at the full input price or above.
         usage.haikuIn += (u.input_tokens ?? 0) + 1.25 * (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
         usage.haikuOut += u.output_tokens ?? 0;
@@ -62,6 +66,7 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
         for (const k of SWITCHES) process.env[k] = "1";
         for (const it of items) {
           firstStep = null;
+          factReplies = [];
           const at = Math.floor(Math.random() * 7000);
           const t0 = Date.now();
           const { error } = await supabase.from("articles").select("id,content_ar").order("id").range(at, at);
@@ -72,7 +77,7 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
           try { out = summary(await analyzeCase(supabase, { facts: it.facts })); }
           catch (e) { out = { error: String((e as Error)?.message ?? e).slice(0, 200) }; }
           const ms = Date.now() - t1;
-          results.push({ n: it.n, dbMs, ms, firstStep, repaired: out });
+          results.push({ n: it.n, dbMs, ms, firstStep, factReplies, repaired: out });
           if ("error" in out) break;
         }
       } else {

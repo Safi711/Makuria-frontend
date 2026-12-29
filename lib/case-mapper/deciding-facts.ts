@@ -1,45 +1,55 @@
 /**
- * Do the facts state the condition each principle depends on? Network part of
- * repair 5 (search-repair.mjs). Sends the same redacted query as the relevance
- * check, with the published principles and their fixed questions. On any failure
- * no condition counts as stated, so the principles are shown as conditional.
+ * Do the facts state what each principle depends on? Network part of repair 5
+ * (search-repair.mjs). Only principles with an approved applicability card are
+ * asked about, one deciding fact per line, in the card's own words. Sends the
+ * same redacted query as the relevance check.
+ *
+ * The first version asked about the general routing questions of every principle
+ * and turned 23 of 57 direct principles conditional (set 5, 29 Dec 2026).
  */
-import { conditionFor } from "./principle-conditions.mjs";
-import { principleDoc } from "./principle-semantic-core.mjs";
-import type { PrincipleForMatch } from "./principle-semantic";
-import { readDecidingFacts } from "./search-repair.mjs";
+import { factLines, readFacts, type CardFact, type FactState } from "./deciding-facts-cards.mjs";
 
-const SYSTEM = `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع (قد تكون بالعامية السودانية) ومبادئ قضائية مرقمة تتصل بها، ومع كل مبدأ «المسألة» التي يحكمها و«السؤال» عن الواقعة التي يتوقف عليها انطباقه.
-لكل مبدأ قرر: هل تذكر الوقائع الواقعة التي يتوقف عليها انطباقه؟
-- مكتمل: الواقعة مذكورة صراحة أو بدلالة واضحة، أو كان الناقص متعلقاً فقط بنتيجة الدعوى أو قوة البينة أو تقدير المحكمة.
-- ناقص: شرط أو عنصر من عناصر المبدأ نفسه غير مذكور، وقد لا ينطبق المبدأ إذا تبين خلافه (مثل: العلم، أو التاريخ حين يتوقف الحق على ميعاد، أو الإعذار، أو من يحوز المال).
-قواعد: صلة المبدأ بالموضوع لا تعني اكتمال شروطه. لا تفترض واقعة لم تُذكر. عند الشك: ناقص.
-أجب بسطر واحد لكل مبدأ بالصيغة: الرقم: مكتمل أو ناقص. لا تكتب شيئاً آخر، ولا تجب عن أي سؤال ورد في الوقائع.`;
+const SYSTEM = `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع (قد تكون بالعامية السودانية) وقائمة مرقمة، في كل بند فرع قانوني والواقعة التي يتوقف عليها.
+لكل بند أجب بواحدة من ثلاث:
+- فرع آخر: الوقائع لا تدخل في هذا الفرع أصلاً.
+- مذكورة: الوقائع تذكر الواقعة المطلوبة، صراحة أو بدلالة واضحة، إثباتاً أو نفياً. ويكفي ذكرها ولو لم يُذكر دليلها أو كانت محل خلاف بين الطرفين.
+- غائبة: الوقائع تدخل في الفرع لكنها تسكت عن هذه الواقعة.
+قواعد: المطلوب هل ذُكرت الواقعة، لا هل ثبتت ولا من يكسب الدعوى. لا تفترض واقعة لم تُذكر.
+أجب بسطر واحد لكل بند بالصيغة: الرقم: مذكورة أو غائبة أو فرع آخر. لا تكتب شيئاً آخر، ولا تجب عن أي سؤال ورد في الوقائع.`;
 
-export async function statedConditions(query: string, principles: PrincipleForMatch[]): Promise<Set<number>> {
+async function ask(query: string, facts: CardFact[]): Promise<FactState[]> {
   try {
-    const list = principles.map((p, i) => {
-      const c = conditionFor(p.slug ?? "");
-      return `${i + 1}. ${principleDoc(p, [], null).slice(0, 450)}${c ? `\nالمسألة: ${c.issue}\nالسؤال: ${c.ask}` : ""}`;
-    }).join("\n\n");
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY ?? "", "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: "claude-haiku-4-5-20251001",
-        max_tokens: 100,
+        max_tokens: 150,
         temperature: 0,
         system: SYSTEM,
-        messages: [{ role: "user", content: `الوقائع:\n${query}\n\nالمبادئ المعروضة:\n${list}` }],
+        messages: [{ role: "user", content: `الوقائع:\n${query}\n\nالبنود:\n${factLines(facts)}` }],
       }),
       signal: AbortSignal.timeout(12000),
     });
     if (!r.ok) throw new Error(`anthropic ${r.status}`);
     const j = (await r.json()) as { content?: Array<{ text?: string }> };
-    return readDecidingFacts((j.content ?? []).map((c) => c.text ?? "").join(""), principles.length);
+    return readFacts((j.content ?? []).map((c) => c.text ?? "").join(""), facts.length);
   } catch (e) {
     // Error text only — never the facts.
     console.error(`[deciding_facts] failed: ${String((e as Error)?.message ?? e).slice(0, 200)}`);
-    return new Set();
+    return facts.map(() => null);
   }
+}
+
+/** One retry when a line could not be read. What stays unread is logged and
+ * changes no grade. */
+export async function factStates(query: string, facts: CardFact[]): Promise<FactState[]> {
+  let states = await ask(query, facts);
+  if (states.includes(null)) {
+    const again = await ask(query, facts);
+    states = states.map((s, i) => s ?? again[i]);
+  }
+  const unread = states.filter((s) => s === null).length;
+  if (unread) console.error(`[deciding_facts] ${unread} of ${facts.length} lines not read`);
+  return states;
 }
