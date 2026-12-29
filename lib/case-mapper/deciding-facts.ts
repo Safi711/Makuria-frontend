@@ -1,7 +1,7 @@
 /**
  * Do the facts state what each principle depends on? Network part of repair 5
  * (search-repair.mjs). Only principles with an approved applicability card are
- * asked about, one deciding fact per line, in the card's own words. Sends the
+ * asked about, one fact per line, as safi reviewed them. Sends the
  * same redacted query as the relevance check.
  *
  * The first version asked about the general routing questions of every principle
@@ -24,7 +24,7 @@ async function ask(query: string, facts: CardFact[]): Promise<FactState[]> {
       headers: { "Content-Type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY ?? "", "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: "claude-haiku-4-5-20251001",
-        max_tokens: 150,
+        max_tokens: 500,
         temperature: 0,
         system: SYSTEM,
         messages: [{ role: "user", content: `الوقائع:\n${query}\n\nالبنود:\n${factLines(facts)}` }],

@@ -20,7 +20,7 @@ const principles = (JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/pu
 const restricted = principles.find((p) => CITATION_ONLY_SLUGS.has(String(p.slug)))!;
 const verified = principles.find((p) => p.slug === "defence-counsel-criminal-cases-sudan")
   ?? principles.find((p) => !CITATION_ONLY_SLUGS.has(String(p.slug)) && !/قيد/.test(`${p.current_status} ${p.summary_ar}`))!;
-// A principle whose approved card names one deciding fact.
+// A principle whose approved card names the facts it depends on.
 const carded = principles.find((p) => p.slug === "overtime-pay-sudan")!;
 const LAWS: Row[] = ["criminal-law-1991", "evidence-act-1994"].map((slug) => ({
   id: `law-${slug}`, slug, title_ar: slug, status: "in_force", verified: true, source_url: null, category_id: "cat" }));
@@ -137,7 +137,7 @@ async function main() {
   r = await run(CHILD, { ...shown, stated: "غائبة" }, [SEARCH, FACTS]);
   check(slugs(r).join() === carded.slug && lead(r) === null && r.principles[0].applicability?.grade === "conditional" && Boolean(r.principles[0].applicability.ask),
     "deciding facts on, condition missing: conditional with its question, never leading");
-  check(CARD_FACTS.some((f) => f.slug === carded.slug && f.ask === r.principles[0].applicability?.ask), "the question is the card's own, word for word");
+  check(CARD_FACTS.filter((f) => f.slug === carded.slug).map((f) => f.ask).join(" ") === r.principles[0].applicability?.ask, "the questions are the reviewed ones, word for word");
   r = await run(CHILD, { ...shown, stated: "فرع آخر" }, [SEARCH, FACTS]);
   check(lead(r) === carded.slug, "deciding facts on, no branch of the card fits: the grade stays");
   r = await run(CHILD, { ...shown, stated: "لا أدري" }, [SEARCH, FACTS]);

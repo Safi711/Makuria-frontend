@@ -1,4 +1,4 @@
-export type CardFact = { slug: string; branch: string; fact: string; enough: string; notEnough: string; ask: string };
+export type CardFact = { row: number; slug: string; branch: string; fact: string; enough: string; notEnough: string; ask: string };
 export type FactState = "stated" | "absent" | "other" | null;
 type Shown = { grade: "direct" | "supporting" | "conditional"; condition?: string; ask?: string };
 export const CARD_FACTS: CardFact[];
