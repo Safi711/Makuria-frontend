@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { semanticSearch, type IssueTrace, type SemanticHit } from "@/lib/case-mapper/semantic-search";
 import { askQuestions } from "@/lib/case-mapper/article-questions";
 import questionSet from "@/lib/case-mapper/__tests__/fixtures/article-questions-round2-2026-12-28.json";
+import bankSet from "@/lib/case-mapper/__tests__/fixtures/question-bank-24-2026-12-29.json";
 import { articleIssuesEnabled, strongJudge } from "@/lib/case-mapper/article-issues-core.mjs";
 import issueSet from "@/lib/case-mapper/__tests__/fixtures/article-issues-24-2026-12-25.json";
 import issueRound2 from "@/lib/case-mapper/__tests__/fixtures/article-issues-round2-24-2026-12-26.json";
@@ -89,12 +90,12 @@ async function articleEval(sp: URLSearchParams) {
 /**
  * Only the questions under each article, on spent facts and the articles the
  * last run chose: one light read and one model call per case, no search.
- *   ?set=questions&ids=r2-24,r2-02 (1 to 4)
+ *   ?set=questions&ids=r2-24,r2-02 (1 to 4); r4-01…r4-24 = the show-condition set
  */
 async function questionEval(sp: URLSearchParams) {
   const model = strongJudge(process.env), key = process.env.ANTHROPIC_API_KEY;
   if (!model || !key) return NextResponse.json({ error: "judge is off" }, { status: 409 });
-  const cases = questionSet.cases as Record<string, string[]>;
+  const cases: Record<string, string[]> = { ...questionSet.cases, ...Object.fromEntries(bankSet.items.map((c) => [c.id, c.articles])) };
   const ids = (sp.get("ids") ?? "").split(",").filter((id) => Object.hasOwn(cases, id)).slice(0, 4);
   const supabase = await createClient();
   const results = [];
@@ -108,7 +109,7 @@ async function questionEval(sp: URLSearchParams) {
     type Row = { article_number: string; title_ar: string | null; content_ar: string | null; laws: { slug: string; title_ar: string } };
     const rows = wanted.map((w) => (data as unknown as Row[]).find((r) => r.laws.slug === w.law && r.article_number === w.n));
     const found = rows.filter((r): r is Row => Boolean(r));
-    const facts = issueRound2.items.find((c) => c.id === id)!.facts;
+    const facts = [...issueRound2.items, ...bankSet.items].find((c) => c.id === id)!.facts;
     const t1 = Date.now();
     const a = await askQuestions(facts, found.map((r) => ({ key: `${r.laws.slug}:${r.article_number}`, doc: `${r.laws.title_ar} — المادة ${r.article_number}${r.title_ar ? ` (${r.title_ar})` : ""}\n${r.content_ar ?? ""}` })), key, model);
     results.push({
