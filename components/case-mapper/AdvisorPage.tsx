@@ -524,9 +524,16 @@ function ApplicabilityBadge({ locale, p }: { locale: Locale; p: RetrievedPrincip
   const ar = locale === "ar";
   if (a.grade !== "conditional") {
     return (
-      <p className="mb-1 inline-block rounded-full border px-2 py-0.5 text-xs font-semibold" style={{ borderColor: "var(--mk-gold)", color: "var(--mk-gold)" }}>
-        {a.grade === "direct" ? (ar ? "ينطبق مباشرة على الوقائع" : "Applies directly to the facts") : (ar ? "مبدأ مساند" : "Supporting principle")}
-      </p>
+      <>
+        <p className="mb-1 inline-block rounded-full border px-2 py-0.5 text-xs font-semibold" style={{ borderColor: "var(--mk-gold)", color: "var(--mk-gold)" }}>
+          {a.grade === "direct" ? (ar ? "ينطبق مباشرة على الوقائع" : "Applies directly to the facts") : (ar ? "مبدأ مساند" : "Supporting principle")}
+        </p>
+        {a.ask && (
+          <p className="mb-1 text-sm font-semibold leading-relaxed">
+            {ar ? "سؤال أبو رنات: " : "Question: "}{a.ask}
+          </p>
+        )}
+      </>
     );
   }
   return (
