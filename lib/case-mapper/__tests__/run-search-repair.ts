@@ -54,7 +54,7 @@ const supabase = {
 } as unknown as SupabaseClient;
 
 // ── Fixed replies ──
-let plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true, judge: true, stated: "مذكورة", applicability: "0" };
+let plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true, judge: true, stated: "مذكورة", applicability: "0", grade: "مباشرة" };
 let calls: string[] = [];
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const u = String(input), b = JSON.parse(String(init?.body ?? "{}"));
@@ -70,7 +70,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   if (Array.isArray(b.system)) { calls.push("classify"); return say(JSON.stringify(plan.type.startsWith("c:") ? { type: "criminal", concept: plan.type.slice(2) } : { type: plan.type })); }
   const text = String(b.messages[0].content);
   if (text.includes("البنود:")) { calls.push("facts"); return say([...text.matchAll(/^(\d+)\. /gm)].map((m) => `${m[1]}: ${plan.stated}`).join("\n")); }
-  if (text.includes("المبادئ:")) { calls.push("judge"); if (!plan.judge) return say("لا أستطيع الإجابة"); const yes = plan.applicability === "1" ? "مباشرة" : "نعم"; return say([...text.matchAll(/^(\d+)\. (.*)/gm)].map((m) => `${m[1]}: ${m[2].includes(String(plan.best.title_ar)) ? yes : "لا"}`).join("\n")); }
+  if (text.includes("المبادئ:")) { calls.push("judge"); if (!plan.judge) return say("لا أستطيع الإجابة"); const yes = plan.applicability === "1" ? plan.grade : "نعم"; return say([...text.matchAll(/^(\d+)\. (.*)/gm)].map((m) => `${m[1]}: ${m[2].includes(String(plan.best.title_ar)) ? yes : "لا"}`).join("\n")); }
   if (text.includes("المواد:")) { calls.push("weigh"); return say([...text.matchAll(/^(\d+)\. /gm)].map((m) => `${m[1]}: ${plan.sufficient}`).join("\n")); }
   if (String(b.system).includes("أجب بكلمة واحدة")) { calls.push("issue"); return say(plan.issue); }
   calls.push("restate"); return say("إعادة صياغة");
@@ -79,7 +79,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 const NAMES = ["ABU_RANNAT_SEARCH_REPAIR", "STATUTE_SUFFICIENCY", "PRINCIPLES_CITATION_ONLY", "DECIDING_FACT_CHECK"];
 type Engine = typeof analyzeCase;
 async function run(facts: string, p: Partial<typeof plan>, on: string[], engine: Engine = analyzeCase) {
-  plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true, judge: true, stated: "مذكورة", applicability: "0", ...p };
+  plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true, judge: true, stated: "مذكورة", applicability: "0", grade: "مباشرة", ...p };
   calls = [];
   process.env.ABU_RANNAT_APPLICABILITY = plan.applicability;
   for (const k of NAMES) if (on.includes(k)) process.env[k] = "1"; else delete process.env[k];
@@ -138,6 +138,11 @@ async function main() {
   check(slugs(r).join() === carded.slug && lead(r) === null && r.principles[0].applicability?.grade === "conditional" && Boolean(r.principles[0].applicability.ask),
     "deciding facts on, condition missing: conditional with its question, never leading");
   check(CARD_FACTS.filter((f) => f.slug === carded.slug).map((f) => f.ask).join(" ") === r.principles[0].applicability?.ask, "the questions are the reviewed ones, word for word");
+  const REVIEWED = CARD_FACTS.filter((f) => f.slug === carded.slug).map((f) => f.ask).join(" ");
+  r = await run(CHILD, { ...shown, grade: "مشروطة", stated: "غائبة" }, [SEARCH, FACTS]);
+  check(r.principles[0].applicability?.ask === REVIEWED && lead(r) === null, "conditional from the start: the reviewed questions replace the general one");
+  r = await run(CHILD, { ...shown, grade: "مشروطة", stated: "مذكورة" }, [SEARCH, FACTS]);
+  check(r.principles[0].applicability?.grade === "conditional" && lead(r) === null, "conditional from the start: never upgraded");
   r = await run(CHILD, { ...shown, stated: "فرع آخر" }, [SEARCH, FACTS]);
   check(lead(r) === carded.slug, "deciding facts on, no branch of the card fits: the grade stays");
   r = await run(CHILD, { ...shown, stated: "لا أدري" }, [SEARCH, FACTS]);

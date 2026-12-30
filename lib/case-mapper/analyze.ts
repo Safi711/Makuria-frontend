@@ -2909,8 +2909,7 @@ async function principlesByMeaning(
     : (citationOnly ? splitRanked(matchPrinciples(articleTitles, principleRows, principleRows.length, legalTerms), 3) : lexical)
         .map((p) => ({ p, reserved: isReserved(p) }));
   if (shownAs && decidingFactsEnabled()) {
-    const open = chosen.map((x) => x.p).filter((p) =>
-      !isCitationOnly(p) && applicabilityOf(p.id) && applicabilityOf(p.id)?.grade !== "conditional");
+    const open = chosen.map((x) => x.p).filter((p) => !isCitationOnly(p) && applicabilityOf(p.id));
     const deciding = factsToCheck(open);
     if (deciding.length) shownAs = withCardFacts(shownAs, deciding, await factStates(query, deciding));
   }
