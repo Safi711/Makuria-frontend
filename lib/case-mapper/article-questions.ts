@@ -4,7 +4,10 @@
  *
  * Every question comes from article-question-bank.json, which holds only
  * questions safi approved for that article:
- *   { "<law slug>:<article>": [{ "q": "…؟", "when": "… or null" }] }
+ *   { "<law slug>:<article>": [{ "q": "…؟", "when": "… or null", "basis"?: … }] }
+ * `basis` marks a question whose legal basis is another article: it is dropped
+ * when that article is itself shown (which holds the same question), and
+ * otherwise printed with the right article named.
  * The model never writes a question. It returns the numbers of the approved
  * ones the facts leave open; the text is copied from the bank. An article with
  * no approved question shows none, and so does a failed call. (28 Dec 2026:
@@ -15,11 +18,11 @@ import { MAX_QUESTIONS, pickQuestions } from "./article-issues-core.mjs";
 import bankFile from "./article-question-bank.json";
 import type { ModelUsage } from "./article-issues";
 
-export type QuestionBank = Record<string, Array<{ q: string; when: string | null }>>;
+export type QuestionBank = Record<string, Array<{ q: string; when: string | null; basis?: { articles: string[]; text: string } }>>;
 
 const SYSTEM = `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع، وأسئلة معتمدة مرقمة تحت مواد، ومع بعضها شرط ظهوره. اختر أرقام الأسئلة التي تُعرض على المحامي. لا تكتب سؤالاً ولا تعدّل نصه.
 
-1. ظهور المادة في النتائج لا يكفي لاختيار سؤالها. اختر فقط سؤالاً عن واقعة ناقصة تغيّر التكييف أو النتيجة، ولا تختر سؤالاً تجيب عنه الوقائع صراحة. ولا تختر سؤالاً لمادة لا تثبت صلتها بوقائع النزاع. إذا أجابت عن جزء منه فقط فاختره.
+1. ظهور المادة في النتائج لا يكفي لاختيار سؤالها. اختر فقط سؤالاً عن واقعة ناقصة تغيّر التكييف أو النتيجة، ولا تختر سؤالاً تجيب عنه الوقائع صراحة، أو يُحسب جوابه من تواريخ أو مبالغ مذكورة فيها. ولا تختر سؤالاً لمادة لا تثبت صلتها بوقائع النزاع. إذا أجابت عن جزء منه فقط فاختره.
 2. إذا كان للسؤال شرط ظهور، فلا تختره إلا إذا تحقق الشرط في الوقائع.
 3. إذا سأل سؤالان عن الواقعة نفسها، فاختر الذي تحت المادة الأخص وحده.
 4. قدّم السؤال الذي يحدد نوع العقد أو الحق أو القانون المنطبق، ثم الشرط الحاسم في المادة الأخص، ثم الباقي.
@@ -39,7 +42,9 @@ export async function askQuestions(
 ): Promise<{ questions: Map<number, string[]>; usage: ModelUsage; failed: string | null }> {
   const usage = { input: 0, output: 0 };
   const none = (failed: string | null) => ({ questions: new Map<number, string[]>(), usage, failed });
-  const list = articles.flatMap((a, article) => (Object.hasOwn(bank, a.key) ? bank[a.key] : []).map((x) => ({ ...x, article })));
+  const keys = new Set(articles.map((a) => a.key));
+  const list = articles.flatMap((a, article) => (Object.hasOwn(bank, a.key) ? bank[a.key] : [])
+    .filter((x) => !x.basis?.articles.some((b) => keys.has(b))).map((x) => ({ ...x, article })));
   if (!list.length) return none(null);
   const shown = articles.flatMap((a, i) => {
     const own = list.flatMap((x, n) => (x.article === i ? [`${n + 1}) ${x.q}${x.when ? ` [يظهر ${x.when}]` : ""}`] : []));
