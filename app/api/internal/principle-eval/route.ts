@@ -8,6 +8,9 @@ import applicability from "@/lib/case-mapper/__tests__/fixtures/applicability-he
 import applicability3 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout3-2026-12-16.json";
 import applicability5 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout5-2026-12-25.json";
 import { runWholeEngine } from "@/lib/case-mapper/eval-whole-engine";
+import factReading from "@/lib/case-mapper/__tests__/fixtures/fact-reading-2026-12-31.json";
+import { runFactReading } from "@/lib/case-mapper/eval-fact-reading";
+import { READERS, type Reader } from "@/lib/case-mapper/deciding-facts";
 import applicability4 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout4-2026-12-16.json";
 import { missingRequiredFact } from "@/lib/case-mapper/principle-conditions.mjs";
 import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs";
@@ -34,6 +37,8 @@ import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs"
  *     the five everyday questions that wrongly showed a principle on 15 Dec.
  *     Returns token counts so the run can stop at the approved cost.
  *     &arm=repair runs only the candidate with the 26 Dec repairs on.
+ *   ?set=facts&reader=haiku-5-5&ns=2,5  only the reading of the deciding facts,
+ *     on principles already on record for set 5. No database read.
  */
 export const maxDuration = 300;
 
@@ -54,6 +59,16 @@ export async function GET(request: NextRequest) {
     const results = await runWholeEngine(await createClient(), picked, sp.get("arm") === "repair");
     return NextResponse.json({ set: "whole", offset, total: items.length, ...results,
       // Filler, so that the test client stores the answer as a file.
+      ...(sp.get("pad") ? { pad: "x ".repeat(100_000) } : {}) });
+  }
+  if (sp.get("set") === "facts") {
+    const reader = sp.get("reader") ?? "";
+    if (!Object.hasOwn(READERS, reader)) return NextResponse.json({ error: "reader" }, { status: 400 });
+    const ns = (sp.get("ns") ?? "").split(",").slice(0, 12);
+    const slugs = factReading.cases as Record<string, string[]>;
+    const items = (applicability5 as { rows: Array<{ n: number; facts: string }> }).rows
+      .filter((r) => ns.includes(String(r.n)) && slugs[r.n]).map((r) => ({ n: r.n, facts: r.facts, slugs: slugs[r.n] }));
+    return NextResponse.json({ set: "facts", ...(await runFactReading(items, reader as Reader)),
       ...(sp.get("pad") ? { pad: "x ".repeat(100_000) } : {}) });
   }
   const supabase = await createClient();

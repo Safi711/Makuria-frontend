@@ -4,5 +4,6 @@ type Shown = { grade: "direct" | "supporting" | "conditional"; condition?: strin
 export const CARD_FACTS: CardFact[];
 export function factsToCheck(principles: Array<{ id: string; slug: string | null }>): Array<CardFact & { id: string }>;
 export function factLines(facts: CardFact[]): string;
-export function readFacts(text: string, count: number): FactState[];
+export function isQuoted(quote: string, facts: string): boolean;
+export function readFacts(text: string, count: number, facts: string): Array<FactState | "unquoted">;
 export function withCardFacts(applicability: Map<string, Shown>, facts: Array<CardFact & { id: string }>, states: FactState[]): Map<string, Shown>;

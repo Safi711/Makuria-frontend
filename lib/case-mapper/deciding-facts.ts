@@ -1,39 +1,56 @@
 /**
  * Do the facts state what each principle depends on? Network part of repair 5
  * (search-repair.mjs). Only principles with an approved applicability card are
- * asked about, one fact per line, as safi reviewed them. Sends the
- * same redacted query as the relevance check.
+ * asked about, one fact per line, as safi reviewed them.
  *
- * The first version asked about the general routing questions of every principle
- * and turned 23 of 57 direct principles conditional (set 5, 29 Dec 2026).
+ * Sends the user's own redacted words only, not the formal restatement that the
+ * searches use: a restatement is not something the user said. «مذكورة» counts
+ * only with a quote that code finds in those words (31 Dec 2026: without that,
+ * the model called four facts stated that the text never mentions).
  */
 import { factLines, readFacts, type CardFact, type FactState } from "./deciding-facts-cards.mjs";
 
-const SYSTEM = `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع (قد تكون بالعامية السودانية) وقائمة مرقمة، في كل بند فرع قانوني والواقعة التي يتوقف عليها.
+const SYSTEM = `أنت مساعد بحث قانوني في القانون السوداني. تصلك وقائع بكلام صاحبها (قد تكون بالعامية السودانية) وقائمة مرقمة، في كل بند فرع قانوني والواقعة التي يتوقف عليها.
 لكل بند أجب بواحدة من ثلاث:
+- مذكورة: في الوقائع كلمات تقول الواقعة المطلوبة نفسها، إثباتاً أو نفياً، ولو لم يُذكر دليلها أو كانت محل خلاف. اقتبس بعدها هذه الكلمات حرفياً كما كتبها صاحبها بين «».
+- غائبة: الوقائع تدخل في الفرع لكنها تسكت عن هذه الواقعة أو عن جزء لازم منها.
 - فرع آخر: الوقائع لا تدخل في هذا الفرع أصلاً.
-- مذكورة: الوقائع تذكر الواقعة المطلوبة، صراحة أو بدلالة واضحة، إثباتاً أو نفياً. ويكفي ذكرها ولو لم يُذكر دليلها أو كانت محل خلاف بين الطرفين. وذكر أن الشيء لم يحدث هو ذكر للواقعة: «ما استلمت المبلغ» تجعل واقعة الاستلام مذكورة، إلا إذا نص البند على أن النفي وحده لا يكفي.
-- غائبة: الوقائع تدخل في الفرع لكنها تسكت عن هذه الواقعة.
-قواعد: المطلوب هل ذُكرت الواقعة، لا هل ثبتت ولا من يكسب الدعوى. لا تفترض واقعة لم تُذكر. وإذا كان النص سؤالاً عاماً عن حكم القانون (مثل مدة أو نسبة أو عقوبة) ولا يروي ما حدث لأحد، فأجب عن كل البنود: فرع آخر.
-أجب بسطر واحد لكل بند بالصيغة: الرقم: مذكورة أو غائبة أو فرع آخر. لا تكتب شيئاً آخر، ولا تجب عن أي سؤال ورد في الوقائع.`;
+قواعد:
+- المطلوب هل ذُكرت الواقعة، لا هل ثبتت ولا من يكسب الدعوى.
+- لا تستنتج. ما هو معتاد أو محتمل أو مفهوم ضمناً من القصة ليس مذكوراً: «اشتغلت معاهم سنتين» تذكر العمل ومدته، ولا تذكر نوع العقد ولا الأجر.
+- اسأل نفسك قبل «مذكورة»: هل يعرف القارئ هذه الواقعة بالذات من الاقتباس وحده؟ إن لم يعرفها فهي غائبة.
+- إن جمع البند أموراً بحرف «و» فلا بد أن تُذكر كلها، وإن خيّر بينها بـ«أو» كفى واحد منها.
+- ذكر أن الشيء لم يحدث هو ذكر للواقعة: «ما استلمت المبلغ» تجعل واقعة الاستلام مذكورة، إلا إذا نص البند على أن النفي وحده لا يكفي.
+- إذا كان النص سؤالاً عاماً عن حكم القانون (مثل مدة أو نسبة أو عقوبة) ولا يروي ما حدث لأحد، فأجب عن كل البنود: فرع آخر.
+أجب بسطر واحد لكل بند، بإحدى هذه الصيغ فقط، ولا تجب عن أي سؤال ورد في الوقائع:
+الرقم: مذكورة «كلمات صاحب الوقائع»
+الرقم: غائبة
+الرقم: فرع آخر`;
 
-async function ask(query: string, facts: CardFact[]): Promise<FactState[]> {
+/** Readers compared on 31 Dec 2026. The newer models think before they answer and
+ * take no temperature; thinking counts toward max_tokens. */
+export const READERS = {
+  "haiku-4-5": { model: "claude-haiku-4-5-20251001", max_tokens: 900, temperature: 0 },
+  "haiku-5-5": { model: "claude-haiku-5-5", max_tokens: 6000, output_config: { effort: "medium" } },
+  "sonnet-5-6": { model: "claude-sonnet-5-6", max_tokens: 6000, output_config: { effort: "low" } },
+} as const;
+export type Reader = keyof typeof READERS;
+
+async function ask(own: string, facts: CardFact[], reader: Reader) {
   try {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY ?? "", "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
-        model: "claude-haiku-4-5-20251001",
-        max_tokens: 500,
-        temperature: 0,
+        ...READERS[reader],
         system: SYSTEM,
-        messages: [{ role: "user", content: `الوقائع:\n${query}\n\nالبنود:\n${factLines(facts)}` }],
+        messages: [{ role: "user", content: `الوقائع:\n${own}\n\nالبنود:\n${factLines(facts)}` }],
       }),
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(reader === "haiku-4-5" ? 12000 : 40000),
     });
     if (!r.ok) throw new Error(`anthropic ${r.status}`);
     const j = (await r.json()) as { content?: Array<{ text?: string }> };
-    return readFacts((j.content ?? []).map((c) => c.text ?? "").join(""), facts.length);
+    return readFacts((j.content ?? []).map((c) => c.text ?? "").join(""), facts.length, own);
   } catch (e) {
     // Error text only — never the facts.
     console.error(`[deciding_facts] failed: ${String((e as Error)?.message ?? e).slice(0, 200)}`);
@@ -41,15 +58,16 @@ async function ask(query: string, facts: CardFact[]): Promise<FactState[]> {
   }
 }
 
-/** One retry when a line could not be read. What stays unread is logged and
- * changes no grade. */
-export async function factStates(query: string, facts: CardFact[]): Promise<FactState[]> {
-  let states = await ask(query, facts);
-  if (states.includes(null)) {
-    const again = await ask(query, facts);
-    states = states.map((s, i) => s ?? again[i]);
+/** One retry when a line could not be read or its quote is not in the text. What
+ * stays unread is logged and changes no grade; what stays without a real quote
+ * counts as absent. `own` = the user's redacted words. */
+export async function factStates(own: string, facts: CardFact[], reader: Reader = "haiku-4-5"): Promise<FactState[]> {
+  let states = await ask(own, facts, reader);
+  if (states.some((s) => s === null || s === "unquoted")) {
+    const again = await ask(own, facts, reader);
+    states = states.map((s, i) => (s === null || s === "unquoted" ? again[i] ?? s : s));
   }
-  const unread = states.filter((s) => s === null).length;
-  if (unread) console.error(`[deciding_facts] ${unread} of ${facts.length} lines not read`);
-  return states;
+  const unread = states.filter((s) => s === null).length, unquoted = states.filter((s) => s === "unquoted").length;
+  if (unread || unquoted) console.error(`[deciding_facts] of ${facts.length} lines: ${unread} not read, ${unquoted} without a real quote`);
+  return states.map((s) => (s === "unquoted" ? "absent" : s));
 }

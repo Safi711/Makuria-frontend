@@ -9,6 +9,7 @@ import { applicabilityDisplayEnabled, applyApplicability, orderByApplicability, 
 import { searchRepairEnabled, statuteSufficiencyEnabled, decidingFactsEnabled, mayShowAfterAbstain, applySufficiency } from "./search-repair.mjs";
 import { weighProvisions } from "./statute-sufficiency";
 import { factStates } from "./deciding-facts";
+import { redactPII } from "./redact-pii.mjs";
 import { factsToCheck, withCardFacts } from "./deciding-facts-cards.mjs";
 import { loadLegalTerms } from "@/lib/legal-terms-db";
 import { principleDigest, practiceLimit } from "@/lib/principle-text";
@@ -2911,7 +2912,7 @@ async function principlesByMeaning(
   if (shownAs && decidingFactsEnabled()) {
     const open = chosen.map((x) => x.p).filter((p) => !isCitationOnly(p) && applicabilityOf(p.id));
     const deciding = factsToCheck(open);
-    if (deciding.length) shownAs = withCardFacts(shownAs, deciding, await factStates(query, deciding));
+    if (deciding.length) shownAs = withCardFacts(shownAs, deciding, await factStates(redactPII(facts), deciding));
   }
   if (applied) chosen = orderByApplicability(chosen, (x) => applicabilityOf(x.p.id));
   // A principle with a reservation («قيد التحقق») may be cited with its

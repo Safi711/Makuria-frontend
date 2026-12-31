@@ -56,6 +56,7 @@ const supabase = {
 // ── Fixed replies ──
 let plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true, judge: true, stated: "مذكورة", applicability: "0", grade: "مباشرة" };
 let calls: string[] = [];
+let sent = "";
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const u = String(input), b = JSON.parse(String(init?.body ?? "{}"));
   const reply = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
@@ -69,7 +70,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   }
   if (Array.isArray(b.system)) { calls.push("classify"); return say(JSON.stringify(plan.type.startsWith("c:") ? { type: "criminal", concept: plan.type.slice(2) } : { type: plan.type })); }
   const text = String(b.messages[0].content);
-  if (text.includes("البنود:")) { calls.push("facts"); return say([...text.matchAll(/^(\d+)\. /gm)].map((m) => `${m[1]}: ${plan.stated}`).join("\n")); }
+  if (text.includes("البنود:")) { calls.push("facts"); sent = text; const own = text.split("\n")[1]; return say([...text.matchAll(/^(\d+)\. /gm)].map((m) => `${m[1]}: ${plan.stated === "مذكورة" ? `مذكورة «${own}»` : plan.stated}`).join("\n")); }
   if (text.includes("المبادئ:")) { calls.push("judge"); if (!plan.judge) return say("لا أستطيع الإجابة"); const yes = plan.applicability === "1" ? plan.grade : "نعم"; return say([...text.matchAll(/^(\d+)\. (.*)/gm)].map((m) => `${m[1]}: ${m[2].includes(String(plan.best.title_ar)) ? yes : "لا"}`).join("\n")); }
   if (text.includes("المواد:")) { calls.push("weigh"); return say([...text.matchAll(/^(\d+)\. /gm)].map((m) => `${m[1]}: ${plan.sufficient}`).join("\n")); }
   if (String(b.system).includes("أجب بكلمة واحدة")) { calls.push("issue"); return say(plan.issue); }
@@ -134,6 +135,9 @@ async function main() {
   check(lead(r) === carded.slug && !calls.includes("facts"), "deciding facts off: the principle leads as before");
   r = await run(CHILD, { ...shown, stated: "مذكورة" }, [SEARCH, FACTS]);
   check(lead(r) === carded.slug && calls.includes("facts"), "deciding facts on, condition stated: it still leads");
+  check(sent.startsWith(`الوقائع:\n${CHILD}\n`) && !sent.includes("إعادة صياغة"), "the fact check reads the user's own words, not the restatement");
+  r = await run(CHILD, { ...shown, stated: "مذكورة «كلام لم يقله أحد»" }, [SEARCH, FACTS]);
+  check(r.principles[0].applicability?.grade === "conditional" && calls.filter((c) => c === "facts").length === 2, "stated with an invented quote: asked once more, then counts as missing");
   r = await run(CHILD, { ...shown, stated: "غائبة" }, [SEARCH, FACTS]);
   check(slugs(r).join() === carded.slug && lead(r) === null && r.principles[0].applicability?.grade === "conditional" && Boolean(r.principles[0].applicability.ask),
     "deciding facts on, condition missing: conditional with its question, never leading");

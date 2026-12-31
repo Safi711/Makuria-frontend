@@ -52,7 +52,7 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
         if (repair && host === "api.anthropic.com" && Array.isArray(JSON.parse(String(init?.body ?? "{}")).system))
           firstStep = (j.content?.[0]?.text ?? "").slice(0, 200);
         if (repair && host === "api.anthropic.com" && String(init?.body ?? "").includes("البنود:"))
-          factReplies.push((j.content?.[0]?.text ?? "").slice(0, 300));
+          factReplies.push((j.content ?? []).map((c) => c.text ?? "").join("").slice(0, 1500));
         // Cache writes and reads are counted at the full input price or above.
         usage.haikuIn += (u.input_tokens ?? 0) + 1.25 * (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
         usage.haikuOut += u.output_tokens ?? 0;
