@@ -27,7 +27,8 @@ const SYSTEM = `أنت مساعد بحث قانوني في القانون الس
 الرقم: غائبة
 الرقم: فرع آخر`;
 
-/** Readers compared on 31 Dec 2026. The newer models think before they answer and
+/** Readers compared on 31 Dec 2026 on spent cases: Haiku 5.5 and Sonnet 5.6 agreed
+ * with safi on 11 of 11, Haiku 4.5 on 9; Haiku 5.5 costs least. The newer models think before they answer and
  * take no temperature; thinking counts toward max_tokens. */
 export const READERS = {
   "haiku-4-5": { model: "claude-haiku-4-5-20251001", max_tokens: 900, temperature: 0 },
@@ -61,7 +62,7 @@ async function ask(own: string, facts: CardFact[], reader: Reader) {
 /** One retry when a line could not be read or its quote is not in the text. What
  * stays unread is logged and changes no grade; what stays without a real quote
  * counts as absent. `own` = the user's redacted words. */
-export async function factStates(own: string, facts: CardFact[], reader: Reader = "haiku-4-5"): Promise<FactState[]> {
+export async function factStates(own: string, facts: CardFact[], reader: Reader = "haiku-5-5"): Promise<FactState[]> {
   let states = await ask(own, facts, reader);
   if (states.some((s) => s === null || s === "unquoted")) {
     const again = await ask(own, facts, reader);
