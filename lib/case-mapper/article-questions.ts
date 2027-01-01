@@ -8,6 +8,8 @@
  * `basis` marks a question whose legal basis is another article: it is dropped
  * when that article is itself shown (which holds the same question), and
  * otherwise printed with the right article named.
+ * Wording rule (review, 1 Jan 2027): a question never presumes an unproven
+ * fact, breach, liability or bad faith ("did the borrower…?", not "how did…?").
  * The model never writes a question. It returns the numbers of the approved
  * ones the facts leave open; the text is copied from the bank. An article with
  * no approved question shows none, and so does a failed call. (28 Dec 2026:
