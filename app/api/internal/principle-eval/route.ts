@@ -7,6 +7,7 @@ import devNegatives from "@/lib/case-mapper/__tests__/fixtures/principle-semanti
 import applicability from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout-2026-12-15.json";
 import applicability3 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout3-2026-12-16.json";
 import applicability5 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout5-2026-12-25.json";
+import applicability7 from "@/lib/case-mapper/__tests__/fixtures/applicability-heldout7-2027-01-01.json";
 import { runWholeEngine } from "@/lib/case-mapper/eval-whole-engine";
 import factReading from "@/lib/case-mapper/__tests__/fixtures/fact-reading-2026-12-31.json";
 import { runFactReading } from "@/lib/case-mapper/eval-fact-reading";
@@ -37,6 +38,8 @@ import { PROCEDURAL_GATES } from "@/lib/case-mapper/principle-semantic-core.mjs"
  *     the five everyday questions that wrongly showed a principle on 15 Dec.
  *     Returns token counts so the run can stop at the approved cost.
  *     &arm=repair runs only the candidate with the 26 Dec repairs on.
+ *     &fx=7&arm=pair&ns=1,2,3  the frozen seventh set: each item as live, then
+ *     with the repairs on. At most 3 per call.
  *   ?set=facts&reader=haiku-5-5&ns=2,5  only the reading of the deciding facts,
  *     on principles already on record for set 5. No database read.
  */
@@ -52,11 +55,14 @@ export async function GET(request: NextRequest) {
     const known = ["d08", "d15", "n06", "n07", "n08"];
     const items = sp.get("fx") === "neg"
       ? [...devNegatives.items, ...heldout.items].filter((q) => known.includes(q.id)).map((q) => ({ n: q.id as string | number, facts: q.facts }))
-      : (applicability5 as { rows: Array<{ n: string | number; facts: string }> }).rows;
+      : ((sp.get("fx") === "7" ? applicability7 : applicability5) as { rows: Array<{ n: string | number; facts: string }> }).rows;
     // &ns=4,7,10 picks items by number instead of offset and limit.
     const ns = sp.get("ns")?.split(",").slice(0, 6);
-    const picked = ns ? items.filter((i) => ns.includes(String(i.n))) : items.slice(offset, offset + Math.min(limit, 6));
-    const results = await runWholeEngine(await createClient(), picked, sp.get("arm") === "repair");
+    const pair = sp.get("arm") === "pair";
+    // The seventh set runs once, by number, both versions per item.
+    if (sp.get("fx") === "7" && !(ns && pair)) return NextResponse.json({ error: "fx=7 needs ns and arm=pair" }, { status: 400 });
+    const picked = ns ? items.filter((i) => ns.includes(String(i.n))).slice(0, pair ? 3 : 6) : items.slice(offset, offset + Math.min(limit, 6));
+    const results = await runWholeEngine(await createClient(), picked, pair ? "pair" : sp.get("arm") === "repair");
     return NextResponse.json({ set: "whole", offset, total: items.length, ...results,
       // Filler, so that the test client stores the answer as a file.
       ...(sp.get("pad") ? { pad: "x ".repeat(100_000) } : {}) });
