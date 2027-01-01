@@ -5,6 +5,7 @@ import { askQuestions } from "@/lib/case-mapper/article-questions";
 import questionSet from "@/lib/case-mapper/__tests__/fixtures/article-questions-round2-2026-12-28.json";
 import bankSet from "@/lib/case-mapper/__tests__/fixtures/question-bank-24-2026-12-29.json";
 import shortSet from "@/lib/case-mapper/__tests__/fixtures/question-bank-24-2027-01-01.json";
+import conditionSet from "@/lib/case-mapper/__tests__/fixtures/question-show-conditions-2027-01-01.json";
 import { articleIssuesEnabled, strongJudge } from "@/lib/case-mapper/article-issues-core.mjs";
 import issueSet from "@/lib/case-mapper/__tests__/fixtures/article-issues-24-2026-12-25.json";
 import issueRound2 from "@/lib/case-mapper/__tests__/fixtures/article-issues-round2-24-2026-12-26.json";
@@ -88,18 +89,18 @@ async function articleEval(sp: URLSearchParams) {
   return NextResponse.json({ group, offset, total: items.length, stopped, results });
 }
 
-const bankItems = [...bankSet.items, ...shortSet.items];
+const bankItems = [...bankSet.items, ...shortSet.items, ...conditionSet.items];
 
 /**
  * Only the questions under each article, on spent facts and the articles the
  * last run chose: one light read and one model call per case, no search.
- *   ?set=questions&ids=r2-24,r2-02 (1 to 4); r4-01…r4-24 and r5-01…r5-24 = the show-condition sets
+ *   ?set=questions&ids=r2-24,r2-02 (1 to 8); r4-01…r4-24, r5-01…r5-24 and r6-01…r6-65 = the show-condition sets
  */
 async function questionEval(sp: URLSearchParams) {
   const model = strongJudge(process.env), key = process.env.ANTHROPIC_API_KEY;
   if (!model || !key) return NextResponse.json({ error: "judge is off" }, { status: 409 });
   const cases: Record<string, string[]> = { ...questionSet.cases, ...Object.fromEntries(bankItems.map((c) => [c.id, c.articles])) };
-  const ids = (sp.get("ids") ?? "").split(",").filter((id) => Object.hasOwn(cases, id)).slice(0, 4);
+  const ids = (sp.get("ids") ?? "").split(",").filter((id) => Object.hasOwn(cases, id)).slice(0, 8);
   const supabase = await createClient();
   const results = [];
   for (const id of ids) {
