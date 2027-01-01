@@ -2,7 +2,8 @@
 // Run: npx -y tsx lib/case-mapper/__tests__/test-article-issues-wiring.ts
 import { semanticSearch, type IssueTrace } from "../semantic-search";
 import bankFile from "../article-question-bank.json";
-import type { QuestionBank } from "../article-questions";
+import partsFile from "../article-question-parts.json";
+import { askQuestions, type QuestionBank } from "../article-questions";
 
 let bad = 0, n = 0;
 const ok = (name: string, c: boolean) => { n++; if (!c) bad++; console.log(`${c ? "✓" : "✗"} ${name}`); };
@@ -83,6 +84,9 @@ const today = "315,369,695,363,648,320,312";
   askStop = "refusal"; const ja = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" }); askStop = "end_turn";
   ok("questions: a failed call changes no article and shows no question", ja.nums.join() === j.nums.join() && ja.r.hits.every((h) => !h.applicability?.questions.length) && !!ja.trace?.questionsFailed && !ja.trace?.fallback);
   delete bank["civil-transactions-1984:373"]; delete bank["other-law:315"]; Object.assign(bank, real);
+  const cut = await askQuestions("وقائع", [{ key: "x:1", doc: "نص 1" }], "k", "claude-opus-5-6", { "x:1": [{ q: "هل أ، ومتى، وأين؟", when: "إذا ب" }] }, { "هل أ، ومتى، وأين؟": ["هل أ؟", "متى أ؟", "أين أ؟"] });
+  ok("parts: each is numbered in the call, the missing ones alone come back", askBody.includes("سؤال مقسّم: هل أ، ومتى، وأين؟ [يظهر إذا ب]\n1) جزء: هل أ؟\n2) جزء: متى أ؟\n3) جزء: أين أ؟") && cut.questions.get(0)?.join() === "هل أ؟ متى أ؟");
+  ok("parts: every divided question is in the bank, in two parts or more", Object.entries(partsFile as Record<string, string[]>).every(([q, l]) => l.length > 1 && Object.values(bank).flat().some((x) => x.q === q)));
   judgeTrigger = "احترقت العربة"; const jt = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" }); judgeTrigger = "وأجرها";
   ok("round 3: direct on an event that is not in the facts is shown as conditional", jt.r.hits.find((h) => h.articleNumber === "373")?.applicability?.grade === "conditional" && j.r.hits[0].applicability?.grade === "direct");
   judgeStop = "refusal"; const jr = await run({ ARTICLE_ISSUES: "1", ARTICLE_ISSUES_JUDGE: "opus" });
