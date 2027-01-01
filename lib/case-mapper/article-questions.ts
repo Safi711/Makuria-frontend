@@ -26,12 +26,13 @@ const SYSTEM = `أنت مساعد بحث قانوني في القانون الس
 2. إذا كان للسؤال شرط ظهور، فلا تختره إلا إذا تحقق الشرط في الوقائع.
 3. إذا سأل سؤالان عن الواقعة نفسها، فاختر الذي تحت المادة الأخص وحده.
 4. قدّم السؤال الذي يحدد نوع العقد أو الحق أو القانون المنطبق، ثم الشرط الحاسم في المادة الأخص، ثم الباقي.
-5. الحد الأقصى ${MAX_QUESTIONS}. القائمة الفارغة مقبولة.`;
+5. افحص كل سؤال مرقم على حدة في checks قبل الاختيار: open إذا تحقق شرطه وكانت الواقعة ناقصة، answered إذا أجابت الوقائع عنه، not_raised إذا لم يتحقق شرطه أو لا صلة له. ادعاء طرف أو قوله ليس جواباً عن سؤال يطلب الدليل أو يختلف فيه الطرفان. ثم ضع في numbers كل الأسئلة open بترتيب الأهمية، ولا تترك منها إلا المكرر.
+6. الحد الأقصى ${MAX_QUESTIONS}. القائمة الفارغة مقبولة.`;
 
 const SCHEMA = {
   type: "object",
-  properties: { reading: { type: "string" }, numbers: { type: "array", items: { type: "integer" } } },
-  required: ["reading", "numbers"],
+  properties: { reading: { type: "string" }, checks: { type: "array", items: { type: "object", properties: { n: { type: "integer" }, state: { type: "string", enum: ["open", "answered", "not_raised"] } }, required: ["n", "state"], additionalProperties: false } }, numbers: { type: "array", items: { type: "integer" } } },
+  required: ["reading", "checks", "numbers"],
   additionalProperties: false,
 };
 
