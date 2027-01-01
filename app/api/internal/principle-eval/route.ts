@@ -94,7 +94,7 @@ const bankItems = [...bankSet.items, ...shortSet.items, ...conditionSet.items];
 /**
  * Only the questions under each article, on spent facts and the articles the
  * last run chose: one light read and one model call per case, no search.
- *   ?set=questions&ids=r2-24,r2-02 (1 to 8); r4-01…r4-24, r5-01…r5-24 and r6-01…r6-65 = the show-condition sets
+ *   ?set=questions&ids=r2-24,r2-02 (1 to 8); r4-01…r4-24, r5-01…r5-24 and r6-01…r6-67 = the show-condition sets
  */
 async function questionEval(sp: URLSearchParams) {
   const model = strongJudge(process.env), key = process.env.ANTHROPIC_API_KEY;

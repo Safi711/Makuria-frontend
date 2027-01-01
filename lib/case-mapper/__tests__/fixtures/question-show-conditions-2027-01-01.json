@@ -1,5 +1,5 @@
 {
- "note": "Show-condition check for the 28 reviewed questions: each has a case where it must appear, one where it must not, and one where it is already answered. Written by Claude before any run; checks the rule, is not independent evidence.",
+ "note": "Show-condition check for the 28 reviewed questions: each has a case where it must appear, one where it must not, and one where it is already answered. Written by Claude and reviewed on 2027-01-01 before any run (not_scored = depends on a fact the case leaves open); checks the rule, is not independent evidence.",
  "items": [
   {
    "id": "r6-01",
@@ -151,7 +151,7 @@
     {
      "row": 4,
      "q": "هل يشمل العامل نظام التأمين الاجتماعي أو نظام أفضل له؟",
-     "state": "answered"
+     "state": "show"
     }
    ]
   },
@@ -301,7 +301,7 @@
     {
      "row": 7,
      "q": "هل مكّن البائع المشتري من استلام المبيع دون مانع؟",
-     "state": "not_raised"
+     "state": "not_scored"
     },
     {
      "row": 8,
@@ -418,7 +418,7 @@
    "targets": [
     {
      "row": 12,
-     "q": "كيف وقع الهلاك أو الضياع أو النقص، ومن تسبب فيه؟",
+     "q": "كيف وقع الهلاك أو التلف أو الضياع أو النقص، وهل تسبب فيه أحد، ومن إن عُرف؟",
      "state": "show"
     }
    ]
@@ -432,7 +432,7 @@
    "targets": [
     {
      "row": 12,
-     "q": "كيف وقع الهلاك أو الضياع أو النقص، ومن تسبب فيه؟",
+     "q": "كيف وقع الهلاك أو التلف أو الضياع أو النقص، وهل تسبب فيه أحد، ومن إن عُرف؟",
      "state": "answered"
     }
    ]
@@ -446,7 +446,7 @@
    "targets": [
     {
      "row": 12,
-     "q": "كيف وقع الهلاك أو الضياع أو النقص، ومن تسبب فيه؟",
+     "q": "كيف وقع الهلاك أو التلف أو الضياع أو النقص، وهل تسبب فيه أحد، ومن إن عُرف؟",
      "state": "not_raised"
     }
    ]
@@ -1007,6 +1007,34 @@
     {
      "row": 28,
      "q": "ما سبب الخصم من الأجر؟",
+     "state": "not_raised"
+    }
+   ]
+  },
+  {
+   "id": "r6-66",
+   "facts": "اشتغلت في مصنع سبعة سنين واستقلت. عايز مكافأة نهاية الخدمة. معاي خطاب رسمي من صندوق التأمين الاجتماعي إنه المصنع وعماله ما خاضعين لنظام التأمين، والمصنع مقر كتابة إنه ما عنده أي نظام تاني للمعاش أو المكافأة.",
+   "articles": [
+    "labor-law-1997:60"
+   ],
+   "targets": [
+    {
+     "row": 4,
+     "q": "هل يشمل العامل نظام التأمين الاجتماعي أو نظام أفضل له؟",
+     "state": "answered"
+    }
+   ]
+  },
+  {
+   "id": "r6-67",
+   "facts": "اشتريت مولّد ومعاه كابلاته، واستلمتهم كلهم وشلتهم البيت في نفس اليوم. الخلاف بينا على باقي التمن بس.",
+   "articles": [
+    "civil-transactions-1984:190"
+   ],
+   "targets": [
+    {
+     "row": 7,
+     "q": "هل مكّن البائع المشتري من استلام المبيع دون مانع؟",
      "state": "not_raised"
     }
    ]
