@@ -2891,7 +2891,7 @@ async function principlesByMeaning(
   // keeps the current check unchanged.
   const withApplicability = applicabilityDisplayEnabled();
   const grades = new Map<string, Grade>();
-  const judge = () => judgePrinciples(query, shortlist, withApplicability ? { version: 3, grades } : {});
+  const judge = () => judgePrinciples(query, shortlist, withApplicability ? { version: 3, grades, negation: decidingFactsEnabled() } : {});
   let judged = shortlist.length ? await judge() : null;
   if (searchRepairEnabled() && !judged) {
     // No principle is shown unchecked: one more try, then none.

@@ -173,6 +173,11 @@ const JUDGE_SYSTEM_V3 = `أنت مساعد بحث قانوني في القانو
 - انتبه لنوع الدعوى (جنائية/مدنية/إدارية/دستورية/أحوال شخصية) ولمحل الطعن (حكم قضائي، تشريع، قرار إداري).
 أجب بسطر واحد لكل مبدأ بالصيغة: الرقم: مباشرة أو مساندة أو مشروطة أو لا. لا تكتب شيئاً آخر.`;
 
+/** Added to v3 only with DECIDING_FACT_CHECK (test branch): safi, 1 Jan 2027, an
+ * explicit «no» is a negative result, never «لا صلة». Effect not measured yet. */
+const JUDGE_NEGATION_RULE = `
+- النفي الصريح للمسألة المحرِّكة هو ذكر لها. إذا سأل صاحب الوقائع عن حق أو أثر، وقال بنفسه إن شرطه لم يتحقق (مثل: يسأل عن الشفعة وينفي أنه شريك)، فالمبدأ الذي يحكم هذا الشرط: مباشرة، وليس «لا» ولا «مشروطة».`;
+
 export type Verdict = "yes" | "maybe" | "no";
 export type Grade = "direct" | "supporting" | "conditional" | "none";
 
@@ -190,7 +195,7 @@ export const GRADE_VERDICT: Record<Grade, Verdict> = { direct: "yes", supporting
 export async function judgePrinciples(
   query: string,
   candidates: Array<{ id: string; title_ar: string | null; summary_ar: string | null }>,
-  opts: { version?: 1 | 2 | 3; grades?: Map<string, Grade>; conditions?: Map<string, string> } = {},
+  opts: { version?: 1 | 2 | 3; grades?: Map<string, Grade>; conditions?: Map<string, string>; negation?: boolean } = {},
 ): Promise<Map<string, Verdict> | null> {
   const v3 = opts.version === 3;
   const v2 = opts.version === 2 || v3;
@@ -211,7 +216,7 @@ export async function judgePrinciples(
         model: "claude-haiku-4-5-20251001",
         max_tokens: v2 ? 400 : 120,
         temperature: 0,
-        system: v3 ? JUDGE_SYSTEM_V3 : v2 ? JUDGE_SYSTEM_V2 : JUDGE_SYSTEM,
+        system: v3 ? JUDGE_SYSTEM_V3.replace("\nأجب بسطر", `${opts.negation ? JUDGE_NEGATION_RULE : ""}\nأجب بسطر`) : v2 ? JUDGE_SYSTEM_V2 : JUDGE_SYSTEM,
         messages: [{ role: "user", content: `الوقائع:\n${query}\n\nالمبادئ:\n${list}` }],
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),

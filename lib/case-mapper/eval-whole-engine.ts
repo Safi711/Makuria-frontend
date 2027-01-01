@@ -18,7 +18,7 @@ const summary = (r: CaseMapResult) => ({
   principles: r.principles.map((p) => ({
     slug: p.slug,
     ...(p.citationOnly ? { cited: true } : {}),
-    ...(p.applicability ? { grade: p.applicability.grade, ask: p.applicability.ask } : {}),
+    ...(p.applicability ? { grade: p.applicability.grade, ask: p.applicability.ask, ...(p.applicability.denied ? { denied: p.applicability.denied } : {}) } : {}),
   })),
   leads: [...new Set(r.issues.map((i) => i.topPrinciple?.slug).filter(Boolean))],
   abstains: Boolean(r.citationOnlyBasis),

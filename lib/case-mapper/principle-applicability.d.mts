@@ -1,5 +1,5 @@
 export type ApplicabilityGrade = "direct" | "supporting" | "conditional";
-export type Applicability = { grade: ApplicabilityGrade; condition?: string; ask?: string };
+export type Applicability = { grade: ApplicabilityGrade; condition?: string; ask?: string; denied?: string };
 export declare function applicabilityDisplayEnabled(env?: Record<string, string | undefined>): boolean;
 export declare function applyApplicability(
   grades: Map<string, "direct" | "supporting" | "conditional" | "none">,
