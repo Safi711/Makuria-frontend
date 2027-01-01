@@ -4,6 +4,8 @@
  * «السند التشريعي: …». This splits it into blocks a page can lay out.
  */
 
+import { hasReservation } from "./principle-reservation.mjs";
+
 export type PrincipleBlock =
   | { kind: "text"; text: string }
   | { kind: "heading"; text: string }
@@ -100,11 +102,10 @@ export const PRACTICE_UNVERIFIED_AR =
   "وعلى هذا المبدأ تحفظ «قيد التحقق»، فلا يعتمد عليه أبو رنات في حساب المواعيد أو تحديد الاختصاص أو سقوط الحقوق أو حساب الاستحقاقات.";
 
 const PRACTICE_TOPIC = /ميعاد|مواعيد|تقادم|سقوط (ال)?حق|سقوط الحضانة|اختصاص|استحقاق|مكافأة نهاية الخدمة|تعويض عن إصابات/;
-const UNVERIFIED = /قيد التحقق|قيد التوثيق|يحتاج استكمال التحقق/;
 
 /** True when a principle carries a «قيد التحقق» reservation (listings show a badge). */
 export function hasUnverifiedReservation(raw: string | null | undefined, currentStatus?: string | null): boolean {
-  return UNVERIFIED.test(`${raw ?? ""} ${currentStatus ?? ""}`);
+  return hasReservation(raw, currentStatus);
 }
 
 /** The practice warning Abu Rannat shows for a principle, or null.
@@ -117,7 +118,7 @@ export function practiceLimit(
   currentStatus?: string | null,
 ): string | null {
   if (!PRACTICE_TOPIC.test(`${title ?? ""} ${lead ?? ""}`)) return null;
-  const unverified = UNVERIFIED.test(`${raw ?? ""} ${currentStatus ?? ""}`);
+  const unverified = hasReservation(raw, currentStatus);
   return unverified ? `${PRACTICE_RULE_AR} ${PRACTICE_UNVERIFIED_AR}` : PRACTICE_RULE_AR;
 }
 
@@ -143,6 +144,6 @@ export function principleDigest(
     cautions.push(status);
   }
   // «قيد التحقق» reservations first, so the 3-item cap never drops them.
-  cautions.sort((a, b) => Number(UNVERIFIED.test(b)) - Number(UNVERIFIED.test(a)));
+  cautions.sort((a, b) => Number(hasReservation(b)) - Number(hasReservation(a)));
   return { summary, cautions: cautions.slice(0, 3) };
 }

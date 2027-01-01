@@ -526,11 +526,11 @@ function ApplicabilityBadge({ locale, p }: { locale: Locale; p: RetrievedPrincip
     return (
       <>
         <p className="mb-1 inline-block rounded-full border px-2 py-0.5 text-xs font-semibold" style={{ borderColor: "var(--mk-gold)", color: "var(--mk-gold)" }}>
-          {a.grade === "direct" ? (ar ? "ينطبق مباشرة على الوقائع" : "Applies directly to the facts") : (ar ? "مبدأ مساند" : "Supporting principle")}
+          {a.denied ? (ar ? "يحكم المسألة، وشرطه غير متحقق" : "Governs the question; its condition is not met") : a.grade === "direct" ? (ar ? "ينطبق مباشرة على الوقائع" : "Applies directly to the facts") : (ar ? "مبدأ مساند" : "Supporting principle")}
         </p>
         {a.denied && (
           <p className="mb-1 text-sm leading-relaxed">
-            {ar ? "بحسب ما ذكرته، هذا الشرط غير متحقق: " : "As you describe it, this condition is not met: "}{a.denied}
+            {ar ? "بحسب ما ذكرته، هذا الشرط اللازم منفي، فلا يترتب الأثر المبني عليه: " : "As you describe it, this required condition is not met, so its effect does not follow: "}{a.denied}
           </p>
         )}
         {a.ask && (

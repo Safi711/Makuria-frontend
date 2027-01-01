@@ -9,6 +9,7 @@ import { pathToFileURL } from "node:url";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { analyzeCase, type CaseMapResult } from "../analyze";
 import { CARD_FACTS } from "../deciding-facts-cards.mjs";
+import { TEMPORAL_PRINCIPLE_SLUG } from "../temporal-law.mjs";
 import { CITATION_ONLY_SLUGS } from "../principle-citation-only.mjs";
 
 process.env.ANTHROPIC_API_KEY = "test";
@@ -30,16 +31,19 @@ const ARTICLES = [article("evidence-act-1994", "33"), article("criminal-law-1991
 const TABLES: Record<string, Row[]> = {
   legal_principles: principles, laws: LAWS, articles: ARTICLES, categories: [{ id: "cat", slug: "criminal", name_ar: "جنائي" }],
 };
+// What the search of principles by name finds first.
+let byName: Row | null = null;
 function table(rows: Row[]) {
   const state = { rows, one: false };
   const q: unknown = new Proxy({}, { get: (_, k) => {
     if (k === "then") return (ok: (v: unknown) => unknown) => Promise.resolve({ data: state.one ? state.rows[0] ?? null : state.rows, error: null }).then(ok);
     return (f: string, v: unknown, w?: unknown) => {
       if (k === "eq") state.rows = state.rows.filter((r) => !(f in r) || r[f] === v);
+      if (k === "neq") state.rows = state.rows.filter((r) => r[f] !== v);
       if (k === "in") state.rows = state.rows.filter((r) => !(f in r) || (v as unknown[]).includes(r[f]));
       if (k === "limit") state.rows = state.rows.slice(0, Number(f));
       // The search by the offence's name finds one fixed, unrelated principle.
-      if (k === "textSearch") state.rows = state.rows.slice(0, 1);
+      if (k === "textSearch") state.rows = byName ? [byName] : state.rows.slice(0, 1);
       if (k === "maybeSingle" || k === "single") state.one = true;
       void w; return q;
     };
@@ -79,12 +83,12 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 
 const NAMES = ["ABU_RANNAT_SEARCH_REPAIR", "STATUTE_SUFFICIENCY", "PRINCIPLES_CITATION_ONLY", "DECIDING_FACT_CHECK"];
 type Engine = typeof analyzeCase;
-async function run(facts: string, p: Partial<typeof plan>, on: string[], engine: Engine = analyzeCase) {
+async function run(facts: string, p: Partial<typeof plan>, on: string[], engine: Engine = analyzeCase, keywords?: string) {
   plan = { type: "abstain", issue: "نعم", best: verified, sufficient: "غير كافٍ", rerank: true, judge: true, stated: "مذكورة", applicability: "0", grade: "مباشرة", ...p };
   calls = [];
   process.env.ABU_RANNAT_APPLICABILITY = plan.applicability;
   for (const k of NAMES) if (on.includes(k)) process.env[k] = "1"; else delete process.env[k];
-  return engine(supabase, { facts });
+  return engine(supabase, { facts, keywords });
 }
 const [SEARCH, WEIGH, RULE, FACTS] = NAMES;
 let failed = 0;
@@ -173,6 +177,31 @@ async function main() {
   check(!r.citationOnlyBasis, "sufficiency on: a sufficient statute lifts the abstention");
   r = await run(CIVIL, { type: "civil" }, [RULE, WEIGH]);
   check(!r.citationOnlyBasis && !calls.includes("weigh"), "sufficiency on: no check where a verified principle answers");
+
+  // One reservation check on every path that can show a principle. «Off» is what
+  // the live site does today: it shows where the older paths skip the check.
+  const temporal = principles.find((p) => p.slug === TEMPORAL_PRINCIPLE_SLUG)!, status = temporal.current_status;
+  const DATED = "تم الاتفاق قبل صدور القانون الجديد ثم الغي القانون القديم، ولم يوثق العقد فهل يصح؟";
+  const PATHS: Array<[string, () => void, (on: string[]) => Promise<CaseMapResult>, string]> = [
+    ["by the offence's name", () => { byName = restricted; }, (on) => run(THEFT, { type: "c:سرقة" }, on), String(restricted.slug)],
+    ["by typed words", () => { byName = restricted; }, (on) => run(CIVIL, { type: "civil" }, on, analyzeCase, "الميعاد"), String(restricted.slug)],
+    ["by meaning", () => {}, (on) => run(CIVIL, { type: "civil", best: restricted }, on), String(restricted.slug)],
+    ["change of law", () => { temporal.current_status = "حالة التوثيق: قيد التحقق"; }, (on) => run(DATED, { type: "civil" }, on), TEMPORAL_PRINCIPLE_SLUG],
+  ];
+  for (const [name, set, go, slug] of PATHS) {
+    set();
+    const off = await go([]), on = await go([RULE]);
+    const p = on.principles.find((x) => x.slug === slug);
+    const first = off.principles[0]?.slug === slug, answered = (x: CaseMapResult) => (x.discuss ?? []).some((d) => d.findings?.length);
+    console.log(`     off, ${name}: leads ${lead(off) === slug}, first ${first}, gives the answer ${slug === TEMPORAL_PRINCIPLE_SLUG && answered(off)}`);
+    check(Boolean(p?.citationOnly) && lead(on) !== slug && !p?.applicability && !(slug === TEMPORAL_PRINCIPLE_SLUG && answered(on))
+      && on.principles.slice(on.principles.indexOf(p!)).every((x) => x.citationOnly), `one check, ${name}: cited with the note, after the verified ones, leading and deciding nothing`);
+    byName = null; temporal.current_status = status;
+  }
+  (temporal as Row).abu_rannat_reliance = "excluded";
+  r = await run(DATED, { type: "civil" }, [RULE]);
+  check(!slugs(r).includes(TEMPORAL_PRINCIPLE_SLUG) && !r.cases.length, "change of law: a principle excluded from Abu Rannat is not brought back by its name");
+  delete (temporal as Row).abu_rannat_reliance;
 
   if (process.env.BASE) {
     const base = (await import(pathToFileURL(process.env.BASE).href)) as { analyzeCase: Engine };

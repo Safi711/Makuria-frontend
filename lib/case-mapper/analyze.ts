@@ -2743,6 +2743,7 @@ async function withTemporalPath(
       .from("legal_principles")
       .select("id,title_ar,slug,category,summary_ar,current_status")
       .eq("slug", t.principleSlug)
+      .neq("abu_rannat_reliance", "excluded") // as in every other path
       .maybeSingle();
     const row = data as {
       id: string; title_ar: string | null; slug: string | null; category: string | null;
@@ -2787,7 +2788,7 @@ async function temporalPrecedents(
   existing: RetrievedCase[],
 ): Promise<RetrievedCase[]> {
   const { data: p } = await supabase
-    .from("legal_principles").select("id").eq("slug", principleSlug).maybeSingle();
+    .from("legal_principles").select("id").eq("slug", principleSlug).neq("abu_rannat_reliance", "excluded").maybeSingle();
   if (!p) return existing;
   const { data: evRows } = await supabase
     .from("legal_principle_events")

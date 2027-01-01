@@ -1,7 +1,7 @@
 import type { LegalTermRow } from "../legal-terms.mjs";
 type P = { id: string; slug: string | null; title_ar: string | null; summary_ar: string | null; current_status: string | null };
 type Statute = { verified: boolean; legalStatus: string | null; force: string };
-type Cited = { citationOnly?: boolean };
+type Cited = { citationOnly?: boolean; summary?: string | null; cautions?: string[] };
 export const CITATION_ONLY_SLUGS: Set<string>;
 export const CITATION_ONLY_NOTE_AR: string;
 export const CITATION_ONLY_ABSTAIN_AR: string;
