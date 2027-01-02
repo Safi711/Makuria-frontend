@@ -43,6 +43,8 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
     let firstStep: string | null = null;
     // Raw replies of the deciding-facts check, so a wrong grade can be told from an unread reply.
     let factReplies: string[] = [];
+    // Which fact each line of a reply speaks about.
+    let factsAsked: string[] = [];
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       const res = await real(input, init);
       const host = new URL(input instanceof Request ? input.url : String(input)).host;
@@ -52,8 +54,10 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
         // Only the offence classifier sends its instructions as a list.
         if (repair && host === "api.anthropic.com" && Array.isArray(JSON.parse(String(init?.body ?? "{}")).system))
           firstStep = (j.content?.[0]?.text ?? "").slice(0, 200);
-        if (repair && host === "api.anthropic.com" && String(init?.body ?? "").includes("البنود:"))
-          factReplies.push((j.content ?? []).map((c) => c.text ?? "").join("").slice(0, 1500));
+        if (repair && host === "api.anthropic.com" && String(init?.body ?? "").includes("البنود:")) {
+          factsAsked = [...String(JSON.parse(String(init?.body)).messages[0].content).split("البنود:")[1].matchAll(/^الواقعة: (.+)$/gm)].map((m) => m[1]);
+          factReplies.push((j.content ?? []).map((c) => c.text ?? "").join("").slice(0, 3000));
+        }
         // Cache writes and reads are counted at the full input price or above.
         usage.haikuIn += (u.input_tokens ?? 0) + 1.25 * (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
         usage.haikuOut += u.output_tokens ?? 0;
@@ -72,6 +76,7 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
           for (const k of SWITCHES) process.env[k] = pass === "repaired" ? "1" : "0";
           firstStep = null;
           factReplies = [];
+          factsAsked = [];
           const at = Math.floor(Math.random() * 7000);
           const t0 = Date.now();
           const { error } = await supabase.from("articles").select("id,content_ar").order("id").range(at, at);
@@ -83,7 +88,7 @@ export function runWholeEngine(supabase: SupabaseClient, items: Array<{ n: strin
           catch (e) { out = { error: String((e as Error)?.message ?? e).slice(0, 200) }; }
           const ms = Date.now() - t1;
           if (pass === "live") row.liveRun = { dbMs, ms, firstStep };
-          else Object.assign(row, { dbMs, ms, firstStep, factReplies });
+          else Object.assign(row, { dbMs, ms, firstStep, factReplies, factsAsked });
           row[pass] = out;
           if ("error" in out) break items;
           }
