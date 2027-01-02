@@ -1,6 +1,6 @@
-export type CardFact = { row: number; slug: string; branch: string; fact: string; enough: string; notEnough: string; ask: string; onlyIf?: string; endsIf?: string; followUp?: boolean; fromCase?: number };
+export type CardFact = { row: number; slug: string; branch: string; fact: string; enough: string; notEnough: string; ask: string; onlyIf?: string; endsIf?: string; notEnds?: string; leaves?: string; followUp?: boolean; fromCase?: number };
 export type FactState = "stated" | "denied" | "absent" | "other" | null;
-type Shown = { grade: "direct" | "supporting" | "conditional"; condition?: string; ask?: string; denied?: string };
+type Shown = { grade: "direct" | "supporting" | "conditional"; condition?: string; ask?: string; denied?: string; leaves?: string };
 export const CARD_FACTS: CardFact[];
 export function factsToCheck(principles: Array<{ id: string; slug: string | null }>): Array<CardFact & { id: string }>;
 export function factLines(facts: CardFact[]): string;

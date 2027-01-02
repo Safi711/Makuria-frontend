@@ -176,7 +176,7 @@ const JUDGE_SYSTEM_V3 = `أنت مساعد بحث قانوني في القانو
 /** Added to v3 only with DECIDING_FACT_CHECK (test branch): safi, 1 Jan 2027, an
  * explicit «no» is a negative result, never «لا صلة». Effect not measured yet. */
 const JUDGE_NEGATION_RULE = `
-- النفي الصريح للمسألة المحرِّكة هو ذكر لها. إذا سأل صاحب الوقائع عن حق أو أثر، وقال بنفسه إن شرطه لم يتحقق (مثل: يسأل عن الشفعة وينفي أنه شريك)، فالمبدأ الذي يحكم هذا الشرط: مباشرة، وليس «لا» ولا «مشروطة».`;
+- النفي الصريح للمسألة المحرِّكة هو ذكر لها. إذا سأل صاحب الوقائع عن حق أو أثر، وقال بنفسه إن شرطه لم يتحقق (مثل: يسأل عن الشفعة وينفي أنه شريك وأن له حق ارتفاق)، فالمبدأ الذي يحكم هذا الشرط: مباشرة، وليس «لا» ولا «مشروطة».`;
 
 export type Verdict = "yes" | "maybe" | "no";
 export type Grade = "direct" | "supporting" | "conditional" | "none";

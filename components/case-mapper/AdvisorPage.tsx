@@ -530,7 +530,7 @@ function ApplicabilityBadge({ locale, p }: { locale: Locale; p: RetrievedPrincip
         </p>
         {a.denied && (
           <p className="mb-1 text-sm leading-relaxed">
-            {ar ? "بحسب ما ذكرته، هذا الشرط اللازم منفي، فلا يترتب الأثر المبني عليه: " : "As you describe it, this required condition is not met, so its effect does not follow: "}{a.denied}
+            {ar ? "بحسب ما ذكرته، هذا الشرط اللازم منفي، فلا يترتب الأثر المبني عليه: " : "As you describe it, this required condition is not met, so its effect does not follow: "}{a.denied}{a.leaves ? `. ${a.leaves}` : ""}
           </p>
         )}
         {a.ask && (
